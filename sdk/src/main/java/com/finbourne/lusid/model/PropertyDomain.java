@@ -139,6 +139,8 @@ public enum PropertyDomain {
   
   COMPLIANCERULE("ComplianceRule"),
   
+  COMPLIANCERULEGROUPV3("ComplianceRuleGroupV3"),
+  
   COMPLIANCERUNINFO("ComplianceRunInfo"),
   
   CORPORATEACTIONSOURCE("CorporateActionSource"),
@@ -223,7 +225,9 @@ public enum PropertyDomain {
   
   ELIGIBLECOLLATERALSCHEDULE("EligibleCollateralSchedule"),
   
-  RELATIONALDATASETDEFINITION("RelationalDatasetDefinition");
+  RELATIONALDATASETDEFINITION("RelationalDatasetDefinition"),
+  
+  COMPLIANCERULEV3("ComplianceRuleV3");
 
   private String value;
 

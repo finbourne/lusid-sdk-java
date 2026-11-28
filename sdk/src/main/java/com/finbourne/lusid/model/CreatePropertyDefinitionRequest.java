@@ -173,6 +173,8 @@ public class CreatePropertyDefinitionRequest {
     
     COMPLIANCERULE("ComplianceRule"),
     
+    COMPLIANCERULEGROUPV3("ComplianceRuleGroupV3"),
+    
     COMPLIANCERUNINFO("ComplianceRunInfo"),
     
     CORPORATEACTIONSOURCE("CorporateActionSource"),
@@ -257,7 +259,9 @@ public class CreatePropertyDefinitionRequest {
     
     ELIGIBLECOLLATERALSCHEDULE("EligibleCollateralSchedule"),
     
-    RELATIONALDATASETDEFINITION("RelationalDatasetDefinition");
+    RELATIONALDATASETDEFINITION("RelationalDatasetDefinition"),
+    
+    COMPLIANCERULEV3("ComplianceRuleV3");
 
     private String value;
 

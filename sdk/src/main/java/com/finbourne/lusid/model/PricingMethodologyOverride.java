@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.PricingMethodologyOverrideTier;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -71,6 +72,10 @@ public class PricingMethodologyOverride {
   @SerializedName(SERIALIZED_NAME_NET_CASHFLOW)
   private java.math.BigDecimal netCashflow;
 
+  public static final String SERIALIZED_NAME_TIER = "tier";
+  @SerializedName(SERIALIZED_NAME_TIER)
+  private PricingMethodologyOverrideTier tier;
+
   public PricingMethodologyOverride() {
   }
 
@@ -81,7 +86,7 @@ public class PricingMethodologyOverride {
   }
 
    /**
-   * The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish.
+   * The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish.
    * @return decision
   **/
   @jakarta.annotation.Nonnull
@@ -179,6 +184,27 @@ public class PricingMethodologyOverride {
   }
 
 
+  public PricingMethodologyOverride tier(PricingMethodologyOverrideTier tier) {
+    
+    this.tier = tier;
+    return this;
+  }
+
+   /**
+   * Get tier
+   * @return tier
+  **/
+  @jakarta.annotation.Nullable
+  public PricingMethodologyOverrideTier getTier() {
+    return tier;
+  }
+
+
+  public void setTier(PricingMethodologyOverrideTier tier) {
+    this.tier = tier;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -193,7 +219,8 @@ public class PricingMethodologyOverride {
         Objects.equals(this.reason, pricingMethodologyOverride.reason) &&
         Objects.equals(this.user, pricingMethodologyOverride.user) &&
         Objects.equals(this.timestamp, pricingMethodologyOverride.timestamp) &&
-        (this.netCashflow.compareTo(pricingMethodologyOverride.getNetCashflow()) == 0);
+        (this.netCashflow.compareTo(pricingMethodologyOverride.getNetCashflow()) == 0) &&
+        Objects.equals(this.tier, pricingMethodologyOverride.tier);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -202,7 +229,7 @@ public class PricingMethodologyOverride {
 
   @Override
   public int hashCode() {
-    return Objects.hash(decision, reason, user, timestamp, netCashflow);
+    return Objects.hash(decision, reason, user, timestamp, netCashflow, tier);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -221,6 +248,7 @@ public class PricingMethodologyOverride {
     sb.append("    user: ").append(toIndentedString(user)).append("\n");
     sb.append("    timestamp: ").append(toIndentedString(timestamp)).append("\n");
     sb.append("    netCashflow: ").append(toIndentedString(netCashflow)).append("\n");
+    sb.append("    tier: ").append(toIndentedString(tier)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -248,6 +276,7 @@ public class PricingMethodologyOverride {
     openapiFields.add("user");
     openapiFields.add("timestamp");
     openapiFields.add("netCashflow");
+    openapiFields.add("tier");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -284,6 +313,10 @@ public class PricingMethodologyOverride {
       }
       if ((jsonObj.get("user") != null && !jsonObj.get("user").isJsonNull()) && !jsonObj.get("user").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `user` to be a primitive type in the JSON string but got `%s`", jsonObj.get("user").toString()));
+      }
+      // validate the optional field `tier`
+      if (jsonObj.get("tier") != null && !jsonObj.get("tier").isJsonNull()) {
+        PricingMethodologyOverrideTier.validateJsonElement(jsonObj.get("tier"));
       }
   }
 

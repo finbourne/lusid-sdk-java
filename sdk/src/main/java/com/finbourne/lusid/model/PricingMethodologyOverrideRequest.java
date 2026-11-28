@@ -18,6 +18,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -57,6 +58,10 @@ public class PricingMethodologyOverrideRequest {
   @SerializedName(SERIALIZED_NAME_REASON)
   private String reason;
 
+  public static final String SERIALIZED_NAME_TIER_INDEX = "tierIndex";
+  @SerializedName(SERIALIZED_NAME_TIER_INDEX)
+  private Integer tierIndex;
+
   public PricingMethodologyOverrideRequest() {
   }
 
@@ -67,7 +72,7 @@ public class PricingMethodologyOverrideRequest {
   }
 
    /**
-   * The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the net cashflow matches in that direction, or that direction&#39;s first tier when the flow is below every tier. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer.
+   * The basis the dealing price is published on: Mid, Bid or Offer. Under a Stored spread source the spread for Bid or Offer is the stored tier the override chooses or, for an approval, the tier the engine&#39;s proposal to that side matched, whatever the net cashflow is afterwards. Under a Market spread source Bid or Offer reads that side&#39;s price including notional dealing costs, which every active NAV type&#39;s valuation recipe must publish. Available values: Mid, Bid, Offer.
    * @return decision
   **/
   @jakarta.annotation.Nonnull
@@ -102,6 +107,29 @@ public class PricingMethodologyOverrideRequest {
   }
 
 
+  public PricingMethodologyOverrideRequest tierIndex(Integer tierIndex) {
+    
+    this.tierIndex = tierIndex;
+    return this;
+  }
+
+   /**
+   * Defaults to null. The position, counted from zero, of the stored spread tier to swing by, for a Bid or Offer decision under a Stored spread source: among the methodology&#39;s outflow tiers for Bid and its inflow tiers for Offer, whatever the net cashflow. Null approves the engine&#39;s proposal to that side and records the tier it matched, so it is refused unless the engine proposes a swing to it, including when the proposal was withheld. Must be null for a Mid decision and under a Market spread source.
+   * minimum: 0
+   * maximum: 2147483647
+   * @return tierIndex
+  **/
+  @jakarta.annotation.Nullable
+  public Integer getTierIndex() {
+    return tierIndex;
+  }
+
+
+  public void setTierIndex(Integer tierIndex) {
+    this.tierIndex = tierIndex;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -113,12 +141,24 @@ public class PricingMethodologyOverrideRequest {
     }
     PricingMethodologyOverrideRequest pricingMethodologyOverrideRequest = (PricingMethodologyOverrideRequest) o;
     return Objects.equals(this.decision, pricingMethodologyOverrideRequest.decision) &&
-        Objects.equals(this.reason, pricingMethodologyOverrideRequest.reason);
+        Objects.equals(this.reason, pricingMethodologyOverrideRequest.reason) &&
+        Objects.equals(this.tierIndex, pricingMethodologyOverrideRequest.tierIndex);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(decision, reason);
+    return Objects.hash(decision, reason, tierIndex);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -127,6 +167,7 @@ public class PricingMethodologyOverrideRequest {
     sb.append("class PricingMethodologyOverrideRequest {\n");
     sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
+    sb.append("    tierIndex: ").append(toIndentedString(tierIndex)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -151,6 +192,7 @@ public class PricingMethodologyOverrideRequest {
     openapiFields = new HashSet<String>();
     openapiFields.add("decision");
     openapiFields.add("reason");
+    openapiFields.add("tierIndex");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

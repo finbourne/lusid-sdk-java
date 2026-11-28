@@ -172,6 +172,10 @@ public class RecResultItem extends AbstractOpenApiSchema {
                                 deserialized = adapterRecResultExternalIdentifiersItem.fromJsonTree(jsonObject);
                                 newRecResultItem.setActualInstance(deserialized);
                                 return newRecResultItem;
+                            case "Person":
+                                deserialized = adapterRecResultExternalIdentifiersItem.fromJsonTree(jsonObject);
+                                newRecResultItem.setActualInstance(deserialized);
+                                return newRecResultItem;
                             case "Portfolio":
                                 deserialized = adapterRecResultResourceIdItem.fromJsonTree(jsonObject);
                                 newRecResultItem.setActualInstance(deserialized);
@@ -221,7 +225,7 @@ public class RecResultItem extends AbstractOpenApiSchema {
                                 newRecResultItem.setActualInstance(deserialized);
                                 return newRecResultItem;
                             default:
-                                log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for RecResultItem. Possible values: CustomEntity Holding Instrument LegalEntity Portfolio RecResultCustomEntityItem RecResultExternalIdentifiersItem RecResultHoldingItem RecResultRelationalDataItem RecResultResourceIdItem RecResultSettlementActivityItem RecResultTransactionItem RelationalDataPoint SettlementActivity Transaction ValuedHolding", jsonObject.get("itemType").getAsString()));
+                                log.log(Level.WARNING, String.format("Failed to lookup discriminator value `%s` for RecResultItem. Possible values: CustomEntity Holding Instrument LegalEntity Person Portfolio RecResultCustomEntityItem RecResultExternalIdentifiersItem RecResultHoldingItem RecResultRelationalDataItem RecResultResourceIdItem RecResultSettlementActivityItem RecResultTransactionItem RelationalDataPoint SettlementActivity Transaction ValuedHolding", jsonObject.get("itemType").getAsString()));
                         }
                     }
 

@@ -18,6 +18,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -62,6 +63,18 @@ public class RecResultReview {
   public static final String SERIALIZED_NAME_DECISION_GROUP = "decisionGroup";
   @SerializedName(SERIALIZED_NAME_DECISION_GROUP)
   private RecResultDecisionGroup decisionGroup;
+
+  public static final String SERIALIZED_NAME_AS_AT_DECIDED = "asAtDecided";
+  @SerializedName(SERIALIZED_NAME_AS_AT_DECIDED)
+  private OffsetDateTime asAtDecided;
+
+  public static final String SERIALIZED_NAME_PROPAGATE_UNTIL = "propagateUntil";
+  @SerializedName(SERIALIZED_NAME_PROPAGATE_UNTIL)
+  private OffsetDateTime propagateUntil;
+
+  public static final String SERIALIZED_NAME_PROPAGATED = "propagated";
+  @SerializedName(SERIALIZED_NAME_PROPAGATED)
+  private Boolean propagated;
 
   public RecResultReview() {
   }
@@ -129,6 +142,69 @@ public class RecResultReview {
   }
 
 
+  public RecResultReview asAtDecided(OffsetDateTime asAtDecided) {
+    
+    this.asAtDecided = asAtDecided;
+    return this;
+  }
+
+   /**
+   * When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.
+   * @return asAtDecided
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getAsAtDecided() {
+    return asAtDecided;
+  }
+
+
+  public void setAsAtDecided(OffsetDateTime asAtDecided) {
+    this.asAtDecided = asAtDecided;
+  }
+
+
+  public RecResultReview propagateUntil(OffsetDateTime propagateUntil) {
+    
+    this.propagateUntil = propagateUntil;
+    return this;
+  }
+
+   /**
+   * The propagation date given with the decision, or null if none was given.
+   * @return propagateUntil
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getPropagateUntil() {
+    return propagateUntil;
+  }
+
+
+  public void setPropagateUntil(OffsetDateTime propagateUntil) {
+    this.propagateUntil = propagateUntil;
+  }
+
+
+  public RecResultReview propagated(Boolean propagated) {
+    
+    this.propagated = propagated;
+    return this;
+  }
+
+   /**
+   * Whether the decision was propagated from the previous instance rather than recorded by a person.
+   * @return propagated
+  **/
+  @jakarta.annotation.Nonnull
+  public Boolean getPropagated() {
+    return propagated;
+  }
+
+
+  public void setPropagated(Boolean propagated) {
+    this.propagated = propagated;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -141,7 +217,10 @@ public class RecResultReview {
     RecResultReview recResultReview = (RecResultReview) o;
     return Objects.equals(this.status, recResultReview.status) &&
         Objects.equals(this.decision, recResultReview.decision) &&
-        Objects.equals(this.decisionGroup, recResultReview.decisionGroup);
+        Objects.equals(this.decisionGroup, recResultReview.decisionGroup) &&
+        Objects.equals(this.asAtDecided, recResultReview.asAtDecided) &&
+        Objects.equals(this.propagateUntil, recResultReview.propagateUntil) &&
+        Objects.equals(this.propagated, recResultReview.propagated);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -150,7 +229,7 @@ public class RecResultReview {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, decision, decisionGroup);
+    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -167,6 +246,9 @@ public class RecResultReview {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
     sb.append("    decisionGroup: ").append(toIndentedString(decisionGroup)).append("\n");
+    sb.append("    asAtDecided: ").append(toIndentedString(asAtDecided)).append("\n");
+    sb.append("    propagateUntil: ").append(toIndentedString(propagateUntil)).append("\n");
+    sb.append("    propagated: ").append(toIndentedString(propagated)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -192,10 +274,14 @@ public class RecResultReview {
     openapiFields.add("status");
     openapiFields.add("decision");
     openapiFields.add("decisionGroup");
+    openapiFields.add("asAtDecided");
+    openapiFields.add("propagateUntil");
+    openapiFields.add("propagated");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("status");
+    openapiRequiredFields.add("propagated");
   }
 
  /**

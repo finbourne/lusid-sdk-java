@@ -18,6 +18,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -84,6 +85,10 @@ public class ManagementFeeLine {
   public static final String SERIALIZED_NAME_WAIVED = "waived";
   @SerializedName(SERIALIZED_NAME_WAIVED)
   private Boolean waived;
+
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  private String currency;
 
   public ManagementFeeLine() {
   }
@@ -179,7 +184,7 @@ public class ManagementFeeLine {
   }
 
    /**
-   * The fee before offsets.
+   * The fee before offsets, rounded to the minor unit of the currency the fee is charged in.
    * @return gross
   **/
   @jakarta.annotation.Nonnull
@@ -277,6 +282,27 @@ public class ManagementFeeLine {
   }
 
 
+  public ManagementFeeLine currency(String currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * The currency the fee is charged in and rounded to: the partner&#39;s commitment currency, or the fund&#39;s base currency when the partner names none.
+   * @return currency
+  **/
+  @jakarta.annotation.Nullable
+  public String getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -295,12 +321,24 @@ public class ManagementFeeLine {
         (this.offset.compareTo(managementFeeLine.getOffset()) == 0) &&
         (this.net.compareTo(managementFeeLine.getNet()) == 0) &&
         (this.carriedForward.compareTo(managementFeeLine.getCarriedForward()) == 0) &&
-        Objects.equals(this.waived, managementFeeLine.waived);
+        Objects.equals(this.waived, managementFeeLine.waived) &&
+        Objects.equals(this.currency, managementFeeLine.currency);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(investorRecordId, basisAmount, rate, dayCountFraction, gross, offset, net, carriedForward, waived);
+    return Objects.hash(investorRecordId, basisAmount, rate, dayCountFraction, gross, offset, net, carriedForward, waived, currency);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -316,6 +354,7 @@ public class ManagementFeeLine {
     sb.append("    net: ").append(toIndentedString(net)).append("\n");
     sb.append("    carriedForward: ").append(toIndentedString(carriedForward)).append("\n");
     sb.append("    waived: ").append(toIndentedString(waived)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -347,6 +386,7 @@ public class ManagementFeeLine {
     openapiFields.add("net");
     openapiFields.add("carriedForward");
     openapiFields.add("waived");
+    openapiFields.add("currency");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -383,6 +423,9 @@ public class ManagementFeeLine {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("investorRecordId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `investorRecordId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("investorRecordId").toString()));
+      }
+      if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
       }
   }
 

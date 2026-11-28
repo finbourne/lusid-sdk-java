@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **String** | The Status of the Nav Type. Available values: Active, Inactive. | [default to String]
+**status** | **String** | The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux. | [default to String]
+**reportingFromValuationPointCode** | **String** | The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux. | [optional] [default to String]
 **code** | **String** | The Code for the Nav Type. Must be unique within the Fund. | [optional] [default to String]
 **displayName** | **String** | The Display Name for the Nav Type. Must be unique within the Fund. | [optional] [default to String]
 **description** | **String** | The Description for the Nav Type. | [optional] [default to String]
@@ -37,6 +38,7 @@ import java.lang.System;
 import java.net.URI;
 
 String Status = "example Status";
+@jakarta.annotation.Nullable String ReportingFromValuationPointCode = "example ReportingFromValuationPointCode";
 @jakarta.annotation.Nullable String Code = "example Code";
 @jakarta.annotation.Nullable String DisplayName = "example DisplayName";
 @jakarta.annotation.Nullable String Description = "example Description";
@@ -65,6 +67,7 @@ ResourceId ValuationTemplateId = new ResourceId();
 
 NavType navTypeInstance = new NavType()
     .Status(Status)
+    .ReportingFromValuationPointCode(ReportingFromValuationPointCode)
     .Code(Code)
     .DisplayName(DisplayName)
     .Description(Description)

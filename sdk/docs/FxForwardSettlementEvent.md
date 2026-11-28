@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **fgnCcy** | **String** | The foreign currency of the forward. | [default to String]
 **isNdf** | **Boolean** | Is this settlement corresponding to a deliverable forward, or an NDF | [default to Boolean]
 **fixingDate** | [**OffsetDateTime**](OffsetDateTime.md) | Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  Date of the FxRate fixings. | [optional] [default to OffsetDateTime]
-**settlementCcy** | **String** | Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  May be set to either DomCcy or FgnCcy, or a third currency. | [optional] [default to String]
+**settlementCcy** | **String** | Optional. If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency. | [optional] [default to String]
 **cashFlowPerUnit** | **java.math.BigDecimal** | Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  CashFlow per unit. Paid in the SettlementCcy. | [optional] [default to java.math.BigDecimal]
 **domesticToForeignRate** | **java.math.BigDecimal** | Domestic currency to foreign currency FX rate.  Not required, only used to override quotes. | [optional] [default to java.math.BigDecimal]
 **domesticToSettlementRate** | **java.math.BigDecimal** | Domestic currency to settlement currency FX rate  Not required, only used to override quotes. | [optional] [default to java.math.BigDecimal]

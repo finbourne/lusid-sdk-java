@@ -159,7 +159,7 @@ public class ManagementFeeRequest {
   }
 
    /**
-   * Fee income received by the manager that offsets the management fee.
+   * Fee income received by the manager that offsets the management fee. A run with an offset is refused when the partners bearing a fee in the period are charged in more than one currency.
    * @return offsets
   **/
   @jakarta.annotation.Nullable

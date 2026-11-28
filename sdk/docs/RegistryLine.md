@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **costPortfolioCcy** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [default to CurrencyAndAmount]
 **currency** | **String** | The commitment currency of the line. | [optional] [default to String]
 **holdingId** | **Long** | A single identifier for the line within the portfolio, constructed from the LusidInstrumentId, sub-holding keys and currency. | [optional] [default to Long]
-**investorRecordId** | **String** | The identifier of the investor record the line belongs to, as the register shows it. | [default to String]
+**investorRecordId** | **String** | The identifier of the investor record the line belongs to, as the partners register serves it: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form. | [default to String]
 **commitmentLineId** | **String** | The identifier of the commitment (register) line, as its capital-interest instrument declares it. | [default to String]
 **committed** | **java.math.BigDecimal** | The committed capital, in the commitment currency. | [default to java.math.BigDecimal]
 **uncalledCommitment** | **java.math.BigDecimal** | The commitment not yet called, in the commitment currency. | [default to java.math.BigDecimal]

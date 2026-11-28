@@ -171,7 +171,7 @@ public class RevertValuationPointResponse {
   }
 
    /**
-   * The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Unofficial.
+   * The status of the Valuation Point. Available values: Undefined, Estimate, Final, Candidate, Rejected, Initialising, Unofficial.
    * @return status
   **/
   @jakarta.annotation.Nonnull

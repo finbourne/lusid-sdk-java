@@ -17,6 +17,7 @@ import com.finbourne.lusid.model.CashOfferElection;
 import com.finbourne.lusid.model.ConsentAndTenderElection;
 import com.finbourne.lusid.model.ConsentDeniedElection;
 import com.finbourne.lusid.model.ConsentGrantedElection;
+import com.finbourne.lusid.model.ElectionProrationRate;
 import com.finbourne.lusid.model.InstrumentEvent;
 import com.finbourne.lusid.model.LapseElection;
 import com.finbourne.lusid.model.NewInstrument;
@@ -161,6 +162,14 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   @SerializedName(SERIALIZED_NAME_FRACTIONAL_UNITS_DECIMAL_PLACES)
   private Integer fractionalUnitsDecimalPlaces;
 
+  public static final String SERIALIZED_NAME_ELECTION_PRORATION_RATES = "electionProrationRates";
+  @SerializedName(SERIALIZED_NAME_ELECTION_PRORATION_RATES)
+  private List<ElectionProrationRate> electionProrationRates;
+
+  public static final String SERIALIZED_NAME_ACCEPTED_QUANTITY_ROUNDING = "acceptedQuantityRounding";
+  @SerializedName(SERIALIZED_NAME_ACCEPTED_QUANTITY_ROUNDING)
+  private String acceptedQuantityRounding;
+
   public RepurchaseOfferEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
@@ -214,10 +223,10 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Quantity of the security to be repurchased.
+   * Optional.  The quantity of the security that the offer announces across all holders.  It does not scale the booking of a holder, which follows the units that the holder instructed.  If not set, nothing is booked for a holding with no election instruction, under any election.
    * @return repurchaseQuantity
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public java.math.BigDecimal getRepurchaseQuantity() {
     return repurchaseQuantity;
   }
@@ -322,7 +331,7 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * The fraction used to calculate a proportional adjustment for RepurchaseQuantity when a full period is not used.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.
+   * The share of the units each holder instructed that the offeror accepts.  Defaults to 1 if not set. Must be greater than 0 and less than or equal to 1.  An entry in ElectionProrationRates replaces it for that election.
    * @return prorationRate
   **/
   @jakarta.annotation.Nullable
@@ -749,6 +758,56 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   }
 
 
+  public RepurchaseOfferEvent electionProrationRates(List<ElectionProrationRate> electionProrationRates) {
+    
+    this.electionProrationRates = electionProrationRates;
+    return this;
+  }
+
+  public RepurchaseOfferEvent addElectionProrationRatesItem(ElectionProrationRate electionProrationRatesItem) {
+    if (this.electionProrationRates == null) {
+      this.electionProrationRates = new ArrayList<>();
+    }
+    this.electionProrationRates.add(electionProrationRatesItem);
+    return this;
+  }
+
+   /**
+   * Optional proration rates per election, keyed by election key. An entry replaces ProrationRate for that  election. An election without an entry uses ProrationRate. Each key must name a CashOffer, TenderOffer,  ConsentAndTender, SecurityOffer or CashAndSecurityOffer election of this event, one time, with a rate  that is greater than 0 and less than or equal to 1.
+   * @return electionProrationRates
+  **/
+  @jakarta.annotation.Nullable
+  public List<ElectionProrationRate> getElectionProrationRates() {
+    return electionProrationRates;
+  }
+
+
+  public void setElectionProrationRates(List<ElectionProrationRate> electionProrationRates) {
+    this.electionProrationRates = electionProrationRates;
+  }
+
+
+  public RepurchaseOfferEvent acceptedQuantityRounding(String acceptedQuantityRounding) {
+    
+    this.acceptedQuantityRounding = acceptedQuantityRounding;
+    return this;
+  }
+
+   /**
+   * How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds it down to the lot, or to a whole unit when no lot size is given, and the remainder stays in the  holding. CashInLieu accepts the unrounded quantity. When omitted, a quantity that is off the lot, or below  MinPieceSize, accepts nothing. Available values: RoundDown, CashInLieu.
+   * @return acceptedQuantityRounding
+  **/
+  @jakarta.annotation.Nullable
+  public String getAcceptedQuantityRounding() {
+    return acceptedQuantityRounding;
+  }
+
+
+  public void setAcceptedQuantityRounding(String acceptedQuantityRounding) {
+    this.acceptedQuantityRounding = acceptedQuantityRounding;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -783,6 +842,8 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
         Objects.equals(this.fractionalUnitsCashCurrency, repurchaseOfferEvent.fractionalUnitsCashCurrency) &&
         Objects.equals(this.fractionalUnitsRoundingConvention, repurchaseOfferEvent.fractionalUnitsRoundingConvention) &&
         Objects.equals(this.fractionalUnitsDecimalPlaces, repurchaseOfferEvent.fractionalUnitsDecimalPlaces) &&
+        Objects.equals(this.electionProrationRates, repurchaseOfferEvent.electionProrationRates) &&
+        Objects.equals(this.acceptedQuantityRounding, repurchaseOfferEvent.acceptedQuantityRounding) &&
         super.equals(o);
   }
 
@@ -792,7 +853,7 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentDate, marketDeadlineDate, repurchaseQuantity, cashOfferElections, lapseElections, tenderOfferElections, prorationRate, responseDeadlineDate, earlyResponseDeadline, minPieceSize, minIncrement, accruedInterestPerUnit, consentAndTenderElections, consentGrantedElections, consentDeniedElections, abstainElections, unknownProceedsElections, securityOfferElections, cashAndSecurityOfferElections, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, super.hashCode());
+    return Objects.hash(paymentDate, marketDeadlineDate, repurchaseQuantity, cashOfferElections, lapseElections, tenderOfferElections, prorationRate, responseDeadlineDate, earlyResponseDeadline, minPieceSize, minIncrement, accruedInterestPerUnit, consentAndTenderElections, consentGrantedElections, consentDeniedElections, abstainElections, unknownProceedsElections, securityOfferElections, cashAndSecurityOfferElections, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, electionProrationRates, acceptedQuantityRounding, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -831,6 +892,8 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
     sb.append("    fractionalUnitsCashCurrency: ").append(toIndentedString(fractionalUnitsCashCurrency)).append("\n");
     sb.append("    fractionalUnitsRoundingConvention: ").append(toIndentedString(fractionalUnitsRoundingConvention)).append("\n");
     sb.append("    fractionalUnitsDecimalPlaces: ").append(toIndentedString(fractionalUnitsDecimalPlaces)).append("\n");
+    sb.append("    electionProrationRates: ").append(toIndentedString(electionProrationRates)).append("\n");
+    sb.append("    acceptedQuantityRounding: ").append(toIndentedString(acceptedQuantityRounding)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -878,10 +941,11 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
     openapiFields.add("fractionalUnitsCashCurrency");
     openapiFields.add("fractionalUnitsRoundingConvention");
     openapiFields.add("fractionalUnitsDecimalPlaces");
+    openapiFields.add("electionProrationRates");
+    openapiFields.add("acceptedQuantityRounding");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("repurchaseQuantity");
     openapiRequiredFields.add("cashOfferElections");
     openapiRequiredFields.add("lapseElections");
     openapiRequiredFields.add("tenderOfferElections");

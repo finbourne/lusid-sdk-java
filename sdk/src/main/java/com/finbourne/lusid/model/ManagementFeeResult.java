@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.ManagementFeeCurrencyTotals;
 import com.finbourne.lusid.model.ManagementFeeLine;
 import com.finbourne.lusid.model.ManagementFeeTotals;
 import com.finbourne.lusid.model.ResourceId;
@@ -91,6 +92,10 @@ public class ManagementFeeResult {
   public static final String SERIALIZED_NAME_WARNINGS = "warnings";
   @SerializedName(SERIALIZED_NAME_WARNINGS)
   private List<String> warnings;
+
+  public static final String SERIALIZED_NAME_TOTALS_BY_CURRENCY = "totalsByCurrency";
+  @SerializedName(SERIALIZED_NAME_TOTALS_BY_CURRENCY)
+  private List<ManagementFeeCurrencyTotals> totalsByCurrency;
 
   public ManagementFeeResult() {
   }
@@ -218,7 +223,7 @@ public class ManagementFeeResult {
    * Get totals
    * @return totals
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public ManagementFeeTotals getTotals() {
     return totals;
   }
@@ -316,6 +321,35 @@ public class ManagementFeeResult {
   }
 
 
+  public ManagementFeeResult totalsByCurrency(List<ManagementFeeCurrencyTotals> totalsByCurrency) {
+    
+    this.totalsByCurrency = totalsByCurrency;
+    return this;
+  }
+
+  public ManagementFeeResult addTotalsByCurrencyItem(ManagementFeeCurrencyTotals totalsByCurrencyItem) {
+    if (this.totalsByCurrency == null) {
+      this.totalsByCurrency = new ArrayList<>();
+    }
+    this.totalsByCurrency.add(totalsByCurrencyItem);
+    return this;
+  }
+
+   /**
+   * The totals per currency the partners are charged the fee in, on every run, whether they are charged in one currency or several.
+   * @return totalsByCurrency
+  **/
+  @jakarta.annotation.Nullable
+  public List<ManagementFeeCurrencyTotals> getTotalsByCurrency() {
+    return totalsByCurrency;
+  }
+
+
+  public void setTotalsByCurrency(List<ManagementFeeCurrencyTotals> totalsByCurrency) {
+    this.totalsByCurrency = totalsByCurrency;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -334,7 +368,8 @@ public class ManagementFeeResult {
         Objects.equals(this.totals, managementFeeResult.totals) &&
         Objects.equals(this.bookedTransactionIds, managementFeeResult.bookedTransactionIds) &&
         Objects.equals(this.fundTransactionIds, managementFeeResult.fundTransactionIds) &&
-        Objects.equals(this.warnings, managementFeeResult.warnings);
+        Objects.equals(this.warnings, managementFeeResult.warnings) &&
+        Objects.equals(this.totalsByCurrency, managementFeeResult.totalsByCurrency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -343,7 +378,7 @@ public class ManagementFeeResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(fundId, periodStart, periodEnd, basis, lines, totals, bookedTransactionIds, fundTransactionIds, warnings);
+    return Objects.hash(fundId, periodStart, periodEnd, basis, lines, totals, bookedTransactionIds, fundTransactionIds, warnings, totalsByCurrency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -366,6 +401,7 @@ public class ManagementFeeResult {
     sb.append("    bookedTransactionIds: ").append(toIndentedString(bookedTransactionIds)).append("\n");
     sb.append("    fundTransactionIds: ").append(toIndentedString(fundTransactionIds)).append("\n");
     sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
+    sb.append("    totalsByCurrency: ").append(toIndentedString(totalsByCurrency)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -397,6 +433,7 @@ public class ManagementFeeResult {
     openapiFields.add("bookedTransactionIds");
     openapiFields.add("fundTransactionIds");
     openapiFields.add("warnings");
+    openapiFields.add("totalsByCurrency");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -405,7 +442,6 @@ public class ManagementFeeResult {
     openapiRequiredFields.add("periodEnd");
     openapiRequiredFields.add("basis");
     openapiRequiredFields.add("lines");
-    openapiRequiredFields.add("totals");
     openapiRequiredFields.add("bookedTransactionIds");
   }
 
@@ -444,8 +480,10 @@ public class ManagementFeeResult {
       for (int i = 0; i < jsonArraylines.size(); i++) {
         ManagementFeeLine.validateJsonElement(jsonArraylines.get(i));
       };
-      // validate the required field `totals`
-      ManagementFeeTotals.validateJsonElement(jsonObj.get("totals"));
+      // validate the optional field `totals`
+      if (jsonObj.get("totals") != null && !jsonObj.get("totals").isJsonNull()) {
+        ManagementFeeTotals.validateJsonElement(jsonObj.get("totals"));
+      }
       // ensure the required json array is present
       if (jsonObj.get("bookedTransactionIds") == null) {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
@@ -459,6 +497,20 @@ public class ManagementFeeResult {
       // ensure the optional json data is an array if present
       if (jsonObj.get("warnings") != null && !jsonObj.get("warnings").isJsonNull() && !jsonObj.get("warnings").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `warnings` to be an array in the JSON string but got `%s`", jsonObj.get("warnings").toString()));
+      }
+      if (jsonObj.get("totalsByCurrency") != null && !jsonObj.get("totalsByCurrency").isJsonNull()) {
+        JsonArray jsonArraytotalsByCurrency = jsonObj.getAsJsonArray("totalsByCurrency");
+        if (jsonArraytotalsByCurrency != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("totalsByCurrency").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `totalsByCurrency` to be an array in the JSON string but got `%s`", jsonObj.get("totalsByCurrency").toString()));
+          }
+
+          // validate the optional field `totalsByCurrency` (array)
+          for (int i = 0; i < jsonArraytotalsByCurrency.size(); i++) {
+            ManagementFeeCurrencyTotals.validateJsonElement(jsonArraytotalsByCurrency.get(i));
+          };
+        }
       }
   }
 

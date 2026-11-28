@@ -23,6 +23,7 @@ ReferenceListType method = ReferenceListType.PROPERTYLIST;
 ReferenceListType method = ReferenceListType.FUNDIDLIST;
 ReferenceListType method = ReferenceListType.FILTEREDFUNDIDLIST;
 ReferenceListType method = ReferenceListType.FILTEREDPORTFOLIOIDLIST;
+ReferenceListType method = ReferenceListType.STRINGMAPLIST;
 ```
 
 

@@ -18,6 +18,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -60,6 +61,10 @@ public class SwingTriggerEvaluation {
   public static final String SERIALIZED_NAME_METRIC = "metric";
   @SerializedName(SERIALIZED_NAME_METRIC)
   private String metric;
+
+  public static final String SERIALIZED_NAME_MEASURE = "measure";
+  @SerializedName(SERIALIZED_NAME_MEASURE)
+  private java.math.BigDecimal measure;
 
   public SwingTriggerEvaluation() {
   }
@@ -113,7 +118,7 @@ public class SwingTriggerEvaluation {
   }
 
    /**
-   * What the threshold measured: NetCashflowAbsolute or NetCashflowPctOfNav.
+   * What the threshold measured: NetCashflowAbsolute, NetCashflowPctOfNav or DilutionOfNav.
    * @return metric
   **/
   @jakarta.annotation.Nonnull
@@ -124,6 +129,27 @@ public class SwingTriggerEvaluation {
 
   public void setMetric(String metric) {
     this.metric = metric;
+  }
+
+
+  public SwingTriggerEvaluation measure(java.math.BigDecimal measure) {
+    
+    this.measure = measure;
+    return this;
+  }
+
+   /**
+   * For a DilutionOfNav trigger in the net cashflow&#39;s direction, the dilution of NAV measured, as a percentage of the previous valuation point&#39;s NAV. Absent when it could not be measured, for a trigger against the flow&#39;s direction, and for the other metrics, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav.
+   * @return measure
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getMeasure() {
+    return measure;
+  }
+
+
+  public void setMeasure(java.math.BigDecimal measure) {
+    this.measure = measure;
   }
 
 
@@ -139,12 +165,24 @@ public class SwingTriggerEvaluation {
     SwingTriggerEvaluation swingTriggerEvaluation = (SwingTriggerEvaluation) o;
     return Objects.equals(this.fired, swingTriggerEvaluation.fired) &&
         (this.threshold.compareTo(swingTriggerEvaluation.getThreshold()) == 0) &&
-        Objects.equals(this.metric, swingTriggerEvaluation.metric);
+        Objects.equals(this.metric, swingTriggerEvaluation.metric) &&
+        (this.measure.compareTo(swingTriggerEvaluation.getMeasure()) == 0);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(fired, threshold, metric);
+    return Objects.hash(fired, threshold, metric, measure);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -154,6 +192,7 @@ public class SwingTriggerEvaluation {
     sb.append("    fired: ").append(toIndentedString(fired)).append("\n");
     sb.append("    threshold: ").append(toIndentedString(threshold)).append("\n");
     sb.append("    metric: ").append(toIndentedString(metric)).append("\n");
+    sb.append("    measure: ").append(toIndentedString(measure)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -179,6 +218,7 @@ public class SwingTriggerEvaluation {
     openapiFields.add("fired");
     openapiFields.add("threshold");
     openapiFields.add("metric");
+    openapiFields.add("measure");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

@@ -19,6 +19,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -57,6 +58,10 @@ public class SwingSpreadApplied {
   public static final String SERIALIZED_NAME_TIER_MATCHED = "tierMatched";
   @SerializedName(SERIALIZED_NAME_TIER_MATCHED)
   private SwingSpreadTierBounds tierMatched;
+
+  public static final String SERIALIZED_NAME_MEASURE = "measure";
+  @SerializedName(SERIALIZED_NAME_MEASURE)
+  private java.math.BigDecimal measure;
 
   public SwingSpreadApplied() {
   }
@@ -103,6 +108,27 @@ public class SwingSpreadApplied {
   }
 
 
+  public SwingSpreadApplied measure(java.math.BigDecimal measure) {
+    
+    this.measure = measure;
+    return this;
+  }
+
+   /**
+   * For a DilutionOfNav basis, the dilution of NAV the tier was matched on, as a percentage of the previous valuation point&#39;s NAV. Absent for the other bases, whose measure is the audit&#39;s netCashflow or netCashflowPctOfNav, and under an override that chose its tier.
+   * @return measure
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getMeasure() {
+    return measure;
+  }
+
+
+  public void setMeasure(java.math.BigDecimal measure) {
+    this.measure = measure;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -114,12 +140,24 @@ public class SwingSpreadApplied {
     }
     SwingSpreadApplied swingSpreadApplied = (SwingSpreadApplied) o;
     return (this.bps.compareTo(swingSpreadApplied.getBps()) == 0) &&
-        Objects.equals(this.tierMatched, swingSpreadApplied.tierMatched);
+        Objects.equals(this.tierMatched, swingSpreadApplied.tierMatched) &&
+        (this.measure.compareTo(swingSpreadApplied.getMeasure()) == 0);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(bps, tierMatched);
+    return Objects.hash(bps, tierMatched, measure);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -128,6 +166,7 @@ public class SwingSpreadApplied {
     sb.append("class SwingSpreadApplied {\n");
     sb.append("    bps: ").append(toIndentedString(bps)).append("\n");
     sb.append("    tierMatched: ").append(toIndentedString(tierMatched)).append("\n");
+    sb.append("    measure: ").append(toIndentedString(measure)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -152,6 +191,7 @@ public class SwingSpreadApplied {
     openapiFields = new HashSet<String>();
     openapiFields.add("bps");
     openapiFields.add("tierMatched");
+    openapiFields.add("measure");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

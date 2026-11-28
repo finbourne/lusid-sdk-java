@@ -1,11 +1,11 @@
 # com.finbourne.lusid.model.ManagementFeeTotals
-The management fee totals over every partner.
+The management fee totals over every partner, when the fee-bearing partners are all charged in one currency.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**gross** | **java.math.BigDecimal** | The fee before offsets. | [default to java.math.BigDecimal]
+**gross** | **java.math.BigDecimal** | The fee before offsets, rounded to the minor unit of the currency the fee is charged in. | [default to java.math.BigDecimal]
 **offset** | **java.math.BigDecimal** | The offset applied to the fee. | [default to java.math.BigDecimal]
 **net** | **java.math.BigDecimal** | The fee after offsets. | [default to java.math.BigDecimal]
 **carriedForward** | **java.math.BigDecimal** | Offset in excess of the fee, carried forward to the next period. | [default to java.math.BigDecimal]

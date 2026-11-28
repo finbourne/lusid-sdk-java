@@ -116,7 +116,7 @@ public class FundPartner {
   }
 
    /**
-   * The identifier of the investor record this register line belongs to.
+   * The identifier of the investor record this register line belongs to: the value of its Instrument/default/FundEntityId property when it has one, otherwise the InvestorEntityId its CapitalInterest declares when that is a single value, otherwise its LUSID instrument id. An InvestorEntityId in the &#39;idTypeScope/idTypeCode/value&#39; form is served as the LUSID instrument id until the partner routes accept that form.
    * @return investorRecordId
   **/
   @jakarta.annotation.Nonnull

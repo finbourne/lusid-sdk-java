@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **offset** | **String** | How the threshold should be applied to the reference side value. Defaults to Either. Available values: Above, Below, Either. | [optional] [default to String]
 **toleranceType** | **String** | Polymorphic discriminator. Supported types: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. Available values: CoreStringCross, CoreAttributeOptionality, CoreDateTolerance, Numeric, CoreMatchingSet. | [default to String]
 **ruleName** | **String** | The reference name of the rule that this tolerance relaxes. | [default to String]
+**condition** | **String** | A condition over the core rule values of a pair, e.g. CoreRules[Currency].leftValue eq &#39;JPY&#39;. CoreRules[&lt;rule&gt;] without a side holds if it holds on either side. For each pair, the first numeric tolerance of the rule whose condition holds is the only one that applies. If its threshold rejects the difference, a later tolerance cannot accept it. If no condition holds, the values must agree exactly. Omit the condition to apply the tolerance to every pair. A rule can have at most one tolerance without a condition, and no two tolerances with the same condition. | [optional] [default to String]
 
 ```java
 import com.finbourne.lusid.model.AggregateNumericTolerance;
@@ -25,6 +26,7 @@ String ReferenceSide = "example ReferenceSide";
 @jakarta.annotation.Nullable String Offset = "example Offset";
 String ToleranceType = "example ToleranceType";
 String RuleName = "example RuleName";
+@jakarta.annotation.Nullable String Condition = "example Condition";
 
 
 AggregateNumericTolerance aggregateNumericToleranceInstance = new AggregateNumericTolerance()
@@ -34,7 +36,8 @@ AggregateNumericTolerance aggregateNumericToleranceInstance = new AggregateNumer
     .ThresholdPriority(ThresholdPriority)
     .Offset(Offset)
     .ToleranceType(ToleranceType)
-    .RuleName(RuleName);
+    .RuleName(RuleName)
+    .Condition(Condition);
 ```
 
 

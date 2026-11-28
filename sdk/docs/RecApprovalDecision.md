@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **decision** | **String** | The decision made. Available values: Approve, RequestRevisions. | [default to String]
 **reason** | **String** | Rationale for the decision. | [optional] [default to String]
 **userId** | **String** | The approver who made the decision. | [default to String]
-**asAtDecided** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt datetime at which the decision was made. | [default to OffsetDateTime]
+**asAtDecided** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt the decision used. This is the latest asAt when it was requested. | [default to OffsetDateTime]
 **asAtSuperseded** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. | [optional] [default to OffsetDateTime]
 
 ```java

@@ -88,6 +88,10 @@ public class AggregatedReturnsEntityRequest {
   @SerializedName(SERIALIZED_NAME_CURRENCY)
   private String currency;
 
+  public static final String SERIALIZED_NAME_OUTPUT_FREQUENCY = "outputFrequency";
+  @SerializedName(SERIALIZED_NAME_OUTPUT_FREQUENCY)
+  private String outputFrequency;
+
   public AggregatedReturnsEntityRequest() {
   }
 
@@ -267,6 +271,27 @@ public class AggregatedReturnsEntityRequest {
   }
 
 
+  public AggregatedReturnsEntityRequest outputFrequency(String outputFrequency) {
+    
+    this.outputFrequency = outputFrequency;
+    return this;
+  }
+
+   /**
+   * Available values: Daily, Weekly, Monthly, Quarterly, HalfYearly, Yearly.
+   * @return outputFrequency
+  **/
+  @jakarta.annotation.Nullable
+  public String getOutputFrequency() {
+    return outputFrequency;
+  }
+
+
+  public void setOutputFrequency(String outputFrequency) {
+    this.outputFrequency = outputFrequency;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -284,7 +309,8 @@ public class AggregatedReturnsEntityRequest {
         Objects.equals(this.fromEffectiveAt, aggregatedReturnsEntityRequest.fromEffectiveAt) &&
         Objects.equals(this.toEffectiveAt, aggregatedReturnsEntityRequest.toEffectiveAt) &&
         Objects.equals(this.asAt, aggregatedReturnsEntityRequest.asAt) &&
-        Objects.equals(this.currency, aggregatedReturnsEntityRequest.currency);
+        Objects.equals(this.currency, aggregatedReturnsEntityRequest.currency) &&
+        Objects.equals(this.outputFrequency, aggregatedReturnsEntityRequest.outputFrequency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -293,7 +319,7 @@ public class AggregatedReturnsEntityRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(entity, returnsId, metrics, period, fromEffectiveAt, toEffectiveAt, asAt, currency);
+    return Objects.hash(entity, returnsId, metrics, period, fromEffectiveAt, toEffectiveAt, asAt, currency, outputFrequency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -315,6 +341,7 @@ public class AggregatedReturnsEntityRequest {
     sb.append("    toEffectiveAt: ").append(toIndentedString(toEffectiveAt)).append("\n");
     sb.append("    asAt: ").append(toIndentedString(asAt)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    outputFrequency: ").append(toIndentedString(outputFrequency)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -345,6 +372,7 @@ public class AggregatedReturnsEntityRequest {
     openapiFields.add("toEffectiveAt");
     openapiFields.add("asAt");
     openapiFields.add("currency");
+    openapiFields.add("outputFrequency");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -398,6 +426,9 @@ public class AggregatedReturnsEntityRequest {
       }
       if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
+      }
+      if ((jsonObj.get("outputFrequency") != null && !jsonObj.get("outputFrequency").isJsonNull()) && !jsonObj.get("outputFrequency").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `outputFrequency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outputFrequency").toString()));
       }
   }
 

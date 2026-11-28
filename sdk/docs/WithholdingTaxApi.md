@@ -14,6 +14,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**listWithholdingTaxConfigurations**](WithholdingTaxApi.md#listWithholdingTaxConfigurations) | **GET** /api/withholdingtax/configurations | [EARLY ACCESS] ListWithholdingTaxConfigurations: List Withholding Tax Configurations. |
 | [**listWithholdingTaxDatasetDefinitions**](WithholdingTaxApi.md#listWithholdingTaxDatasetDefinitions) | **GET** /api/withholdingtax/datasetdefinitions | [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions. |
 | [**patchWithholdingTaxDatasetDefinition**](WithholdingTaxApi.md#patchWithholdingTaxDatasetDefinition) | **PATCH** /api/withholdingtax/datasetdefinitions/{scope}/{code} | [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition. |
+| [**queryWithholdingTaxClaims**](WithholdingTaxApi.md#queryWithholdingTaxClaims) | **POST** /api/withholdingtax/claims/$query | [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios. |
 | [**resolveWithholdingTax**](WithholdingTaxApi.md#resolveWithholdingTax) | **POST** /api/withholdingtax/$resolve | [EARLY ACCESS] ResolveWithholdingTax: Resolve the Withholding Tax rate that booking would apply. |
 | [**upsertWithholdingTaxConfiguration**](WithholdingTaxApi.md#upsertWithholdingTaxConfiguration) | **POST** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration. |
 
@@ -971,6 +972,103 @@ public class WithholdingTaxApiExample {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The amended Withholding Tax dataset. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+
+## queryWithholdingTaxClaims
+
+> ResourceListOfWithholdingTaxClaim queryWithholdingTaxClaims(queryWithholdingTaxClaimsRequest, asAt, limit, page)
+
+[EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
+
+Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.     The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.WithholdingTaxApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class WithholdingTaxApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // WithholdingTaxApi apiInstance = apiFactory.build(WithholdingTaxApi.class);
+
+        WithholdingTaxApi apiInstance = ApiFactoryBuilder.build(fileName).build(WithholdingTaxApi.class);
+        QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest = new QueryWithholdingTaxClaimsRequest(); // QueryWithholdingTaxClaimsRequest | The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list.
+        OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | The asAt datetime at which to list the claims. Defaults to the latest version if not specified.
+        Integer limit = 56; // Integer | When paginating, limit the number of returned claims to this many. Defaults to 100 if not specified.
+        String page = "page_example"; // String | The pagination token to use to continue listing claims; this value is returned from the   previous call. If a pagination token is provided, the request body, limit and asAt fields must not have changed   since the original request.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ResourceListOfWithholdingTaxClaim result = apiInstance.queryWithholdingTaxClaims(queryWithholdingTaxClaimsRequest, asAt, limit, page).execute(opts);
+
+            ResourceListOfWithholdingTaxClaim result = apiInstance.queryWithholdingTaxClaims(queryWithholdingTaxClaimsRequest, asAt, limit, page).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling WithholdingTaxApi#queryWithholdingTaxClaims");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **queryWithholdingTaxClaimsRequest** | [**QueryWithholdingTaxClaimsRequest**](QueryWithholdingTaxClaimsRequest.md)| The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list. | |
+| **asAt** | **OffsetDateTime**| The asAt datetime at which to list the claims. Defaults to the latest version if not specified. | [optional] |
+| **limit** | **Integer**| When paginating, limit the number of returned claims to this many. Defaults to 100 if not specified. | [optional] |
+| **page** | **String**| The pagination token to use to continue listing claims; this value is returned from the   previous call. If a pagination token is provided, the request body, limit and asAt fields must not have changed   since the original request. | [optional] |
+
+### Return type
+
+[**ResourceListOfWithholdingTaxClaim**](ResourceListOfWithholdingTaxClaim.md)
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Withholding Tax reclaim claims of the portfolios. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

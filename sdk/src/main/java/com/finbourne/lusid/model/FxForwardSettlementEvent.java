@@ -266,7 +266,7 @@ public class FxForwardSettlementEvent extends InstrumentEvent {
   }
 
    /**
-   * Optional. Required if the event is an NDF (i.e. if IsNdf &#x3D; true).  May be set to either DomCcy or FgnCcy, or a third currency.
+   * Optional. If omitted, the domestic currency (DomCcy) is used.  May be set to either DomCcy or FgnCcy, or a third currency.
    * @return settlementCcy
   **/
   @jakarta.annotation.Nullable

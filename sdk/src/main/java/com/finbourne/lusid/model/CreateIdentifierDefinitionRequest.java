@@ -172,6 +172,8 @@ public class CreateIdentifierDefinitionRequest {
     
     COMPLIANCERULE("ComplianceRule"),
     
+    COMPLIANCERULEGROUPV3("ComplianceRuleGroupV3"),
+    
     COMPLIANCERUNINFO("ComplianceRunInfo"),
     
     CORPORATEACTIONSOURCE("CorporateActionSource"),
@@ -256,7 +258,9 @@ public class CreateIdentifierDefinitionRequest {
     
     ELIGIBLECOLLATERALSCHEDULE("EligibleCollateralSchedule"),
     
-    RELATIONALDATASETDEFINITION("RelationalDatasetDefinition");
+    RELATIONALDATASETDEFINITION("RelationalDatasetDefinition"),
+    
+    COMPLIANCERULEV3("ComplianceRuleV3");
 
     private String value;
 

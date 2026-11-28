@@ -50,7 +50,7 @@ import com.finbourne.lusid.JSON;
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ReferenceList {
   /**
-   * The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList.
+   * The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList.
    */
   @JsonAdapter(ReferenceListTypeEnum.Adapter.class)
   public enum ReferenceListTypeEnum {
@@ -72,7 +72,9 @@ public class ReferenceList {
     
     FILTEREDFUNDIDLIST("FilteredFundIdList"),
     
-    FILTEREDPORTFOLIOIDLIST("FilteredPortfolioIdList");
+    FILTEREDPORTFOLIOIDLIST("FilteredPortfolioIdList"),
+    
+    STRINGMAPLIST("StringMapList");
 
     private String value;
 
@@ -126,7 +128,7 @@ public class ReferenceList {
   }
 
    /**
-   * The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList.
+   * The reference list values. Available values: PortfolioGroupIdList, PortfolioIdList, AddressKeyList, StringList, InstrumentList, DecimalList, PropertyList, FundIdList, FilteredFundIdList, FilteredPortfolioIdList, StringMapList.
    * @return referenceListType
   **/
   @jakarta.annotation.Nonnull
@@ -236,6 +238,9 @@ public class ReferenceList {
           break;
         case "StringList":
           StringList.validateJsonElement(jsonElement);
+          break;
+        case "StringMapList":
+          StringMapList.validateJsonElement(jsonElement);
           break;
         default:
           throw new IllegalArgumentException(String.format("The value of the `referenceListType` field `%s` does not match any key defined in the discriminator's mapping.", discriminatorValue));

@@ -10184,7 +10184,7 @@ public class TransactionPortfoliosApi {
 
         /**
          * Set investorRecordId
-         * @param investorRecordId When provided, only the lines of this investor record are returned. (optional)
+         * @param investorRecordId When provided, only the lines of this investor record are returned, named as the lines&#39; investorRecordId serves it. (optional)
          * @return APIgetRegistryRequest
          */
         public APIgetRegistryRequest investorRecordId(String investorRecordId) {

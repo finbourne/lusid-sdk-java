@@ -36,7 +36,9 @@ import java.time.OffsetDateTime;
 import com.finbourne.lusid.model.Operation;
 import com.finbourne.lusid.model.PagedResourceListOfWithholdingTaxConfiguration;
 import com.finbourne.lusid.model.PagedResourceListOfWithholdingTaxDataset;
+import com.finbourne.lusid.model.QueryWithholdingTaxClaimsRequest;
 import com.finbourne.lusid.model.ResolveWithholdingTaxRequest;
+import com.finbourne.lusid.model.ResourceListOfWithholdingTaxClaim;
 import com.finbourne.lusid.model.UpsertWithholdingTaxConfigurationRequest;
 import com.finbourne.lusid.model.UpsertWithholdingTaxRateRequest;
 import com.finbourne.lusid.model.WithholdingTaxConfiguration;
@@ -2730,6 +2732,286 @@ public class WithholdingTaxApi {
      */
     public APIpatchWithholdingTaxDatasetDefinitionRequest patchWithholdingTaxDatasetDefinition(String scope, String code, List<Operation> operation) {
         return new APIpatchWithholdingTaxDatasetDefinitionRequest(scope, code, operation);
+    }
+    private okhttp3.Call queryWithholdingTaxClaimsCall(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, OffsetDateTime asAt, Integer limit, String page, final ApiCallback _callback) throws ApiException {
+        return queryWithholdingTaxClaimsCall(queryWithholdingTaxClaimsRequest, asAt, limit, page,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call queryWithholdingTaxClaimsCall(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, OffsetDateTime asAt, Integer limit, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = queryWithholdingTaxClaimsRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/withholdingtax/claims/$query";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call queryWithholdingTaxClaimsValidateBeforeCall(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, OffsetDateTime asAt, Integer limit, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'queryWithholdingTaxClaimsRequest' is set
+        if (queryWithholdingTaxClaimsRequest == null) {
+            throw new ApiException("Missing the required parameter 'queryWithholdingTaxClaimsRequest' when calling queryWithholdingTaxClaims(Async)");
+        }
+
+        return queryWithholdingTaxClaimsCall(queryWithholdingTaxClaimsRequest, asAt, limit, page, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ResourceListOfWithholdingTaxClaim> queryWithholdingTaxClaimsWithHttpInfo(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, OffsetDateTime asAt, Integer limit, String page) throws ApiException {
+        okhttp3.Call localVarCall = queryWithholdingTaxClaimsValidateBeforeCall(queryWithholdingTaxClaimsRequest, asAt, limit, page, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfWithholdingTaxClaim>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ResourceListOfWithholdingTaxClaim> queryWithholdingTaxClaimsWithHttpInfo(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, OffsetDateTime asAt, Integer limit, String page, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = queryWithholdingTaxClaimsValidateBeforeCall(queryWithholdingTaxClaimsRequest, asAt, limit, page, null, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfWithholdingTaxClaim>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call queryWithholdingTaxClaimsAsync(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, OffsetDateTime asAt, Integer limit, String page, final ApiCallback<ResourceListOfWithholdingTaxClaim> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = queryWithholdingTaxClaimsValidateBeforeCall(queryWithholdingTaxClaimsRequest, asAt, limit, page, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfWithholdingTaxClaim>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call queryWithholdingTaxClaimsAsync(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, OffsetDateTime asAt, Integer limit, String page, final ApiCallback<ResourceListOfWithholdingTaxClaim> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = queryWithholdingTaxClaimsValidateBeforeCall(queryWithholdingTaxClaimsRequest, asAt, limit, page, _callback, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfWithholdingTaxClaim>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIqueryWithholdingTaxClaimsRequest {
+        private final QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest;
+        private OffsetDateTime asAt;
+        private Integer limit;
+        private String page;
+
+        private APIqueryWithholdingTaxClaimsRequest(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest) {
+            this.queryWithholdingTaxClaimsRequest = queryWithholdingTaxClaimsRequest;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to list the claims. Defaults to the latest version if not specified. (optional)
+         * @return APIqueryWithholdingTaxClaimsRequest
+         */
+        public APIqueryWithholdingTaxClaimsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the number of returned claims to this many. Defaults to 100 if not specified. (optional)
+         * @return APIqueryWithholdingTaxClaimsRequest
+         */
+        public APIqueryWithholdingTaxClaimsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing claims; this value is returned from the   previous call. If a pagination token is provided, the request body, limit and asAt fields must not have changed   since the original request. (optional)
+         * @return APIqueryWithholdingTaxClaimsRequest
+         */
+        public APIqueryWithholdingTaxClaimsRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Build call for queryWithholdingTaxClaims
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax reclaim claims of the portfolios. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return queryWithholdingTaxClaimsCall(queryWithholdingTaxClaimsRequest, asAt, limit, page, _callback);
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaims request
+         * @return ResourceListOfWithholdingTaxClaim
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax reclaim claims of the portfolios. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfWithholdingTaxClaim execute() throws ApiException {
+            ApiResponse<ResourceListOfWithholdingTaxClaim> localVarResp = queryWithholdingTaxClaimsWithHttpInfo(queryWithholdingTaxClaimsRequest, asAt, limit, page);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaims request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ResourceListOfWithholdingTaxClaim
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax reclaim claims of the portfolios. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfWithholdingTaxClaim execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListOfWithholdingTaxClaim> localVarResp = queryWithholdingTaxClaimsWithHttpInfo(queryWithholdingTaxClaimsRequest, asAt, limit, page, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaims request with HTTP info returned
+         * @return ApiResponse&lt;ResourceListOfWithholdingTaxClaim&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax reclaim claims of the portfolios. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfWithholdingTaxClaim> executeWithHttpInfo() throws ApiException {
+            return queryWithholdingTaxClaimsWithHttpInfo(queryWithholdingTaxClaimsRequest, asAt, limit, page);
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaims request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ResourceListOfWithholdingTaxClaim&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax reclaim claims of the portfolios. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfWithholdingTaxClaim> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return queryWithholdingTaxClaimsWithHttpInfo(queryWithholdingTaxClaimsRequest, asAt, limit, page, opts);
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaims request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax reclaim claims of the portfolios. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfWithholdingTaxClaim> _callback) throws ApiException {
+            return queryWithholdingTaxClaimsAsync(queryWithholdingTaxClaimsRequest, asAt, limit, page, _callback);
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaims request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax reclaim claims of the portfolios. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfWithholdingTaxClaim> _callback, ConfigurationOptions opts) throws ApiException {
+            return queryWithholdingTaxClaimsAsync(queryWithholdingTaxClaimsRequest, asAt, limit, page, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] QueryWithholdingTaxClaims: Query the Withholding Tax reclaim claims of portfolios.
+     * Lists the reclaim claims of the dividends that trade in the given portfolios and portfolio groups, one row per  claim: the amount to reclaim, what was received and written off, what is still owed, and the status and age of  the claim. Each claim is shown as it stands at the effective datetime. The claims are in the order of the  portfolios in the request, then by trade date and claim id.     The request is refused if the caller may not read one of the portfolios. To read the next page, send the same  request body with the page token of the previous response. The token keeps the effective datetime and the asAt  datetime of the first page, so every page reads the same claims.
+     * @param queryWithholdingTaxClaimsRequest The portfolios and portfolio groups, the trade dates of the dividends, and the effective datetime of the list. (required)
+     * @return APIqueryWithholdingTaxClaimsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Withholding Tax reclaim claims of the portfolios. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIqueryWithholdingTaxClaimsRequest queryWithholdingTaxClaims(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest) {
+        return new APIqueryWithholdingTaxClaimsRequest(queryWithholdingTaxClaimsRequest);
     }
     private okhttp3.Call resolveWithholdingTaxCall(ResolveWithholdingTaxRequest resolveWithholdingTaxRequest, String effectiveAt, OffsetDateTime asAt, Integer limit, final ApiCallback _callback) throws ApiException {
         return resolveWithholdingTaxCall(resolveWithholdingTaxRequest, effectiveAt, asAt, limit,  _callback, new ConfigurationOptions());

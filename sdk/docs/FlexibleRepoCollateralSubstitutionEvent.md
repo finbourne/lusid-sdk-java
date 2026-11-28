@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **deferCashPayment** | **Boolean** | Only valid if AdjustCollateralUnits is false. If true, the residual cash payment is deferred to repo maturity.  Defaults to false. | [optional] [default to Boolean]
 **accrueDeferredCashPayment** | **Boolean** | Only valid if DeferCashPayment is true. If true, the deferred cash payment accrues interest at the repo rate  until maturity. Defaults to false. | [optional] [default to Boolean]
 **payAccruedRepoInterestAtSubstitution** | **Boolean** | If true, the repo interest accrued from the repo start date to the entitlement date is paid on the settlement  date, and repo interest resets and resumes from the entitlement date to maturity. Defaults to false. | [optional] [default to Boolean]
+**cashPaymentAmount** | **java.math.BigDecimal** | The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data. A supplied amount must be given when the event is first upserted: a stored  event cannot be amended. | [optional] [default to java.math.BigDecimal]
+**cashPaymentCurrency** | **String** | The currency of CashPaymentAmount. Must be the repo currency. Required when CashPaymentAmount is supplied;  otherwise optional, and resolved internally to the repo currency alongside the amount. | [optional] [default to String]
 
 ```java
 import com.finbourne.lusid.model.FlexibleRepoCollateralSubstitutionEvent;
@@ -32,6 +34,8 @@ Boolean AdjustCollateralUnits = true;
 Boolean DeferCashPayment = true;
 Boolean AccrueDeferredCashPayment = true;
 Boolean PayAccruedRepoInterestAtSubstitution = true;
+@jakarta.annotation.Nullable java.math.BigDecimal CashPaymentAmount = new java.math.BigDecimal("100.00");
+@jakarta.annotation.Nullable String CashPaymentCurrency = "example CashPaymentCurrency";
 
 
 FlexibleRepoCollateralSubstitutionEvent flexibleRepoCollateralSubstitutionEventInstance = new FlexibleRepoCollateralSubstitutionEvent()
@@ -44,7 +48,9 @@ FlexibleRepoCollateralSubstitutionEvent flexibleRepoCollateralSubstitutionEventI
     .AdjustCollateralUnits(AdjustCollateralUnits)
     .DeferCashPayment(DeferCashPayment)
     .AccrueDeferredCashPayment(AccrueDeferredCashPayment)
-    .PayAccruedRepoInterestAtSubstitution(PayAccruedRepoInterestAtSubstitution);
+    .PayAccruedRepoInterestAtSubstitution(PayAccruedRepoInterestAtSubstitution)
+    .CashPaymentAmount(CashPaymentAmount)
+    .CashPaymentCurrency(CashPaymentCurrency);
 ```
 
 

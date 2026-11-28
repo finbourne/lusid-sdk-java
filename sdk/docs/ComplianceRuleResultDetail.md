@@ -15,6 +15,8 @@ Name | Type | Description | Notes
 **ruleDescription** | **String** |  | [default to String]
 **outcome** | **String** |  | [default to String]
 **properties** | [**Map&lt;String, PerpetualProperty&gt;**](PerpetualProperty.md) |  | [optional] [default to Map<String, PerpetualProperty>]
+**portfolioResults** | [**List&lt;ComplianceRulePortfolioResult&gt;**](ComplianceRulePortfolioResult.md) |  | [optional] [default to List<ComplianceRulePortfolioResult>]
+**portfolioResultsAvailable** | **Boolean** |  | [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.ComplianceRuleResultDetail;
@@ -33,6 +35,8 @@ String RuleName = "example RuleName";
 String RuleDescription = "example RuleDescription";
 String Outcome = "example Outcome";
 @jakarta.annotation.Nullable Map<String, PerpetualProperty> Properties = new Map<String, PerpetualProperty>();
+@jakarta.annotation.Nullable List<ComplianceRulePortfolioResult> PortfolioResults = new List<ComplianceRulePortfolioResult>();
+Boolean PortfolioResultsAvailable = true;
 
 
 ComplianceRuleResultDetail complianceRuleResultDetailInstance = new ComplianceRuleResultDetail()
@@ -46,7 +50,9 @@ ComplianceRuleResultDetail complianceRuleResultDetailInstance = new ComplianceRu
     .RuleName(RuleName)
     .RuleDescription(RuleDescription)
     .Outcome(Outcome)
-    .Properties(Properties);
+    .Properties(Properties)
+    .PortfolioResults(PortfolioResults)
+    .PortfolioResultsAvailable(PortfolioResultsAvailable);
 ```
 
 

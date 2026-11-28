@@ -89,7 +89,7 @@ public class RecReviewRequirementRule {
   }
 
    /**
-   * A boolean expression over a rec result, e.g. \&quot;resultType eq &#39;Cross&#39;\&quot;. Where it holds for a result, that result is treated as the opposite of the category&#39;s reviewRequirement. Null means the requirement applies to every result in the category.
+   * A boolean expression over a rec result, e.g. \&quot;resultType eq &#39;Cross&#39;\&quot;. Where it holds for a result, that result is treated as the opposite of the category&#39;s reviewRequirement. Null means the requirement applies to every result in the category. Each run evaluates it after it stamps the result&#39;s streak, so a condition on streak fields sees this run&#39;s streak.
    * @return overrideCondition
   **/
   @jakarta.annotation.Nullable

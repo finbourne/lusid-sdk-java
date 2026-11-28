@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.ComplianceRulePortfolioResult;
 import com.finbourne.lusid.model.ComplianceRuleResultPortfolioDetail;
 import com.finbourne.lusid.model.PerpetualProperty;
 import com.finbourne.lusid.model.ResourceId;
@@ -100,6 +101,14 @@ public class ComplianceRuleResultDetail {
   public static final String SERIALIZED_NAME_PROPERTIES = "properties";
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
   private Map<String, PerpetualProperty> properties;
+
+  public static final String SERIALIZED_NAME_PORTFOLIO_RESULTS = "portfolioResults";
+  @SerializedName(SERIALIZED_NAME_PORTFOLIO_RESULTS)
+  private List<ComplianceRulePortfolioResult> portfolioResults;
+
+  public static final String SERIALIZED_NAME_PORTFOLIO_RESULTS_AVAILABLE = "portfolioResultsAvailable";
+  @SerializedName(SERIALIZED_NAME_PORTFOLIO_RESULTS_AVAILABLE)
+  private Boolean portfolioResultsAvailable;
 
   public ComplianceRuleResultDetail() {
   }
@@ -359,6 +368,56 @@ public class ComplianceRuleResultDetail {
   }
 
 
+  public ComplianceRuleResultDetail portfolioResults(List<ComplianceRulePortfolioResult> portfolioResults) {
+    
+    this.portfolioResults = portfolioResults;
+    return this;
+  }
+
+  public ComplianceRuleResultDetail addPortfolioResultsItem(ComplianceRulePortfolioResult portfolioResultsItem) {
+    if (this.portfolioResults == null) {
+      this.portfolioResults = new ArrayList<>();
+    }
+    this.portfolioResults.add(portfolioResultsItem);
+    return this;
+  }
+
+   /**
+   * Get portfolioResults
+   * @return portfolioResults
+  **/
+  @jakarta.annotation.Nullable
+  public List<ComplianceRulePortfolioResult> getPortfolioResults() {
+    return portfolioResults;
+  }
+
+
+  public void setPortfolioResults(List<ComplianceRulePortfolioResult> portfolioResults) {
+    this.portfolioResults = portfolioResults;
+  }
+
+
+  public ComplianceRuleResultDetail portfolioResultsAvailable(Boolean portfolioResultsAvailable) {
+    
+    this.portfolioResultsAvailable = portfolioResultsAvailable;
+    return this;
+  }
+
+   /**
+   * Get portfolioResultsAvailable
+   * @return portfolioResultsAvailable
+  **/
+  @jakarta.annotation.Nonnull
+  public Boolean getPortfolioResultsAvailable() {
+    return portfolioResultsAvailable;
+  }
+
+
+  public void setPortfolioResultsAvailable(Boolean portfolioResultsAvailable) {
+    this.portfolioResultsAvailable = portfolioResultsAvailable;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -379,7 +438,9 @@ public class ComplianceRuleResultDetail {
         Objects.equals(this.ruleName, complianceRuleResultDetail.ruleName) &&
         Objects.equals(this.ruleDescription, complianceRuleResultDetail.ruleDescription) &&
         Objects.equals(this.outcome, complianceRuleResultDetail.outcome) &&
-        Objects.equals(this.properties, complianceRuleResultDetail.properties);
+        Objects.equals(this.properties, complianceRuleResultDetail.properties) &&
+        Objects.equals(this.portfolioResults, complianceRuleResultDetail.portfolioResults) &&
+        Objects.equals(this.portfolioResultsAvailable, complianceRuleResultDetail.portfolioResultsAvailable);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -388,7 +449,7 @@ public class ComplianceRuleResultDetail {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ruleId, affectedPortfoliosDetails, affectedOrders, templateId, templateDescription, templateVariation, status, ruleName, ruleDescription, outcome, properties);
+    return Objects.hash(ruleId, affectedPortfoliosDetails, affectedOrders, templateId, templateDescription, templateVariation, status, ruleName, ruleDescription, outcome, properties, portfolioResults, portfolioResultsAvailable);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -413,6 +474,8 @@ public class ComplianceRuleResultDetail {
     sb.append("    ruleDescription: ").append(toIndentedString(ruleDescription)).append("\n");
     sb.append("    outcome: ").append(toIndentedString(outcome)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    portfolioResults: ").append(toIndentedString(portfolioResults)).append("\n");
+    sb.append("    portfolioResultsAvailable: ").append(toIndentedString(portfolioResultsAvailable)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -446,6 +509,8 @@ public class ComplianceRuleResultDetail {
     openapiFields.add("ruleDescription");
     openapiFields.add("outcome");
     openapiFields.add("properties");
+    openapiFields.add("portfolioResults");
+    openapiFields.add("portfolioResultsAvailable");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -459,6 +524,7 @@ public class ComplianceRuleResultDetail {
     openapiRequiredFields.add("ruleName");
     openapiRequiredFields.add("ruleDescription");
     openapiRequiredFields.add("outcome");
+    openapiRequiredFields.add("portfolioResultsAvailable");
   }
 
  /**
@@ -522,6 +588,20 @@ public class ComplianceRuleResultDetail {
       }
       if (!jsonObj.get("outcome").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `outcome` to be a primitive type in the JSON string but got `%s`", jsonObj.get("outcome").toString()));
+      }
+      if (jsonObj.get("portfolioResults") != null && !jsonObj.get("portfolioResults").isJsonNull()) {
+        JsonArray jsonArrayportfolioResults = jsonObj.getAsJsonArray("portfolioResults");
+        if (jsonArrayportfolioResults != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("portfolioResults").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `portfolioResults` to be an array in the JSON string but got `%s`", jsonObj.get("portfolioResults").toString()));
+          }
+
+          // validate the optional field `portfolioResults` (array)
+          for (int i = 0; i < jsonArrayportfolioResults.size(); i++) {
+            ComplianceRulePortfolioResult.validateJsonElement(jsonArrayportfolioResults.get(i));
+          };
+        }
       }
   }
 

@@ -385,6 +385,8 @@ public class PropertyDefinitionSearchResult {
     
     COMPLIANCERULE("ComplianceRule"),
     
+    COMPLIANCERULEGROUPV3("ComplianceRuleGroupV3"),
+    
     COMPLIANCERUNINFO("ComplianceRunInfo"),
     
     CORPORATEACTIONSOURCE("CorporateActionSource"),
@@ -469,7 +471,9 @@ public class PropertyDefinitionSearchResult {
     
     ELIGIBLECOLLATERALSCHEDULE("EligibleCollateralSchedule"),
     
-    RELATIONALDATASETDEFINITION("RelationalDatasetDefinition");
+    RELATIONALDATASETDEFINITION("RelationalDatasetDefinition"),
+    
+    COMPLIANCERULEV3("ComplianceRuleV3");
 
     private String value;
 

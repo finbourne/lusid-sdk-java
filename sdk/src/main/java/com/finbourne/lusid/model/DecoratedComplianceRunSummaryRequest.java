@@ -66,6 +66,10 @@ public class DecoratedComplianceRunSummaryRequest {
   @SerializedName(SERIALIZED_NAME_PROPERTY_KEYS)
   private List<String> propertyKeys;
 
+  public static final String SERIALIZED_NAME_INCLUDE_PORTFOLIO_RESULTS = "includePortfolioResults";
+  @SerializedName(SERIALIZED_NAME_INCLUDE_PORTFOLIO_RESULTS)
+  private Boolean includePortfolioResults;
+
   public DecoratedComplianceRunSummaryRequest() {
   }
 
@@ -148,6 +152,27 @@ public class DecoratedComplianceRunSummaryRequest {
   }
 
 
+  public DecoratedComplianceRunSummaryRequest includePortfolioResults(Boolean includePortfolioResults) {
+    
+    this.includePortfolioResults = includePortfolioResults;
+    return this;
+  }
+
+   /**
+   * Get includePortfolioResults
+   * @return includePortfolioResults
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getIncludePortfolioResults() {
+    return includePortfolioResults;
+  }
+
+
+  public void setIncludePortfolioResults(Boolean includePortfolioResults) {
+    this.includePortfolioResults = includePortfolioResults;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -160,7 +185,8 @@ public class DecoratedComplianceRunSummaryRequest {
     DecoratedComplianceRunSummaryRequest decoratedComplianceRunSummaryRequest = (DecoratedComplianceRunSummaryRequest) o;
     return Objects.equals(this.runId, decoratedComplianceRunSummaryRequest.runId) &&
         Objects.equals(this.portfolioEntityIds, decoratedComplianceRunSummaryRequest.portfolioEntityIds) &&
-        Objects.equals(this.propertyKeys, decoratedComplianceRunSummaryRequest.propertyKeys);
+        Objects.equals(this.propertyKeys, decoratedComplianceRunSummaryRequest.propertyKeys) &&
+        Objects.equals(this.includePortfolioResults, decoratedComplianceRunSummaryRequest.includePortfolioResults);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -169,7 +195,7 @@ public class DecoratedComplianceRunSummaryRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(runId, portfolioEntityIds, propertyKeys);
+    return Objects.hash(runId, portfolioEntityIds, propertyKeys, includePortfolioResults);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -186,6 +212,7 @@ public class DecoratedComplianceRunSummaryRequest {
     sb.append("    runId: ").append(toIndentedString(runId)).append("\n");
     sb.append("    portfolioEntityIds: ").append(toIndentedString(portfolioEntityIds)).append("\n");
     sb.append("    propertyKeys: ").append(toIndentedString(propertyKeys)).append("\n");
+    sb.append("    includePortfolioResults: ").append(toIndentedString(includePortfolioResults)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -211,6 +238,7 @@ public class DecoratedComplianceRunSummaryRequest {
     openapiFields.add("runId");
     openapiFields.add("portfolioEntityIds");
     openapiFields.add("propertyKeys");
+    openapiFields.add("includePortfolioResults");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

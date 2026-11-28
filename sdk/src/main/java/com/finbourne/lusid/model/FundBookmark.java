@@ -379,7 +379,7 @@ public class FundBookmark extends FundCalendarEntries {
   }
 
    /**
-   * The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39; or &#39;Final&#39;.
+   * The status of the Fund Calendar Entry. Can be &#39;Estimate&#39;, &#39;Unofficial&#39;, &#39;Final&#39; or, on a back-filled follower Nav Type&#39;s reporting-from point, &#39;Initialising&#39;.
    * @return status
   **/
   @jakarta.annotation.Nullable

@@ -59,6 +59,10 @@ public class NavType {
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
 
+  public static final String SERIALIZED_NAME_REPORTING_FROM_VALUATION_POINT_CODE = "reportingFromValuationPointCode";
+  @SerializedName(SERIALIZED_NAME_REPORTING_FROM_VALUATION_POINT_CODE)
+  private String reportingFromValuationPointCode;
+
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
   private String code;
@@ -165,7 +169,7 @@ public class NavType {
   }
 
    /**
-   * The Status of the Nav Type. Available values: Active, Inactive.
+   * The Status of the Nav Type: Active, Inactive or InFlux. A follower added to a leader that already has finalised valuation points is InFlux until those points have been back-filled for it; it cannot be reported on while InFlux. Available values: Active, Inactive, InFlux.
    * @return status
   **/
   @jakarta.annotation.Nonnull
@@ -176,6 +180,27 @@ public class NavType {
 
   public void setStatus(String status) {
     this.status = status;
+  }
+
+
+  public NavType reportingFromValuationPointCode(String reportingFromValuationPointCode) {
+    
+    this.reportingFromValuationPointCode = reportingFromValuationPointCode;
+    return this;
+  }
+
+   /**
+   * The code of the earliest of the leader&#39;s finalised valuation points a back-filled follower Nav Type can be reported from. That point carries the true-up of every earlier period the back-fill could not value and is reported with the status Initialising. Read-only; not set on a leader, on a follower that needed no back-fill, or while the follower is InFlux.
+   * @return reportingFromValuationPointCode
+  **/
+  @jakarta.annotation.Nullable
+  public String getReportingFromValuationPointCode() {
+    return reportingFromValuationPointCode;
+  }
+
+
+  public void setReportingFromValuationPointCode(String reportingFromValuationPointCode) {
+    this.reportingFromValuationPointCode = reportingFromValuationPointCode;
   }
 
 
@@ -718,6 +743,7 @@ public class NavType {
     }
     NavType navType = (NavType) o;
     return Objects.equals(this.status, navType.status) &&
+        Objects.equals(this.reportingFromValuationPointCode, navType.reportingFromValuationPointCode) &&
         Objects.equals(this.code, navType.code) &&
         Objects.equals(this.displayName, navType.displayName) &&
         Objects.equals(this.description, navType.description) &&
@@ -750,7 +776,7 @@ public class NavType {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
+    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -765,6 +791,7 @@ public class NavType {
     StringBuilder sb = new StringBuilder();
     sb.append("class NavType {\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
+    sb.append("    reportingFromValuationPointCode: ").append(toIndentedString(reportingFromValuationPointCode)).append("\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
@@ -812,6 +839,7 @@ public class NavType {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("status");
+    openapiFields.add("reportingFromValuationPointCode");
     openapiFields.add("code");
     openapiFields.add("displayName");
     openapiFields.add("description");
@@ -873,6 +901,9 @@ public class NavType {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      }
+      if ((jsonObj.get("reportingFromValuationPointCode") != null && !jsonObj.get("reportingFromValuationPointCode").isJsonNull()) && !jsonObj.get("reportingFromValuationPointCode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `reportingFromValuationPointCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reportingFromValuationPointCode").toString()));
       }
       if ((jsonObj.get("code") != null && !jsonObj.get("code").isJsonNull()) && !jsonObj.get("code").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("code").toString()));

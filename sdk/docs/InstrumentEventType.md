@@ -146,6 +146,8 @@ InstrumentEventType method = InstrumentEventType.INFLATIONINDEXATIONEVENT;
 InstrumentEventType method = InstrumentEventType.INTERESTPAYMENTWITHPRINCIPALEVENT;
 InstrumentEventType method = InstrumentEventType.INCREASEINVALUEEVENT;
 InstrumentEventType method = InstrumentEventType.FLEXIBLEREPOCOLLATERALSUBSTITUTIONEVENT;
+InstrumentEventType method = InstrumentEventType.DECREASEINVALUEEVENT;
+InstrumentEventType method = InstrumentEventType.ODDLOTSALEPURCHASEEVENT;
 ```
 
 

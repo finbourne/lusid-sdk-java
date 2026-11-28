@@ -1,0 +1,32 @@
+# com.finbourne.lusid.model.QueryWithholdingTaxClaimsRequest
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**portfolioEntityIds** | [**List&lt;PortfolioEntityId&gt;**](PortfolioEntityId.md) | The portfolios and portfolio groups to list claims for. The request is refused if the caller may not read one of them, or one of their sub-holding keys. | [default to List<PortfolioEntityId>]
+**tradeDateFrom** | **String** | The earliest dividend trade date to list claims for, as a datetime or cut label. Defaults to the claims of every dividend up to tradeDateTo. | [optional] [default to String]
+**tradeDateTo** | **String** | The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. | [optional] [default to String]
+**effectiveAt** | **String** | The effective datetime or cut label of the list. Each claim shows what was received and written off up to this datetime, and its age at this datetime. Defaults to the current LUSID system datetime. | [optional] [default to String]
+
+```java
+import com.finbourne.lusid.model.QueryWithholdingTaxClaimsRequest;
+import java.util.*;
+import java.lang.System;
+import java.net.URI;
+
+List<PortfolioEntityId> PortfolioEntityIds = new List<PortfolioEntityId>();
+@jakarta.annotation.Nullable String TradeDateFrom = "example TradeDateFrom";
+@jakarta.annotation.Nullable String TradeDateTo = "example TradeDateTo";
+@jakarta.annotation.Nullable String EffectiveAt = "example EffectiveAt";
+
+
+QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequestInstance = new QueryWithholdingTaxClaimsRequest()
+    .PortfolioEntityIds(PortfolioEntityIds)
+    .TradeDateFrom(TradeDateFrom)
+    .TradeDateTo(TradeDateTo)
+    .EffectiveAt(EffectiveAt);
+```
+
+
+[Back to Model list](../README.md#documentation-for-models) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to README](../README.md)

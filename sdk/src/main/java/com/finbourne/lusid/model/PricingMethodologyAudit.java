@@ -14,6 +14,7 @@ import java.util.Objects;
 import com.finbourne.lusid.model.DealingBookCompleteness;
 import com.finbourne.lusid.model.DealingFlowSummary;
 import com.finbourne.lusid.model.DealingLineNotValued;
+import com.finbourne.lusid.model.DilutionOfNavMeasurement;
 import com.finbourne.lusid.model.EstimateValuation;
 import com.finbourne.lusid.model.PricingMethodologyEngineProposal;
 import com.finbourne.lusid.model.PricingMethodologyOverride;
@@ -107,6 +108,10 @@ public class PricingMethodologyAudit {
   public static final String SERIALIZED_NAME_COMPLETENESS = "completeness";
   @SerializedName(SERIALIZED_NAME_COMPLETENESS)
   private DealingBookCompleteness completeness;
+
+  public static final String SERIALIZED_NAME_DILUTION_OF_NAV = "dilutionOfNav";
+  @SerializedName(SERIALIZED_NAME_DILUTION_OF_NAV)
+  private DilutionOfNavMeasurement dilutionOfNav;
 
   public PricingMethodologyAudit() {
   }
@@ -371,6 +376,27 @@ public class PricingMethodologyAudit {
   }
 
 
+  public PricingMethodologyAudit dilutionOfNav(DilutionOfNavMeasurement dilutionOfNav) {
+    
+    this.dilutionOfNav = dilutionOfNav;
+    return this;
+  }
+
+   /**
+   * Get dilutionOfNav
+   * @return dilutionOfNav
+  **/
+  @jakarta.annotation.Nullable
+  public DilutionOfNavMeasurement getDilutionOfNav() {
+    return dilutionOfNav;
+  }
+
+
+  public void setDilutionOfNav(DilutionOfNavMeasurement dilutionOfNav) {
+    this.dilutionOfNav = dilutionOfNav;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -392,7 +418,8 @@ public class PricingMethodologyAudit {
         Objects.equals(this.estimateValuation, pricingMethodologyAudit.estimateValuation) &&
         Objects.equals(this.approvalStatus, pricingMethodologyAudit.approvalStatus) &&
         Objects.equals(this.dealingLinesNotValued, pricingMethodologyAudit.dealingLinesNotValued) &&
-        Objects.equals(this.completeness, pricingMethodologyAudit.completeness);
+        Objects.equals(this.completeness, pricingMethodologyAudit.completeness) &&
+        Objects.equals(this.dilutionOfNav, pricingMethodologyAudit.dilutionOfNav);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -401,7 +428,7 @@ public class PricingMethodologyAudit {
 
   @Override
   public int hashCode() {
-    return Objects.hash(netCashflow, netCashflowPctOfNav, spreadsApplied, engineProposal, override, inflowTrigger, outflowTrigger, dealingFlows, estimateValuation, approvalStatus, dealingLinesNotValued, completeness);
+    return Objects.hash(netCashflow, netCashflowPctOfNav, spreadsApplied, engineProposal, override, inflowTrigger, outflowTrigger, dealingFlows, estimateValuation, approvalStatus, dealingLinesNotValued, completeness, dilutionOfNav);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -427,6 +454,7 @@ public class PricingMethodologyAudit {
     sb.append("    approvalStatus: ").append(toIndentedString(approvalStatus)).append("\n");
     sb.append("    dealingLinesNotValued: ").append(toIndentedString(dealingLinesNotValued)).append("\n");
     sb.append("    completeness: ").append(toIndentedString(completeness)).append("\n");
+    sb.append("    dilutionOfNav: ").append(toIndentedString(dilutionOfNav)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -461,6 +489,7 @@ public class PricingMethodologyAudit {
     openapiFields.add("approvalStatus");
     openapiFields.add("dealingLinesNotValued");
     openapiFields.add("completeness");
+    openapiFields.add("dilutionOfNav");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -534,6 +563,10 @@ public class PricingMethodologyAudit {
       // validate the optional field `completeness`
       if (jsonObj.get("completeness") != null && !jsonObj.get("completeness").isJsonNull()) {
         DealingBookCompleteness.validateJsonElement(jsonObj.get("completeness"));
+      }
+      // validate the optional field `dilutionOfNav`
+      if (jsonObj.get("dilutionOfNav") != null && !jsonObj.get("dilutionOfNav").isJsonNull()) {
+        DilutionOfNavMeasurement.validateJsonElement(jsonObj.get("dilutionOfNav"));
       }
   }
 

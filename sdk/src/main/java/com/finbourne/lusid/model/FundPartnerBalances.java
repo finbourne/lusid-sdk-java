@@ -46,7 +46,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * The capital balances of one register line, in the commitment currency.
+ * The capital balances of one register line, in the commitment currency, with what it paid outside the commitment in both currencies.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class FundPartnerBalances {
@@ -85,6 +85,14 @@ public class FundPartnerBalances {
   public static final String SERIALIZED_NAME_CALL_CREDIT = "callCredit";
   @SerializedName(SERIALIZED_NAME_CALL_CREDIT)
   private java.math.BigDecimal callCredit;
+
+  public static final String SERIALIZED_NAME_CALLS_OUTSIDE_COMMITMENT = "callsOutsideCommitment";
+  @SerializedName(SERIALIZED_NAME_CALLS_OUTSIDE_COMMITMENT)
+  private java.math.BigDecimal callsOutsideCommitment;
+
+  public static final String SERIALIZED_NAME_CALLS_OUTSIDE_COMMITMENT_PORTFOLIO_CCY = "callsOutsideCommitmentPortfolioCcy";
+  @SerializedName(SERIALIZED_NAME_CALLS_OUTSIDE_COMMITMENT_PORTFOLIO_CCY)
+  private java.math.BigDecimal callsOutsideCommitmentPortfolioCcy;
 
   public FundPartnerBalances() {
   }
@@ -278,6 +286,48 @@ public class FundPartnerBalances {
   }
 
 
+  public FundPartnerBalances callsOutsideCommitment(java.math.BigDecimal callsOutsideCommitment) {
+    
+    this.callsOutsideCommitment = callsOutsideCommitment;
+    return this;
+  }
+
+   /**
+   * The cumulative capital the partner has paid outside the commitment, in the commitment currency: the call components named outside it (by default equalisation interest and late-payment interest), counted when they are received. One total across every such component. It is neither paid-in capital nor a draw on the uncalled commitment, so it moves no other balance. Zero when the line has paid none.
+   * @return callsOutsideCommitment
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getCallsOutsideCommitment() {
+    return callsOutsideCommitment;
+  }
+
+
+  public void setCallsOutsideCommitment(java.math.BigDecimal callsOutsideCommitment) {
+    this.callsOutsideCommitment = callsOutsideCommitment;
+  }
+
+
+  public FundPartnerBalances callsOutsideCommitmentPortfolioCcy(java.math.BigDecimal callsOutsideCommitmentPortfolioCcy) {
+    
+    this.callsOutsideCommitmentPortfolioCcy = callsOutsideCommitmentPortfolioCcy;
+    return this;
+  }
+
+   /**
+   * The capital the partner has paid outside the commitment, in the base currency of the portfolio that holds the register line: each receipt at the rate it was booked at, never re-translated at a later rate. Zero when the line has paid none.
+   * @return callsOutsideCommitmentPortfolioCcy
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getCallsOutsideCommitmentPortfolioCcy() {
+    return callsOutsideCommitmentPortfolioCcy;
+  }
+
+
+  public void setCallsOutsideCommitmentPortfolioCcy(java.math.BigDecimal callsOutsideCommitmentPortfolioCcy) {
+    this.callsOutsideCommitmentPortfolioCcy = callsOutsideCommitmentPortfolioCcy;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -296,7 +346,9 @@ public class FundPartnerBalances {
         (this.unfunded.compareTo(fundPartnerBalances.getUnfunded()) == 0) &&
         (this.funded.compareTo(fundPartnerBalances.getFunded()) == 0) &&
         (this.outstandingCalls.compareTo(fundPartnerBalances.getOutstandingCalls()) == 0) &&
-        (this.callCredit.compareTo(fundPartnerBalances.getCallCredit()) == 0);
+        (this.callCredit.compareTo(fundPartnerBalances.getCallCredit()) == 0) &&
+        (this.callsOutsideCommitment.compareTo(fundPartnerBalances.getCallsOutsideCommitment()) == 0) &&
+        (this.callsOutsideCommitmentPortfolioCcy.compareTo(fundPartnerBalances.getCallsOutsideCommitmentPortfolioCcy()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -305,7 +357,7 @@ public class FundPartnerBalances {
 
   @Override
   public int hashCode() {
-    return Objects.hash(committed, uncalledCommitment, paidIn, returned, recallable, unfunded, funded, outstandingCalls, callCredit);
+    return Objects.hash(committed, uncalledCommitment, paidIn, returned, recallable, unfunded, funded, outstandingCalls, callCredit, callsOutsideCommitment, callsOutsideCommitmentPortfolioCcy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -328,6 +380,8 @@ public class FundPartnerBalances {
     sb.append("    funded: ").append(toIndentedString(funded)).append("\n");
     sb.append("    outstandingCalls: ").append(toIndentedString(outstandingCalls)).append("\n");
     sb.append("    callCredit: ").append(toIndentedString(callCredit)).append("\n");
+    sb.append("    callsOutsideCommitment: ").append(toIndentedString(callsOutsideCommitment)).append("\n");
+    sb.append("    callsOutsideCommitmentPortfolioCcy: ").append(toIndentedString(callsOutsideCommitmentPortfolioCcy)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -359,6 +413,8 @@ public class FundPartnerBalances {
     openapiFields.add("funded");
     openapiFields.add("outstandingCalls");
     openapiFields.add("callCredit");
+    openapiFields.add("callsOutsideCommitment");
+    openapiFields.add("callsOutsideCommitmentPortfolioCcy");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

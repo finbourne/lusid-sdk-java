@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **userId** | **String** | The user who submitted the review. | [default to String]
 **commentText** | **String** | An optional comment from the submitter. | [optional] [default to String]
-**asAtSubmitted** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt datetime at which the submission was made. | [default to OffsetDateTime]
+**asAtSubmitted** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt the submission used. For a manual submission, this is the latest asAt when it was requested. For an automatic submission, this is the asAt of the review that triggered it. | [default to OffsetDateTime]
 **asAtSuperseded** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt datetime at which this entry was superseded. Null when it is the current standing entry. | [optional] [default to OffsetDateTime]
 
 ```java

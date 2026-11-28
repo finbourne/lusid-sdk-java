@@ -287,7 +287,11 @@ public enum InstrumentEventType {
   
   INCREASEINVALUEEVENT("IncreaseInValueEvent"),
   
-  FLEXIBLEREPOCOLLATERALSUBSTITUTIONEVENT("FlexibleRepoCollateralSubstitutionEvent");
+  FLEXIBLEREPOCOLLATERALSUBSTITUTIONEVENT("FlexibleRepoCollateralSubstitutionEvent"),
+  
+  DECREASEINVALUEEVENT("DecreaseInValueEvent"),
+  
+  ODDLOTSALEPURCHASEEVENT("OddLotSalePurchaseEvent");
 
   private String value;
 

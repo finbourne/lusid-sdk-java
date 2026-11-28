@@ -78,6 +78,10 @@ public class AggregateNumericTolerance {
   @SerializedName(SERIALIZED_NAME_RULE_NAME)
   private String ruleName;
 
+  public static final String SERIALIZED_NAME_CONDITION = "condition";
+  @SerializedName(SERIALIZED_NAME_CONDITION)
+  private String condition;
+
   public AggregateNumericTolerance() {
   }
 
@@ -228,6 +232,27 @@ public class AggregateNumericTolerance {
   }
 
 
+  public AggregateNumericTolerance condition(String condition) {
+    
+    this.condition = condition;
+    return this;
+  }
+
+   /**
+   * A condition over the core rule values of a pair, e.g. CoreRules[Currency].leftValue eq &#39;JPY&#39;. CoreRules[&lt;rule&gt;] without a side holds if it holds on either side. For each pair, the first numeric tolerance of the rule whose condition holds is the only one that applies. If its threshold rejects the difference, a later tolerance cannot accept it. If no condition holds, the values must agree exactly. Omit the condition to apply the tolerance to every pair. A rule can have at most one tolerance without a condition, and no two tolerances with the same condition.
+   * @return condition
+  **/
+  @jakarta.annotation.Nullable
+  public String getCondition() {
+    return condition;
+  }
+
+
+  public void setCondition(String condition) {
+    this.condition = condition;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -244,7 +269,8 @@ public class AggregateNumericTolerance {
         Objects.equals(this.thresholdPriority, aggregateNumericTolerance.thresholdPriority) &&
         Objects.equals(this.offset, aggregateNumericTolerance.offset) &&
         Objects.equals(this.toleranceType, aggregateNumericTolerance.toleranceType) &&
-        Objects.equals(this.ruleName, aggregateNumericTolerance.ruleName);
+        Objects.equals(this.ruleName, aggregateNumericTolerance.ruleName) &&
+        Objects.equals(this.condition, aggregateNumericTolerance.condition);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -253,7 +279,7 @@ public class AggregateNumericTolerance {
 
   @Override
   public int hashCode() {
-    return Objects.hash(referenceSide, absoluteThreshold, relativeThreshold, thresholdPriority, offset, toleranceType, ruleName);
+    return Objects.hash(referenceSide, absoluteThreshold, relativeThreshold, thresholdPriority, offset, toleranceType, ruleName, condition);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -274,6 +300,7 @@ public class AggregateNumericTolerance {
     sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
     sb.append("    toleranceType: ").append(toIndentedString(toleranceType)).append("\n");
     sb.append("    ruleName: ").append(toIndentedString(ruleName)).append("\n");
+    sb.append("    condition: ").append(toIndentedString(condition)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -303,6 +330,7 @@ public class AggregateNumericTolerance {
     openapiFields.add("offset");
     openapiFields.add("toleranceType");
     openapiFields.add("ruleName");
+    openapiFields.add("condition");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -345,6 +373,9 @@ public class AggregateNumericTolerance {
       }
       if (!jsonObj.get("ruleName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `ruleName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("ruleName").toString()));
+      }
+      if ((jsonObj.get("condition") != null && !jsonObj.get("condition").isJsonNull()) && !jsonObj.get("condition").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `condition` to be a primitive type in the JSON string but got `%s`", jsonObj.get("condition").toString()));
       }
   }
 
