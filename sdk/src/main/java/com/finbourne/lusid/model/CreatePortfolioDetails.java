@@ -13,6 +13,7 @@ package com.finbourne.lusid.model;
 import java.util.Objects;
 import com.finbourne.lusid.model.AmortisationHorizon;
 import com.finbourne.lusid.model.FractionalUnitsTrueUpConfiguration;
+import com.finbourne.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.WhtParameters;
 import com.google.gson.TypeAdapter;
@@ -81,6 +82,10 @@ public class CreatePortfolioDetails {
   public static final String SERIALIZED_NAME_WHT_PARAMETERS = "whtParameters";
   @SerializedName(SERIALIZED_NAME_WHT_PARAMETERS)
   private WhtParameters whtParameters;
+
+  public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public CreatePortfolioDetails() {
   }
@@ -232,6 +237,27 @@ public class CreatePortfolioDetails {
   }
 
 
+  public CreatePortfolioDetails timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+   /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+  **/
+  @jakarta.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -248,7 +274,8 @@ public class CreatePortfolioDetails {
         Objects.equals(this.holdingsFungibility, createPortfolioDetails.holdingsFungibility) &&
         Objects.equals(this.chargeableGainsRegime, createPortfolioDetails.chargeableGainsRegime) &&
         Objects.equals(this.amortisationHorizon, createPortfolioDetails.amortisationHorizon) &&
-        Objects.equals(this.whtParameters, createPortfolioDetails.whtParameters);
+        Objects.equals(this.whtParameters, createPortfolioDetails.whtParameters) &&
+        Objects.equals(this.timeZoneConventions, createPortfolioDetails.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -257,7 +284,7 @@ public class CreatePortfolioDetails {
 
   @Override
   public int hashCode() {
-    return Objects.hash(corporateActionSourceId, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters);
+    return Objects.hash(corporateActionSourceId, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -278,6 +305,7 @@ public class CreatePortfolioDetails {
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -307,6 +335,7 @@ public class CreatePortfolioDetails {
     openapiFields.add("chargeableGainsRegime");
     openapiFields.add("amortisationHorizon");
     openapiFields.add("whtParameters");
+    openapiFields.add("timeZoneConventions");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -349,6 +378,10 @@ public class CreatePortfolioDetails {
       // validate the optional field `whtParameters`
       if (jsonObj.get("whtParameters") != null && !jsonObj.get("whtParameters").isJsonNull()) {
         WhtParameters.validateJsonElement(jsonObj.get("whtParameters"));
+      }
+      // validate the optional field `timeZoneConventions`
+      if (jsonObj.get("timeZoneConventions") != null && !jsonObj.get("timeZoneConventions").isJsonNull()) {
+        PortfolioTimeZoneConventions.validateJsonElement(jsonObj.get("timeZoneConventions"));
       }
   }
 

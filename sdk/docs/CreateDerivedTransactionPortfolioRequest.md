@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **holdingsFungibility** | **String** | Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. Defaults to Default if not specified, which currently means holdings fungibility is not applied. Supply Default to explicitly reset it; a reset or never-configured flag reads back as absent. Available values: Default, Enabled. | [optional] [default to String]
 **chargeableGainsRegime** | **String** | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. | [optional] [default to String]
 **amortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
+**timeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] [default to PortfolioTimeZoneConventions]
 
 ```java
 import com.finbourne.lusid.model.CreateDerivedTransactionPortfolioRequest;
@@ -55,6 +56,7 @@ FractionalUnitsTrueUpConfiguration FractionalUnitsTrueUpConfiguration = new Frac
 @jakarta.annotation.Nullable String HoldingsFungibility = "example HoldingsFungibility";
 @jakarta.annotation.Nullable String ChargeableGainsRegime = "example ChargeableGainsRegime";
 AmortisationHorizon AmortisationHorizon = new AmortisationHorizon();
+PortfolioTimeZoneConventions TimeZoneConventions = new PortfolioTimeZoneConventions();
 
 
 CreateDerivedTransactionPortfolioRequest createDerivedTransactionPortfolioRequestInstance = new CreateDerivedTransactionPortfolioRequest()
@@ -79,7 +81,8 @@ CreateDerivedTransactionPortfolioRequest createDerivedTransactionPortfolioReques
     .FractionalUnitsTrueUpConfiguration(FractionalUnitsTrueUpConfiguration)
     .HoldingsFungibility(HoldingsFungibility)
     .ChargeableGainsRegime(ChargeableGainsRegime)
-    .AmortisationHorizon(AmortisationHorizon);
+    .AmortisationHorizon(AmortisationHorizon)
+    .TimeZoneConventions(TimeZoneConventions);
 ```
 
 

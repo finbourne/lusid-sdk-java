@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **payableAmount** | **java.math.BigDecimal** | The accrued balance that became payable at this valuation point: the previous valuation point&#39;s AccruedBalance plus the accrual through the end of the PayableDate, less what the fund&#39;s own transactions tagged with the fee&#39;s code in a Transaction/&lt;fund scope&gt;/FeeCode property deemed payable on or before it. Several payable dates in one window give one combined payable. Never negative: zero when the window holds no payable date, or when the balance due is not positive, as when tagged transactions already deemed more than was due. A share class&#39;s PayableAmount is its share of the fund&#39;s, apportioned by each class&#39;s balance due before deems, so the classes&#39; add up to the fund&#39;s. | [optional] [default to java.math.BigDecimal]
 **accruedBalance** | **java.math.BigDecimal** | The amount accrued and not yet payable. It resets on a payable date, unlike TotalAccrual, and the total consideration of each of the fund&#39;s transactions in the valuation point&#39;s window tagged with the fee&#39;s code in a Transaction/&lt;fund scope&gt;/FeeCode property comes off it. A negative balance, from deeming more than was due, nets off later accruals before anything is payable again, as a prepaid fee does. | [optional] [default to java.math.BigDecimal]
 **previousAccruedBalance** | **java.math.BigDecimal** | The previous valuation point&#39;s AccruedBalance. | [optional] [default to java.math.BigDecimal]
+**calculationDetails** | [**FeeCalculationDetails**](FeeCalculationDetails.md) |  | [optional] [default to FeeCalculationDetails]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -44,6 +45,7 @@ Boolean IsPayableDate = true;
 java.math.BigDecimal PayableAmount = new java.math.BigDecimal("100.00");
 java.math.BigDecimal AccruedBalance = new java.math.BigDecimal("100.00");
 java.math.BigDecimal PreviousAccruedBalance = new java.math.BigDecimal("100.00");
+FeeCalculationDetails CalculationDetails = new FeeCalculationDetails();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -64,6 +66,7 @@ FeeAccrual feeAccrualInstance = new FeeAccrual()
     .PayableAmount(PayableAmount)
     .AccruedBalance(AccruedBalance)
     .PreviousAccruedBalance(PreviousAccruedBalance)
+    .CalculationDetails(CalculationDetails)
     .Links(Links);
 ```
 

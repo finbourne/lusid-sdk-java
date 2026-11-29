@@ -81,6 +81,10 @@ public class ValuationSchedule {
   @SerializedName(SERIALIZED_NAME_BUSINESS_DAY_CONVENTION)
   private String businessDayConvention;
 
+  public static final String SERIALIZED_NAME_TIME_ZONE = "timeZone";
+  @SerializedName(SERIALIZED_NAME_TIME_ZONE)
+  private String timeZone;
+
   public static final String SERIALIZED_NAME_TIMELINE_ID = "timelineId";
   @SerializedName(SERIALIZED_NAME_TIMELINE_ID)
   private ResourceId timelineId;
@@ -255,6 +259,27 @@ public class ValuationSchedule {
   }
 
 
+  public ValuationSchedule timeZone(String timeZone) {
+    
+    this.timeZone = timeZone;
+    return this;
+  }
+
+   /**
+   * The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, the time zone of the portfolios being  valued is used: they must all resolve to the same time zone, where a portfolio with no time zone  conventions counts as UTC, as does a reference portfolio, otherwise the request is rejected.  A portfolio group is valued in UTC unless this is set.
+   * @return timeZone
+  **/
+  @jakarta.annotation.Nullable
+  public String getTimeZone() {
+    return timeZone;
+  }
+
+
+  public void setTimeZone(String timeZone) {
+    this.timeZone = timeZone;
+  }
+
+
   public ValuationSchedule timelineId(ResourceId timelineId) {
     
     this.timelineId = timelineId;
@@ -314,6 +339,7 @@ public class ValuationSchedule {
         Objects.equals(this.holidayCalendars, valuationSchedule.holidayCalendars) &&
         Objects.equals(this.valuationDateTimes, valuationSchedule.valuationDateTimes) &&
         Objects.equals(this.businessDayConvention, valuationSchedule.businessDayConvention) &&
+        Objects.equals(this.timeZone, valuationSchedule.timeZone) &&
         Objects.equals(this.timelineId, valuationSchedule.timelineId) &&
         Objects.equals(this.closedPeriodId, valuationSchedule.closedPeriodId);
   }
@@ -324,7 +350,7 @@ public class ValuationSchedule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectiveFrom, effectiveAt, tenor, rollConvention, holidayCalendars, valuationDateTimes, businessDayConvention, timelineId, closedPeriodId);
+    return Objects.hash(effectiveFrom, effectiveAt, tenor, rollConvention, holidayCalendars, valuationDateTimes, businessDayConvention, timeZone, timelineId, closedPeriodId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -345,6 +371,7 @@ public class ValuationSchedule {
     sb.append("    holidayCalendars: ").append(toIndentedString(holidayCalendars)).append("\n");
     sb.append("    valuationDateTimes: ").append(toIndentedString(valuationDateTimes)).append("\n");
     sb.append("    businessDayConvention: ").append(toIndentedString(businessDayConvention)).append("\n");
+    sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
     sb.append("    timelineId: ").append(toIndentedString(timelineId)).append("\n");
     sb.append("    closedPeriodId: ").append(toIndentedString(closedPeriodId)).append("\n");
     sb.append("}");
@@ -376,6 +403,7 @@ public class ValuationSchedule {
     openapiFields.add("holidayCalendars");
     openapiFields.add("valuationDateTimes");
     openapiFields.add("businessDayConvention");
+    openapiFields.add("timeZone");
     openapiFields.add("timelineId");
     openapiFields.add("closedPeriodId");
 
@@ -418,6 +446,9 @@ public class ValuationSchedule {
       }
       if ((jsonObj.get("businessDayConvention") != null && !jsonObj.get("businessDayConvention").isJsonNull()) && !jsonObj.get("businessDayConvention").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `businessDayConvention` to be a primitive type in the JSON string but got `%s`", jsonObj.get("businessDayConvention").toString()));
+      }
+      if ((jsonObj.get("timeZone") != null && !jsonObj.get("timeZone").isJsonNull()) && !jsonObj.get("timeZone").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `timeZone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("timeZone").toString()));
       }
       // validate the optional field `timelineId`
       if (jsonObj.get("timelineId") != null && !jsonObj.get("timelineId").isJsonNull()) {

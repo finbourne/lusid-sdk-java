@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.FeeCalculationDetails;
 import com.finbourne.lusid.model.Link;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -117,6 +118,10 @@ public class FeeAccrual {
   public static final String SERIALIZED_NAME_PREVIOUS_ACCRUED_BALANCE = "previousAccruedBalance";
   @SerializedName(SERIALIZED_NAME_PREVIOUS_ACCRUED_BALANCE)
   private java.math.BigDecimal previousAccruedBalance;
+
+  public static final String SERIALIZED_NAME_CALCULATION_DETAILS = "calculationDetails";
+  @SerializedName(SERIALIZED_NAME_CALCULATION_DETAILS)
+  private FeeCalculationDetails calculationDetails;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -461,6 +466,27 @@ public class FeeAccrual {
   }
 
 
+  public FeeAccrual calculationDetails(FeeCalculationDetails calculationDetails) {
+    
+    this.calculationDetails = calculationDetails;
+    return this;
+  }
+
+   /**
+   * Get calculationDetails
+   * @return calculationDetails
+  **/
+  @jakarta.annotation.Nullable
+  public FeeCalculationDetails getCalculationDetails() {
+    return calculationDetails;
+  }
+
+
+  public void setCalculationDetails(FeeCalculationDetails calculationDetails) {
+    this.calculationDetails = calculationDetails;
+  }
+
+
   public FeeAccrual links(List<Link> links) {
     
     this.links = links;
@@ -516,6 +542,7 @@ public class FeeAccrual {
         (this.payableAmount.compareTo(feeAccrual.getPayableAmount()) == 0) &&
         (this.accruedBalance.compareTo(feeAccrual.getAccruedBalance()) == 0) &&
         (this.previousAccruedBalance.compareTo(feeAccrual.getPreviousAccruedBalance()) == 0) &&
+        Objects.equals(this.calculationDetails, feeAccrual.calculationDetails) &&
         Objects.equals(this.links, feeAccrual.links);
   }
 
@@ -525,7 +552,7 @@ public class FeeAccrual {
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectiveAt, code, name, calculationBase, amount, previousAccrual, previousTotalAccrual, totalAccrual, capPeriodAccrual, feeCapApplied, feeFloorApplied, isPayableDate, payableDate, payableAmount, accruedBalance, previousAccruedBalance, links);
+    return Objects.hash(effectiveAt, code, name, calculationBase, amount, previousAccrual, previousTotalAccrual, totalAccrual, capPeriodAccrual, feeCapApplied, feeFloorApplied, isPayableDate, payableDate, payableAmount, accruedBalance, previousAccruedBalance, calculationDetails, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -555,6 +582,7 @@ public class FeeAccrual {
     sb.append("    payableAmount: ").append(toIndentedString(payableAmount)).append("\n");
     sb.append("    accruedBalance: ").append(toIndentedString(accruedBalance)).append("\n");
     sb.append("    previousAccruedBalance: ").append(toIndentedString(previousAccruedBalance)).append("\n");
+    sb.append("    calculationDetails: ").append(toIndentedString(calculationDetails)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -594,6 +622,7 @@ public class FeeAccrual {
     openapiFields.add("payableAmount");
     openapiFields.add("accruedBalance");
     openapiFields.add("previousAccruedBalance");
+    openapiFields.add("calculationDetails");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -628,6 +657,10 @@ public class FeeAccrual {
       }
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      // validate the optional field `calculationDetails`
+      if (jsonObj.get("calculationDetails") != null && !jsonObj.get("calculationDetails").isJsonNull()) {
+        FeeCalculationDetails.validateJsonElement(jsonObj.get("calculationDetails"));
       }
       if (jsonObj.get("links") != null && !jsonObj.get("links").isJsonNull()) {
         JsonArray jsonArraylinks = jsonObj.getAsJsonArray("links");

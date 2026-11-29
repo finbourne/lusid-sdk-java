@@ -16561,11 +16561,11 @@ public class FundsApi {
     public APIgetValuationPointPnlSummaryRequest getValuationPointPnlSummary(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters) {
         return new APIgetValuationPointPnlSummaryRequest(scope, code, valuationPointDataQueryParameters);
     }
-    private okhttp3.Call getValuationPointQuotesCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback) throws ApiException {
-        return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode,  _callback, new ConfigurationOptions());
+    private okhttp3.Call getValuationPointQuotesCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback) throws ApiException {
+        return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone,  _callback, new ConfigurationOptions());
     }
 
-    private okhttp3.Call getValuationPointQuotesCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call getValuationPointQuotesCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -16608,6 +16608,10 @@ public class FundsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
         }
 
+        if (timeZone != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("timeZone", timeZone));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -16634,7 +16638,7 @@ public class FundsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getValuationPointQuotesValidateBeforeCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call getValuationPointQuotesValidateBeforeCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'scope' is set
         if (scope == null) {
             throw new ApiException("Missing the required parameter 'scope' when calling getValuationPointQuotes(Async)");
@@ -16650,34 +16654,34 @@ public class FundsApi {
             throw new ApiException("Missing the required parameter 'valuationPointDataQueryParameters' when calling getValuationPointQuotes(Async)");
         }
 
-        return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+        return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
 
     }
 
 
-    private ApiResponse<ValuationPointResourceListOfAccountedQuote> getValuationPointQuotesWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode) throws ApiException {
-        okhttp3.Call localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, null, new ConfigurationOptions());
+    private ApiResponse<ValuationPointResourceListOfAccountedQuote> getValuationPointQuotesWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone) throws ApiException {
+        okhttp3.Call localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<ValuationPointResourceListOfAccountedQuote>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private ApiResponse<ValuationPointResourceListOfAccountedQuote> getValuationPointQuotesWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, ConfigurationOptions opts) throws ApiException {
-        okhttp3.Call localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, null, opts);
+    private ApiResponse<ValuationPointResourceListOfAccountedQuote> getValuationPointQuotesWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, null, opts);
         Type localVarReturnType = new TypeToken<ValuationPointResourceListOfAccountedQuote>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getValuationPointQuotesAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback) throws ApiException {
+    private okhttp3.Call getValuationPointQuotesAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, new ConfigurationOptions());
+        okhttp3.Call localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<ValuationPointResourceListOfAccountedQuote>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 
-    private okhttp3.Call getValuationPointQuotesAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call getValuationPointQuotesAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback, ConfigurationOptions opts) throws ApiException {
 
-        okhttp3.Call localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+        okhttp3.Call localVarCall = getValuationPointQuotesValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
         Type localVarReturnType = new TypeToken<ValuationPointResourceListOfAccountedQuote>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -16691,6 +16695,7 @@ public class FundsApi {
         private Integer limit;
         private String page;
         private String navTypeCode;
+        private String timeZone;
 
         private APIgetValuationPointQuotesRequest(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters) {
             this.scope = scope;
@@ -16739,6 +16744,16 @@ public class FundsApi {
         }
 
         /**
+         * Set timeZone
+         * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.   Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
+         * @return APIgetValuationPointQuotesRequest
+         */
+        public APIgetValuationPointQuotesRequest timeZone(String timeZone) {
+            this.timeZone = timeZone;
+            return this;
+        }
+
+        /**
          * Build call for getValuationPointQuotes
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -16752,7 +16767,7 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback);
+            return getValuationPointQuotesCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback);
         }
 
         /**
@@ -16768,7 +16783,7 @@ public class FundsApi {
          </table>
          */
         public ValuationPointResourceListOfAccountedQuote execute() throws ApiException {
-            ApiResponse<ValuationPointResourceListOfAccountedQuote> localVarResp = getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode);
+            ApiResponse<ValuationPointResourceListOfAccountedQuote> localVarResp = getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone);
             return localVarResp.getData();
         }
 
@@ -16785,7 +16800,7 @@ public class FundsApi {
          </table>
          */
         public ValuationPointResourceListOfAccountedQuote execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ValuationPointResourceListOfAccountedQuote> localVarResp = getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, opts);
+            ApiResponse<ValuationPointResourceListOfAccountedQuote> localVarResp = getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, opts);
             return localVarResp.getData();
         }
 
@@ -16802,7 +16817,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ValuationPointResourceListOfAccountedQuote> executeWithHttpInfo() throws ApiException {
-            return getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode);
+            return getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone);
         }
 
         /**
@@ -16818,7 +16833,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ValuationPointResourceListOfAccountedQuote> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, opts);
+            return getValuationPointQuotesWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, opts);
         }
 
         /**
@@ -16835,7 +16850,7 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback) throws ApiException {
-            return getValuationPointQuotesAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback);
+            return getValuationPointQuotesAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback);
         }
 
         /**
@@ -16852,7 +16867,7 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ValuationPointResourceListOfAccountedQuote> _callback, ConfigurationOptions opts) throws ApiException {
-            return getValuationPointQuotesAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+            return getValuationPointQuotesAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
         }
     }
 
@@ -21770,11 +21785,11 @@ public class FundsApi {
     public APIlistTaxProvisionsRequest listTaxProvisions(String scope, String code) {
         return new APIlistTaxProvisionsRequest(scope, code);
     }
-    private okhttp3.Call listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback) throws ApiException {
-        return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode,  _callback, new ConfigurationOptions());
+    private okhttp3.Call listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback) throws ApiException {
+        return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone,  _callback, new ConfigurationOptions());
     }
 
-    private okhttp3.Call listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -21817,6 +21832,10 @@ public class FundsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
         }
 
+        if (timeZone != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("timeZone", timeZone));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -21843,7 +21862,7 @@ public class FundsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listValuationPointComplexMarketDataValidateBeforeCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call listValuationPointComplexMarketDataValidateBeforeCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'scope' is set
         if (scope == null) {
             throw new ApiException("Missing the required parameter 'scope' when calling listValuationPointComplexMarketData(Async)");
@@ -21859,34 +21878,34 @@ public class FundsApi {
             throw new ApiException("Missing the required parameter 'valuationPointDataQueryParameters' when calling listValuationPointComplexMarketData(Async)");
         }
 
-        return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+        return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
 
     }
 
 
-    private ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> listValuationPointComplexMarketDataWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode) throws ApiException {
-        okhttp3.Call localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, null, new ConfigurationOptions());
+    private ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> listValuationPointComplexMarketDataWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone) throws ApiException {
+        okhttp3.Call localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<ValuationPointResourceListOfAccountedComplexMarketData>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> listValuationPointComplexMarketDataWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, ConfigurationOptions opts) throws ApiException {
-        okhttp3.Call localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, null, opts);
+    private ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> listValuationPointComplexMarketDataWithHttpInfo(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, null, opts);
         Type localVarReturnType = new TypeToken<ValuationPointResourceListOfAccountedComplexMarketData>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call listValuationPointComplexMarketDataAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback) throws ApiException {
+    private okhttp3.Call listValuationPointComplexMarketDataAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, new ConfigurationOptions());
+        okhttp3.Call localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<ValuationPointResourceListOfAccountedComplexMarketData>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 
-    private okhttp3.Call listValuationPointComplexMarketDataAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call listValuationPointComplexMarketDataAsync(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback, ConfigurationOptions opts) throws ApiException {
 
-        okhttp3.Call localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+        okhttp3.Call localVarCall = listValuationPointComplexMarketDataValidateBeforeCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
         Type localVarReturnType = new TypeToken<ValuationPointResourceListOfAccountedComplexMarketData>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -21900,6 +21919,7 @@ public class FundsApi {
         private Integer limit;
         private String page;
         private String navTypeCode;
+        private String timeZone;
 
         private APIlistValuationPointComplexMarketDataRequest(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters) {
             this.scope = scope;
@@ -21948,6 +21968,16 @@ public class FundsApi {
         }
 
         /**
+         * Set timeZone
+         * @param timeZone The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.   Defaults to UTC. The time zones of the portfolios of the Fund are not used. (optional)
+         * @return APIlistValuationPointComplexMarketDataRequest
+         */
+        public APIlistValuationPointComplexMarketDataRequest timeZone(String timeZone) {
+            this.timeZone = timeZone;
+            return this;
+        }
+
+        /**
          * Build call for listValuationPointComplexMarketData
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -21961,7 +21991,7 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback);
+            return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback);
         }
 
         /**
@@ -21977,7 +22007,7 @@ public class FundsApi {
          </table>
          */
         public ValuationPointResourceListOfAccountedComplexMarketData execute() throws ApiException {
-            ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> localVarResp = listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode);
+            ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> localVarResp = listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone);
             return localVarResp.getData();
         }
 
@@ -21994,7 +22024,7 @@ public class FundsApi {
          </table>
          */
         public ValuationPointResourceListOfAccountedComplexMarketData execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> localVarResp = listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, opts);
+            ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> localVarResp = listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, opts);
             return localVarResp.getData();
         }
 
@@ -22011,7 +22041,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> executeWithHttpInfo() throws ApiException {
-            return listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode);
+            return listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone);
         }
 
         /**
@@ -22027,7 +22057,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ValuationPointResourceListOfAccountedComplexMarketData> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, opts);
+            return listValuationPointComplexMarketDataWithHttpInfo(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, opts);
         }
 
         /**
@@ -22044,7 +22074,7 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback) throws ApiException {
-            return listValuationPointComplexMarketDataAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback);
+            return listValuationPointComplexMarketDataAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback);
         }
 
         /**
@@ -22061,7 +22091,7 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ValuationPointResourceListOfAccountedComplexMarketData> _callback, ConfigurationOptions opts) throws ApiException {
-            return listValuationPointComplexMarketDataAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, _callback, opts);
+            return listValuationPointComplexMarketDataAsync(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone, _callback, opts);
         }
     }
 

@@ -88,6 +88,10 @@ public class FundValuationSchedule {
   @SerializedName(SERIALIZED_NAME_BUSINESS_DAY_CONVENTION)
   private String businessDayConvention;
 
+  public static final String SERIALIZED_NAME_TIME_ZONE = "timeZone";
+  @SerializedName(SERIALIZED_NAME_TIME_ZONE)
+  private String timeZone;
+
   public FundValuationSchedule() {
   }
 
@@ -296,6 +300,27 @@ public class FundValuationSchedule {
   }
 
 
+  public FundValuationSchedule timeZone(String timeZone) {
+    
+    this.timeZone = timeZone;
+    return this;
+  }
+
+   /**
+   * The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC.
+   * @return timeZone
+  **/
+  @jakarta.annotation.Nullable
+  public String getTimeZone() {
+    return timeZone;
+  }
+
+
+  public void setTimeZone(String timeZone) {
+    this.timeZone = timeZone;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -314,7 +339,8 @@ public class FundValuationSchedule {
         Objects.equals(this.rollConvention, fundValuationSchedule.rollConvention) &&
         Objects.equals(this.holidayCalendars, fundValuationSchedule.holidayCalendars) &&
         Objects.equals(this.valuationDateTimes, fundValuationSchedule.valuationDateTimes) &&
-        Objects.equals(this.businessDayConvention, fundValuationSchedule.businessDayConvention);
+        Objects.equals(this.businessDayConvention, fundValuationSchedule.businessDayConvention) &&
+        Objects.equals(this.timeZone, fundValuationSchedule.timeZone);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -323,7 +349,7 @@ public class FundValuationSchedule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectiveFrom, effectiveAt, diaryEntry, variant, tenor, rollConvention, holidayCalendars, valuationDateTimes, businessDayConvention);
+    return Objects.hash(effectiveFrom, effectiveAt, diaryEntry, variant, tenor, rollConvention, holidayCalendars, valuationDateTimes, businessDayConvention, timeZone);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -346,6 +372,7 @@ public class FundValuationSchedule {
     sb.append("    holidayCalendars: ").append(toIndentedString(holidayCalendars)).append("\n");
     sb.append("    valuationDateTimes: ").append(toIndentedString(valuationDateTimes)).append("\n");
     sb.append("    businessDayConvention: ").append(toIndentedString(businessDayConvention)).append("\n");
+    sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -377,6 +404,7 @@ public class FundValuationSchedule {
     openapiFields.add("holidayCalendars");
     openapiFields.add("valuationDateTimes");
     openapiFields.add("businessDayConvention");
+    openapiFields.add("timeZone");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -423,6 +451,9 @@ public class FundValuationSchedule {
       }
       if ((jsonObj.get("businessDayConvention") != null && !jsonObj.get("businessDayConvention").isJsonNull()) && !jsonObj.get("businessDayConvention").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `businessDayConvention` to be a primitive type in the JSON string but got `%s`", jsonObj.get("businessDayConvention").toString()));
+      }
+      if ((jsonObj.get("timeZone") != null && !jsonObj.get("timeZone").isJsonNull()) && !jsonObj.get("timeZone").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `timeZone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("timeZone").toString()));
       }
   }
 

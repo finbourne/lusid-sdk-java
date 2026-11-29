@@ -15,6 +15,7 @@ import com.finbourne.lusid.model.AmortisationHorizon;
 import com.finbourne.lusid.model.FractionalUnitsTrueUpConfiguration;
 import com.finbourne.lusid.model.InstrumentEventConfiguration;
 import com.finbourne.lusid.model.PortfolioSettlementConfiguration;
+import com.finbourne.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.lusid.model.ResourceId;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -220,6 +221,10 @@ public class CreateDerivedTransactionPortfolioRequest {
   public static final String SERIALIZED_NAME_AMORTISATION_HORIZON = "amortisationHorizon";
   @SerializedName(SERIALIZED_NAME_AMORTISATION_HORIZON)
   private AmortisationHorizon amortisationHorizon;
+
+  public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public CreateDerivedTransactionPortfolioRequest() {
   }
@@ -702,6 +707,27 @@ public class CreateDerivedTransactionPortfolioRequest {
   }
 
 
+  public CreateDerivedTransactionPortfolioRequest timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+   /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+  **/
+  @jakarta.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -733,7 +759,8 @@ public class CreateDerivedTransactionPortfolioRequest {
         Objects.equals(this.fractionalUnitsTrueUpConfiguration, createDerivedTransactionPortfolioRequest.fractionalUnitsTrueUpConfiguration) &&
         Objects.equals(this.holdingsFungibility, createDerivedTransactionPortfolioRequest.holdingsFungibility) &&
         Objects.equals(this.chargeableGainsRegime, createDerivedTransactionPortfolioRequest.chargeableGainsRegime) &&
-        Objects.equals(this.amortisationHorizon, createDerivedTransactionPortfolioRequest.amortisationHorizon);
+        Objects.equals(this.amortisationHorizon, createDerivedTransactionPortfolioRequest.amortisationHorizon) &&
+        Objects.equals(this.timeZoneConventions, createDerivedTransactionPortfolioRequest.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -742,7 +769,7 @@ public class CreateDerivedTransactionPortfolioRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayName, description, code, parentPortfolioId, created, enablementDate, corporateActionSourceId, accountingMethod, subHoldingKeys, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, instrumentEventConfiguration, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon);
+    return Objects.hash(displayName, description, code, parentPortfolioId, created, enablementDate, corporateActionSourceId, accountingMethod, subHoldingKeys, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, instrumentEventConfiguration, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -778,6 +805,7 @@ public class CreateDerivedTransactionPortfolioRequest {
     sb.append("    holdingsFungibility: ").append(toIndentedString(holdingsFungibility)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -822,6 +850,7 @@ public class CreateDerivedTransactionPortfolioRequest {
     openapiFields.add("holdingsFungibility");
     openapiFields.add("chargeableGainsRegime");
     openapiFields.add("amortisationHorizon");
+    openapiFields.add("timeZoneConventions");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -916,6 +945,10 @@ public class CreateDerivedTransactionPortfolioRequest {
       // validate the optional field `amortisationHorizon`
       if (jsonObj.get("amortisationHorizon") != null && !jsonObj.get("amortisationHorizon").isJsonNull()) {
         AmortisationHorizon.validateJsonElement(jsonObj.get("amortisationHorizon"));
+      }
+      // validate the optional field `timeZoneConventions`
+      if (jsonObj.get("timeZoneConventions") != null && !jsonObj.get("timeZoneConventions").isJsonNull()) {
+        PortfolioTimeZoneConventions.validateJsonElement(jsonObj.get("timeZoneConventions"));
       }
   }
 

@@ -5853,7 +5853,7 @@ public class FundsApiExample {
 
 ## getValuationPointQuotes
 
-> ValuationPointResourceListOfAccountedQuote getValuationPointQuotes(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode)
+> ValuationPointResourceListOfAccountedQuote getValuationPointQuotes(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone)
 
 [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.
 
@@ -5905,11 +5905,12 @@ public class FundsApiExample {
         Integer limit = 56; // Integer | When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
         String page = "page_example"; // String | The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes.
         String navTypeCode = "navTypeCode_example"; // String | When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
+        String timeZone = "timeZone_example"; // String | The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.   Defaults to UTC. The time zones of the portfolios of the Fund are not used.
         try {
             // uncomment the below to set overrides at the request level
-            // ValuationPointResourceListOfAccountedQuote result = apiInstance.getValuationPointQuotes(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode).execute(opts);
+            // ValuationPointResourceListOfAccountedQuote result = apiInstance.getValuationPointQuotes(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone).execute(opts);
 
-            ValuationPointResourceListOfAccountedQuote result = apiInstance.getValuationPointQuotes(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode).execute();
+            ValuationPointResourceListOfAccountedQuote result = apiInstance.getValuationPointQuotes(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone).execute();
             System.out.println(result.toJson());
         } catch (ApiException e) {
             System.err.println("Exception when calling FundsApi#getValuationPointQuotes");
@@ -5933,6 +5934,7 @@ public class FundsApiExample {
 | **limit** | **Integer**| When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. | [optional] |
 | **page** | **String**| The pagination token to use to continue listing quotes from a previous call to GetValuationPointQuotes. | [optional] |
 | **navTypeCode** | **String**| When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. | [optional] |
+| **timeZone** | **String**| The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.   Defaults to UTC. The time zones of the portfolios of the Fund are not used. | [optional] |
 
 ### Return type
 
@@ -7521,7 +7523,7 @@ public class FundsApiExample {
 
 ## listValuationPointComplexMarketData
 
-> ValuationPointResourceListOfAccountedComplexMarketData listValuationPointComplexMarketData(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode)
+> ValuationPointResourceListOfAccountedComplexMarketData listValuationPointComplexMarketData(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone)
 
 [EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point.
 
@@ -7573,11 +7575,12 @@ public class FundsApiExample {
         Integer limit = 56; // Integer | When paginating, limit the number of returned results to this many. Defaults to 100 if not specified.
         String page = "page_example"; // String | The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData.
         String navTypeCode = "navTypeCode_example"; // String | When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used.
+        String timeZone = "timeZone_example"; // String | The IANA time zone identifier (e.g. \"Asia/Hong_Kong\") the valuation runs in.   Defaults to UTC. The time zones of the portfolios of the Fund are not used.
         try {
             // uncomment the below to set overrides at the request level
-            // ValuationPointResourceListOfAccountedComplexMarketData result = apiInstance.listValuationPointComplexMarketData(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode).execute(opts);
+            // ValuationPointResourceListOfAccountedComplexMarketData result = apiInstance.listValuationPointComplexMarketData(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone).execute(opts);
 
-            ValuationPointResourceListOfAccountedComplexMarketData result = apiInstance.listValuationPointComplexMarketData(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode).execute();
+            ValuationPointResourceListOfAccountedComplexMarketData result = apiInstance.listValuationPointComplexMarketData(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone).execute();
             System.out.println(result.toJson());
         } catch (ApiException e) {
             System.err.println("Exception when calling FundsApi#listValuationPointComplexMarketData");
@@ -7601,6 +7604,7 @@ public class FundsApiExample {
 | **limit** | **Integer**| When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. | [optional] |
 | **page** | **String**| The pagination token to use to continue listing complex market data from a previous call to ListValuationPointComplexMarketData. | [optional] |
 | **navTypeCode** | **String**| When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. | [optional] |
+| **timeZone** | **String**| The IANA time zone identifier (e.g. \&quot;Asia/Hong_Kong\&quot;) the valuation runs in.   Defaults to UTC. The time zones of the portfolios of the Fund are not used. | [optional] |
 
 ### Return type
 
