@@ -39,6 +39,9 @@ Name | Type | Description | Notes
 **receipts** | [**List&lt;AllocationEventReceipt&gt;**](AllocationEventReceipt.md) | The cash received against the event, in the order it was recorded. | [optional] [default to List<AllocationEventReceipt>]
 **refundPayments** | [**List&lt;AllocationEventRefundPayment&gt;**](AllocationEventRefundPayment.md) | The refunds paid out against the event to investors whose receipts exceeded what they owed, in the order they were recorded. | [optional] [default to List<AllocationEventRefundPayment>]
 **transferees** | [**List&lt;AllocationEventTransferee&gt;**](AllocationEventTransferee.md) | For a Transfer event, each transferee the booking gives a line: the line, and the investment account it is opened under. On a dry run, the account and line the booking would create; on a booking, what it created. Empty on every other event. | [optional] [default to List<AllocationEventTransferee>]
+**defaultedEventId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**defaulters** | [**List&lt;AllocationEventDefaulter&gt;**](AllocationEventDefaulter.md) | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. | [optional] [default to List<AllocationEventDefaulter>]
+**uncoveredShortfall** | **java.math.BigDecimal** | For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults. | [optional] [default to java.math.BigDecimal]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -81,6 +84,9 @@ AllocationEventReversal Reversal = new AllocationEventReversal();
 @jakarta.annotation.Nullable List<AllocationEventReceipt> Receipts = new List<AllocationEventReceipt>();
 @jakarta.annotation.Nullable List<AllocationEventRefundPayment> RefundPayments = new List<AllocationEventRefundPayment>();
 @jakarta.annotation.Nullable List<AllocationEventTransferee> Transferees = new List<AllocationEventTransferee>();
+ResourceId DefaultedEventId = new ResourceId();
+@jakarta.annotation.Nullable List<AllocationEventDefaulter> Defaulters = new List<AllocationEventDefaulter>();
+@jakarta.annotation.Nullable java.math.BigDecimal UncoveredShortfall = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -119,6 +125,9 @@ AllocationEvent allocationEventInstance = new AllocationEvent()
     .Receipts(Receipts)
     .RefundPayments(RefundPayments)
     .Transferees(Transferees)
+    .DefaultedEventId(DefaultedEventId)
+    .Defaulters(Defaulters)
+    .UncoveredShortfall(UncoveredShortfall)
     .Links(Links);
 ```
 

@@ -13,6 +13,7 @@ package com.finbourne.lusid.model;
 import java.util.Objects;
 import com.finbourne.lusid.model.AllocationEventComponent;
 import com.finbourne.lusid.model.AllocationEventDealFunding;
+import com.finbourne.lusid.model.AllocationEventDefaulterRequest;
 import com.finbourne.lusid.model.AllocationEventEqualisation;
 import com.finbourne.lusid.model.AllocationEventTransfer;
 import com.finbourne.lusid.model.AllocationEventUseOfProceeds;
@@ -131,6 +132,14 @@ public class AllocationEventRequest {
   public static final String SERIALIZED_NAME_SETTLEMENT_DATE = "settlementDate";
   @SerializedName(SERIALIZED_NAME_SETTLEMENT_DATE)
   private OffsetDateTime settlementDate;
+
+  public static final String SERIALIZED_NAME_DEFAULTED_EVENT_ID = "defaultedEventId";
+  @SerializedName(SERIALIZED_NAME_DEFAULTED_EVENT_ID)
+  private ResourceId defaultedEventId;
+
+  public static final String SERIALIZED_NAME_DEFAULTERS = "defaulters";
+  @SerializedName(SERIALIZED_NAME_DEFAULTERS)
+  private List<AllocationEventDefaulterRequest> defaulters;
 
   public AllocationEventRequest() {
   }
@@ -545,6 +554,56 @@ public class AllocationEventRequest {
   }
 
 
+  public AllocationEventRequest defaultedEventId(ResourceId defaultedEventId) {
+    
+    this.defaultedEventId = defaultedEventId;
+    return this;
+  }
+
+   /**
+   * Get defaultedEventId
+   * @return defaultedEventId
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getDefaultedEventId() {
+    return defaultedEventId;
+  }
+
+
+  public void setDefaultedEventId(ResourceId defaultedEventId) {
+    this.defaultedEventId = defaultedEventId;
+  }
+
+
+  public AllocationEventRequest defaulters(List<AllocationEventDefaulterRequest> defaulters) {
+    
+    this.defaulters = defaulters;
+    return this;
+  }
+
+  public AllocationEventRequest addDefaultersItem(AllocationEventDefaulterRequest defaultersItem) {
+    if (this.defaulters == null) {
+      this.defaulters = new ArrayList<>();
+    }
+    this.defaulters.add(defaultersItem);
+    return this;
+  }
+
+   /**
+   * For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none.
+   * @return defaulters
+  **/
+  @jakarta.annotation.Nullable
+  public List<AllocationEventDefaulterRequest> getDefaulters() {
+    return defaulters;
+  }
+
+
+  public void setDefaulters(List<AllocationEventDefaulterRequest> defaulters) {
+    this.defaulters = defaulters;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -572,7 +631,9 @@ public class AllocationEventRequest {
         Objects.equals(this.replaces, allocationEventRequest.replaces) &&
         Objects.equals(this.noticeDate, allocationEventRequest.noticeDate) &&
         Objects.equals(this.dueDate, allocationEventRequest.dueDate) &&
-        Objects.equals(this.settlementDate, allocationEventRequest.settlementDate);
+        Objects.equals(this.settlementDate, allocationEventRequest.settlementDate) &&
+        Objects.equals(this.defaultedEventId, allocationEventRequest.defaultedEventId) &&
+        Objects.equals(this.defaulters, allocationEventRequest.defaulters);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -581,7 +642,7 @@ public class AllocationEventRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, allocationMapId, eventType, amount, currency, eventDate, description, basisValues, components, transfers, equalisation, useOfProceeds, dealFunding, effectiveAt, replaces, noticeDate, dueDate, settlementDate);
+    return Objects.hash(code, allocationMapId, eventType, amount, currency, eventDate, description, basisValues, components, transfers, equalisation, useOfProceeds, dealFunding, effectiveAt, replaces, noticeDate, dueDate, settlementDate, defaultedEventId, defaulters);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -613,6 +674,8 @@ public class AllocationEventRequest {
     sb.append("    noticeDate: ").append(toIndentedString(noticeDate)).append("\n");
     sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
     sb.append("    settlementDate: ").append(toIndentedString(settlementDate)).append("\n");
+    sb.append("    defaultedEventId: ").append(toIndentedString(defaultedEventId)).append("\n");
+    sb.append("    defaulters: ").append(toIndentedString(defaulters)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -653,6 +716,8 @@ public class AllocationEventRequest {
     openapiFields.add("noticeDate");
     openapiFields.add("dueDate");
     openapiFields.add("settlementDate");
+    openapiFields.add("defaultedEventId");
+    openapiFields.add("defaulters");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -765,6 +830,24 @@ public class AllocationEventRequest {
       // validate the optional field `replaces`
       if (jsonObj.get("replaces") != null && !jsonObj.get("replaces").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("replaces"));
+      }
+      // validate the optional field `defaultedEventId`
+      if (jsonObj.get("defaultedEventId") != null && !jsonObj.get("defaultedEventId").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("defaultedEventId"));
+      }
+      if (jsonObj.get("defaulters") != null && !jsonObj.get("defaulters").isJsonNull()) {
+        JsonArray jsonArraydefaulters = jsonObj.getAsJsonArray("defaulters");
+        if (jsonArraydefaulters != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("defaulters").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `defaulters` to be an array in the JSON string but got `%s`", jsonObj.get("defaulters").toString()));
+          }
+
+          // validate the optional field `defaulters` (array)
+          for (int i = 0; i < jsonArraydefaulters.size(); i++) {
+            AllocationEventDefaulterRequest.validateJsonElement(jsonArraydefaulters.get(i));
+          };
+        }
       }
   }
 

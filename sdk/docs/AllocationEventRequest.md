@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **noticeDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the notice went to investors. | [optional] [default to OffsetDateTime]
 **dueDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the investors&#39; cash is due. | [optional] [default to OffsetDateTime]
 **settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the postings settle. Defaults to the event date. | [optional] [default to OffsetDateTime]
+**defaultedEventId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**defaulters** | [**List&lt;AllocationEventDefaulterRequest&gt;**](AllocationEventDefaulterRequest.md) | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. | [optional] [default to List<AllocationEventDefaulterRequest>]
 
 ```java
 import com.finbourne.lusid.model.AllocationEventRequest;
@@ -48,6 +50,8 @@ ResourceId Replaces = new ResourceId();
 @jakarta.annotation.Nullable OffsetDateTime NoticeDate = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime DueDate = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime SettlementDate = OffsetDateTime.now();
+ResourceId DefaultedEventId = new ResourceId();
+@jakarta.annotation.Nullable List<AllocationEventDefaulterRequest> Defaulters = new List<AllocationEventDefaulterRequest>();
 
 
 AllocationEventRequest allocationEventRequestInstance = new AllocationEventRequest()
@@ -68,7 +72,9 @@ AllocationEventRequest allocationEventRequestInstance = new AllocationEventReque
     .Replaces(Replaces)
     .NoticeDate(NoticeDate)
     .DueDate(DueDate)
-    .SettlementDate(SettlementDate);
+    .SettlementDate(SettlementDate)
+    .DefaultedEventId(DefaultedEventId)
+    .Defaulters(Defaulters);
 ```
 
 

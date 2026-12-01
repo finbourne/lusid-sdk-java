@@ -423,7 +423,7 @@ info:
     | <a name="982">982</a>|A scenario shift could not be applied to the market data| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10811
+  version: 0.11.10812
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -6279,6 +6279,7 @@ paths:
                   receipts: []
                   refundPayments: []
                   transferees: []
+                  defaulters: []
                 links: []
               schema:
                 $ref: '#/components/schemas/PagedResourceListOfAllocationEvent'
@@ -6325,6 +6326,7 @@ paths:
                   receipts: []
                   refundPayments: []
                   transferees: []
+                  defaulters: []
                 links: []
               schema:
                 $ref: '#/components/schemas/PagedResourceListOfAllocationEvent'
@@ -6371,6 +6373,7 @@ paths:
                   receipts: []
                   refundPayments: []
                   transferees: []
+                  defaulters: []
                 links: []
               schema:
                 $ref: '#/components/schemas/PagedResourceListOfAllocationEvent'
@@ -6443,6 +6446,7 @@ paths:
               components: []
               transfers: []
               useOfProceeds: []
+              defaulters: []
             schema:
               $ref: '#/components/schemas/AllocationEventRequest'
           application/json:
@@ -6466,6 +6470,7 @@ paths:
               components: []
               transfers: []
               useOfProceeds: []
+              defaulters: []
             schema:
               $ref: '#/components/schemas/AllocationEventRequest'
           text/json:
@@ -6489,6 +6494,7 @@ paths:
               components: []
               transfers: []
               useOfProceeds: []
+              defaulters: []
             schema:
               $ref: '#/components/schemas/AllocationEventRequest'
           application/*+json:
@@ -6512,6 +6518,7 @@ paths:
               components: []
               transfers: []
               useOfProceeds: []
+              defaulters: []
             schema:
               $ref: '#/components/schemas/AllocationEventRequest'
         description: The definition of the Allocation Event.
@@ -6561,6 +6568,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -6605,6 +6613,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -6649,6 +6658,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The newly created Allocation Event.
@@ -6866,6 +6876,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -6910,6 +6921,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -6954,6 +6966,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The requested Allocation Event.
@@ -7035,6 +7048,7 @@ paths:
               components: []
               transfers: []
               useOfProceeds: []
+              defaulters: []
             schema:
               $ref: '#/components/schemas/AllocationEventRequest'
           application/json:
@@ -7058,6 +7072,7 @@ paths:
               components: []
               transfers: []
               useOfProceeds: []
+              defaulters: []
             schema:
               $ref: '#/components/schemas/AllocationEventRequest'
           text/json:
@@ -7081,6 +7096,7 @@ paths:
               components: []
               transfers: []
               useOfProceeds: []
+              defaulters: []
             schema:
               $ref: '#/components/schemas/AllocationEventRequest'
           application/*+json:
@@ -7104,6 +7120,7 @@ paths:
               components: []
               transfers: []
               useOfProceeds: []
+              defaulters: []
             schema:
               $ref: '#/components/schemas/AllocationEventRequest'
         description: The definition of the Allocation Event.
@@ -7153,6 +7170,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -7197,6 +7215,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -7241,6 +7260,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The upserted Allocation Event.
@@ -7579,6 +7599,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -7623,6 +7644,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -7667,6 +7689,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The booked Allocation Event.
@@ -8057,6 +8080,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -8101,6 +8125,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -8145,6 +8170,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The reallocated Allocation Event.
@@ -8306,6 +8332,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -8350,6 +8377,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -8394,6 +8422,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The Allocation Event with the receipt recorded.
@@ -8642,6 +8671,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -8686,6 +8716,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -8730,6 +8761,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The Allocation Event with the refund payment recorded.
@@ -8880,6 +8912,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -8924,6 +8957,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -8968,6 +9002,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The reversed Allocation Event.
@@ -9109,6 +9144,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -9153,6 +9189,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -9197,6 +9234,7 @@ paths:
                 receipts: []
                 refundPayments: []
                 transferees: []
+                defaulters: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: "The Allocation Event, back at Computed."
@@ -207616,6 +207654,7 @@ components:
         id:
           code: code
           scope: scope
+        uncoveredShortfall: 6.965117697638846
         bookingErrors:
         - code: code
           id: id
@@ -207761,6 +207800,9 @@ components:
           paymentCurrency: paymentCurrency
           fxDifference: 9.369310271410669
           refund: 5.025004791520295
+        defaultedEventId:
+          code: code
+          scope: scope
         reversal:
           reference: reference
           reason: reason
@@ -207775,6 +207817,15 @@ components:
           effectiveAt: 2000-01-23T04:56:07.000+00:00
           backdated: true
         noticeDate: 2000-01-23T04:56:07.000+00:00
+        defaulters:
+        - commitmentLineId: commitmentLineId
+          amount: 6.438423552598547
+          investorRecordId: investorRecordId
+          defaultedAmount: 3.5571952270680973
+        - commitmentLineId: commitmentLineId
+          amount: 6.438423552598547
+          investorRecordId: investorRecordId
+          defaultedAmount: 3.5571952270680973
         eventDate: 2000-01-23T04:56:07.000+00:00
         status: status
       properties:
@@ -207974,6 +208025,28 @@ components:
             $ref: '#/components/schemas/AllocationEventTransferee'
           nullable: true
           type: array
+        defaultedEventId:
+          $ref: '#/components/schemas/ResourceId'
+        defaulters:
+          description: "For a Default event, the commitment lines that defaulted on\
+            \ the call, each named once, with the amount it defaulted on or none for\
+            \ its whole outstanding on the call. Several defaulters on one call go\
+            \ in one Default. Each line that the call called and that does not default\
+            \ is overcalled for the shortfall pro rata to its commitment, held at\
+            \ its uncalled commitment and at the map's defaultOvercallCapPct; excused\
+            \ lines and lines with a zero share on the call take none."
+          items:
+            $ref: '#/components/schemas/AllocationEventDefaulter'
+          nullable: true
+          type: array
+        uncoveredShortfall:
+          description: "For a Default event, the part of the shortfall that no line\
+            \ could be overcalled for, which stays with the defaulters. Zero when\
+            \ the overcall covers the shortfall; the whole shortfall when every line\
+            \ on the call defaults."
+          format: double
+          nullable: true
+          type: number
         links:
           items:
             $ref: '#/components/schemas/Link'
@@ -208214,6 +208287,68 @@ components:
           type: array
       required:
       - dealId
+      type: object
+    AllocationEventDefaulter:
+      additionalProperties: false
+      description: "One line that defaulted on the call a Default names: what the\
+        \ request asked for and what moved to the defaulted state."
+      example:
+        commitmentLineId: commitmentLineId
+        amount: 6.438423552598547
+        investorRecordId: investorRecordId
+        defaultedAmount: 3.5571952270680973
+      properties:
+        commitmentLineId:
+          description: "The commitment line that defaulted. It must have been called\
+            \ on the defaulted call, have something outstanding on it, and not be\
+            \ defaulted on it already."
+          nullable: true
+          type: string
+        amount:
+          description: "The amount the line defaulted on, in the call currency: above\
+            \ zero and at most what the line still owes on the call. Absent means\
+            \ its whole outstanding."
+          format: double
+          nullable: true
+          type: number
+        investorRecordId:
+          description: "The investor record that holds the line, as the call shared\
+            \ it."
+          nullable: true
+          type: string
+        defaultedAmount:
+          description: "What moved to the defaulted state on the call's receivables:\
+            \ still owed by the investor, but no longer counted as capital the fund\
+            \ expects."
+          format: double
+          nullable: true
+          type: number
+      type: object
+    AllocationEventDefaulterRequest:
+      additionalProperties: false
+      description: "One line that defaulted on the call a Default names, as a request\
+        \ names it."
+      example:
+        commitmentLineId: commitmentLineId
+        amount: 1.4658129805029452
+      properties:
+        commitmentLineId:
+          description: "The commitment line that defaulted. It must have been called\
+            \ on the defaulted call, have something outstanding on it, and not be\
+            \ defaulted on it already."
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        amount:
+          description: "The amount the line defaulted on, in the call currency: above\
+            \ zero and at most what the line still owes on the call. Absent means\
+            \ its whole outstanding."
+          format: double
+          nullable: true
+          type: number
+      required:
+      - commitmentLineId
       type: object
     AllocationEventEqualisation:
       additionalProperties: false
@@ -209325,6 +209460,9 @@ components:
           basisValue: 6.027456183070403
           investorRecordId: investorRecordId
           currency: currency
+        defaultedEventId:
+          code: code
+          scope: scope
         transfers:
         - consentReference: consentReference
           fromLineId: fromLineId
@@ -209353,6 +209491,11 @@ components:
           pnlSplit: pnlSplit
           fraction: 4.145608029883936
         noticeDate: 2000-01-23T04:56:07.000+00:00
+        defaulters:
+        - commitmentLineId: commitmentLineId
+          amount: 1.4658129805029452
+        - commitmentLineId: commitmentLineId
+          amount: 1.4658129805029452
         currency: currency
         eventDate: 2000-01-23T04:56:07.000+00:00
       properties:
@@ -209471,6 +209614,20 @@ components:
           format: date-time
           nullable: true
           type: string
+        defaultedEventId:
+          $ref: '#/components/schemas/ResourceId'
+        defaulters:
+          description: "For a Default event, the commitment lines that defaulted on\
+            \ the call, each named once, with the amount it defaulted on or none for\
+            \ its whole outstanding on the call. Several defaulters on one call go\
+            \ in one Default. Each line that the call called and that does not default\
+            \ is overcalled for the shortfall pro rata to its commitment, held at\
+            \ its uncalled commitment and at the map's defaultOvercallCapPct; excused\
+            \ lines and lines with a zero share on the call take none."
+          items:
+            $ref: '#/components/schemas/AllocationEventDefaulterRequest'
+          nullable: true
+          type: array
       required:
       - allocationMapId
       - amount
@@ -211305,6 +211462,7 @@ components:
           code: code
           scope: scope
         daysPastDue: 5
+        defaulted: 7.061401241503109
         investorRecordId: investorRecordId
         received: 1.4658129805029452
       properties:
@@ -211347,6 +211505,12 @@ components:
             \ is reversed, when the reversal's own refund takes over."
           format: double
           type: number
+        defaulted:
+          description: "What a booked Default on the call moved to the defaulted state:\
+            \ still owed by the investor record, but no longer counted in outstanding\
+            \ as capital the fund expects. The general ledger does not move."
+          format: double
+          type: number
       type: object
     AllocationReceivablesAgeing:
       additionalProperties: false
@@ -211366,6 +211530,7 @@ components:
             code: code
             scope: scope
           daysPastDue: 5
+          defaulted: 7.061401241503109
           investorRecordId: investorRecordId
           received: 1.4658129805029452
         - bucket: bucket
@@ -211377,21 +211542,22 @@ components:
             code: code
             scope: scope
           daysPastDue: 5
+          defaulted: 7.061401241503109
           investorRecordId: investorRecordId
           received: 1.4658129805029452
         registers:
-        - outstanding: 3.616076749251911
-          called: 7.061401241503109
+        - outstanding: 2.027123023002322
+          called: 9.301444243932576
           portfolio:
             code: code
             scope: scope
-          received: 9.301444243932576
-        - outstanding: 3.616076749251911
-          called: 7.061401241503109
+          received: 3.616076749251911
+        - outstanding: 2.027123023002322
+          called: 9.301444243932576
           portfolio:
             code: code
             scope: scope
-          received: 9.301444243932576
+          received: 3.616076749251911
       properties:
         asOf:
           description: The date the receivables are aged as of.
@@ -211427,12 +211593,12 @@ components:
       description: "What one register is owed on a booked capital call, across every\
         \ record called on its lines."
       example:
-        outstanding: 3.616076749251911
-        called: 7.061401241503109
+        outstanding: 2.027123023002322
+        called: 9.301444243932576
         portfolio:
           code: code
           scope: scope
-        received: 9.301444243932576
+        received: 3.616076749251911
       properties:
         portfolio:
           $ref: '#/components/schemas/ResourceId'
@@ -318523,6 +318689,7 @@ components:
           id:
             code: code
             scope: scope
+          uncoveredShortfall: 6.965117697638846
           bookingErrors:
           - code: code
             id: id
@@ -318668,6 +318835,9 @@ components:
             paymentCurrency: paymentCurrency
             fxDifference: 9.369310271410669
             refund: 5.025004791520295
+          defaultedEventId:
+            code: code
+            scope: scope
           reversal:
             reference: reference
             reason: reason
@@ -318682,6 +318852,15 @@ components:
             effectiveAt: 2000-01-23T04:56:07.000+00:00
             backdated: true
           noticeDate: 2000-01-23T04:56:07.000+00:00
+          defaulters:
+          - commitmentLineId: commitmentLineId
+            amount: 6.438423552598547
+            investorRecordId: investorRecordId
+            defaultedAmount: 3.5571952270680973
+          - commitmentLineId: commitmentLineId
+            amount: 6.438423552598547
+            investorRecordId: investorRecordId
+            defaultedAmount: 3.5571952270680973
           eventDate: 2000-01-23T04:56:07.000+00:00
           status: status
         - components:
@@ -318803,6 +318982,7 @@ components:
           id:
             code: code
             scope: scope
+          uncoveredShortfall: 6.965117697638846
           bookingErrors:
           - code: code
             id: id
@@ -318948,6 +319128,9 @@ components:
             paymentCurrency: paymentCurrency
             fxDifference: 9.369310271410669
             refund: 5.025004791520295
+          defaultedEventId:
+            code: code
+            scope: scope
           reversal:
             reference: reference
             reason: reason
@@ -318962,6 +319145,15 @@ components:
             effectiveAt: 2000-01-23T04:56:07.000+00:00
             backdated: true
           noticeDate: 2000-01-23T04:56:07.000+00:00
+          defaulters:
+          - commitmentLineId: commitmentLineId
+            amount: 6.438423552598547
+            investorRecordId: investorRecordId
+            defaultedAmount: 3.5571952270680973
+          - commitmentLineId: commitmentLineId
+            amount: 6.438423552598547
+            investorRecordId: investorRecordId
+            defaultedAmount: 3.5571952270680973
           eventDate: 2000-01-23T04:56:07.000+00:00
           status: status
         links:
