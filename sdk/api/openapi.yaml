@@ -423,7 +423,7 @@ info:
     | <a name="982">982</a>|A scenario shift could not be applied to the market data| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10812
+  version: 0.11.10816
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -212873,6 +212873,9 @@ components:
       additionalProperties: false
       example:
         filter: filter
+        horizon:
+          premium: premium
+          discount: discount
         amortisationMethod: amortisationMethod
         name: name
         description: description
@@ -212901,6 +212904,8 @@ components:
             \ StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate."
           minLength: 1
           type: string
+        horizon:
+          $ref: '#/components/schemas/AmortisationHorizon'
       required:
       - amortisationMethod
       - filter
@@ -212917,22 +212922,37 @@ components:
             untilDate: 2000-01-23T04:56:07.000+00:00
           rules:
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
@@ -319432,22 +319452,37 @@ components:
               untilDate: 2000-01-23T04:56:07.000+00:00
             rules:
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
@@ -319486,22 +319521,37 @@ components:
               untilDate: 2000-01-23T04:56:07.000+00:00
             rules:
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
             - filter: filter
+              horizon:
+                premium: premium
+                discount: discount
               amortisationMethod: amortisationMethod
               name: name
               description: description
@@ -391827,22 +391877,37 @@ components:
             untilDate: 2000-01-23T04:56:07.000+00:00
           rules:
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
@@ -391851,22 +391916,37 @@ components:
             untilDate: 2000-01-23T04:56:07.000+00:00
           rules:
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
@@ -401155,22 +401235,37 @@ components:
           untilDate: 2000-01-23T04:56:07.000+00:00
         rules:
         - filter: filter
+          horizon:
+            premium: premium
+            discount: discount
           amortisationMethod: amortisationMethod
           name: name
           description: description
         - filter: filter
+          horizon:
+            premium: premium
+            discount: discount
           amortisationMethod: amortisationMethod
           name: name
           description: description
         - filter: filter
+          horizon:
+            premium: premium
+            discount: discount
           amortisationMethod: amortisationMethod
           name: name
           description: description
         - filter: filter
+          horizon:
+            premium: premium
+            discount: discount
           amortisationMethod: amortisationMethod
           name: name
           description: description
         - filter: filter
+          horizon:
+            premium: premium
+            discount: discount
           amortisationMethod: amortisationMethod
           name: name
           description: description
@@ -403028,22 +403123,37 @@ components:
             untilDate: 2000-01-23T04:56:07.000+00:00
           rules:
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description
           - filter: filter
+            horizon:
+              premium: premium
+              discount: discount
             amortisationMethod: amortisationMethod
             name: name
             description: description

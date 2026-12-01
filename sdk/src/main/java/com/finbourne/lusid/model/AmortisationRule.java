@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.AmortisationHorizon;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -65,6 +66,10 @@ public class AmortisationRule {
   public static final String SERIALIZED_NAME_AMORTISATION_METHOD = "amortisationMethod";
   @SerializedName(SERIALIZED_NAME_AMORTISATION_METHOD)
   private String amortisationMethod;
+
+  public static final String SERIALIZED_NAME_HORIZON = "horizon";
+  @SerializedName(SERIALIZED_NAME_HORIZON)
+  private AmortisationHorizon horizon;
 
   public AmortisationRule() {
   }
@@ -153,6 +158,27 @@ public class AmortisationRule {
   }
 
 
+  public AmortisationRule horizon(AmortisationHorizon horizon) {
+    
+    this.horizon = horizon;
+    return this;
+  }
+
+   /**
+   * Get horizon
+   * @return horizon
+  **/
+  @jakarta.annotation.Nullable
+  public AmortisationHorizon getHorizon() {
+    return horizon;
+  }
+
+
+  public void setHorizon(AmortisationHorizon horizon) {
+    this.horizon = horizon;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -166,7 +192,8 @@ public class AmortisationRule {
     return Objects.equals(this.name, amortisationRule.name) &&
         Objects.equals(this.description, amortisationRule.description) &&
         Objects.equals(this.filter, amortisationRule.filter) &&
-        Objects.equals(this.amortisationMethod, amortisationRule.amortisationMethod);
+        Objects.equals(this.amortisationMethod, amortisationRule.amortisationMethod) &&
+        Objects.equals(this.horizon, amortisationRule.horizon);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -175,7 +202,7 @@ public class AmortisationRule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, filter, amortisationMethod);
+    return Objects.hash(name, description, filter, amortisationMethod, horizon);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -193,6 +220,7 @@ public class AmortisationRule {
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    filter: ").append(toIndentedString(filter)).append("\n");
     sb.append("    amortisationMethod: ").append(toIndentedString(amortisationMethod)).append("\n");
+    sb.append("    horizon: ").append(toIndentedString(horizon)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -219,6 +247,7 @@ public class AmortisationRule {
     openapiFields.add("description");
     openapiFields.add("filter");
     openapiFields.add("amortisationMethod");
+    openapiFields.add("horizon");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -258,6 +287,10 @@ public class AmortisationRule {
       }
       if (!jsonObj.get("amortisationMethod").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `amortisationMethod` to be a primitive type in the JSON string but got `%s`", jsonObj.get("amortisationMethod").toString()));
+      }
+      // validate the optional field `horizon`
+      if (jsonObj.get("horizon") != null && !jsonObj.get("horizon").isJsonNull()) {
+        AmortisationHorizon.validateJsonElement(jsonObj.get("horizon"));
       }
   }
 
