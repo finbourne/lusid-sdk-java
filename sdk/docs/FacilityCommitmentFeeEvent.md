@@ -6,8 +6,8 @@ The commitment fee accrued on the undrawn limit of a fund-level credit facility 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **facilityId** | **String** | The code of the facility on the fund that the event relates to. | [default to String]
-**periodStart** | [**OffsetDateTime**](OffsetDateTime.md) | The first day of the accrual period. | [optional] [default to OffsetDateTime]
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The last day of the accrual period; the date the fee is booked. | [optional] [default to OffsetDateTime]
+**periodStart** | [**OffsetDateTime**](OffsetDateTime.md) | The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The last day of the accrual period; the date the fee is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **undrawnAmount** | **java.math.BigDecimal** | The undrawn limit the fee accrues on, in the facility currency. Must be positive. | [default to java.math.BigDecimal]
 **rate** | **java.math.BigDecimal** | The annual commitment-fee rate of the facility as a decimal fraction, e.g. 0.005 for 50bp. | [default to java.math.BigDecimal]
 **dayCountConvention** | **String** | The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360. | [default to String]

@@ -5,7 +5,7 @@ Event for rolling over one or more FlexibleLoan contracts into one or more diffe
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | Effective date of the event. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | Effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **rolloverConstituents** | [**List&lt;RolloverConstituent&gt;**](RolloverConstituent.md) | Source and target contracts of the rollover. That is, a set of contracts and their respective changes to balance  Expect at least one contract to as the source of the rollover and at least one target contract. | [default to List<RolloverConstituent>]
 **withInterest** | **Boolean** | If set to true, then active contracts whose balance is reduced by the rollover will have their accrued interest  repaid pro rata to the balance reduction. | [default to Boolean]
 

@@ -5857,7 +5857,7 @@ public class FundsApiExample {
 
 [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.
 
-Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).
+Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).     Quotes are returned ordered by quote series (provider, price source, instrument identifier type, instrument identifier, quote type and field, comparing text ordinally) and then by effective date, so the order is stable across pages.
 
 ### Example
 
@@ -6345,7 +6345,7 @@ public class FundsApiExample {
         String page = "page_example"; // String | The pagination token to use to continue listing facilities; this   value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt   and asAt fields must not have changed since the original request.
         Integer limit = 56; // Integer | When paginating, limit the results to this number. Defaults to 100 if not specified.
         String filter = "filter_example"; // String | Expression to filter the results.   For example, to filter on the lender, specify \"lender eq 'Bank'\". For more information about filtering   results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
-        List<String> sortBy = Arrays.asList(); // List<String> | A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\"
+        List<String> sortBy = Arrays.asList(); // List<String> | A list of field names to sort by, each suffixed by \" ASC\" or \" DESC\".   The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,   RateReference, Margin, CommitmentFeeRate and DayCountConvention.   Sorting on any other field of a Facility returns a 400 that names the field.
         try {
             // uncomment the below to set overrides at the request level
             // PagedResourceListOfFacility result = apiInstance.listFacilities(scope, code, effectiveAt, asAt, page, limit, filter, sortBy).execute(opts);
@@ -6374,7 +6374,7 @@ public class FundsApiExample {
 | **page** | **String**| The pagination token to use to continue listing facilities; this   value is returned from the previous call. If a pagination token is provided, the filter, effectiveAt   and asAt fields must not have changed since the original request. | [optional] |
 | **limit** | **Integer**| When paginating, limit the results to this number. Defaults to 100 if not specified. | [optional] |
 | **filter** | **String**| Expression to filter the results.   For example, to filter on the lender, specify \&quot;lender eq &#39;Bank&#39;\&quot;. For more information about filtering   results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. | [optional] |
-| **sortBy** | [**List&lt;String&gt;**](String.md)| A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; | [optional] |
+| **sortBy** | [**List&lt;String&gt;**](String.md)| A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.   The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,   RateReference, Margin, CommitmentFeeRate and DayCountConvention.   Sorting on any other field of a Facility returns a 400 that names the field. | [optional] |
 
 ### Return type
 

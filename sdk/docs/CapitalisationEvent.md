@@ -5,7 +5,7 @@ Capitalisation (CAPI, AMI-SeCo SCoRE section 4.10): an increase in the current p
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**effectiveDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the next factor applies (:98A::EFFD). Required. | [optional] [default to OffsetDateTime]
+**effectiveDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the next factor applies (:98A::EFFD).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date (:98A::PAYD). Optional and informational; it may fall before effectiveDate. | [optional] [default to OffsetDateTime]
 **recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The record date (:98A::RDTE). Optional and informational; when supplied it must not fall after  effectiveDate. | [optional] [default to OffsetDateTime]
 **previousFactor** | **java.math.BigDecimal** | The factor, current principal per unit of nominal, in force before the event (:92A::PRFC). Optional, but  supplied together with nextFactor or not at all; greater than 0 when supplied. An event without the  factors is stored as economically incomplete. | [optional] [default to java.math.BigDecimal]

@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **scope** | **String** | The scope of the relational dataset definition. | [default to String]
 **code** | **String** | The code of the relational dataset definition. Together with the scope this uniquely identifies the definition. | [default to String]
-**datasetType** | **String** | Which of the two rate tables this dataset is: Anomaly or Main. Set when the dataset is created through the withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main. | [optional] [default to String]
-**dimensions** | [**List&lt;SeriesIdentifierField&gt;**](SeriesIdentifierField.md) | The dimensions created on this dataset as series identifiers, as stored. The mandatory core is not returned here; read the full field schema from the relational dataset definition at Href. | [default to List<SeriesIdentifierField>]
+**datasetType** | **String** | The kind of withholding tax dataset this is: Anomaly or Main for one of the two rate tables, or DeMinimisCutOff for a de minimis cut-off dataset. Set when the dataset is created through a withholding tax dataset definitions endpoint and never changed afterwards. Available values: Anomaly, Main, DeMinimisCutOff. | [optional] [default to String]
+**dimensions** | [**List&lt;SeriesIdentifierField&gt;**](SeriesIdentifierField.md) | The customer-defined dimensions created on this dataset as series identifiers, as stored. A de minimis cut-off dataset has none. The fields that LUSID adds are not returned here; read the full field schema from the relational dataset definition at Href. | [default to List<SeriesIdentifierField>]
 **href** | [**URI**](URI.md) | The specific Uri of the relational dataset definition. | [optional] [default to URI]
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]

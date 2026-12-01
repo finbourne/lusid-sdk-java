@@ -5,7 +5,7 @@ The lapse of a recallable portion of an earlier distribution on a CapitalInteres
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the recall window closes. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the recall window closes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **amount** | **java.math.BigDecimal** | The recallable amount that lapses, in the commitment currency. Must be positive. | [default to java.math.BigDecimal]
 **sourceDistributionEventId** | **String** | The identifier of the distribution event whose recallable portion lapses. | [default to String]
 

@@ -6,7 +6,7 @@ Definition of a Term Deposit Interest Event.  This is an event that describes th
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **currency** | **String** | Currency of the principal payment. | [default to String]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the principal payment. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the principal payment.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **principalPerUnit** | **java.math.BigDecimal** | The principal payment made per unit of the held . | [optional] [default to java.math.BigDecimal]
 
 ```java

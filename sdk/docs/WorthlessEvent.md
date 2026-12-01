@@ -5,8 +5,8 @@ Mandatory corporate action that removes a security holding from the portfolio at
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | Positions are struck at close of business on this date to determine eligible holdings. | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the security debit is processed in LUSID; no cash payment is associated. Must be &gt;&#x3D; RecordDate. | [optional] [default to OffsetDateTime]
+**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | Positions are struck at close of business on this date to determine eligible holdings.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the security debit is processed in LUSID; no cash payment is associated. Must be &gt;&#x3D; RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the issuer or agent announces the write-off. Optional — null when no separate announcement date is provided.  When populated, must be &lt;&#x3D; RecordDate. | [optional] [default to OffsetDateTime]
 
 ```java

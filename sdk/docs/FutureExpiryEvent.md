@@ -5,7 +5,7 @@ Definition of a Future Expiry Event.  This is an event that describes the expiry
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**expiryDate** | [**OffsetDateTime**](OffsetDateTime.md) | Expiry date of the Future instrument. | [optional] [default to OffsetDateTime]
+**expiryDate** | [**OffsetDateTime**](OffsetDateTime.md) | Expiry date of the Future instrument.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **settlementCurrency** | **String** | Settlement currency of the Future instrument. | [default to String]
 **notionalAmountPerUnit** | **java.math.BigDecimal** | The notional amount of each unit in the Future instrument. | [optional] [default to java.math.BigDecimal]
 

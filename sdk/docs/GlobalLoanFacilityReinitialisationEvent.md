@@ -6,7 +6,7 @@ Sets the global state of a LoanFacility - its commitment and the balance of each
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **contractStates** | [**List&lt;GlobalLoanFacilityContractState&gt;**](GlobalLoanFacilityContractState.md) | The desired global state of each contract under the facility. At least one contract is expected. | [default to List<GlobalLoanFacilityContractState>]
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | Effective date of the reinitialisation. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | Effective date of the reinitialisation.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **globalCommitment** | **java.math.BigDecimal** | The desired total commitment of the facility, in the facility currency. Must be positive. | [default to java.math.BigDecimal]
 
 ```java

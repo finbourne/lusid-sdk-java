@@ -79,7 +79,7 @@ public class MbsInterestDeferralEvent extends InstrumentEvent {
   }
 
    /**
-   * The ex date (entitlement date) of the interest payment, usually several weeks prior to the payment date
+   * The ex date (entitlement date) of the interest payment, usually several weeks prior to the payment date  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class MbsInterestDeferralEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date of the interest that is deferred and capitalised
+   * The payment date of the interest that is deferred and capitalised  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

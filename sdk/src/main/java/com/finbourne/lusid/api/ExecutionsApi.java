@@ -302,7 +302,7 @@ public class ExecutionsApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteExecution: Delete execution
+     * DeleteExecution: Delete execution
      * Delete an execution. Deletion will be valid from the execution&#39;s creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The execution scope. (required)
      * @param code The execution&#39;s code. This, together with the scope uniquely identifies the execution to delete. (required)
@@ -573,7 +573,7 @@ public class ExecutionsApi {
     }
 
     /**
-     * [EARLY ACCESS] GetExecution: Get Execution
+     * GetExecution: Get Execution
      * Fetch a Execution that matches the specified identifier
      * @param scope The scope to which the execution belongs. (required)
      * @param code The execution&#39;s unique identifier. (required)

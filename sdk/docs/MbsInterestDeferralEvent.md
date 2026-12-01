@@ -5,8 +5,8 @@ Definition of an MBS Interest Deferral Event  This is an event that describes th
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex date (entitlement date) of the interest payment, usually several weeks prior to the payment date | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date of the interest that is deferred and capitalised | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex date (entitlement date) of the interest payment, usually several weeks prior to the payment date  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date of the interest that is deferred and capitalised  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **currency** | **String** | The currency in which the interest amount is notated | [default to String]
 **interestPerUnit** | **java.math.BigDecimal** | The interest amount to be deferred and capitalised for each unit of the instrument held on the ex date | [optional] [default to java.math.BigDecimal]
 

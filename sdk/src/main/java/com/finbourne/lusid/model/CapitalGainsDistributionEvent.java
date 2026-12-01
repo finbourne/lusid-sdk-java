@@ -73,7 +73,7 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
 
   public static final String SERIALIZED_NAME_CASH_ELECTIONS = "cashElections";
   @SerializedName(SERIALIZED_NAME_CASH_ELECTIONS)
-  private List<CashElection> cashElections;
+  private List<CashElection> cashElections = new ArrayList<>();
 
   public CapitalGainsDistributionEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
@@ -86,7 +86,7 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the cash distribution is paid to shareholders. Required.
+   * The date the cash distribution is paid to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -107,7 +107,7 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
   }
 
    /**
-   * The first business day on which the distribution is not owed to the buying party. Required.
+   * The first business day on which the distribution is not owed to the buying party.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -181,7 +181,7 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
    * The cash elections for this event. For Mandatory participation supply a single declared election;  for MandatoryWithChoices supply one per available currency, with IsDeclared set on the declared  option and IsChosen on the elected option.
    * @return cashElections
   **/
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public List<CashElection> getCashElections() {
     return cashElections;
   }
@@ -267,6 +267,7 @@ public class CapitalGainsDistributionEvent extends InstrumentEvent {
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
+    openapiRequiredFields.add("cashElections");
     openapiRequiredFields.add("instrumentEventType");
   }
 

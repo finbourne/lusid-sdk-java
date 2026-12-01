@@ -96,7 +96,7 @@ public class TermDepositPrincipalEvent extends InstrumentEvent {
   }
 
    /**
-   * Payment date of the principal payment.
+   * Payment date of the principal payment.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

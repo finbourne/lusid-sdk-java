@@ -302,7 +302,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteBlock: Delete block
+     * DeleteBlock: Delete block
      * Delete an block. Deletion will be valid from the block&#39;s creation datetime.  This means that the block will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The block scope. (required)
      * @param code The block&#39;s code. This, together with the scope uniquely identifies the block to delete. (required)
@@ -573,7 +573,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] GetBlock: Get Block
+     * GetBlock: Get Block
      * Fetch a Block that matches the specified identifier
      * @param scope The scope to which the block belongs. (required)
      * @param code The block&#39;s unique identifier. (required)
@@ -888,7 +888,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] ListBlocks: List Blocks
+     * ListBlocks: List Blocks
      * Fetch the last pre-AsAt date version of each block in scope (does not fetch the entire history).
      * @return APIlistBlocksRequest
      * @http.response.details
@@ -1126,7 +1126,7 @@ public class BlocksApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertBlocks: Upsert Block
+     * UpsertBlocks: Upsert Block
      * Upsert; update existing blocks with given ids, or create new blocks otherwise.
      * @return APIupsertBlocksRequest
      * @http.response.details

@@ -5,7 +5,7 @@ A Delisting (DLST) corporate action. A mandatory notification that a security ha
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**effectiveDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the security is removed from official board quotation (the trading-status change takes effect). | [optional] [default to OffsetDateTime]
+**effectiveDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the security is removed from official board quotation (the trading-status change takes effect).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the delisting was announced. Optional — null when no separate announcement date is provided.  When populated, must be &lt;&#x3D; EffectiveDate. | [optional] [default to OffsetDateTime]
 
 ```java

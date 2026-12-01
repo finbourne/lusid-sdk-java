@@ -26,8 +26,11 @@ import java.io.IOException;
 
 
 import com.finbourne.lusid.model.BatchDeleteRelationalDataResponse;
+import com.finbourne.lusid.model.BatchUpsertWithholdingTaxDeMinimisCutOffsResponse;
 import com.finbourne.lusid.model.BatchUpsertWithholdingTaxRatesResponse;
 import com.finbourne.lusid.model.CreateWithholdingTaxDatasetDefinitionsRequest;
+import com.finbourne.lusid.model.CreateWithholdingTaxDeMinimisCutOffDatasetRequest;
+import com.finbourne.lusid.model.DeleteWithholdingTaxDeMinimisCutOffRequest;
 import com.finbourne.lusid.model.DeleteWithholdingTaxRateRequest;
 import com.finbourne.lusid.model.DeletedEntityResponse;
 import com.finbourne.lusid.model.LusidProblemDetails;
@@ -40,6 +43,7 @@ import com.finbourne.lusid.model.QueryWithholdingTaxClaimsRequest;
 import com.finbourne.lusid.model.ResolveWithholdingTaxRequest;
 import com.finbourne.lusid.model.ResourceListOfWithholdingTaxClaim;
 import com.finbourne.lusid.model.UpsertWithholdingTaxConfigurationRequest;
+import com.finbourne.lusid.model.UpsertWithholdingTaxDeMinimisCutOffRequest;
 import com.finbourne.lusid.model.UpsertWithholdingTaxRateRequest;
 import com.finbourne.lusid.model.WithholdingTaxConfiguration;
 import com.finbourne.lusid.model.WithholdingTaxDataset;
@@ -89,6 +93,274 @@ public class WithholdingTaxApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call batchDeleteWithholdingTaxDeMinimisCutOffsCall(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback _callback) throws ApiException {
+        return batchDeleteWithholdingTaxDeMinimisCutOffsCall(scope, code, requestBody, successMode,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call batchDeleteWithholdingTaxDeMinimisCutOffsCall(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = requestBody;
+
+        // create path and map variables
+        String localVarPath = "/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchDelete"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (successMode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("successMode", successMode));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call batchDeleteWithholdingTaxDeMinimisCutOffsValidateBeforeCall(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling batchDeleteWithholdingTaxDeMinimisCutOffs(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling batchDeleteWithholdingTaxDeMinimisCutOffs(Async)");
+        }
+
+        // verify the required parameter 'requestBody' is set
+        if (requestBody == null) {
+            throw new ApiException("Missing the required parameter 'requestBody' when calling batchDeleteWithholdingTaxDeMinimisCutOffs(Async)");
+        }
+
+        return batchDeleteWithholdingTaxDeMinimisCutOffsCall(scope, code, requestBody, successMode, _callback, opts);
+
+    }
+
+
+    private ApiResponse<BatchDeleteRelationalDataResponse> batchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode) throws ApiException {
+        okhttp3.Call localVarCall = batchDeleteWithholdingTaxDeMinimisCutOffsValidateBeforeCall(scope, code, requestBody, successMode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BatchDeleteRelationalDataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<BatchDeleteRelationalDataResponse> batchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = batchDeleteWithholdingTaxDeMinimisCutOffsValidateBeforeCall(scope, code, requestBody, successMode, null, opts);
+        Type localVarReturnType = new TypeToken<BatchDeleteRelationalDataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call batchDeleteWithholdingTaxDeMinimisCutOffsAsync(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback<BatchDeleteRelationalDataResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = batchDeleteWithholdingTaxDeMinimisCutOffsValidateBeforeCall(scope, code, requestBody, successMode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BatchDeleteRelationalDataResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call batchDeleteWithholdingTaxDeMinimisCutOffsAsync(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback<BatchDeleteRelationalDataResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = batchDeleteWithholdingTaxDeMinimisCutOffsValidateBeforeCall(scope, code, requestBody, successMode, _callback, opts);
+        Type localVarReturnType = new TypeToken<BatchDeleteRelationalDataResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIbatchDeleteWithholdingTaxDeMinimisCutOffsRequest {
+        private final String scope;
+        private final String code;
+        private final Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody;
+        private String successMode;
+
+        private APIbatchDeleteWithholdingTaxDeMinimisCutOffsRequest(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody) {
+            this.scope = scope;
+            this.code = code;
+            this.requestBody = requestBody;
+        }
+
+        /**
+         * Set successMode
+         * @param successMode Atomic or Partial; defaults to Atomic. In Partial mode failures are returned   in the response body with a 200 status. (optional, default to Atomic)
+         * @return APIbatchDeleteWithholdingTaxDeMinimisCutOffsRequest
+         */
+        public APIbatchDeleteWithholdingTaxDeMinimisCutOffsRequest successMode(String successMode) {
+            this.successMode = successMode;
+            return this;
+        }
+
+        /**
+         * Build call for batchDeleteWithholdingTaxDeMinimisCutOffs
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return batchDeleteWithholdingTaxDeMinimisCutOffsCall(scope, code, requestBody, successMode, _callback);
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxDeMinimisCutOffs request
+         * @return BatchDeleteRelationalDataResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BatchDeleteRelationalDataResponse execute() throws ApiException {
+            ApiResponse<BatchDeleteRelationalDataResponse> localVarResp = batchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxDeMinimisCutOffs request. Use any specified configuration options to override any other configuration for this request only.
+         * @return BatchDeleteRelationalDataResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BatchDeleteRelationalDataResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<BatchDeleteRelationalDataResponse> localVarResp = batchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxDeMinimisCutOffs request with HTTP info returned
+         * @return ApiResponse&lt;BatchDeleteRelationalDataResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BatchDeleteRelationalDataResponse> executeWithHttpInfo() throws ApiException {
+            return batchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode);
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxDeMinimisCutOffs request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;BatchDeleteRelationalDataResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BatchDeleteRelationalDataResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return batchDeleteWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode, opts);
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxDeMinimisCutOffs request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BatchDeleteRelationalDataResponse> _callback) throws ApiException {
+            return batchDeleteWithholdingTaxDeMinimisCutOffsAsync(scope, code, requestBody, successMode, _callback);
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxDeMinimisCutOffs request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BatchDeleteRelationalDataResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return batchDeleteWithholdingTaxDeMinimisCutOffsAsync(scope, code, requestBody, successMode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
+     * Delete rows of a de minimis cut-off dataset. A row is named by its fund, its tax market, its instrument type  and its effectiveAt. Leave out the fund, the tax market or the instrument type to name the row that applies to  every fund, every tax market or every instrument type; no other row is deleted. There is no effectiveTo field:  a cut-off stops when its row is deleted or superseded.     The dataset must have been created as a de minimis cut-off dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+     * @param scope The Scope of the cut-off dataset&#39;s relational dataset definition. (required)
+     * @param code The Code of the cut-off dataset&#39;s relational dataset definition. (required)
+     * @param requestBody The cut-offs to delete, keyed by a correlation id echoed back in the response. A   cut-off is named by its fund, its tax market, its instrument type and its effectiveAt. (required)
+     * @return APIbatchDeleteWithholdingTaxDeMinimisCutOffsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax de minimis cut-off that was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIbatchDeleteWithholdingTaxDeMinimisCutOffsRequest batchDeleteWithholdingTaxDeMinimisCutOffs(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody) {
+        return new APIbatchDeleteWithholdingTaxDeMinimisCutOffsRequest(scope, code, requestBody);
+    }
     private okhttp3.Call batchDeleteWithholdingTaxRatesCall(String scope, String code, Map<String, DeleteWithholdingTaxRateRequest> requestBody, String successMode, String ruleSource, final ApiCallback _callback) throws ApiException {
         return batchDeleteWithholdingTaxRatesCall(scope, code, requestBody, successMode, ruleSource,  _callback, new ConfigurationOptions());
     }
@@ -371,6 +643,274 @@ public class WithholdingTaxApi {
      */
     public APIbatchDeleteWithholdingTaxRatesRequest batchDeleteWithholdingTaxRates(String scope, String code, Map<String, DeleteWithholdingTaxRateRequest> requestBody) {
         return new APIbatchDeleteWithholdingTaxRatesRequest(scope, code, requestBody);
+    }
+    private okhttp3.Call batchUpsertWithholdingTaxDeMinimisCutOffsCall(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback _callback) throws ApiException {
+        return batchUpsertWithholdingTaxDeMinimisCutOffsCall(scope, code, requestBody, successMode,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call batchUpsertWithholdingTaxDeMinimisCutOffsCall(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = requestBody;
+
+        // create path and map variables
+        String localVarPath = "/api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchUpsert"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (successMode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("successMode", successMode));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call batchUpsertWithholdingTaxDeMinimisCutOffsValidateBeforeCall(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling batchUpsertWithholdingTaxDeMinimisCutOffs(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling batchUpsertWithholdingTaxDeMinimisCutOffs(Async)");
+        }
+
+        // verify the required parameter 'requestBody' is set
+        if (requestBody == null) {
+            throw new ApiException("Missing the required parameter 'requestBody' when calling batchUpsertWithholdingTaxDeMinimisCutOffs(Async)");
+        }
+
+        return batchUpsertWithholdingTaxDeMinimisCutOffsCall(scope, code, requestBody, successMode, _callback, opts);
+
+    }
+
+
+    private ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> batchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode) throws ApiException {
+        okhttp3.Call localVarCall = batchUpsertWithholdingTaxDeMinimisCutOffsValidateBeforeCall(scope, code, requestBody, successMode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> batchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = batchUpsertWithholdingTaxDeMinimisCutOffsValidateBeforeCall(scope, code, requestBody, successMode, null, opts);
+        Type localVarReturnType = new TypeToken<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call batchUpsertWithholdingTaxDeMinimisCutOffsAsync(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = batchUpsertWithholdingTaxDeMinimisCutOffsValidateBeforeCall(scope, code, requestBody, successMode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call batchUpsertWithholdingTaxDeMinimisCutOffsAsync(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = batchUpsertWithholdingTaxDeMinimisCutOffsValidateBeforeCall(scope, code, requestBody, successMode, _callback, opts);
+        Type localVarReturnType = new TypeToken<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIbatchUpsertWithholdingTaxDeMinimisCutOffsRequest {
+        private final String scope;
+        private final String code;
+        private final Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody;
+        private String successMode;
+
+        private APIbatchUpsertWithholdingTaxDeMinimisCutOffsRequest(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody) {
+            this.scope = scope;
+            this.code = code;
+            this.requestBody = requestBody;
+        }
+
+        /**
+         * Set successMode
+         * @param successMode Atomic or Partial; defaults to Atomic. In Partial mode failures are returned   in the response body with a 200 status. (optional, default to Atomic)
+         * @return APIbatchUpsertWithholdingTaxDeMinimisCutOffsRequest
+         */
+        public APIbatchUpsertWithholdingTaxDeMinimisCutOffsRequest successMode(String successMode) {
+            this.successMode = successMode;
+            return this;
+        }
+
+        /**
+         * Build call for batchUpsertWithholdingTaxDeMinimisCutOffs
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax de minimis cut-offs that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return batchUpsertWithholdingTaxDeMinimisCutOffsCall(scope, code, requestBody, successMode, _callback);
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxDeMinimisCutOffs request
+         * @return BatchUpsertWithholdingTaxDeMinimisCutOffsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax de minimis cut-offs that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BatchUpsertWithholdingTaxDeMinimisCutOffsResponse execute() throws ApiException {
+            ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> localVarResp = batchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxDeMinimisCutOffs request. Use any specified configuration options to override any other configuration for this request only.
+         * @return BatchUpsertWithholdingTaxDeMinimisCutOffsResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax de minimis cut-offs that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BatchUpsertWithholdingTaxDeMinimisCutOffsResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> localVarResp = batchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxDeMinimisCutOffs request with HTTP info returned
+         * @return ApiResponse&lt;BatchUpsertWithholdingTaxDeMinimisCutOffsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax de minimis cut-offs that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> executeWithHttpInfo() throws ApiException {
+            return batchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode);
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxDeMinimisCutOffs request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;BatchUpsertWithholdingTaxDeMinimisCutOffsResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax de minimis cut-offs that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return batchUpsertWithholdingTaxDeMinimisCutOffsWithHttpInfo(scope, code, requestBody, successMode, opts);
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxDeMinimisCutOffs request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax de minimis cut-offs that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> _callback) throws ApiException {
+            return batchUpsertWithholdingTaxDeMinimisCutOffsAsync(scope, code, requestBody, successMode, _callback);
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxDeMinimisCutOffs request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax de minimis cut-offs that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BatchUpsertWithholdingTaxDeMinimisCutOffsResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return batchUpsertWithholdingTaxDeMinimisCutOffsAsync(scope, code, requestBody, successMode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
+     * Upsert rows of a de minimis cut-off dataset. A row holds the cut-off amount, in the base currency of the  claim&#39;s fund. A Withholding Tax reclaim claim is de minimis when its outstanding amount, in base currency at  the trade-date rate, is at or below it. A row with no fund applies to every fund: its amount is read in the  base currency of each fund. A row with no tax market applies to every tax market, and a row with no instrument  type applies to every instrument type.     Row identity is the fund, the tax market and the instrument type plus effectiveAt; a cut-off is superseded by  loading a row with a later effectiveAt for the same fund, tax market and instrument type. The dataset must have  been created as a de minimis cut-off dataset, and its fields must be unchanged since. A batch holds at most  5,000 rows. To read the rows, query the relational dataset.
+     * @param scope The Scope of the cut-off dataset&#39;s relational dataset definition. (required)
+     * @param code The Code of the cut-off dataset&#39;s relational dataset definition. (required)
+     * @param requestBody The cut-offs to upsert, keyed by a correlation id echoed back in the response. (required)
+     * @return APIbatchUpsertWithholdingTaxDeMinimisCutOffsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Withholding Tax de minimis cut-offs that were upserted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIbatchUpsertWithholdingTaxDeMinimisCutOffsRequest batchUpsertWithholdingTaxDeMinimisCutOffs(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody) {
+        return new APIbatchUpsertWithholdingTaxDeMinimisCutOffsRequest(scope, code, requestBody);
     }
     private okhttp3.Call batchUpsertWithholdingTaxRatesCall(String scope, String code, Map<String, UpsertWithholdingTaxRateRequest> requestBody, String successMode, String ruleSource, final ApiCallback _callback) throws ApiException {
         return batchUpsertWithholdingTaxRatesCall(scope, code, requestBody, successMode, ruleSource,  _callback, new ConfigurationOptions());
@@ -890,6 +1430,241 @@ public class WithholdingTaxApi {
     public APIcreateWithholdingTaxDatasetDefinitionsRequest createWithholdingTaxDatasetDefinitions(CreateWithholdingTaxDatasetDefinitionsRequest createWithholdingTaxDatasetDefinitionsRequest) {
         return new APIcreateWithholdingTaxDatasetDefinitionsRequest(createWithholdingTaxDatasetDefinitionsRequest);
     }
+    private okhttp3.Call createWithholdingTaxDeMinimisCutOffDatasetDefinitionCall(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, final ApiCallback _callback) throws ApiException {
+        return createWithholdingTaxDeMinimisCutOffDatasetDefinitionCall(createWithholdingTaxDeMinimisCutOffDatasetRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call createWithholdingTaxDeMinimisCutOffDatasetDefinitionCall(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createWithholdingTaxDeMinimisCutOffDatasetRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/withholdingtax/datasetdefinitions/deminimiscutoff";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createWithholdingTaxDeMinimisCutOffDatasetDefinitionValidateBeforeCall(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'createWithholdingTaxDeMinimisCutOffDatasetRequest' is set
+        if (createWithholdingTaxDeMinimisCutOffDatasetRequest == null) {
+            throw new ApiException("Missing the required parameter 'createWithholdingTaxDeMinimisCutOffDatasetRequest' when calling createWithholdingTaxDeMinimisCutOffDatasetDefinition(Async)");
+        }
+
+        return createWithholdingTaxDeMinimisCutOffDatasetDefinitionCall(createWithholdingTaxDeMinimisCutOffDatasetRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<WithholdingTaxDataset> createWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWithholdingTaxDeMinimisCutOffDatasetDefinitionValidateBeforeCall(createWithholdingTaxDeMinimisCutOffDatasetRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<WithholdingTaxDataset>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<WithholdingTaxDataset> createWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = createWithholdingTaxDeMinimisCutOffDatasetDefinitionValidateBeforeCall(createWithholdingTaxDeMinimisCutOffDatasetRequest, null, opts);
+        Type localVarReturnType = new TypeToken<WithholdingTaxDataset>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createWithholdingTaxDeMinimisCutOffDatasetDefinitionAsync(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, final ApiCallback<WithholdingTaxDataset> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createWithholdingTaxDeMinimisCutOffDatasetDefinitionValidateBeforeCall(createWithholdingTaxDeMinimisCutOffDatasetRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<WithholdingTaxDataset>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call createWithholdingTaxDeMinimisCutOffDatasetDefinitionAsync(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest, final ApiCallback<WithholdingTaxDataset> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = createWithholdingTaxDeMinimisCutOffDatasetDefinitionValidateBeforeCall(createWithholdingTaxDeMinimisCutOffDatasetRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<WithholdingTaxDataset>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateWithholdingTaxDeMinimisCutOffDatasetDefinitionRequest {
+        private final CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest;
+
+        private APIcreateWithholdingTaxDeMinimisCutOffDatasetDefinitionRequest(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest) {
+            this.createWithholdingTaxDeMinimisCutOffDatasetRequest = createWithholdingTaxDeMinimisCutOffDatasetRequest;
+        }
+
+        /**
+         * Build call for createWithholdingTaxDeMinimisCutOffDatasetDefinition
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created de minimis cut-off dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWithholdingTaxDeMinimisCutOffDatasetDefinitionCall(createWithholdingTaxDeMinimisCutOffDatasetRequest, _callback);
+        }
+
+        /**
+         * Execute createWithholdingTaxDeMinimisCutOffDatasetDefinition request
+         * @return WithholdingTaxDataset
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created de minimis cut-off dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public WithholdingTaxDataset execute() throws ApiException {
+            ApiResponse<WithholdingTaxDataset> localVarResp = createWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(createWithholdingTaxDeMinimisCutOffDatasetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWithholdingTaxDeMinimisCutOffDatasetDefinition request. Use any specified configuration options to override any other configuration for this request only.
+         * @return WithholdingTaxDataset
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created de minimis cut-off dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public WithholdingTaxDataset execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<WithholdingTaxDataset> localVarResp = createWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(createWithholdingTaxDeMinimisCutOffDatasetRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWithholdingTaxDeMinimisCutOffDatasetDefinition request with HTTP info returned
+         * @return ApiResponse&lt;WithholdingTaxDataset&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created de minimis cut-off dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WithholdingTaxDataset> executeWithHttpInfo() throws ApiException {
+            return createWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(createWithholdingTaxDeMinimisCutOffDatasetRequest);
+        }
+
+        /**
+         * Execute createWithholdingTaxDeMinimisCutOffDatasetDefinition request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;WithholdingTaxDataset&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created de minimis cut-off dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WithholdingTaxDataset> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return createWithholdingTaxDeMinimisCutOffDatasetDefinitionWithHttpInfo(createWithholdingTaxDeMinimisCutOffDatasetRequest, opts);
+        }
+
+        /**
+         * Execute createWithholdingTaxDeMinimisCutOffDatasetDefinition request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created de minimis cut-off dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WithholdingTaxDataset> _callback) throws ApiException {
+            return createWithholdingTaxDeMinimisCutOffDatasetDefinitionAsync(createWithholdingTaxDeMinimisCutOffDatasetRequest, _callback);
+        }
+
+        /**
+         * Execute createWithholdingTaxDeMinimisCutOffDatasetDefinition request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created de minimis cut-off dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WithholdingTaxDataset> _callback, ConfigurationOptions opts) throws ApiException {
+            return createWithholdingTaxDeMinimisCutOffDatasetDefinitionAsync(createWithholdingTaxDeMinimisCutOffDatasetRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
+     * Create one relational dataset definition that holds de minimis cut-offs: the amounts at or below which a  Withholding Tax reclaim claim is de minimis, by fund, tax market and instrument type. A cut-off is in the base  currency of the claim&#39;s fund. It is compared with the claim&#39;s outstanding amount in base currency at the  trade-date rate.     The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: fundScope, fundCode, taxMarket and instrumentType as optional series identifiers, and  cutOffAmount as a required value field. A row that leaves out fundScope and fundCode applies to every fund, a  row that leaves out taxMarket applies to every tax market, and a row that leaves out instrumentType applies to  every instrument type. The tax market of a claim is the country of the instrument that paid the income, not the  tax country of the holder. Its instrument type is the LUSID instrument type of that instrument.
+     * @param createWithholdingTaxDeMinimisCutOffDatasetRequest The scope and code of the de minimis cut-off dataset to create. (required)
+     * @return APIcreateWithholdingTaxDeMinimisCutOffDatasetDefinitionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created de minimis cut-off dataset definition. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateWithholdingTaxDeMinimisCutOffDatasetDefinitionRequest createWithholdingTaxDeMinimisCutOffDatasetDefinition(CreateWithholdingTaxDeMinimisCutOffDatasetRequest createWithholdingTaxDeMinimisCutOffDatasetRequest) {
+        return new APIcreateWithholdingTaxDeMinimisCutOffDatasetDefinitionRequest(createWithholdingTaxDeMinimisCutOffDatasetRequest);
+    }
     private okhttp3.Call deleteWithholdingTaxConfigurationCall(String scope, String code, final ApiCallback _callback) throws ApiException {
         return deleteWithholdingTaxConfigurationCall(scope, code,  _callback, new ConfigurationOptions());
     }
@@ -1357,7 +2132,7 @@ public class WithholdingTaxApi {
 
     /**
      * [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
-     * Delete one Withholding Tax relational dataset definition, subject to the platform&#39;s own rules on what may be  changed on a populated dataset.
+     * Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
      * @param scope The scope of the dataset definition to be deleted. (required)
      * @param code The code of the dataset definition to be deleted. Together with the scope this uniquely identifies the definition. (required)
      * @return APIdeleteWithholdingTaxDatasetDefinitionRequest
@@ -1869,7 +2644,7 @@ public class WithholdingTaxApi {
 
     /**
      * [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.
-     * Retrieve one Withholding Tax dataset definition by scope and code, in the same shape the create returns: the  matching dimensions the caller supplied. The mandatory core is not returned here; read the full field schema  from the relational dataset definition at the returned href.
+     * Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
      * @param scope The scope of the dataset definition. (required)
      * @param code The code of the dataset definition. Together with the scope this uniquely identifies the definition. (required)
      * @return APIgetWithholdingTaxDatasetDefinitionRequest
@@ -2467,7 +3242,7 @@ public class WithholdingTaxApi {
 
     /**
      * [EARLY ACCESS] ListWithholdingTaxDatasetDefinitions: List Withholding Tax dataset definitions.
-     * List the Withholding Tax dataset definitions across every scope the caller is entitled to, each in the same  shape the create returns. To list the definitions of a single scope, filter on the scope.
+     * List the Withholding Tax dataset definitions of every kind across every scope the caller is entitled to, each  in the same shape its create returns. To list the definitions of a single scope, filter on the scope; to list  those of a single kind, filter on the dataset type.
      * @return APIlistWithholdingTaxDatasetDefinitionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -2717,7 +3492,7 @@ public class WithholdingTaxApi {
 
     /**
      * [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
-     * Amend one Withholding Tax relational dataset definition, adding a matching dimension being the common case.  Subject to the platform&#39;s own rules on what may be changed on a populated dataset.     Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.     A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.     The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+     * Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.     Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.     A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.     The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
      * @param scope The scope of the dataset definition to amend. (required)
      * @param code The code of the dataset definition to amend. Together with the scope this uniquely identifies the definition. (required)
      * @param operation The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)

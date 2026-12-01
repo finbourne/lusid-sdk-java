@@ -4,8 +4,8 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**deleteExecution**](ExecutionsApi.md#deleteExecution) | **DELETE** /api/executions/{scope}/{code} | [EARLY ACCESS] DeleteExecution: Delete execution |
-| [**getExecution**](ExecutionsApi.md#getExecution) | **GET** /api/executions/{scope}/{code} | [EARLY ACCESS] GetExecution: Get Execution |
+| [**deleteExecution**](ExecutionsApi.md#deleteExecution) | **DELETE** /api/executions/{scope}/{code} | DeleteExecution: Delete execution |
+| [**getExecution**](ExecutionsApi.md#getExecution) | **GET** /api/executions/{scope}/{code} | GetExecution: Get Execution |
 | [**listExecutions**](ExecutionsApi.md#listExecutions) | **GET** /api/executions | ListExecutions: List Executions |
 | [**upsertExecutions**](ExecutionsApi.md#upsertExecutions) | **POST** /api/executions | UpsertExecutions: Upsert Execution |
 
@@ -15,7 +15,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 > DeletedEntityResponse deleteExecution(scope, code)
 
-[EARLY ACCESS] DeleteExecution: Delete execution
+DeleteExecution: Delete execution
 
 Delete an execution. Deletion will be valid from the execution&#39;s creation datetime.  This means that the execution will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -108,7 +108,7 @@ public class ExecutionsApiExample {
 
 > Execution getExecution(scope, code, asAt, propertyKeys)
 
-[EARLY ACCESS] GetExecution: Get Execution
+GetExecution: Get Execution
 
 Fetch a Execution that matches the specified identifier
 

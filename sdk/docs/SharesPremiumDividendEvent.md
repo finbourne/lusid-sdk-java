@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which the share premium distribution is announced by the company. Informational. | [optional] [default to OffsetDateTime]
 **cashElections** | [**List&lt;CashElection&gt;**](CashElection.md) | Possible cash elections for this event, each keyed with a unique identifier. One when Mandatory; two or more when MandatoryWithChoices. | [default to List<CashElection>]
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The first business day on which the distribution is not owed to the buying party. The entitlement date and the trade date. | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the share premium distribution is paid. The settlement date of the generated transaction. | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The first business day on which the distribution is not owed to the buying party. The entitlement date and the trade date. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the share premium distribution is paid. The settlement date of the generated transaction. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date you have to be the holder of record in order to receive the distribution. Informational. | [optional] [default to OffsetDateTime]
 
 ```java

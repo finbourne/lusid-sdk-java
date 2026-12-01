@@ -6,7 +6,7 @@ Event to adjust the limit/balance of a LoanFacility.  Used to initially set up t
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **amount** | **java.math.BigDecimal** | Amount that the limit and balance are changed by.  A positive number signifies an increase, and a negative number here signifies a decrease. | [default to java.math.BigDecimal]
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | Date of the adjustment. Signifies when the facility begins to accrue interest. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | Date of the adjustment. Signifies when the facility begins to accrue interest.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.AdjustGlobalCommitmentEvent;

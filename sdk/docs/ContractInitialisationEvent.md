@@ -6,7 +6,7 @@ Event to initialise a contract with a given limit against a LoanFacility.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **limit** | **java.math.BigDecimal** | Limit of this contract. Must be positive. | [default to java.math.BigDecimal]
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | Initialisation date of the contract. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | Initialisation date of the contract.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **contractDetails** | [**ContractDetails**](ContractDetails.md) |  | [default to ContractDetails]
 
 ```java

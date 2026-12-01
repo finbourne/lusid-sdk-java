@@ -6,7 +6,7 @@ A repayment of principal on a fund-level credit facility recorded against a Capi
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **facilityId** | **String** | The code of the facility on the fund that the event relates to. | [default to String]
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the repayment is made. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the repayment is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **amount** | **java.math.BigDecimal** | The principal repaid, in the facility currency. Must be positive. | [default to java.math.BigDecimal]
 **currency** | **String** | The currency of the facility, in which the amount is denominated. | [default to String]
 

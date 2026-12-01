@@ -5,8 +5,8 @@ Change event (CHAN) — a reorganisation in which an instrument's certificates, 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The record date — the eligibility cutoff. Holders of record on this date enter the  change. | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date — the date the change fires and the paired StockMovement  transactions land. | [optional] [default to OffsetDateTime]
+**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The record date — the eligibility cutoff. Holders of record on this date enter the  change.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date — the date the change fires and the paired StockMovement  transactions land.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **newInstrument** | [**NewInstrument**](NewInstrument.md) |  | [default to NewInstrument]
 **unitsRatio** | [**UnitsRatio**](UnitsRatio.md) |  | [default to UnitsRatio]
 **changeType** | **String** | The nature of the change — one of \&quot;Certificates\&quot;, \&quot;Name\&quot;, or \&quot;Terms\&quot;. Available values: Certificates, Name, Terms. | [default to String]

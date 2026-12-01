@@ -121,7 +121,7 @@ public class CapitalCallReceiptEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the receipt is paid.
+   * The date the receipt is paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

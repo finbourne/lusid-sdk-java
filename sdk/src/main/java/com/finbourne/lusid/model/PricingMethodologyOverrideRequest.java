@@ -93,10 +93,10 @@ public class PricingMethodologyOverrideRequest {
   }
 
    /**
-   * Why the fund manager overrode the methodology&#39;s decision.
+   * Defaults to null. Why the fund manager overrode the methodology&#39;s decision. Required unless the swing policy approves manually and the decision approves the engine&#39;s proposal, which needs no reason; one given with an approval is kept.
    * @return reason
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getReason() {
     return reason;
   }
@@ -197,7 +197,6 @@ public class PricingMethodologyOverrideRequest {
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("decision");
-    openapiRequiredFields.add("reason");
   }
 
  /**
@@ -223,7 +222,7 @@ public class PricingMethodologyOverrideRequest {
       if (!jsonObj.get("decision").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `decision` to be a primitive type in the JSON string but got `%s`", jsonObj.get("decision").toString()));
       }
-      if (!jsonObj.get("reason").isJsonPrimitive()) {
+      if ((jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) && !jsonObj.get("reason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
       }
   }

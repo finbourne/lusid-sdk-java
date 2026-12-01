@@ -70,7 +70,7 @@ public class UpdateDepositAmountEvent extends InstrumentEvent {
   }
 
    /**
-   * The date of the adjustment to the deposit.
+   * The date of the adjustment to the deposit.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

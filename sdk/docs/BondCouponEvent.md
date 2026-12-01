@@ -5,8 +5,8 @@ Definition of a Bond Coupon Event  This is an event that describes the occurence
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | Ex-Dividend date of the coupon payment | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the coupon payment | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | Ex-Dividend date of the coupon payment  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the coupon payment  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **currency** | **String** | Currency of the coupon payment | [default to String]
 **couponPerUnit** | **java.math.BigDecimal** | CouponRate*Principal | [optional] [default to java.math.BigDecimal]
 

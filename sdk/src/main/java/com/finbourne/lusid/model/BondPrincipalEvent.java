@@ -100,7 +100,7 @@ public class BondPrincipalEvent extends InstrumentEvent {
   }
 
    /**
-   * Ex-Dividend date of the principal payment
+   * Ex-Dividend date of the principal payment  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -121,7 +121,7 @@ public class BondPrincipalEvent extends InstrumentEvent {
   }
 
    /**
-   * Payment date of the principal payment
+   * Payment date of the principal payment  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

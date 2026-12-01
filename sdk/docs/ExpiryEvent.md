@@ -5,7 +5,7 @@ Definition of an Expiry Event  This is an event that describes the expiry of the
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**expiryDate** | [**OffsetDateTime**](OffsetDateTime.md) | Expiry date of the instrument | [optional] [default to OffsetDateTime]
+**expiryDate** | [**OffsetDateTime**](OffsetDateTime.md) | Expiry date of the instrument  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.ExpiryEvent;

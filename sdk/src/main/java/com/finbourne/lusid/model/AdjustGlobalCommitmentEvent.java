@@ -91,7 +91,7 @@ public class AdjustGlobalCommitmentEvent extends InstrumentEvent {
   }
 
    /**
-   * Date of the adjustment. Signifies when the facility begins to accrue interest.
+   * Date of the adjustment. Signifies when the facility begins to accrue interest.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

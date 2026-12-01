@@ -5,8 +5,8 @@ PIK Bond Coupon event. The election placeholder emitted once per Payment-in-Kind
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex date (entitlement date) for making the election. | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date of the coupon period this election governs. | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex date (entitlement date) for making the election.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date of the coupon period this election governs.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **elections** | [**List&lt;PikElection&gt;**](PikElection.md) | The available PIK elections for this period. | [optional] [default to List<PikElection>]
 
 ```java

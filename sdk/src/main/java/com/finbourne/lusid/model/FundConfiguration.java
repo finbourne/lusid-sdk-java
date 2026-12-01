@@ -21,6 +21,7 @@ import com.finbourne.lusid.model.Link;
 import com.finbourne.lusid.model.PartnershipAccountingConfiguration;
 import com.finbourne.lusid.model.Property;
 import com.finbourne.lusid.model.ResourceId;
+import com.finbourne.lusid.model.SplitMapping;
 import com.finbourne.lusid.model.Version;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -129,6 +130,10 @@ public class FundConfiguration {
   public static final String SERIALIZED_NAME_CLOSINGS = "closings";
   @SerializedName(SERIALIZED_NAME_CLOSINGS)
   private List<FundClosing> closings;
+
+  public static final String SERIALIZED_NAME_SPLIT_MAPPINGS = "splitMappings";
+  @SerializedName(SERIALIZED_NAME_SPLIT_MAPPINGS)
+  private List<SplitMapping> splitMappings;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -529,6 +534,35 @@ public class FundConfiguration {
   }
 
 
+  public FundConfiguration splitMappings(List<SplitMapping> splitMappings) {
+    
+    this.splitMappings = splitMappings;
+    return this;
+  }
+
+  public FundConfiguration addSplitMappingsItem(SplitMapping splitMappingsItem) {
+    if (this.splitMappings == null) {
+      this.splitMappings = new ArrayList<>();
+    }
+    this.splitMappings.add(splitMappingsItem);
+    return this;
+  }
+
+   /**
+   * How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
+   * @return splitMappings
+  **/
+  @jakarta.annotation.Nullable
+  public List<SplitMapping> getSplitMappings() {
+    return splitMappings;
+  }
+
+
+  public void setSplitMappings(List<SplitMapping> splitMappings) {
+    this.splitMappings = splitMappings;
+  }
+
+
   public FundConfiguration links(List<Link> links) {
     
     this.links = links;
@@ -584,6 +618,7 @@ public class FundConfiguration {
         Objects.equals(this.partnershipAccounting, fundConfiguration.partnershipAccounting) &&
         Objects.equals(this.fundTerms, fundConfiguration.fundTerms) &&
         Objects.equals(this.closings, fundConfiguration.closings) &&
+        Objects.equals(this.splitMappings, fundConfiguration.splitMappings) &&
         Objects.equals(this.links, fundConfiguration.links);
   }
 
@@ -593,7 +628,7 @@ public class FundConfiguration {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, properties, version, bucketSets, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, links);
+    return Objects.hash(href, id, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, properties, version, bucketSets, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, splitMappings, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -623,6 +658,7 @@ public class FundConfiguration {
     sb.append("    partnershipAccounting: ").append(toIndentedString(partnershipAccounting)).append("\n");
     sb.append("    fundTerms: ").append(toIndentedString(fundTerms)).append("\n");
     sb.append("    closings: ").append(toIndentedString(closings)).append("\n");
+    sb.append("    splitMappings: ").append(toIndentedString(splitMappings)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -662,6 +698,7 @@ public class FundConfiguration {
     openapiFields.add("partnershipAccounting");
     openapiFields.add("fundTerms");
     openapiFields.add("closings");
+    openapiFields.add("splitMappings");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -800,6 +837,20 @@ public class FundConfiguration {
           // validate the optional field `closings` (array)
           for (int i = 0; i < jsonArrayclosings.size(); i++) {
             FundClosing.validateJsonElement(jsonArrayclosings.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("splitMappings") != null && !jsonObj.get("splitMappings").isJsonNull()) {
+        JsonArray jsonArraysplitMappings = jsonObj.getAsJsonArray("splitMappings");
+        if (jsonArraysplitMappings != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("splitMappings").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `splitMappings` to be an array in the JSON string but got `%s`", jsonObj.get("splitMappings").toString()));
+          }
+
+          // validate the optional field `splitMappings` (array)
+          for (int i = 0; i < jsonArraysplitMappings.size(); i++) {
+            SplitMapping.validateJsonElement(jsonArraysplitMappings.get(i));
           };
         }
       }

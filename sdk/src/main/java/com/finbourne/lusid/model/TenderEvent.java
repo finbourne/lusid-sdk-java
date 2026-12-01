@@ -242,7 +242,7 @@ public class TenderEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date of the event.
+   * The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

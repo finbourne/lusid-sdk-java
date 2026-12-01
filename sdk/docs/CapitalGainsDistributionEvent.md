@@ -5,11 +5,11 @@ Capital Gains Distribution event (CAPG). Distributes realised capital gains from
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the cash distribution is paid to shareholders. Required. | [optional] [default to OffsetDateTime]
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The first business day on which the distribution is not owed to the buying party. Required. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the cash distribution is paid to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The first business day on which the distribution is not owed to the buying party.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date positions are struck for entitlement. Optional. | [optional] [default to OffsetDateTime]
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the event was announced. Optional. | [optional] [default to OffsetDateTime]
-**cashElections** | [**List&lt;CashElection&gt;**](CashElection.md) | The cash elections for this event. For Mandatory participation supply a single declared election;  for MandatoryWithChoices supply one per available currency, with IsDeclared set on the declared  option and IsChosen on the elected option. | [optional] [default to List<CashElection>]
+**cashElections** | [**List&lt;CashElection&gt;**](CashElection.md) | The cash elections for this event. For Mandatory participation supply a single declared election;  for MandatoryWithChoices supply one per available currency, with IsDeclared set on the declared  option and IsChosen on the elected option. | [default to List<CashElection>]
 
 ```java
 import com.finbourne.lusid.model.CapitalGainsDistributionEvent;
@@ -21,7 +21,7 @@ OffsetDateTime PaymentDate = OffsetDateTime.now();
 OffsetDateTime ExDate = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime RecordDate = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime AnnouncementDate = OffsetDateTime.now();
-@jakarta.annotation.Nullable List<CashElection> CashElections = new List<CashElection>();
+List<CashElection> CashElections = new List<CashElection>();
 
 
 CapitalGainsDistributionEvent capitalGainsDistributionEventInstance = new CapitalGainsDistributionEvent()

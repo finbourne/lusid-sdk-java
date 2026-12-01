@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which the distribution was announced. Optional and informational. | [optional] [default to OffsetDateTime]
 **cashElections** | [**List&lt;CashElection&gt;**](CashElection.md) | Exactly one CashElection, with isDeclared, isDefault and isChosen all true, carrying the net cash per unit that settles to the holder after any agent fee. No currency choice, rate breakdown or election-level payment date. | [default to List<CashElection>]
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The first business day on which the distribution is not owed to the buying party. The entitlement date and the transaction date. | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the cash proceeds are paid to the holder. The settlement date of the generated transaction. | [optional] [default to OffsetDateTime]
-**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date positions are struck for entitlement. Required: AMI-SeCo Annex 2 requires a record date for DRCA. | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The first business day on which the distribution is not owed to the buying party. The entitlement date and the transaction date. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the cash proceeds are paid to the holder. The settlement date of the generated transaction. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date positions are struck for entitlement. AMI-SeCo Annex 2 requires a record date for DRCA. This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in the instrument event upsert request. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.CashDistributionFromNonEligibleSecuritiesSalesEvent;

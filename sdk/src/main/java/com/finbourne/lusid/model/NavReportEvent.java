@@ -70,7 +70,7 @@ public class NavReportEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the net asset value is reported as of.
+   * The date the net asset value is reported as of.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

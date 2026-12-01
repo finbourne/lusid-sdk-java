@@ -5,8 +5,8 @@ A scheduled exchange of a TotalReturnSwap: a funding-leg coupon or notional exch
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the holding must be held on to be entitled to the flow. Required. | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the flow pays. Required. | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the holding must be held on to be entitled to the flow.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the flow pays.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **currency** | **String** | The currency the flow pays in. Required. | [default to String]
 **component** | **String** | Which exchange of the swap the flow settles. Required.     Supported string (enumeration) values are: [FundingPayment, FundingNotional, AssetIncome, AssetPrincipal, PriceReturn]. | [default to String]
 **flowType** | **String** | The type of the underlying cash flow the event settles. A component can gather several flow types  paying on one date (an asset-backed bond&#39;s coupon, interest deferral and interest shortfall are all  asset income), so the flow type is what tells them apart. Required.     Supported string (enumeration) values are: [Coupon, Notional, Premium, Principal, Protection, Cash, Dividend, Interest, PrincipalWriteOff, InterestDeferred, InterestShortfall, MarkToMarket, InterestInKind]. | [default to String]

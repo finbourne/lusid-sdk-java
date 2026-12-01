@@ -16873,7 +16873,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.
-     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).
+     * Gets all quotes within the effective date range of the specified Valuation Point for a Fund,  including any quotes added via a Complex Close (Post-Close Activity).     Quotes are returned ordered by quote series (provider, price source, instrument identifier type, instrument identifier, quote type and field, comparing text ordinally) and then by effective date, so the order is stable across pages.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param valuationPointDataQueryParameters The arguments to use for querying the quotes. (required)
@@ -18211,7 +18211,7 @@ public class FundsApi {
 
         /**
          * Set sortBy
-         * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot; (optional)
+         * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;.   The fields that can be sorted on are FacilityCode, DisplayName, Description, Lender, Limit, Currency,   RateReference, Margin, CommitmentFeeRate and DayCountConvention.   Sorting on any other field of a Facility returns a 400 that names the field. (optional)
          * @return APIlistFacilitiesRequest
          */
         public APIlistFacilitiesRequest sortBy(List<String> sortBy) {

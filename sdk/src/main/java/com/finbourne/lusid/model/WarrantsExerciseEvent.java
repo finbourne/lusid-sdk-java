@@ -126,7 +126,7 @@ public class WarrantsExerciseEvent extends InstrumentEvent {
   }
 
    /**
-   * The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.
+   * The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -147,7 +147,7 @@ public class WarrantsExerciseEvent extends InstrumentEvent {
   }
 
    /**
-   * Start of the exercise window.
+   * Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return periodOfActionStart
   **/
   @jakarta.annotation.Nullable
@@ -168,7 +168,7 @@ public class WarrantsExerciseEvent extends InstrumentEvent {
   }
 
    /**
-   * End of the exercise window.
+   * End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return periodOfActionEnd
   **/
   @jakarta.annotation.Nullable

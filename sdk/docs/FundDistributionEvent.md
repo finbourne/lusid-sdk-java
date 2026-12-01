@@ -5,7 +5,7 @@ A distribution from the fund to the holder of a CapitalInterest. A recallable di
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the distribution takes effect. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the distribution takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **amount** | **java.math.BigDecimal** | The total amount distributed. Must be positive. When slot amounts are supplied they must sum to this total. | [default to java.math.BigDecimal]
 **isRecallable** | **Boolean** | Legacy flag, used only when no slot amount is supplied: true when the fund may recall the whole  distributed amount, so the distribution restores unfunded capital rather than permanently returning  it. Defaults to false. Must not be combined with slot amounts. | [optional] [default to Boolean]
 **returnOfCapitalAmount** | **java.math.BigDecimal** | The part of the distribution that returns capital. Optional slot; must not be negative. | [optional] [default to java.math.BigDecimal]

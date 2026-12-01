@@ -104,7 +104,7 @@ public class FacilityDrawEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the draw is made.
+   * The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

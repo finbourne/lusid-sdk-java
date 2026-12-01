@@ -146,7 +146,7 @@ public class AccumulationEvent extends InstrumentEvent {
   }
 
    /**
-   * The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.
+   * The first business day on which the dividend is not owed to the buying party.  Typically this is T-1 from the RecordDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -167,7 +167,7 @@ public class AccumulationEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the company pays out dividends to shareholders.
+   * The date the company pays out dividends to shareholders.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

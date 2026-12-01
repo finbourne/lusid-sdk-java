@@ -125,7 +125,7 @@ public class PutRedemptionEvent extends InstrumentEvent {
   }
 
    /**
-   * Settlement date for the cash + security legs of the put redemption.
+   * Settlement date for the cash + security legs of the put redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

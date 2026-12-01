@@ -83,7 +83,7 @@ public class PaymentInKindEvent extends InstrumentEvent {
   }
 
    /**
-   * The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.
+   * The first business day on which the in-kind coupon is not owed to the buying party. Anchors the  lifecycle; must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -104,7 +104,7 @@ public class PaymentInKindEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date of the in-kind coupon this marker records.
+   * The payment date of the in-kind coupon this marker records.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

@@ -6,8 +6,8 @@ Interest accrued on the drawn balance of a fund-level credit facility for a peri
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **facilityId** | **String** | The code of the facility on the fund that the event relates to. | [default to String]
-**periodStart** | [**OffsetDateTime**](OffsetDateTime.md) | The first day of the accrual period. | [optional] [default to OffsetDateTime]
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The last day of the accrual period; the date the interest is booked. | [optional] [default to OffsetDateTime]
+**periodStart** | [**OffsetDateTime**](OffsetDateTime.md) | The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The last day of the accrual period; the date the interest is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **outstanding** | **java.math.BigDecimal** | The drawn balance the interest accrues on, in the facility currency. Must be positive. | [default to java.math.BigDecimal]
 **rate** | **java.math.BigDecimal** | The annual interest rate of the facility (reference rate plus margin) as a decimal fraction, e.g. 0.06 for 6%. | [default to java.math.BigDecimal]
 **dayCountConvention** | **String** | The day-count convention the accrual is calculated on, e.g. Act360, Act365 or Thirty360. | [default to String]

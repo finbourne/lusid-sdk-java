@@ -103,6 +103,10 @@ public class AllocationMap {
   @SerializedName(SERIALIZED_NAME_EXCUSE_CAP_MULTIPLE)
   private java.math.BigDecimal excuseCapMultiple;
 
+  public static final String SERIALIZED_NAME_DEFAULT_OVERCALL_CAP_PCT = "defaultOvercallCapPct";
+  @SerializedName(SERIALIZED_NAME_DEFAULT_OVERCALL_CAP_PCT)
+  private java.math.BigDecimal defaultOvercallCapPct;
+
   public static final String SERIALIZED_NAME_VERSION = "version";
   @SerializedName(SERIALIZED_NAME_VERSION)
   private Version version;
@@ -347,7 +351,7 @@ public class AllocationMap {
   }
 
    /**
-   * How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25.
+   * How far above its pro-rata share of a call a line may be taken when other participants are excused, as a multiple of that share: the LPA&#39;s over-call cap. At least 1. Absent means the platform default of 1.25. Not applied to Default events, whose overcall is capped by defaultOvercallCapPct.
    * @return excuseCapMultiple
   **/
   @jakarta.annotation.Nullable
@@ -358,6 +362,27 @@ public class AllocationMap {
 
   public void setExcuseCapMultiple(java.math.BigDecimal excuseCapMultiple) {
     this.excuseCapMultiple = excuseCapMultiple;
+  }
+
+
+  public AllocationMap defaultOvercallCapPct(java.math.BigDecimal defaultOvercallCapPct) {
+    
+    this.defaultOvercallCapPct = defaultOvercallCapPct;
+    return this;
+  }
+
+   /**
+   * The most a line may be overcalled for a Default, as a percentage of its own share of the defaulted call: 50 means a line called 400,000 on the defaulted call takes at most 200,000 of the shortfall. Above 0 and at most 100. Absent means no cap beyond the line&#39;s uncalled commitment. What no line can take stays with the defaulter as the Default&#39;s uncoveredShortfall.
+   * @return defaultOvercallCapPct
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getDefaultOvercallCapPct() {
+    return defaultOvercallCapPct;
+  }
+
+
+  public void setDefaultOvercallCapPct(java.math.BigDecimal defaultOvercallCapPct) {
+    this.defaultOvercallCapPct = defaultOvercallCapPct;
   }
 
 
@@ -432,6 +457,7 @@ public class AllocationMap {
         Objects.equals(this.roundingPartnerLine, allocationMap.roundingPartnerLine) &&
         Objects.equals(this.ilpaTransactionTypes, allocationMap.ilpaTransactionTypes) &&
         (this.excuseCapMultiple.compareTo(allocationMap.getExcuseCapMultiple()) == 0) &&
+        (this.defaultOvercallCapPct.compareTo(allocationMap.getDefaultOvercallCapPct()) == 0) &&
         Objects.equals(this.version, allocationMap.version) &&
         Objects.equals(this.links, allocationMap.links);
   }
@@ -442,7 +468,7 @@ public class AllocationMap {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, name, description, structureMemberId, inheritsFrom, participants, basisByEventType, roundingPartnerLine, ilpaTransactionTypes, excuseCapMultiple, version, links);
+    return Objects.hash(href, id, name, description, structureMemberId, inheritsFrom, participants, basisByEventType, roundingPartnerLine, ilpaTransactionTypes, excuseCapMultiple, defaultOvercallCapPct, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -467,6 +493,7 @@ public class AllocationMap {
     sb.append("    roundingPartnerLine: ").append(toIndentedString(roundingPartnerLine)).append("\n");
     sb.append("    ilpaTransactionTypes: ").append(toIndentedString(ilpaTransactionTypes)).append("\n");
     sb.append("    excuseCapMultiple: ").append(toIndentedString(excuseCapMultiple)).append("\n");
+    sb.append("    defaultOvercallCapPct: ").append(toIndentedString(defaultOvercallCapPct)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
@@ -502,6 +529,7 @@ public class AllocationMap {
     openapiFields.add("roundingPartnerLine");
     openapiFields.add("ilpaTransactionTypes");
     openapiFields.add("excuseCapMultiple");
+    openapiFields.add("defaultOvercallCapPct");
     openapiFields.add("version");
     openapiFields.add("links");
 

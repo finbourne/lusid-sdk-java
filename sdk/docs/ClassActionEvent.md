@@ -5,10 +5,10 @@ Class Action Event (CLSA) — a voluntary corporate action under which security 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which the settlement distribution is paid to the holder. | [optional] [default to OffsetDateTime]
-**filingDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | Court-set deadline for submitting a proof of claim. | [optional] [default to OffsetDateTime]
-**classPeriodStart** | [**OffsetDateTime**](OffsetDateTime.md) | Lower bound of the eligibility window (inclusive). | [optional] [default to OffsetDateTime]
-**classPeriodEnd** | [**OffsetDateTime**](OffsetDateTime.md) | Upper bound of the eligibility window (inclusive). | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which the settlement distribution is paid to the holder.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**filingDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | Court-set deadline for submitting a proof of claim.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**classPeriodStart** | [**OffsetDateTime**](OffsetDateTime.md) | Lower bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**classPeriodEnd** | [**OffsetDateTime**](OffsetDateTime.md) | Upper bound of the eligibility window (inclusive).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **exDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date from which the security trades without the settlement right.  Null for most class actions where no ex date is defined. | [optional] [default to OffsetDateTime]
 **recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date at which positions are struck for notification scope. Informational only. | [optional] [default to OffsetDateTime]
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Settlement public-announcement or court-approval date. | [optional] [default to OffsetDateTime]

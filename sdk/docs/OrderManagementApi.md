@@ -5,19 +5,19 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**bookTransactions**](OrderManagementApi.md#bookTransactions) | **POST** /api/ordermanagement/booktransactions | BookTransactions: Books transactions using specific allocations as a source. |
-| [**cancelOrders**](OrderManagementApi.md#cancelOrders) | **POST** /api/ordermanagement/cancelorders | [EARLY ACCESS] CancelOrders: Cancel existing orders |
-| [**cancelOrdersAndMoveRemaining**](OrderManagementApi.md#cancelOrdersAndMoveRemaining) | **POST** /api/ordermanagement/cancelordersandmoveremaining | [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks |
-| [**cancelPlacements**](OrderManagementApi.md#cancelPlacements) | **POST** /api/ordermanagement/$cancelplacements | [EARLY ACCESS] CancelPlacements: Cancel existing placements |
+| [**cancelOrders**](OrderManagementApi.md#cancelOrders) | **POST** /api/ordermanagement/cancelorders | CancelOrders: Cancel existing orders |
+| [**cancelOrdersAndMoveRemaining**](OrderManagementApi.md#cancelOrdersAndMoveRemaining) | **POST** /api/ordermanagement/cancelordersandmoveremaining | CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks |
+| [**cancelPlacements**](OrderManagementApi.md#cancelPlacements) | **POST** /api/ordermanagement/$cancelplacements | CancelPlacements: Cancel existing placements |
 | [**createOrders**](OrderManagementApi.md#createOrders) | **POST** /api/ordermanagement/createorders | CreateOrders: Create Orders and create/update Block |
 | [**getOrderHistory**](OrderManagementApi.md#getOrderHistory) | **GET** /api/ordermanagement/order/{scope}/{code}/$history | GetOrderHistory: Get the history of an order and related entity changes |
-| [**moveOrders**](OrderManagementApi.md#moveOrders) | **POST** /api/ordermanagement/moveorders | [EARLY ACCESS] MoveOrders: Move orders to new or existing block |
-| [**placeBlocks**](OrderManagementApi.md#placeBlocks) | **POST** /api/ordermanagement/placeblocks | [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests. |
+| [**moveOrders**](OrderManagementApi.md#moveOrders) | **POST** /api/ordermanagement/moveorders | MoveOrders: Move orders to new or existing block |
+| [**placeBlocks**](OrderManagementApi.md#placeBlocks) | **POST** /api/ordermanagement/placeblocks | PlaceBlocks: Places blocks for a given list of placement requests. |
 | [**previewBlocks**](OrderManagementApi.md#previewBlocks) | **POST** /api/ordermanagement/$previewblocks | PreviewBlocks: Preview the blocks a set of orders would form |
 | [**runAllocationService**](OrderManagementApi.md#runAllocationService) | **POST** /api/ordermanagement/allocate | RunAllocationService: Runs the Allocation Service |
 | [**runAllocationServiceWithWeights**](OrderManagementApi.md#runAllocationServiceWithWeights) | **POST** /api/ordermanagement/allocate/weighted | RunAllocationServiceWithWeights: Runs the Allocation Service with portfolio weights |
 | [**sweepBlocks**](OrderManagementApi.md#sweepBlocks) | **POST** /api/ordermanagement/sweepblocks | [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful. |
-| [**updateOrders**](OrderManagementApi.md#updateOrders) | **POST** /api/ordermanagement/updateorders | [EARLY ACCESS] UpdateOrders: Update existing orders |
-| [**updatePlacements**](OrderManagementApi.md#updatePlacements) | **POST** /api/ordermanagement/$updateplacements | [EARLY ACCESS] UpdatePlacements: Update existing placements |
+| [**updateOrders**](OrderManagementApi.md#updateOrders) | **POST** /api/ordermanagement/updateorders | UpdateOrders: Update existing orders |
+| [**updatePlacements**](OrderManagementApi.md#updatePlacements) | **POST** /api/ordermanagement/$updateplacements | UpdatePlacements: Update existing placements |
 
 
 
@@ -120,7 +120,7 @@ public class OrderManagementApiExample {
 
 > CancelOrdersResponse cancelOrders(requestBody)
 
-[EARLY ACCESS] CancelOrders: Cancel existing orders
+CancelOrders: Cancel existing orders
 
 The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -211,7 +211,7 @@ public class OrderManagementApiExample {
 
 > CancelOrdersAndMoveRemainingResponse cancelOrdersAndMoveRemaining(requestBody)
 
-[EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
 
 Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
 
@@ -302,7 +302,7 @@ public class OrderManagementApiExample {
 
 > CancelPlacementsResponse cancelPlacements(requestBody)
 
-[EARLY ACCESS] CancelPlacements: Cancel existing placements
+CancelPlacements: Cancel existing placements
 
 The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -580,7 +580,7 @@ public class OrderManagementApiExample {
 
 > ResourceListOfMovedOrderToDifferentBlockResponse moveOrders(moveOrdersToDifferentBlocksRequest)
 
-[EARLY ACCESS] MoveOrders: Move orders to new or existing block
+MoveOrders: Move orders to new or existing block
 
 Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
 
@@ -671,7 +671,7 @@ public class OrderManagementApiExample {
 
 > ResourceListOfPlacement placeBlocks(placeBlocksRequest)
 
-[EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+PlaceBlocks: Places blocks for a given list of placement requests.
 
 The referenced block&#39;s existence will be verified.
 
@@ -1138,7 +1138,7 @@ public class OrderManagementApiExample {
 
 > UpdateOrdersResponse updateOrders(requestBody)
 
-[EARLY ACCESS] UpdateOrders: Update existing orders
+UpdateOrders: Update existing orders
 
 The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 
@@ -1229,7 +1229,7 @@ public class OrderManagementApiExample {
 
 > UpdatePlacementsResponse updatePlacements(requestBody)
 
-[EARLY ACCESS] UpdatePlacements: Update existing placements
+UpdatePlacements: Update existing placements
 
 The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
 

@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **partnershipAccounting** | [**PartnershipAccountingConfiguration**](PartnershipAccountingConfiguration.md) |  | [optional] [default to PartnershipAccountingConfiguration]
 **fundTerms** | [**FundTerms**](FundTerms.md) |  | [optional] [default to FundTerms]
 **closings** | [**List&lt;FundClosing&gt;**](FundClosing.md) | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. | [optional] [default to List<FundClosing>]
+**splitMappings** | [**List&lt;SplitMapping&gt;**](SplitMapping.md) | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. | [optional] [default to List<SplitMapping>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -44,6 +45,7 @@ ApportionmentMethodProperty ApportionmentMethodProperty = new ApportionmentMetho
 PartnershipAccountingConfiguration PartnershipAccounting = new PartnershipAccountingConfiguration();
 FundTerms FundTerms = new FundTerms();
 @jakarta.annotation.Nullable List<FundClosing> Closings = new List<FundClosing>();
+@jakarta.annotation.Nullable List<SplitMapping> SplitMappings = new List<SplitMapping>();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -64,6 +66,7 @@ FundConfiguration fundConfigurationInstance = new FundConfiguration()
     .PartnershipAccounting(PartnershipAccounting)
     .FundTerms(FundTerms)
     .Closings(Closings)
+    .SplitMappings(SplitMappings)
     .Links(Links);
 ```
 

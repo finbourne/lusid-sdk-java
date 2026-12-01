@@ -5,8 +5,8 @@ Definition of a PIK Bond Principal Event  This is an event that describes the pr
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex date (entitlement date) of the principal payment | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date of the principal | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex date (entitlement date) of the principal payment  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The payment date of the principal  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **currency** | **String** | The currency in which the principal is expressed | [default to String]
 **principalPerUnit** | **java.math.BigDecimal** | The principal amount per unit of the held bond&#39;s current face | [optional] [default to java.math.BigDecimal]
 

@@ -72,6 +72,10 @@ public class DrawingEvent extends InstrumentEvent {
   @SerializedName(SERIALIZED_NAME_CURRENCY)
   private String currency;
 
+  public static final String SERIALIZED_NAME_ACCRUED_INTEREST_PER_UNIT = "accruedInterestPerUnit";
+  @SerializedName(SERIALIZED_NAME_ACCRUED_INTEREST_PER_UNIT)
+  private java.math.BigDecimal accruedInterestPerUnit;
+
   public DrawingEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
@@ -83,7 +87,7 @@ public class DrawingEvent extends InstrumentEvent {
   }
 
    /**
-   * Date the cash actually flows for the drawn portion of the holding.
+   * Date the cash actually flows for the drawn portion of the holding.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -104,7 +108,7 @@ public class DrawingEvent extends InstrumentEvent {
   }
 
    /**
-   * Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.
+   * Lottery Date (&#x3D; Record Date). Holdings are snapshotted at the close of this date to determine the affected balance.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return effectiveDate
   **/
   @jakarta.annotation.Nullable
@@ -146,7 +150,7 @@ public class DrawingEvent extends InstrumentEvent {
   }
 
    /**
-   * Redemption price per unit (OFFR / 100). Clean price convention.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.
+   * Redemption price per unit of face (OFFR / 100). A clean price: accrued interest is paid separately and is set by  AccruedInterestPerUnit, never folded into this price.  Optional: AFFB is typically known before the issuer publishes OFFR, so a null price is permitted on upsert.
    * @return pricePerUnit
   **/
   @jakarta.annotation.Nullable
@@ -181,6 +185,27 @@ public class DrawingEvent extends InstrumentEvent {
   }
 
 
+  public DrawingEvent accruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+    return this;
+  }
+
+   /**
+   * Accrued interest paid on the drawn units, per unit held (not per unit of face), with the same meaning as on  EarlyRedemptionEvent and TenderEvent. Optional: if left empty on a Bond or ComplexBond, LUSID sets it to the  bond&#39;s accrued interest per unit on the PaymentDate, or to zero when that is negative. Must not be negative.
+   * @return accruedInterestPerUnit
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAccruedInterestPerUnit() {
+    return accruedInterestPerUnit;
+  }
+
+
+  public void setAccruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -196,6 +221,7 @@ public class DrawingEvent extends InstrumentEvent {
         (this.affectedAmount.compareTo(drawingEvent.getAffectedAmount()) == 0) &&
         (this.pricePerUnit.compareTo(drawingEvent.getPricePerUnit()) == 0) &&
         Objects.equals(this.currency, drawingEvent.currency) &&
+        (this.accruedInterestPerUnit.compareTo(drawingEvent.getAccruedInterestPerUnit()) == 0) &&
         super.equals(o);
   }
 
@@ -205,7 +231,7 @@ public class DrawingEvent extends InstrumentEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentDate, effectiveDate, affectedAmount, pricePerUnit, currency, super.hashCode());
+    return Objects.hash(paymentDate, effectiveDate, affectedAmount, pricePerUnit, currency, accruedInterestPerUnit, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -225,6 +251,7 @@ public class DrawingEvent extends InstrumentEvent {
     sb.append("    affectedAmount: ").append(toIndentedString(affectedAmount)).append("\n");
     sb.append("    pricePerUnit: ").append(toIndentedString(pricePerUnit)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
+    sb.append("    accruedInterestPerUnit: ").append(toIndentedString(accruedInterestPerUnit)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -253,6 +280,7 @@ public class DrawingEvent extends InstrumentEvent {
     openapiFields.add("affectedAmount");
     openapiFields.add("pricePerUnit");
     openapiFields.add("currency");
+    openapiFields.add("accruedInterestPerUnit");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

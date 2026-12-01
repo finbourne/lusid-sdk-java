@@ -83,7 +83,7 @@ public class OptionExercisePhysicalEvent extends InstrumentEvent {
 
   public static final String SERIALIZED_NAME_OPTION_EXERCISE_ELECTIONS = "optionExerciseElections";
   @SerializedName(SERIALIZED_NAME_OPTION_EXERCISE_ELECTIONS)
-  private List<OptionExerciseElection> optionExerciseElections;
+  private List<OptionExerciseElection> optionExerciseElections = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_OPTION_TYPE = "optionType";
   @SerializedName(SERIALIZED_NAME_OPTION_TYPE)
@@ -183,7 +183,7 @@ public class OptionExercisePhysicalEvent extends InstrumentEvent {
   }
 
    /**
-   * The maturity date of the option.
+   * The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return maturityDate
   **/
   @jakarta.annotation.Nullable
@@ -257,7 +257,7 @@ public class OptionExercisePhysicalEvent extends InstrumentEvent {
    * Option exercise election for this OptionExercisePhysicalEvent.
    * @return optionExerciseElections
   **/
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public List<OptionExerciseElection> getOptionExerciseElections() {
     return optionExerciseElections;
   }
@@ -296,7 +296,7 @@ public class OptionExercisePhysicalEvent extends InstrumentEvent {
   }
 
    /**
-   * The trade date of the option.
+   * The trade date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return startDate
   **/
   @jakarta.annotation.Nullable
@@ -495,6 +495,7 @@ public class OptionExercisePhysicalEvent extends InstrumentEvent {
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("exerciseType");
     openapiRequiredFields.add("newInstrument");
+    openapiRequiredFields.add("optionExerciseElections");
     openapiRequiredFields.add("optionType");
     openapiRequiredFields.add("strikeCurrency");
     openapiRequiredFields.add("strikePerUnit");

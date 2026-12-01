@@ -181,7 +181,7 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Payment date of the event.
+   * Payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -202,7 +202,7 @@ public class RepurchaseOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Date set by the issuer or by an agent of the issuer as the latest date to respond to the offer. Must be before or equal to the PaymentDate.
+   * Date set by the issuer or by an agent of the issuer as the latest date to respond to the offer. Must be before or equal to the PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return marketDeadlineDate
   **/
   @jakarta.annotation.Nullable

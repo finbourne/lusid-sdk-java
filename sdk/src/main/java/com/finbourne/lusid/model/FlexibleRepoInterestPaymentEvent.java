@@ -79,7 +79,7 @@ public class FlexibleRepoInterestPaymentEvent extends InstrumentEvent {
   }
 
    /**
-   * Settlement date of the interest payment. This is a required field.
+   * Settlement date of the interest payment.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
   **/
   @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class FlexibleRepoInterestPaymentEvent extends InstrumentEvent {
   }
 
    /**
-   * EntitlementDate of the interest payment. This is a required field.
+   * EntitlementDate of the interest payment.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return entitlementDate
   **/
   @jakarta.annotation.Nullable

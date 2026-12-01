@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **cashOfferElections** | [**List&lt;CashOfferElection&gt;**](CashOfferElection.md) | The cash offer elections for this event. | [default to List<CashOfferElection>]
 **exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex-date. Optional; informational only — entitlement uses RecordDate. | [optional] [default to OffsetDateTime]
 **isFinal** | **Boolean** | True if this is the final distribution and the position should be closed; false for a partial distribution  where the position is retained and cost basis is reduced by the cash amount. | [default to Boolean]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the cash distribution is settled. | [optional] [default to OffsetDateTime]
-**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The record date used to determine eligible holdings via settled units. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the cash distribution is settled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The record date used to determine eligible holdings via settled units.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.LiquidationPaymentEvent;

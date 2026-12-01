@@ -9,11 +9,11 @@ Name | Type | Description | Notes
 **exerciseDate** | [**OffsetDateTime**](OffsetDateTime.md) | The exercise date of the option. | [optional] [default to OffsetDateTime]
 **deliveryDate** | [**OffsetDateTime**](OffsetDateTime.md) | The delivery date of the option. | [optional] [default to OffsetDateTime]
 **exerciseType** | **String** | The optionality type of the underlying option. Available values: None, European, Bermudan, American. | [default to String]
-**maturityDate** | [**OffsetDateTime**](OffsetDateTime.md) | The maturity date of the option. | [optional] [default to OffsetDateTime]
+**maturityDate** | [**OffsetDateTime**](OffsetDateTime.md) | The maturity date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **moneyness** | **String** | The moneyness of the option. Available values: Unknown, InTheMoney, OutOfTheMoney, AtTheMoney. | [optional] [default to String]
-**optionExerciseElections** | [**List&lt;OptionExerciseElection&gt;**](OptionExerciseElection.md) | Option exercise election for this OptionExercisePhysicalEvent. | [optional] [default to List<OptionExerciseElection>]
+**optionExerciseElections** | [**List&lt;OptionExerciseElection&gt;**](OptionExerciseElection.md) | Option exercise election for this OptionExercisePhysicalEvent. | [default to List<OptionExerciseElection>]
 **optionType** | **String** | Type of optionality that is present. Available values: None, Call, Put. | [default to String]
-**startDate** | [**OffsetDateTime**](OffsetDateTime.md) | The start date of the option. | [optional] [default to OffsetDateTime]
+**startDate** | [**OffsetDateTime**](OffsetDateTime.md) | The start date of the option.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **strikeCurrency** | **String** | The strike currency of the equity option. | [default to String]
 **strikePerUnit** | **java.math.BigDecimal** | The strike of the equity option times the number of shares to exchange if exercised. | [default to java.math.BigDecimal]
 **underlyingValuePerUnit** | **java.math.BigDecimal** | The underlying price times the number of shares to exchange if exercised. | [optional] [default to java.math.BigDecimal]
@@ -30,7 +30,7 @@ import java.net.URI;
 String ExerciseType = "example ExerciseType";
 OffsetDateTime MaturityDate = OffsetDateTime.now();
 @jakarta.annotation.Nullable String Moneyness = "example Moneyness";
-@jakarta.annotation.Nullable List<OptionExerciseElection> OptionExerciseElections = new List<OptionExerciseElection>();
+List<OptionExerciseElection> OptionExerciseElections = new List<OptionExerciseElection>();
 String OptionType = "example OptionType";
 OffsetDateTime StartDate = OffsetDateTime.now();
 String StrikeCurrency = "example StrikeCurrency";

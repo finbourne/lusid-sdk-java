@@ -71,7 +71,7 @@ public class DividendSuspensionEvent extends InstrumentEvent {
   }
 
    /**
-   * The intrinsically-scheduled dividend payment date this event suppresses. A date the instrument&#39;s  own schedule does not pay on leaves the event with no observable effect.
+   * The intrinsically-scheduled dividend payment date this event suppresses. A date the instrument&#39;s  own schedule does not pay on leaves the event with no observable effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return targetPaymentDate
   **/
   @jakarta.annotation.Nullable

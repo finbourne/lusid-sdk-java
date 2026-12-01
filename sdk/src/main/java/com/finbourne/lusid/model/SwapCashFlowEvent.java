@@ -78,7 +78,7 @@ public class SwapCashFlowEvent extends InstrumentEvent {
   }
 
    /**
-   * The ex-dividend date of the cashflow.
+   * The ex-dividend date of the cashflow.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -99,7 +99,7 @@ public class SwapCashFlowEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date of the cashflow.
+   * The payment date of the cashflow.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

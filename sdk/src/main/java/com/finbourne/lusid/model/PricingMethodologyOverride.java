@@ -107,10 +107,10 @@ public class PricingMethodologyOverride {
   }
 
    /**
-   * Why the fund manager overrode the methodology&#39;s decision.
+   * Why the fund manager overrode the methodology&#39;s decision. Null when the fund manager approved the engine&#39;s proposal without giving a reason.
    * @return reason
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getReason() {
     return reason;
   }
@@ -281,7 +281,6 @@ public class PricingMethodologyOverride {
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("decision");
-    openapiRequiredFields.add("reason");
     openapiRequiredFields.add("timestamp");
   }
 
@@ -308,7 +307,7 @@ public class PricingMethodologyOverride {
       if (!jsonObj.get("decision").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `decision` to be a primitive type in the JSON string but got `%s`", jsonObj.get("decision").toString()));
       }
-      if (!jsonObj.get("reason").isJsonPrimitive()) {
+      if ((jsonObj.get("reason") != null && !jsonObj.get("reason").isJsonNull()) && !jsonObj.get("reason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
       }
       if ((jsonObj.get("user") != null && !jsonObj.get("user").isJsonNull()) && !jsonObj.get("user").isJsonPrimitive()) {

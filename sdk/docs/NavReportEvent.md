@@ -5,7 +5,7 @@ An informational report of the net asset value of a CapitalInterest as of a date
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the net asset value is reported as of. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the net asset value is reported as of.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **netAssetValue** | **java.math.BigDecimal** | The reported net asset value of the interest. | [default to java.math.BigDecimal]
 
 ```java

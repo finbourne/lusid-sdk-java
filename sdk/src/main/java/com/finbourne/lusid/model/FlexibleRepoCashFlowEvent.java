@@ -79,7 +79,7 @@ public class FlexibleRepoCashFlowEvent extends InstrumentEvent {
   }
 
    /**
-   * Date that the cash payment settles. This is a required field.
+   * Date that the cash payment settles.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
   **/
   @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class FlexibleRepoCashFlowEvent extends InstrumentEvent {
   }
 
    /**
-   * Date the recipient of the cash payment is entitled to receive the cash. This is a required field.
+   * Date the recipient of the cash payment is entitled to receive the cash.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return entitlementDate
   **/
   @jakarta.annotation.Nullable

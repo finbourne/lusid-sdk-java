@@ -106,7 +106,7 @@ public class GlobalLoanFacilityReinitialisationEvent extends InstrumentEvent {
   }
 
    /**
-   * Effective date of the reinitialisation.
+   * Effective date of the reinitialisation.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

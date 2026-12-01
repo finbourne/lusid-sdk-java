@@ -135,7 +135,7 @@ public class ConsentEvent extends InstrumentEvent {
   }
 
    /**
-   * The entitlement determination date.
+   * The entitlement determination date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return recordDate
   **/
   @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class ConsentEvent extends InstrumentEvent {
   }
 
    /**
-   * The last date to submit instructions.
+   * The last date to submit instructions.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return responseDeadline
   **/
   @jakarta.annotation.Nullable
@@ -177,7 +177,7 @@ public class ConsentEvent extends InstrumentEvent {
   }
 
    /**
-   * The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.
+   * The issuer-set outer deadline. Must be greater than or equal to ResponseDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return marketDeadline
   **/
   @jakarta.annotation.Nullable

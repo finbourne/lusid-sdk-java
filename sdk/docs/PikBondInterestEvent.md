@@ -5,8 +5,8 @@ Definition of a PIK Bond Interest Event  This is an event that describes the pai
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex date (entitlement date) of the interest | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the securities are delivered | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **currency** | **String** | The currency in which the interest amount is expressed | [default to String]
 **couponPerUnit** | **java.math.BigDecimal** | The interest amount, in cash terms, per unit of the held bond&#39;s current face | [optional] [default to java.math.BigDecimal]
 **newInstrument** | [**NewInstrument**](NewInstrument.md) |  | [default to NewInstrument]

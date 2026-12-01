@@ -5,7 +5,7 @@ A call of committed capital on a CapitalInterest: a notice that reduces the inve
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the capital call takes effect. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the capital call takes effect.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **amount** | **java.math.BigDecimal** | The total amount of committed capital called. Must be positive. When slot amounts are  supplied they must sum to this total. | [default to java.math.BigDecimal]
 **investmentAmount** | **java.math.BigDecimal** | The part of the call that funds investments. Optional slot; must not be negative. | [optional] [default to java.math.BigDecimal]
 **managementFeeAmount** | **java.math.BigDecimal** | The part of the call that pays management fees. Optional slot; must not be negative. | [optional] [default to java.math.BigDecimal]

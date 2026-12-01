@@ -4,8 +4,8 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**deleteAllocation**](AllocationsApi.md#deleteAllocation) | **DELETE** /api/allocations/{scope}/{code} | [EARLY ACCESS] DeleteAllocation: Delete allocation |
-| [**getAllocation**](AllocationsApi.md#getAllocation) | **GET** /api/allocations/{scope}/{code} | [EARLY ACCESS] GetAllocation: Get Allocation |
+| [**deleteAllocation**](AllocationsApi.md#deleteAllocation) | **DELETE** /api/allocations/{scope}/{code} | DeleteAllocation: Delete allocation |
+| [**getAllocation**](AllocationsApi.md#getAllocation) | **GET** /api/allocations/{scope}/{code} | GetAllocation: Get Allocation |
 | [**listAllocations**](AllocationsApi.md#listAllocations) | **GET** /api/allocations | ListAllocations: List Allocations |
 | [**upsertAllocations**](AllocationsApi.md#upsertAllocations) | **POST** /api/allocations | UpsertAllocations: Upsert Allocations |
 
@@ -15,7 +15,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 > DeletedEntityResponse deleteAllocation(scope, code)
 
-[EARLY ACCESS] DeleteAllocation: Delete allocation
+DeleteAllocation: Delete allocation
 
 Delete an allocation. Deletion will be valid from the allocation&#39;s creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.
 
@@ -108,7 +108,7 @@ public class AllocationsApiExample {
 
 > Allocation getAllocation(scope, code, asAt, propertyKeys)
 
-[EARLY ACCESS] GetAllocation: Get Allocation
+GetAllocation: Get Allocation
 
 Fetch an Allocation matching the provided identifier
 

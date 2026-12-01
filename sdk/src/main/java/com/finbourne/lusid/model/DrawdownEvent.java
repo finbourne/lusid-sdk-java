@@ -100,7 +100,7 @@ public class DrawdownEvent extends InstrumentEvent {
   }
 
    /**
-   * Date of the drawdown
+   * Date of the drawdown.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

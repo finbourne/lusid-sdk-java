@@ -74,7 +74,7 @@ public class RecallableCapitalExpiryEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the recall window closes.
+   * The date the recall window closes.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

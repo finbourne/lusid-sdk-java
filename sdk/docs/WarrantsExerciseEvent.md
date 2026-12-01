@@ -5,9 +5,9 @@ Warrants Exercise (EXWA) — the holder's election to exercise an outstanding wa
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd. | [optional] [default to OffsetDateTime]
-**periodOfActionStart** | [**OffsetDateTime**](OffsetDateTime.md) | Start of the exercise window. | [optional] [default to OffsetDateTime]
-**periodOfActionEnd** | [**OffsetDateTime**](OffsetDateTime.md) | End of the exercise window. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The DvP settlement date on which the strike is paid and the underlying is delivered.  Must be on or after PeriodOfActionEnd.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**periodOfActionStart** | [**OffsetDateTime**](OffsetDateTime.md) | Start of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**periodOfActionEnd** | [**OffsetDateTime**](OffsetDateTime.md) | End of the exercise window.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **responseDeadlineDate** | [**OffsetDateTime**](OffsetDateTime.md) | Holder response deadline. Required when participation is MandatoryWithChoices. | [optional] [default to OffsetDateTime]
 **marketDeadlineDate** | [**OffsetDateTime**](OffsetDateTime.md) | Market deadline. Required when participation is MandatoryWithChoices. | [optional] [default to OffsetDateTime]
 **earlyResponseDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | Early response deadline. Optional; populated by some vendor wires. | [optional] [default to OffsetDateTime]

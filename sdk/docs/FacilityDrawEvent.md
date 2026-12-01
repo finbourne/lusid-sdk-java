@@ -6,7 +6,7 @@ A drawdown on a fund-level credit facility recorded against a CapitalInterest: c
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **facilityId** | **String** | The code of the facility on the fund that the event relates to. | [default to String]
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the draw is made. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date the draw is made.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **amount** | **java.math.BigDecimal** | The principal drawn, in the facility currency. Must be positive. | [default to java.math.BigDecimal]
 **currency** | **String** | The currency of the facility, in which the amount is denominated. | [default to String]
 **purpose** | **String** | What the draw funds: a deal identifier or an expense description. Optional. | [optional] [default to String]

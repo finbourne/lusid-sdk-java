@@ -5,8 +5,8 @@ Event representing a repurchase agreement cashflow.   For example, cashflow for 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the counterparties become entitled   to exchange cash as part of a partial closure of the   repurchase agreement. The date must be before or on   the settlement date, and on or before the maturity   date of the repo. This is a required field. | [optional] [default to OffsetDateTime]
-**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the exchange of cash is settled.   The date must be on or after the entitlement date,  and on or before the maturity date of the repo.   This is a required field. | [optional] [default to OffsetDateTime]
+**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the counterparties become entitled   to exchange cash as part of a partial closure of the   repurchase agreement. The date must be before or on   the settlement date, and on or before the maturity   date of the repo.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the exchange of cash is settled.   The date must be on or after the entitlement date,  and on or before the maturity date of the repo.      This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **cashFlowPerUnit** | **java.math.BigDecimal** | The amount of cash to be exchanged for each unit   of the instrument held on the entitlement date. | [default to java.math.BigDecimal]
 **currency** | **String** | The currency in which the cashflow is paid. | [default to String]
 

@@ -6,8 +6,8 @@ Definition of a Bond Principal Event  This is an event that describes the occure
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **currency** | **String** | Currency of the principal payment | [default to String]
-**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | Ex-Dividend date of the principal payment | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the principal payment | [optional] [default to OffsetDateTime]
+**exDate** | [**OffsetDateTime**](OffsetDateTime.md) | Ex-Dividend date of the principal payment  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the principal payment  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **principalPerUnit** | **java.math.BigDecimal** | Principal per unit | [optional] [default to java.math.BigDecimal]
 
 ```java

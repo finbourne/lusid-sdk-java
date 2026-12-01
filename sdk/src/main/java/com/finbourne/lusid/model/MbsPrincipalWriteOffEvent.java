@@ -79,7 +79,7 @@ public class MbsPrincipalWriteOffEvent extends InstrumentEvent {
   }
 
    /**
-   * The ex date (entitlement date) of the principal payment, usually several weeks prior to the payment date
+   * The ex date (entitlement date) of the principal payment, usually several weeks prior to the payment date  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class MbsPrincipalWriteOffEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date of the principal that is written off
+   * The payment date of the principal that is written off  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

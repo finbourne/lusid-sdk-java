@@ -80,7 +80,7 @@ public class PariPassuEvent extends InstrumentEvent {
   }
 
    /**
-   * The record date — the eligibility cutoff. Holders of record on this date enter the  assimilation. Required per AMI-SeCo Annex 2 (Record Date Required &#x3D; Yes for PARI).
+   * The record date — the eligibility cutoff. Holders of record on this date enter the  assimilation. Required per AMI-SeCo Annex 2 (Record Date Required &#x3D; Yes for PARI).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return recordDate
   **/
   @jakarta.annotation.Nullable
@@ -101,7 +101,7 @@ public class PariPassuEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date — the date the assimilation fires and the paired StockMovement  transactions land. Required per AMI-SeCo § 4.42 Table 108 Key Date.
+   * The payment date — the date the assimilation fires and the paired StockMovement  transactions land. Required per AMI-SeCo § 4.42 Table 108 Key Date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

@@ -5,8 +5,8 @@ Interest Payment event (INTR). A cash distribution of interest from a debt issue
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel). | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the interest is paid to noteholders. Required. Also the effective date of the event. | [optional] [default to OffsetDateTime]
+**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The record-date cut-off determining entitlement. Required. Map from the vendor RecordDate (NOT the  ExDate sentinel).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the interest is paid to noteholders. Required. Also the effective date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **responseDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | The holder-instruction deadline. Required for MandatoryWithChoices; must be null for Mandatory. | [optional] [default to OffsetDateTime]
 **marketDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | The market-organisation deadline. Required for MandatoryWithChoices; must be null for Mandatory. | [optional] [default to OffsetDateTime]
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the event was announced by the issuer. Optional. | [optional] [default to OffsetDateTime]

@@ -109,7 +109,7 @@ public class OddLotSalePurchaseEvent extends InstrumentEvent {
   }
 
    /**
-   * The date on which the sale cash, or the buy-up cash and units, settle.
+   * The date on which the sale cash, or the buy-up cash and units, settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -130,7 +130,7 @@ public class OddLotSalePurchaseEvent extends InstrumentEvent {
   }
 
    /**
-   * The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.
+   * The issuer&#39;s deadline for instructions, and the entitlement date. Must be on or before PaymentDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return marketDeadlineDate
   **/
   @jakarta.annotation.Nullable

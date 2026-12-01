@@ -78,7 +78,7 @@ public class CancelSwapEvent extends InstrumentEvent {
   }
 
    /**
-   * The date on which the swap terminates if cancellation is elected. Always a date from the swap&#39;s cancel  schedule.
+   * The date on which the swap terminates if cancellation is elected. Always a date from the swap&#39;s cancel  schedule.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return cancelDate
   **/
   @jakarta.annotation.Nullable
@@ -99,7 +99,7 @@ public class CancelSwapEvent extends InstrumentEvent {
   }
 
    /**
-   * The date by which the election must be made, else the cancel opportunity lapses. Derived from the  CancelDate and the swap&#39;s notice convention. Must be &lt;&#x3D; CancelDate.
+   * The date by which the election must be made, else the cancel opportunity lapses. Derived from the  CancelDate and the swap&#39;s notice convention. Must be &lt;&#x3D; CancelDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return noticeDueDate
   **/
   @jakarta.annotation.Nullable

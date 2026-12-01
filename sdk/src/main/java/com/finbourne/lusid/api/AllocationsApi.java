@@ -302,7 +302,7 @@ public class AllocationsApi {
     }
 
     /**
-     * [EARLY ACCESS] DeleteAllocation: Delete allocation
+     * DeleteAllocation: Delete allocation
      * Delete an allocation. Deletion will be valid from the allocation&#39;s creation datetime.  This means that the allocation will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The allocation scope. (required)
      * @param code The allocation&#39;s code. This, together with the scope uniquely identifies the allocation to delete. (required)
@@ -573,7 +573,7 @@ public class AllocationsApi {
     }
 
     /**
-     * [EARLY ACCESS] GetAllocation: Get Allocation
+     * GetAllocation: Get Allocation
      * Fetch an Allocation matching the provided identifier
      * @param scope The scope to which the allocation belongs. (required)
      * @param code The allocation&#39;s unique identifier. (required)

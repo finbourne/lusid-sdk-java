@@ -86,7 +86,7 @@ public class DepositInterestPaymentEvent extends InstrumentEvent {
   }
 
    /**
-   * Date that the interest is due to be paid.
+   * Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -107,7 +107,7 @@ public class DepositInterestPaymentEvent extends InstrumentEvent {
   }
 
    /**
-   * Date that the accrued interest is calculated up until.
+   * Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable

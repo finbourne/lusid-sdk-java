@@ -138,7 +138,7 @@ public class BonusIssueEvent extends InstrumentEvent {
   }
 
    /**
-   * The ex-date of the Bonus Issue.
+   * The ex-date of the Bonus Issue.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -180,7 +180,7 @@ public class BonusIssueEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the Bonus Issue is executed.
+   * The date the Bonus Issue is executed.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -322,7 +322,7 @@ public class BonusIssueEvent extends InstrumentEvent {
   }
 
    /**
-   * Possible CashOfferElections for this Bonus Issue event, if any.
+   * Possible CashOfferElections for this Bonus Issue event, if any. At most one. Rejected when ParticipationType  is Mandatory. When ParticipationType is MandatoryWithChoices it is accepted only as a choice alongside the  entitlement election (a SecurityOfferElection or a MixedLotConstituentsElection), which is always required.
    * @return cashOfferElections
   **/
   @jakarta.annotation.Nullable

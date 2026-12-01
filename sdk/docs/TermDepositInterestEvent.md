@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **currency** | **String** | Currency of the interest payment. | [default to String]
 **interestPerUnit** | **java.math.BigDecimal** | The interest payment made per unit of the held . | [optional] [default to java.math.BigDecimal]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the interest payment. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the interest payment.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.TermDepositInterestEvent;

@@ -23,7 +23,6 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -73,7 +72,7 @@ public class LoanInterestRepaymentEvent extends InstrumentEvent {
 
   public static final String SERIALIZED_NAME_LAPSE_ELECTIONS = "lapseElections";
   @SerializedName(SERIALIZED_NAME_LAPSE_ELECTIONS)
-  private List<LapseElection> lapseElections;
+  private List<LapseElection> lapseElections = new ArrayList<>();
 
   public LoanInterestRepaymentEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
@@ -86,7 +85,7 @@ public class LoanInterestRepaymentEvent extends InstrumentEvent {
   }
 
    /**
-   * Date that the interest is due to be paid.
+   * Date that the interest is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -107,7 +106,7 @@ public class LoanInterestRepaymentEvent extends InstrumentEvent {
   }
 
    /**
-   * Date that the accrued interest is calculated up until.
+   * Date that the accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -181,7 +180,7 @@ public class LoanInterestRepaymentEvent extends InstrumentEvent {
    * Election for controlling whether the interest is paid automatically or not.  Exactly one election must be provided.
    * @return lapseElections
   **/
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public List<LapseElection> getLapseElections() {
     return lapseElections;
   }
@@ -210,20 +209,9 @@ public class LoanInterestRepaymentEvent extends InstrumentEvent {
         super.equals(o);
   }
 
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
-  }
-
   @Override
   public int hashCode() {
     return Objects.hash(paymentDate, exDate, currency, fraction, lapseElections, super.hashCode());
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -268,6 +256,7 @@ public class LoanInterestRepaymentEvent extends InstrumentEvent {
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("currency");
+    openapiRequiredFields.add("lapseElections");
     openapiRequiredFields.add("instrumentEventType");
   }
 

@@ -5,8 +5,8 @@ Physical settlement of a physical-delivery CommodityForward at maturity. The for
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**maturityDate** | [**OffsetDateTime**](OffsetDateTime.md) | The single settlement / maturity date of the forward, on which delivery takes place. Required. | [optional] [default to OffsetDateTime]
-**strike** | **java.math.BigDecimal** | Agreed forward price at trade inception, used as the cost basis of the delivered commodity  position. Required. Unconstrained in sign — commodity prices can settle negative. | [optional] [default to java.math.BigDecimal]
+**maturityDate** | [**OffsetDateTime**](OffsetDateTime.md) | The single settlement / maturity date of the forward, on which delivery takes place.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**strike** | **java.math.BigDecimal** | Agreed forward price at trade inception, used as the cost basis of the delivered commodity  position. If omitted, it is read as 0. Unconstrained in sign — commodity prices can settle negative. | [optional] [default to java.math.BigDecimal]
 **newInstrument** | [**NewInstrument**](NewInstrument.md) |  | [default to NewInstrument]
 **deliveredUnits** | **java.math.BigDecimal** | Units of the underlying to deliver, equal to the eligible balance at a units ratio of 1:1.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Negative for a short position, which delivers units away. | [optional] [default to java.math.BigDecimal]
 

@@ -5,7 +5,7 @@ Definition of a credit event for credit default swap (CDS) instruments.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**effectiveDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation. | [optional] [default to OffsetDateTime]
+**effectiveDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **auctionDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date of the credit event auction - i.e. date on which the defaulted debt is sold via auction, and a recovery rate determined. | [optional] [default to OffsetDateTime]
 **recoveryRate** | **java.math.BigDecimal** | The fraction of the defaulted debt that can be recovered. | [optional] [default to java.math.BigDecimal]
 

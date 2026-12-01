@@ -79,7 +79,7 @@ public class FutureMarkToMarketEvent extends InstrumentEvent {
   }
 
    /**
-   * The date of the mark to market event.
+   * The date of the mark to market event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return effectiveDate
   **/
   @jakarta.annotation.Nullable

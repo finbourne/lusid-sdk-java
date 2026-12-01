@@ -20,6 +20,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -81,10 +82,10 @@ public class CorporateActionTransitionComponent {
   }
 
    /**
-   * The scope in which the instrument lies.
+   * The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument.
    * @return instrumentScope
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getInstrumentScope() {
     return instrumentScope;
   }
@@ -204,9 +205,20 @@ public class CorporateActionTransitionComponent {
         (this.costFactor.compareTo(corporateActionTransitionComponent.getCostFactor()) == 0);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
     return Objects.hash(instrumentScope, instrumentIdentifiers, instrumentUid, unitsFactor, costFactor);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -248,7 +260,6 @@ public class CorporateActionTransitionComponent {
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("instrumentScope");
     openapiRequiredFields.add("instrumentIdentifiers");
     openapiRequiredFields.add("instrumentUid");
     openapiRequiredFields.add("unitsFactor");
@@ -275,7 +286,7 @@ public class CorporateActionTransitionComponent {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("instrumentScope").isJsonPrimitive()) {
+      if ((jsonObj.get("instrumentScope") != null && !jsonObj.get("instrumentScope").isJsonNull()) && !jsonObj.get("instrumentScope").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `instrumentScope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("instrumentScope").toString()));
       }
       if (!jsonObj.get("instrumentUid").isJsonPrimitive()) {

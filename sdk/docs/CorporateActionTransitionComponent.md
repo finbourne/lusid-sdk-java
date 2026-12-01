@@ -5,7 +5,7 @@ A single transition component, when grouped with other components a corporate ac
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**instrumentScope** | **String** | The scope in which the instrument lies. | [default to String]
+**instrumentScope** | **String** | The scope in which the instrument lies. Not set when the instrument identifiers did not resolve to an instrument. | [optional] [default to String]
 **instrumentIdentifiers** | **Map&lt;String, String&gt;** | Unique instrument identifiers | [default to Map<String, String>]
 **instrumentUid** | **String** | LUSID&#39;s internal unique instrument identifier, resolved from the instrument identifiers | [default to String]
 **unitsFactor** | **java.math.BigDecimal** | The factor to scale units by | [default to java.math.BigDecimal]
@@ -17,7 +17,7 @@ import java.util.*;
 import java.lang.System;
 import java.net.URI;
 
-String InstrumentScope = "example InstrumentScope";
+@jakarta.annotation.Nullable String InstrumentScope = "example InstrumentScope";
 Map<String, String> InstrumentIdentifiers = new Map<String, String>();
 String InstrumentUid = "example InstrumentUid";
 java.math.BigDecimal UnitsFactor = new java.math.BigDecimal("100.00");

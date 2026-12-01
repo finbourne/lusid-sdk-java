@@ -91,7 +91,7 @@ public class FlexibleRepoFullClosureEvent extends InstrumentEvent {
   }
 
    /**
-   * Date on which closure takes place, i.e., when all repurchase trades settle.
+   * Date on which closure takes place, i.e., when all repurchase trades settle.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
   **/
   @jakarta.annotation.Nullable

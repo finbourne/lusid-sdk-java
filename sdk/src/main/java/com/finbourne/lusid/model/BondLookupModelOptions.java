@@ -71,6 +71,10 @@ public class BondLookupModelOptions extends ModelOptions {
   @SerializedName(SERIALIZED_NAME_WORKOUT)
   private String workout;
 
+  public static final String SERIALIZED_NAME_SET_ACCRUED_ZERO_IF_PRICED_DIRTY = "setAccruedZeroIfPricedDirty";
+  @SerializedName(SERIALIZED_NAME_SET_ACCRUED_ZERO_IF_PRICED_DIRTY)
+  private Boolean setAccruedZeroIfPricedDirty;
+
   public BondLookupModelOptions() {
     // this.modelOptionsType = this.getClass().getSimpleName();
   }
@@ -180,6 +184,27 @@ public class BondLookupModelOptions extends ModelOptions {
   }
 
 
+  public BondLookupModelOptions setAccruedZeroIfPricedDirty(Boolean setAccruedZeroIfPricedDirty) {
+    
+    this.setAccruedZeroIfPricedDirty = setAccruedZeroIfPricedDirty;
+    return this;
+  }
+
+   /**
+   * When true, and the instrument&#39;s TradingConventions.PriceQuotationType is Dirty, the instrument&#39;s price  quote is read as a dirty price and accrued interest is reported as 0. Accrued interest is not calculated,  and rate fixings needed only for the accrual are not requested. Transactions calculated with this recipe  also see accrued as 0. Cashflows and instrument events are not affected. Applies to Bond, ComplexBond  and InflationLinkedBond. Defaults to false.  Cannot be combined with SpreadAnchoredRisk.
+   * @return setAccruedZeroIfPricedDirty
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getSetAccruedZeroIfPricedDirty() {
+    return setAccruedZeroIfPricedDirty;
+  }
+
+
+  public void setSetAccruedZeroIfPricedDirty(Boolean setAccruedZeroIfPricedDirty) {
+    this.setAccruedZeroIfPricedDirty = setAccruedZeroIfPricedDirty;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -195,6 +220,7 @@ public class BondLookupModelOptions extends ModelOptions {
         Objects.equals(this.spreadAnchorSource, bondLookupModelOptions.spreadAnchorSource) &&
         Objects.equals(this.spreadTermStructure, bondLookupModelOptions.spreadTermStructure) &&
         Objects.equals(this.workout, bondLookupModelOptions.workout) &&
+        Objects.equals(this.setAccruedZeroIfPricedDirty, bondLookupModelOptions.setAccruedZeroIfPricedDirty) &&
         super.equals(o);
   }
 
@@ -204,7 +230,7 @@ public class BondLookupModelOptions extends ModelOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(spreadAnchoredRisk, cs01BumpWidth, spreadAnchorSource, spreadTermStructure, workout, super.hashCode());
+    return Objects.hash(spreadAnchoredRisk, cs01BumpWidth, spreadAnchorSource, spreadTermStructure, workout, setAccruedZeroIfPricedDirty, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -224,6 +250,7 @@ public class BondLookupModelOptions extends ModelOptions {
     sb.append("    spreadAnchorSource: ").append(toIndentedString(spreadAnchorSource)).append("\n");
     sb.append("    spreadTermStructure: ").append(toIndentedString(spreadTermStructure)).append("\n");
     sb.append("    workout: ").append(toIndentedString(workout)).append("\n");
+    sb.append("    setAccruedZeroIfPricedDirty: ").append(toIndentedString(setAccruedZeroIfPricedDirty)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -252,6 +279,7 @@ public class BondLookupModelOptions extends ModelOptions {
     openapiFields.add("spreadAnchorSource");
     openapiFields.add("spreadTermStructure");
     openapiFields.add("workout");
+    openapiFields.add("setAccruedZeroIfPricedDirty");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

@@ -5,7 +5,7 @@ Event to trigger the termination of a deposit.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**effectiveDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which the deposit is terminated. | [optional] [default to OffsetDateTime]
+**effectiveDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which the deposit is terminated.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.DepositCloseEvent;

@@ -78,7 +78,7 @@ public class RepoCashFlowEvent extends InstrumentEvent {
   }
 
    /**
-   * The date on which the counterparties become entitled   to exchange cash as part of a partial closure of the   repurchase agreement. The date must be before or on   the settlement date, and on or before the maturity   date of the repo. This is a required field.
+   * The date on which the counterparties become entitled   to exchange cash as part of a partial closure of the   repurchase agreement. The date must be before or on   the settlement date, and on or before the maturity   date of the repo.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return entitlementDate
   **/
   @jakarta.annotation.Nullable
@@ -99,7 +99,7 @@ public class RepoCashFlowEvent extends InstrumentEvent {
   }
 
    /**
-   * The date on which the exchange of cash is settled.   The date must be on or after the entitlement date,  and on or before the maturity date of the repo.   This is a required field.
+   * The date on which the exchange of cash is settled.   The date must be on or after the entitlement date,  and on or before the maturity date of the repo.      This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
   **/
   @jakarta.annotation.Nullable

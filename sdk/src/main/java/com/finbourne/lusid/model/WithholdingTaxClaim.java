@@ -129,6 +129,10 @@ public class WithholdingTaxClaim {
   @SerializedName(SERIALIZED_NAME_INSTRUCTION_IDS)
   private List<String> instructionIds = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_CORRECTED_UP_BY = "correctedUpBy";
+  @SerializedName(SERIALIZED_NAME_CORRECTED_UP_BY)
+  private java.math.BigDecimal correctedUpBy;
+
   public WithholdingTaxClaim() {
   }
 
@@ -526,6 +530,27 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim correctedUpBy(java.math.BigDecimal correctedUpBy) {
+    
+    this.correctedUpBy = correctedUpBy;
+    return this;
+  }
+
+   /**
+   * The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
+   * @return correctedUpBy
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getCorrectedUpBy() {
+    return correctedUpBy;
+  }
+
+
+  public void setCorrectedUpBy(java.math.BigDecimal correctedUpBy) {
+    this.correctedUpBy = correctedUpBy;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -553,7 +578,8 @@ public class WithholdingTaxClaim {
         (this.writtenOff.compareTo(withholdingTaxClaim.getWrittenOff()) == 0) &&
         (this.outstanding.compareTo(withholdingTaxClaim.getOutstanding()) == 0) &&
         Objects.equals(this.ageInDays, withholdingTaxClaim.ageInDays) &&
-        Objects.equals(this.instructionIds, withholdingTaxClaim.instructionIds);
+        Objects.equals(this.instructionIds, withholdingTaxClaim.instructionIds) &&
+        (this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -562,7 +588,7 @@ public class WithholdingTaxClaim {
 
   @Override
   public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -594,6 +620,7 @@ public class WithholdingTaxClaim {
     sb.append("    outstanding: ").append(toIndentedString(outstanding)).append("\n");
     sb.append("    ageInDays: ").append(toIndentedString(ageInDays)).append("\n");
     sb.append("    instructionIds: ").append(toIndentedString(instructionIds)).append("\n");
+    sb.append("    correctedUpBy: ").append(toIndentedString(correctedUpBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -634,6 +661,7 @@ public class WithholdingTaxClaim {
     openapiFields.add("outstanding");
     openapiFields.add("ageInDays");
     openapiFields.add("instructionIds");
+    openapiFields.add("correctedUpBy");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

@@ -5,7 +5,7 @@ Event to update the deposit be a given amount.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date of the adjustment to the deposit. | [optional] [default to OffsetDateTime]
+**date** | [**OffsetDateTime**](OffsetDateTime.md) | The date of the adjustment to the deposit.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **amount** | **java.math.BigDecimal** | The signed amount of the adjustment to make to the deposit. Positive implies an increase, and negative implies a decrease. | [default to java.math.BigDecimal]
 
 ```java

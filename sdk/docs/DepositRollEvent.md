@@ -5,8 +5,8 @@ Event used to represent a roll on a FlexibleDeposit instrument. Its interest upd
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The entitlement date of the roll event. | [optional] [default to OffsetDateTime]
-**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The settlement date of the roll event. | [optional] [default to OffsetDateTime]
+**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The entitlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The settlement date of the roll event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **principalUpdates** | [**RollPrincipalUpdates**](RollPrincipalUpdates.md) |  | [default to RollPrincipalUpdates]
 **interestUpdates** | [**RollInterestUpdates**](RollInterestUpdates.md) |  | [default to RollInterestUpdates]
 **newSchedule** | [**Schedule**](Schedule.md) |  | [optional] [default to Schedule]

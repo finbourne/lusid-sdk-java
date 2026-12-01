@@ -5,8 +5,8 @@ A cancel opportunity on a cancellable InterestRateSwap, generated once per date 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**cancelDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the swap terminates if cancellation is elected. Always a date from the swap&#39;s cancel  schedule. | [optional] [default to OffsetDateTime]
-**noticeDueDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date by which the election must be made, else the cancel opportunity lapses. Derived from the  CancelDate and the swap&#39;s notice convention. Must be &lt;&#x3D; CancelDate. | [optional] [default to OffsetDateTime]
+**cancelDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the swap terminates if cancellation is elected. Always a date from the swap&#39;s cancel  schedule.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**noticeDueDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date by which the election must be made, else the cancel opportunity lapses. Derived from the  CancelDate and the swap&#39;s notice convention. Must be &lt;&#x3D; CancelDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **subscribeElections** | [**List&lt;SubscribeElection&gt;**](SubscribeElection.md) | The elections available on this cancel opportunity: exactly one SubscribeElection, keyed &#39;Cancel&#39;.  A chosen election cancels the swap. No chosen election means the opportunity lapsed and the swap  continues unchanged. | [optional] [default to List<SubscribeElection>]
 
 ```java

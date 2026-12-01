@@ -5,7 +5,7 @@ Cash settlement of a cash-delivery CommodityForward at maturity. The cash flow p
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**maturityDate** | [**OffsetDateTime**](OffsetDateTime.md) | The single settlement / maturity date of the forward. Required. | [optional] [default to OffsetDateTime]
+**maturityDate** | [**OffsetDateTime**](OffsetDateTime.md) | The single settlement / maturity date of the forward.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **domCcy** | **String** | Settlement currency of the forward. Required. | [default to String]
 **cashFlowPerUnit** | **java.math.BigDecimal** | The pre-netted settlement amount per unit (current forward price minus strike), supplied  externally via the quote store, after the instrument price scale factor. Optional — absent until the  settlement price has been loaded.  Negative when the position is out of the money. | [optional] [default to java.math.BigDecimal]
 **cashFlowAmount** | **java.math.BigDecimal** | The realised cash amount, calculated as CashFlowPerUnit multiplied by the eligible balance.  Optional — it needs holdings-level data so it is never populated by the instrument layer.  Carries the sign of CashFlowPerUnit. | [optional] [default to java.math.BigDecimal]

@@ -91,7 +91,7 @@ public class PartialRedemptionWithoutReductionOfNominalValueEvent extends Instru
   }
 
    /**
-   * The entitlement date of the paydown. A PRED notification carries a record date (:98A::RDTE) and no ex-date;  the record date goes here. Required.
+   * The entitlement date of the paydown. A PRED notification carries a record date (:98A::RDTE) and no ex-date;  the record date goes here.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -112,7 +112,7 @@ public class PartialRedemptionWithoutReductionOfNominalValueEvent extends Instru
   }
 
    /**
-   * The date the principal is paid and the date the next factor takes effect (:98A::PAYD). Required; on or  after exDate.
+   * The date the principal is paid and the date the next factor takes effect (:98A::PAYD). Required; on or  after exDate.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -157,7 +157,7 @@ public class PartialRedemptionWithoutReductionOfNominalValueEvent extends Instru
    * The principal repaid per unit of original face (AMI-SeCo RATE, per 1 of original face; a percentage is  divided by 100). Required and strictly positive. It may differ from previousFactor minus nextFactor,  because a write-off or an interest deferral in the same period moves the factor too.
    * @return principalPerUnit
   **/
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public java.math.BigDecimal getPrincipalPerUnit() {
     return principalPerUnit;
   }
@@ -313,6 +313,7 @@ public class PartialRedemptionWithoutReductionOfNominalValueEvent extends Instru
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("currency");
+    openapiRequiredFields.add("principalPerUnit");
     openapiRequiredFields.add("instrumentEventType");
   }
 

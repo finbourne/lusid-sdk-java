@@ -19,6 +19,7 @@ import com.finbourne.lusid.model.FundClosing;
 import com.finbourne.lusid.model.FundTerms;
 import com.finbourne.lusid.model.PartnershipAccountingConfiguration;
 import com.finbourne.lusid.model.Property;
+import com.finbourne.lusid.model.SplitMapping;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -117,6 +118,10 @@ public class FundConfigurationRequest {
   public static final String SERIALIZED_NAME_CLOSINGS = "closings";
   @SerializedName(SERIALIZED_NAME_CLOSINGS)
   private List<FundClosing> closings;
+
+  public static final String SERIALIZED_NAME_SPLIT_MAPPINGS = "splitMappings";
+  @SerializedName(SERIALIZED_NAME_SPLIT_MAPPINGS)
+  private List<SplitMapping> splitMappings;
 
   public FundConfigurationRequest() {
   }
@@ -471,6 +476,35 @@ public class FundConfigurationRequest {
   }
 
 
+  public FundConfigurationRequest splitMappings(List<SplitMapping> splitMappings) {
+    
+    this.splitMappings = splitMappings;
+    return this;
+  }
+
+  public FundConfigurationRequest addSplitMappingsItem(SplitMapping splitMappingsItem) {
+    if (this.splitMappings == null) {
+      this.splitMappings = new ArrayList<>();
+    }
+    this.splitMappings.add(splitMappingsItem);
+    return this;
+  }
+
+   /**
+   * How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split.
+   * @return splitMappings
+  **/
+  @jakarta.annotation.Nullable
+  public List<SplitMapping> getSplitMappings() {
+    return splitMappings;
+  }
+
+
+  public void setSplitMappings(List<SplitMapping> splitMappings) {
+    this.splitMappings = splitMappings;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -494,7 +528,8 @@ public class FundConfigurationRequest {
         Objects.equals(this.apportionmentMethodProperty, fundConfigurationRequest.apportionmentMethodProperty) &&
         Objects.equals(this.partnershipAccounting, fundConfigurationRequest.partnershipAccounting) &&
         Objects.equals(this.fundTerms, fundConfigurationRequest.fundTerms) &&
-        Objects.equals(this.closings, fundConfigurationRequest.closings);
+        Objects.equals(this.closings, fundConfigurationRequest.closings) &&
+        Objects.equals(this.splitMappings, fundConfigurationRequest.splitMappings);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -503,7 +538,7 @@ public class FundConfigurationRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, bucketSets, properties, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings);
+    return Objects.hash(code, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, bucketSets, properties, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, splitMappings);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -531,6 +566,7 @@ public class FundConfigurationRequest {
     sb.append("    partnershipAccounting: ").append(toIndentedString(partnershipAccounting)).append("\n");
     sb.append("    fundTerms: ").append(toIndentedString(fundTerms)).append("\n");
     sb.append("    closings: ").append(toIndentedString(closings)).append("\n");
+    sb.append("    splitMappings: ").append(toIndentedString(splitMappings)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -567,6 +603,7 @@ public class FundConfigurationRequest {
     openapiFields.add("partnershipAccounting");
     openapiFields.add("fundTerms");
     openapiFields.add("closings");
+    openapiFields.add("splitMappings");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -698,6 +735,20 @@ public class FundConfigurationRequest {
           // validate the optional field `closings` (array)
           for (int i = 0; i < jsonArrayclosings.size(); i++) {
             FundClosing.validateJsonElement(jsonArrayclosings.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("splitMappings") != null && !jsonObj.get("splitMappings").isJsonNull()) {
+        JsonArray jsonArraysplitMappings = jsonObj.getAsJsonArray("splitMappings");
+        if (jsonArraysplitMappings != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("splitMappings").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `splitMappings` to be an array in the JSON string but got `%s`", jsonObj.get("splitMappings").toString()));
+          }
+
+          // validate the optional field `splitMappings` (array)
+          for (int i = 0; i < jsonArraysplitMappings.size(); i++) {
+            SplitMapping.validateJsonElement(jsonArraysplitMappings.get(i));
           };
         }
       }

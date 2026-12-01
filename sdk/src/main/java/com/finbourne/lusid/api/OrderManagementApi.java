@@ -581,7 +581,7 @@ public class OrderManagementApi {
     }
 
     /**
-     * [EARLY ACCESS] CancelOrders: Cancel existing orders
+     * CancelOrders: Cancel existing orders
      * The response returns both the collection of successfully canceled orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
      * @param requestBody The request containing the ids of the orders to be cancelled. (required)
      * @return APIcancelOrdersRequest
@@ -816,7 +816,7 @@ public class OrderManagementApi {
     }
 
     /**
-     * [EARLY ACCESS] CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
+     * CancelOrdersAndMoveRemaining: Cancel existing orders and move any unplaced quantities to new orders in new blocks
      * Cancels existing orders, reducing their quantities to those aleady placed. Any remaining quantities are moved  to new orders in new blocks. The placed quantities are distributed to the cancelled orders on a pro-rata basis.
      * @param requestBody The request containing the orders to be cancelled, and the destinations of remaining quantities. (required)
      * @return APIcancelOrdersAndMoveRemainingRequest
@@ -1051,7 +1051,7 @@ public class OrderManagementApi {
     }
 
     /**
-     * [EARLY ACCESS] CancelPlacements: Cancel existing placements
+     * CancelPlacements: Cancel existing placements
      * The response returns both the collection of successfully canceled placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
      * @param requestBody The request containing the ids of the placements to be cancelled. (required)
      * @return APIcancelPlacementsRequest
@@ -1785,7 +1785,7 @@ public class OrderManagementApi {
     }
 
     /**
-     * [EARLY ACCESS] MoveOrders: Move orders to new or existing block
+     * MoveOrders: Move orders to new or existing block
      * Move an order to a block, creating the block if it does not already exist.   This will fail if the block exists and already references orders with differing fields to the upsert request.
      * @param moveOrdersToDifferentBlocksRequest The collection of order and destination block ids. (required)
      * @return APImoveOrdersRequest
@@ -2024,7 +2024,7 @@ public class OrderManagementApi {
     }
 
     /**
-     * [EARLY ACCESS] PlaceBlocks: Places blocks for a given list of placement requests.
+     * PlaceBlocks: Places blocks for a given list of placement requests.
      * The referenced block&#39;s existence will be verified.
      * @return APIplaceBlocksRequest
      * @http.response.details
@@ -3288,7 +3288,7 @@ public class OrderManagementApi {
     }
 
     /**
-     * [EARLY ACCESS] UpdateOrders: Update existing orders
+     * UpdateOrders: Update existing orders
      * The response returns both the collection of successfully updated orders, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
      * @param requestBody The request containing the orders to be updated. (required)
      * @return APIupdateOrdersRequest
@@ -3523,7 +3523,7 @@ public class OrderManagementApi {
     }
 
     /**
-     * [EARLY ACCESS] UpdatePlacements: Update existing placements
+     * UpdatePlacements: Update existing placements
      * The response returns both the collection of successfully updated placements, as well as those  that failed. For each failure, a reason is provided. It is important to check the failed set for  unsuccessful results.
      * @param requestBody The request containing the placements to be updated. (required)
      * @return APIupdatePlacementsRequest

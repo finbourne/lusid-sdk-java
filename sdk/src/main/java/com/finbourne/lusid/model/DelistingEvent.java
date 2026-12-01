@@ -71,7 +71,7 @@ public class DelistingEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the security is removed from official board quotation (the trading-status change takes effect).
+   * The date the security is removed from official board quotation (the trading-status change takes effect).  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return effectiveDate
   **/
   @jakarta.annotation.Nullable

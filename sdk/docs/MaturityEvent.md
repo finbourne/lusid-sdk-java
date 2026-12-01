@@ -5,7 +5,7 @@ Definition of a Maturity Event  This is an event that describes the maturity of 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**maturityDate** | [**OffsetDateTime**](OffsetDateTime.md) | Maturity date of the instrument | [optional] [default to OffsetDateTime]
+**maturityDate** | [**OffsetDateTime**](OffsetDateTime.md) | Maturity date of the instrument  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.MaturityEvent;

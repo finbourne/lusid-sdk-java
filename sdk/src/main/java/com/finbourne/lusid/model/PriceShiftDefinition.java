@@ -117,7 +117,7 @@ public class PriceShiftDefinition extends ScenarioShiftDefinition {
   private ShiftTypeEnum shiftType;
 
   /**
-   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield.
+   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate.
    */
   @JsonAdapter(QuoteTypeEnum.Adapter.class)
   public enum QuoteTypeEnum {
@@ -163,7 +163,13 @@ public class PriceShiftDefinition extends ScenarioShiftDefinition {
     
     PRINCIPALDISTRIBUTED("PrincipalDistributed"),
     
-    EFFECTIVEYIELD("EffectiveYield");
+    EFFECTIVEYIELD("EffectiveYield"),
+    
+    WEIGHTEDAVERAGECOUPON("WeightedAverageCoupon"),
+    
+    WEIGHTEDAVERAGEMATURITY("WeightedAverageMaturity"),
+    
+    CONSTANTPREPAYMENTRATE("ConstantPrepaymentRate");
 
     private String value;
 
@@ -304,7 +310,7 @@ public class PriceShiftDefinition extends ScenarioShiftDefinition {
   }
 
    /**
-   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield.
+   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate.
    * @return quoteType
   **/
   @jakarta.annotation.Nullable

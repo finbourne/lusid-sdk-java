@@ -79,7 +79,7 @@ public class RepoPartialClosureEvent extends InstrumentEvent {
   }
 
    /**
-   * The date on which the counterparties become entitled   to exchange cash as part of a partial closure of the   repurchase agreement. The date must be before or on   the settlement date, and on or before the maturity   date of the repo. This is a required field.
+   * The date on which the counterparties become entitled   to exchange cash as part of a partial closure of the   repurchase agreement. The date must be before or on   the settlement date, and on or before the maturity   date of the repo.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return entitlementDate
   **/
   @jakarta.annotation.Nullable
@@ -100,7 +100,7 @@ public class RepoPartialClosureEvent extends InstrumentEvent {
   }
 
    /**
-   * The date on which the exchange of cash is settled.   The date must be on or after the entitlement date,  and on or before the maturity date of the repo.   This is a required field.
+   * The date on which the exchange of cash is settled.   The date must be on or after the entitlement date,  and on or before the maturity date of the repo.      This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
   **/
   @jakarta.annotation.Nullable
@@ -121,7 +121,7 @@ public class RepoPartialClosureEvent extends InstrumentEvent {
   }
 
    /**
-   * The amount of cash to be exchanged as part of   a partial closure of the repurchase agreement.  It cannot be more than the initial amount of   cash at the start of the repo.
+   * The amount of cash to be exchanged as part of a partial closure of the repurchase agreement.  It cannot be more than the initial amount of cash at the start of the repo.  Must be greater than zero. Exactly one of CashAmount and CashPercentage must be supplied.
    * @return cashAmount
   **/
   @jakarta.annotation.Nullable
@@ -142,7 +142,7 @@ public class RepoPartialClosureEvent extends InstrumentEvent {
   }
 
    /**
-   * Represents the proportion of cash exchanged, as   a value between 0 and 1, relative to the total   cash involved in the repurchase agreement.  This value adjusts with each partial closure,   because the total cash amount is reduced.
+   * Represents the proportion of cash exchanged, as a value between 0 and 1 inclusive, relative to the total  cash involved in the repurchase agreement. This value adjusts with each partial closure,  because the total cash amount is reduced. Exactly one of CashAmount and CashPercentage must be supplied.
    * @return cashPercentage
   **/
   @jakarta.annotation.Nullable

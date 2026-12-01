@@ -83,7 +83,7 @@ public class BondOptionTerminationEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.
+   * The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return terminationDate
   **/
   @jakarta.annotation.Nullable

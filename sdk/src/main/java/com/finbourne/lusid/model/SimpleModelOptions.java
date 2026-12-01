@@ -58,6 +58,10 @@ public class SimpleModelOptions extends ModelOptions {
   @SerializedName(SERIALIZED_NAME_PRICE_IS_PAR_OFFSET)
   private Boolean priceIsParOffset;
 
+  public static final String SERIALIZED_NAME_SET_ACCRUED_ZERO_IF_PRICED_DIRTY = "setAccruedZeroIfPricedDirty";
+  @SerializedName(SERIALIZED_NAME_SET_ACCRUED_ZERO_IF_PRICED_DIRTY)
+  private Boolean setAccruedZeroIfPricedDirty;
+
   public SimpleModelOptions() {
     // this.modelOptionsType = this.getClass().getSimpleName();
   }
@@ -104,6 +108,27 @@ public class SimpleModelOptions extends ModelOptions {
   }
 
 
+  public SimpleModelOptions setAccruedZeroIfPricedDirty(Boolean setAccruedZeroIfPricedDirty) {
+    
+    this.setAccruedZeroIfPricedDirty = setAccruedZeroIfPricedDirty;
+    return this;
+  }
+
+   /**
+   * When true, and the instrument&#39;s TradingConventions.PriceQuotationType is Dirty, the instrument&#39;s price  quote is read as a dirty price and accrued interest is reported as 0. Accrued interest is not calculated,  and rate fixings needed only for the accrual are not requested. Transactions calculated with this recipe  also see accrued as 0. Cashflows and instrument events are not affected. Applies to Bond, ComplexBond,  InflationLinkedBond and InterestRateSwap. Defaults to false.
+   * @return setAccruedZeroIfPricedDirty
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getSetAccruedZeroIfPricedDirty() {
+    return setAccruedZeroIfPricedDirty;
+  }
+
+
+  public void setSetAccruedZeroIfPricedDirty(Boolean setAccruedZeroIfPricedDirty) {
+    this.setAccruedZeroIfPricedDirty = setAccruedZeroIfPricedDirty;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -116,12 +141,13 @@ public class SimpleModelOptions extends ModelOptions {
     SimpleModelOptions simpleModelOptions = (SimpleModelOptions) o;
     return Objects.equals(this.assumeAccruedIsZero, simpleModelOptions.assumeAccruedIsZero) &&
         Objects.equals(this.priceIsParOffset, simpleModelOptions.priceIsParOffset) &&
+        Objects.equals(this.setAccruedZeroIfPricedDirty, simpleModelOptions.setAccruedZeroIfPricedDirty) &&
         super.equals(o);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(assumeAccruedIsZero, priceIsParOffset, super.hashCode());
+    return Objects.hash(assumeAccruedIsZero, priceIsParOffset, setAccruedZeroIfPricedDirty, super.hashCode());
   }
 
   @Override
@@ -131,6 +157,7 @@ public class SimpleModelOptions extends ModelOptions {
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    assumeAccruedIsZero: ").append(toIndentedString(assumeAccruedIsZero)).append("\n");
     sb.append("    priceIsParOffset: ").append(toIndentedString(priceIsParOffset)).append("\n");
+    sb.append("    setAccruedZeroIfPricedDirty: ").append(toIndentedString(setAccruedZeroIfPricedDirty)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -156,6 +183,7 @@ public class SimpleModelOptions extends ModelOptions {
     openapiFields.add("modelOptionsType");
     openapiFields.add("assumeAccruedIsZero");
     openapiFields.add("priceIsParOffset");
+    openapiFields.add("setAccruedZeroIfPricedDirty");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

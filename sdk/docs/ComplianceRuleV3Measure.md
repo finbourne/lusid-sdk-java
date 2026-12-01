@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **metric** | **String** |  | [optional] [default to String]
 **aggregate** | **String** | Available values: Sum, Min, Max, Average, Count, CountDistinct, WeightedSum, SumAbsolute. | [default to String]
-**denominator** | **String** | Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal, GroupNav, GroupGrossExposure, GroupFilteredSubsetTotal. | [optional] [default to String]
+**denominator** | **String** | Available values: None, PortfolioValue, GrossValue, NetValue, FilteredSubsetTotal. | [optional] [default to String]
 **denominatorMetric** | **String** |  | [optional] [default to String]
 **weightMetric** | **String** |  | [optional] [default to String]
 **denominatorProperty** | **String** |  | [optional] [default to String]

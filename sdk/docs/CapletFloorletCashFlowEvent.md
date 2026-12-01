@@ -5,8 +5,8 @@ Definition of a cap or floor (or collar) cash flow event.  This is an event that
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Ex-Dividend / entitlement date of the cashflow payment.  Required field. | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the cashflow payment  Required field. | [optional] [default to OffsetDateTime]
+**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Ex-Dividend / entitlement date of the cashflow payment.  Required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Payment date of the cashflow payment  Required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **currency** | **String** | Currency of the cashflow payment | [default to String]
 **cashFlowPerUnit** | **java.math.BigDecimal** | The total payment per unit of the held instrument, if entitled.  Not required. | [default to java.math.BigDecimal]
 

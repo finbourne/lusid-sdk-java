@@ -7,14 +7,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which the priority issue was announced. Optional, informational. | [optional] [default to OffsetDateTime]
 **exDate** | [**OffsetDateTime**](OffsetDateTime.md) | First business day on which the security trades without the entitlement. Optional.  When not supplied, transaction-template generation falls back to RecordDate | [optional] [default to OffsetDateTime]
-**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The entitlement determination date — holders of record on this date are eligible to subscribe. | [optional] [default to OffsetDateTime]
-**responseDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | The account-servicer instruction deadline. Must be less than or equal to MarketDeadline. | [optional] [default to OffsetDateTime]
-**marketDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | The issuer-agent deadline. | [optional] [default to OffsetDateTime]
-**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which cash is debited and the new securities are credited. | [optional] [default to OffsetDateTime]
+**recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The entitlement determination date — holders of record on this date are eligible to subscribe.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**responseDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | The account-servicer instruction deadline. Must be less than or equal to MarketDeadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**marketDeadline** | [**OffsetDateTime**](OffsetDateTime.md) | The issuer-agent deadline.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date on which cash is debited and the new securities are credited.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **securitySettlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date the security leg settles when it differs from the cash leg. Optional.  When not supplied, transaction-template generation falls back to PaymentDate | [optional] [default to OffsetDateTime]
-**subscriptionPrice** | **java.math.BigDecimal** | The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par. | [optional] [default to java.math.BigDecimal]
-**subscriptionCurrency** | **String** | Currency of the SubscriptionPrice. | [optional] [default to String]
-**newInstrument** | [**NewInstrument**](NewInstrument.md) |  | [optional] [default to NewInstrument]
+**subscriptionPrice** | **java.math.BigDecimal** | The subscription price per new unit. Applies to both SECU and OVER subscriptions.  Must be greater than zero. For Bond and ComplexBond it is per unit of face, e.g. 0.97 for 97% of par. | [default to java.math.BigDecimal]
+**subscriptionCurrency** | **String** | Currency of the SubscriptionPrice. | [default to String]
+**newInstrument** | [**NewInstrument**](NewInstrument.md) |  | [default to NewInstrument]
 **prorationRate** | **java.math.BigDecimal** | The proration rate applied to OVER subscriptions when the offer is oversubscribed.  Treated as 1 (full allocation) when not supplied. Must be greater than 0 and less than  or equal to 1. SECU basic entitlement is never prorated. | [optional] [default to java.math.BigDecimal]
 **fractionalUnitsCashPrice** | **java.math.BigDecimal** | Price per fractional unit used to compute cash-in-lieu for fractional entitlement remainders.  When not supplied, fractional residuals are discarded with no cash-in-lieu.  Forms an optional pair with FractionalUnitsCashCurrency — both must be supplied together. | [optional] [default to java.math.BigDecimal]
 **fractionalUnitsCashCurrency** | **String** | Currency of FractionalUnitsCashPrice. Required if and only if FractionalUnitsCashPrice is supplied. | [optional] [default to String]
@@ -37,7 +37,7 @@ OffsetDateTime MarketDeadline = OffsetDateTime.now();
 OffsetDateTime PaymentDate = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime SecuritySettlementDate = OffsetDateTime.now();
 java.math.BigDecimal SubscriptionPrice = new java.math.BigDecimal("100.00");
-@jakarta.annotation.Nullable String SubscriptionCurrency = "example SubscriptionCurrency";
+String SubscriptionCurrency = "example SubscriptionCurrency";
 NewInstrument NewInstrument = new NewInstrument();
 @jakarta.annotation.Nullable java.math.BigDecimal ProrationRate = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable java.math.BigDecimal FractionalUnitsCashPrice = new java.math.BigDecimal("100.00");

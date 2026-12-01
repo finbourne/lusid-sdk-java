@@ -125,7 +125,7 @@ public class PartialDefeasanceEvent extends InstrumentEvent {
   }
 
    /**
-   * The date the defeasance status takes effect on the position. This is a required field.
+   * The date the defeasance status takes effect on the position.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return effectiveDate
   **/
   @jakarta.annotation.Nullable
@@ -146,7 +146,7 @@ public class PartialDefeasanceEvent extends InstrumentEvent {
   }
 
    /**
-   * The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field.
+   * The future call date when the bond will actually be retired, used to update the position&#39;s  effective maturity in analytics. Must be on or after EffectiveDate. This is a  required field.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return actualPayDate
   **/
   @jakarta.annotation.Nullable

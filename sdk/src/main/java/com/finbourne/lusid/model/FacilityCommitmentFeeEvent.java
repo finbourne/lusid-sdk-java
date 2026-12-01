@@ -111,7 +111,7 @@ public class FacilityCommitmentFeeEvent extends InstrumentEvent {
   }
 
    /**
-   * The first day of the accrual period.
+   * The first day of the accrual period.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return periodStart
   **/
   @jakarta.annotation.Nullable
@@ -132,7 +132,7 @@ public class FacilityCommitmentFeeEvent extends InstrumentEvent {
   }
 
    /**
-   * The last day of the accrual period; the date the fee is booked.
+   * The last day of the accrual period; the date the fee is booked.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return date
   **/
   @jakarta.annotation.Nullable

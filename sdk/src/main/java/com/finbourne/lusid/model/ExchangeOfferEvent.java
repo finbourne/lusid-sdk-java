@@ -158,7 +158,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Get effectiveDate
+   * This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return effectiveDate
   **/
   @jakarta.annotation.Nullable
@@ -179,7 +179,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Get settlementDate
+   * This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return settlementDate
   **/
   @jakarta.annotation.Nullable
@@ -200,7 +200,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Get eventSource
+   * The source of the event, either Market or Client. InstructionReference is required when EventSource is  Client and must be empty when EventSource is Market.
    * @return eventSource
   **/
   @jakarta.annotation.Nonnull
@@ -600,7 +600,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Get instructionReference
+   * Optional reference for the instruction. Required when EventSource is Client (DWAC) and must be empty when  EventSource is Market.
    * @return instructionReference
   **/
   @jakarta.annotation.Nullable

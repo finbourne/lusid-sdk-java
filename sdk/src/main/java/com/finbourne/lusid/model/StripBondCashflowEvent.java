@@ -95,7 +95,7 @@ public class StripBondCashflowEvent extends InstrumentEvent {
   }
 
    /**
-   * The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled. Required.
+   * The parent flow&#39;s ex-date, the record-date boundary: a lot settled on or after it is not entitled.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -116,7 +116,7 @@ public class StripBondCashflowEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date. Required.
+   * The payment date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

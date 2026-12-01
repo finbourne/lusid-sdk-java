@@ -35,6 +35,9 @@ QuoteType method = QuoteType.FORWARDPRICE;
 QuoteType method = QuoteType.DISCOUNTFACTOR;
 QuoteType method = QuoteType.PRINCIPALDISTRIBUTED;
 QuoteType method = QuoteType.EFFECTIVEYIELD;
+QuoteType method = QuoteType.WEIGHTEDAVERAGECOUPON;
+QuoteType method = QuoteType.WEIGHTEDAVERAGEMATURITY;
+QuoteType method = QuoteType.CONSTANTPREPAYMENTRATE;
 ```
 
 

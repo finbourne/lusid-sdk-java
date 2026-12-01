@@ -5,7 +5,7 @@ Bond option termination — the underlying bond of a BondOption was redeemed ear
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**terminationDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the option terminates, being the effective date of the underlying bond&#39;s early redemption. | [optional] [default to OffsetDateTime]
+**terminationDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the option terminates, being the effective date of the underlying bond&#39;s early redemption.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **callPrice** | **java.math.BigDecimal** | The price the underlying bond was actually redeemed at, as a percentage of par. Must be supplied:  it comes from the underlying&#39;s own redemption and cannot be inferred from the option. | [default to java.math.BigDecimal]
 **settlementCurrency** | **String** | The currency the residual settlement is paid in, being the option&#39;s domestic currency. | [default to String]
 **domCcy** | **String** | The domestic currency of the option. | [default to String]

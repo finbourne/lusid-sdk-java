@@ -5,8 +5,8 @@ Definition of FlexibleRepoInterestPaymentEvent, which represents the regular int
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Settlement date of the interest payment. This is a required field. | [optional] [default to OffsetDateTime]
-**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | EntitlementDate of the interest payment. This is a required field. | [optional] [default to OffsetDateTime]
+**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Settlement date of the interest payment.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | EntitlementDate of the interest payment.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **currency** | **String** | Currency of the interest payment. This is a required field. | [default to String]
 **interestPerUnit** | **java.math.BigDecimal** | Interest payment per unit held of the FlexibleRepo. This field is optional. If not specified, the system  will not generate a virtual transaction for this event | [optional] [default to java.math.BigDecimal]
 

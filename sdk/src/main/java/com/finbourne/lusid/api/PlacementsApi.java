@@ -302,7 +302,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] DeletePlacement: Delete placement
+     * DeletePlacement: Delete placement
      * Delete an placement. Deletion will be valid from the placement&#39;s creation datetime.  This means that the placement will no longer exist at any effective datetime from the asAt datetime of deletion.
      * @param scope The placement scope. (required)
      * @param code The placement&#39;s code. This, together with the scope uniquely identifies the placement to delete. (required)
@@ -573,7 +573,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] GetPlacement: Get Placement
+     * GetPlacement: Get Placement
      * Fetch a Placement that matches the specified identifier
      * @param scope The scope to which the placement belongs. (required)
      * @param code The placement&#39;s unique identifier. (required)
@@ -888,7 +888,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] ListPlacements: List Placements
+     * ListPlacements: List Placements
      * Fetch the last pre-AsAt date version of each placement in scope (does not fetch the entire history).
      * @return APIlistPlacementsRequest
      * @http.response.details
@@ -1126,7 +1126,7 @@ public class PlacementsApi {
     }
 
     /**
-     * [EARLY ACCESS] UpsertPlacements: Upsert Placement
+     * UpsertPlacements: Upsert Placement
      * Upsert; update existing placements with given ids, or create new placements otherwise.
      * @return APIupsertPlacementsRequest
      * @http.response.details

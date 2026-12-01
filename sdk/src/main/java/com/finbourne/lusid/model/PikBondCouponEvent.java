@@ -78,7 +78,7 @@ public class PikBondCouponEvent extends InstrumentEvent {
   }
 
    /**
-   * The ex date (entitlement date) for making the election.
+   * The ex date (entitlement date) for making the election.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -99,7 +99,7 @@ public class PikBondCouponEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date of the coupon period this election governs.
+   * The payment date of the coupon period this election governs.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

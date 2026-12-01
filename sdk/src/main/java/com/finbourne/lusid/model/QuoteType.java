@@ -67,7 +67,13 @@ public enum QuoteType {
   
   PRINCIPALDISTRIBUTED("PrincipalDistributed"),
   
-  EFFECTIVEYIELD("EffectiveYield");
+  EFFECTIVEYIELD("EffectiveYield"),
+  
+  WEIGHTEDAVERAGECOUPON("WeightedAverageCoupon"),
+  
+  WEIGHTEDAVERAGEMATURITY("WeightedAverageMaturity"),
+  
+  CONSTANTPREPAYMENTRATE("ConstantPrepaymentRate");
 
   private String value;
 

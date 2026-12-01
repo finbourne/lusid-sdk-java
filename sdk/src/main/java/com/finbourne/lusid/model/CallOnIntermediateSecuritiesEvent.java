@@ -87,11 +87,11 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
 
   public static final String SERIALIZED_NAME_OPTION_EXERCISE_ELECTIONS = "optionExerciseElections";
   @SerializedName(SERIALIZED_NAME_OPTION_EXERCISE_ELECTIONS)
-  private List<OptionExerciseElection> optionExerciseElections;
+  private List<OptionExerciseElection> optionExerciseElections = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_LAPSE_ELECTIONS = "lapseElections";
   @SerializedName(SERIALIZED_NAME_LAPSE_ELECTIONS)
-  private List<LapseElection> lapseElections;
+  private List<LapseElection> lapseElections = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_OVERSUBSCRIBE_ELECTIONS = "oversubscribeElections";
   @SerializedName(SERIALIZED_NAME_OVERSUBSCRIBE_ELECTIONS)
@@ -105,6 +105,10 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
   @SerializedName(SERIALIZED_NAME_UNKNOWN_PROCEEDS_ELECTIONS)
   private List<UnknownProceedsElection> unknownProceedsElections;
 
+  public static final String SERIALIZED_NAME_PRORATION_RATE = "prorationRate";
+  @SerializedName(SERIALIZED_NAME_PRORATION_RATE)
+  private java.math.BigDecimal prorationRate;
+
   public CallOnIntermediateSecuritiesEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
@@ -116,7 +120,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
   }
 
    /**
-   * The date on which the issue ends.
+   * The date on which the issue ends.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return expiryDate
   **/
   @jakarta.annotation.Nullable
@@ -137,7 +141,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
   }
 
    /**
-   * The payment date of the event.
+   * The payment date of the event.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -253,7 +257,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
    * Option exercise election for this event.
    * @return optionExerciseElections
   **/
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public List<OptionExerciseElection> getOptionExerciseElections() {
     return optionExerciseElections;
   }
@@ -282,7 +286,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
    * Lapse election for this event.
    * @return lapseElections
   **/
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public List<LapseElection> getLapseElections() {
     return lapseElections;
   }
@@ -380,6 +384,27 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
   }
 
 
+  public CallOnIntermediateSecuritiesEvent prorationRate(java.math.BigDecimal prorationRate) {
+    
+    this.prorationRate = prorationRate;
+    return this;
+  }
+
+   /**
+   * The proportion of the oversubscription (OVER) that the issuer accepted, from 0 to 1. Leave it empty until  the issuer announces it. While it is empty, only the exercise books. When it is supplied, the  oversubscription books the units instructed on the oversubscribe election multiplied by the units ratio and  this rate, rounded down. Only valid when the event has an oversubscribe election.
+   * @return prorationRate
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getProrationRate() {
+    return prorationRate;
+  }
+
+
+  public void setProrationRate(java.math.BigDecimal prorationRate) {
+    this.prorationRate = prorationRate;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -401,6 +426,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
         Objects.equals(this.oversubscribeElections, callOnIntermediateSecuritiesEvent.oversubscribeElections) &&
         Objects.equals(this.sellEntitlementElections, callOnIntermediateSecuritiesEvent.sellEntitlementElections) &&
         Objects.equals(this.unknownProceedsElections, callOnIntermediateSecuritiesEvent.unknownProceedsElections) &&
+        (this.prorationRate.compareTo(callOnIntermediateSecuritiesEvent.getProrationRate()) == 0) &&
         super.equals(o);
   }
 
@@ -410,7 +436,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(expiryDate, paymentDate, newInstrument, unitsRatio, price, exerciseCurrency, optionExerciseElections, lapseElections, oversubscribeElections, sellEntitlementElections, unknownProceedsElections, super.hashCode());
+    return Objects.hash(expiryDate, paymentDate, newInstrument, unitsRatio, price, exerciseCurrency, optionExerciseElections, lapseElections, oversubscribeElections, sellEntitlementElections, unknownProceedsElections, prorationRate, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -436,6 +462,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
     sb.append("    oversubscribeElections: ").append(toIndentedString(oversubscribeElections)).append("\n");
     sb.append("    sellEntitlementElections: ").append(toIndentedString(sellEntitlementElections)).append("\n");
     sb.append("    unknownProceedsElections: ").append(toIndentedString(unknownProceedsElections)).append("\n");
+    sb.append("    prorationRate: ").append(toIndentedString(prorationRate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -470,6 +497,7 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
     openapiFields.add("oversubscribeElections");
     openapiFields.add("sellEntitlementElections");
     openapiFields.add("unknownProceedsElections");
+    openapiFields.add("prorationRate");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -477,6 +505,8 @@ public class CallOnIntermediateSecuritiesEvent extends InstrumentEvent {
     openapiRequiredFields.add("unitsRatio");
     openapiRequiredFields.add("price");
     openapiRequiredFields.add("exerciseCurrency");
+    openapiRequiredFields.add("optionExerciseElections");
+    openapiRequiredFields.add("lapseElections");
     openapiRequiredFields.add("instrumentEventType");
   }
 

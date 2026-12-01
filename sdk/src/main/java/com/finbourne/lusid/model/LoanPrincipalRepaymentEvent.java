@@ -65,7 +65,7 @@ public class LoanPrincipalRepaymentEvent extends InstrumentEvent {
 
   public static final String SERIALIZED_NAME_LAPSE_ELECTIONS = "lapseElections";
   @SerializedName(SERIALIZED_NAME_LAPSE_ELECTIONS)
-  private List<LapseElection> lapseElections;
+  private List<LapseElection> lapseElections = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_FRACTION = "fraction";
   @SerializedName(SERIALIZED_NAME_FRACTION)
@@ -90,7 +90,7 @@ public class LoanPrincipalRepaymentEvent extends InstrumentEvent {
   }
 
    /**
-   * Date that the Principal is due to be paid.
+   * Date that the Principal is due to be paid.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -143,7 +143,7 @@ public class LoanPrincipalRepaymentEvent extends InstrumentEvent {
    * Election for controlling whether the Principal is paid automatically or not.  Exactly one election must be provided.
    * @return lapseElections
   **/
-  @jakarta.annotation.Nullable
+  @jakarta.annotation.Nonnull
   public List<LapseElection> getLapseElections() {
     return lapseElections;
   }
@@ -296,6 +296,7 @@ public class LoanPrincipalRepaymentEvent extends InstrumentEvent {
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("currency");
+    openapiRequiredFields.add("lapseElections");
     openapiRequiredFields.add("instrumentEventType");
   }
 

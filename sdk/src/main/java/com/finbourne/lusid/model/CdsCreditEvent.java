@@ -75,7 +75,7 @@ public class CdsCreditEvent extends InstrumentEvent {
   }
 
    /**
-   * The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.
+   * The date of the credit default - i.e. date on which the debt issuer defaulted on its repayment obligation.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return effectiveDate
   **/
   @jakarta.annotation.Nullable

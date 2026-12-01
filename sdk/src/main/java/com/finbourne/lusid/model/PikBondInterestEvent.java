@@ -116,7 +116,7 @@ public class PikBondInterestEvent extends InstrumentEvent {
   }
 
    /**
-   * The ex date (entitlement date) of the interest
+   * The ex date (entitlement date) of the interest  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -137,7 +137,7 @@ public class PikBondInterestEvent extends InstrumentEvent {
   }
 
    /**
-   * The date on which the securities are delivered
+   * The date on which the securities are delivered  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable

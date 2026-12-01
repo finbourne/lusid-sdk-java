@@ -5,8 +5,8 @@ Definition of FlexibleRepoCollateralEvent which represents a single collateral t
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date at which the transfer of units settles. This is a required field. | [optional] [default to OffsetDateTime]
-**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date at which the recipient of the collateral is entitled to the units being transferred. This is a required field. | [optional] [default to OffsetDateTime]
+**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date at which the transfer of units settles.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
+**entitlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Date at which the recipient of the collateral is entitled to the units being transferred.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request. | [optional] [default to OffsetDateTime]
 **amount** | **java.math.BigDecimal** | The total amount of collateral being transferred as part of the repo contract.  Signed to indicate direction of transfer. This is a required field. | [default to java.math.BigDecimal]
 **collateralInstrument** | [**NewInstrument**](NewInstrument.md) |  | [default to NewInstrument]
 
