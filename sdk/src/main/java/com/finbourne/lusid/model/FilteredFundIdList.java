@@ -118,6 +118,57 @@ public class FilteredFundIdList extends ReferenceList {
   @SerializedName(SERIALIZED_NAME_NAV_TYPE_SELECTION)
   private NavTypeSelectionEnum navTypeSelection;
 
+  /**
+   * Available values: Primary, Exclude.
+   */
+  @JsonAdapter(NavTypeFallbackEnum.Adapter.class)
+  public enum NavTypeFallbackEnum {
+    PRIMARY("Primary"),
+    
+    EXCLUDE("Exclude");
+
+    private String value;
+
+    NavTypeFallbackEnum(String value) {
+      this.value = value;
+    }
+
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    public static NavTypeFallbackEnum fromValue(String value) {
+      for (NavTypeFallbackEnum b : NavTypeFallbackEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+
+    public static class Adapter extends TypeAdapter<NavTypeFallbackEnum> {
+      @Override
+      public void write(final JsonWriter jsonWriter, final NavTypeFallbackEnum enumeration) throws IOException {
+        jsonWriter.value(enumeration.getValue());
+      }
+
+      @Override
+      public NavTypeFallbackEnum read(final JsonReader jsonReader) throws IOException {
+        String value =  jsonReader.nextString();
+        return NavTypeFallbackEnum.fromValue(value);
+      }
+    }
+  }
+
+  public static final String SERIALIZED_NAME_NAV_TYPE_FALLBACK = "navTypeFallback";
+  @SerializedName(SERIALIZED_NAME_NAV_TYPE_FALLBACK)
+  private NavTypeFallbackEnum navTypeFallback;
+
   public static final String SERIALIZED_NAME_RESOLVED_FUND_NAV_TYPE_CODES = "resolvedFundNavTypeCodes";
   @SerializedName(SERIALIZED_NAME_RESOLVED_FUND_NAV_TYPE_CODES)
   private List<FundNavTypeCodes> resolvedFundNavTypeCodes;
@@ -219,6 +270,27 @@ public class FilteredFundIdList extends ReferenceList {
   }
 
 
+  public FilteredFundIdList navTypeFallback(NavTypeFallbackEnum navTypeFallback) {
+    
+    this.navTypeFallback = navTypeFallback;
+    return this;
+  }
+
+   /**
+   * Available values: Primary, Exclude.
+   * @return navTypeFallback
+  **/
+  @jakarta.annotation.Nullable
+  public NavTypeFallbackEnum getNavTypeFallback() {
+    return navTypeFallback;
+  }
+
+
+  public void setNavTypeFallback(NavTypeFallbackEnum navTypeFallback) {
+    this.navTypeFallback = navTypeFallback;
+  }
+
+
    /**
    * 
    * @return resolvedFundNavTypeCodes
@@ -245,6 +317,7 @@ public class FilteredFundIdList extends ReferenceList {
         Objects.equals(this.values, filteredFundIdList.values) &&
         Objects.equals(this.navTypeCodesHint, filteredFundIdList.navTypeCodesHint) &&
         Objects.equals(this.navTypeSelection, filteredFundIdList.navTypeSelection) &&
+        Objects.equals(this.navTypeFallback, filteredFundIdList.navTypeFallback) &&
         Objects.equals(this.resolvedFundNavTypeCodes, filteredFundIdList.resolvedFundNavTypeCodes) &&
         super.equals(o);
   }
@@ -255,7 +328,7 @@ public class FilteredFundIdList extends ReferenceList {
 
   @Override
   public int hashCode() {
-    return Objects.hash(filter, values, navTypeCodesHint, navTypeSelection, resolvedFundNavTypeCodes, super.hashCode());
+    return Objects.hash(filter, values, navTypeCodesHint, navTypeSelection, navTypeFallback, resolvedFundNavTypeCodes, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -274,6 +347,7 @@ public class FilteredFundIdList extends ReferenceList {
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
     sb.append("    navTypeCodesHint: ").append(toIndentedString(navTypeCodesHint)).append("\n");
     sb.append("    navTypeSelection: ").append(toIndentedString(navTypeSelection)).append("\n");
+    sb.append("    navTypeFallback: ").append(toIndentedString(navTypeFallback)).append("\n");
     sb.append("    resolvedFundNavTypeCodes: ").append(toIndentedString(resolvedFundNavTypeCodes)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -302,6 +376,7 @@ public class FilteredFundIdList extends ReferenceList {
     openapiFields.add("values");
     openapiFields.add("navTypeCodesHint");
     openapiFields.add("navTypeSelection");
+    openapiFields.add("navTypeFallback");
     openapiFields.add("resolvedFundNavTypeCodes");
 
     // a set of required properties/fields (JSON key names)

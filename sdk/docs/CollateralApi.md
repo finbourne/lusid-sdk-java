@@ -12,10 +12,12 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**getMarginCallExplanation**](CollateralApi.md#getMarginCallExplanation) | **GET** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/$explain | [EXPERIMENTAL] GetMarginCallExplanation: Explain a margin call. |
 | [**getMarginLineExplanation**](CollateralApi.md#getMarginLineExplanation) | **GET** /api/collateral/runs/{runId}/lines/{lineKey}/$explain | [EXPERIMENTAL] GetMarginLineExplanation: Explain a margin line. |
 | [**getMarginRun**](CollateralApi.md#getMarginRun) | **GET** /api/collateral/runs/{runId} | [EXPERIMENTAL] GetMarginRun: Get a margin run. |
+| [**listCollateralSubstitutions**](CollateralApi.md#listCollateralSubstitutions) | **GET** /api/collateral/substitutions | [EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions. |
 | [**listMarginCallLines**](CollateralApi.md#listMarginCallLines) | **GET** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/lines | [EXPERIMENTAL] ListMarginCallLines: List the margin lines of a call. |
 | [**listMarginCalls**](CollateralApi.md#listMarginCalls) | **GET** /api/collateral/margincalls | [EXPERIMENTAL] ListMarginCalls: List margin calls. |
 | [**listMarginLines**](CollateralApi.md#listMarginLines) | **GET** /api/collateral/runs/{runId}/lines | [EXPERIMENTAL] ListMarginLines: List the margin lines of a run. |
 | [**listMarginRunRecommendations**](CollateralApi.md#listMarginRunRecommendations) | **GET** /api/collateral/runs/{runId}/recommendations | [EXPERIMENTAL] ListMarginRunRecommendations: List a margin run&#39;s netting recommendations. |
+| [**listMarginRunSubstitutions**](CollateralApi.md#listMarginRunSubstitutions) | **GET** /api/collateral/runs/{runId}/substitutions | [EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run&#39;s collateral substitutions. |
 | [**listMarginRuns**](CollateralApi.md#listMarginRuns) | **GET** /api/collateral/runs | [EXPERIMENTAL] ListMarginRuns: List margin runs. |
 | [**listNettingRecommendations**](CollateralApi.md#listNettingRecommendations) | **GET** /api/collateral/recommendations | [EXPERIMENTAL] ListNettingRecommendations: List the current netting recommendations. |
 | [**rankMarginCall**](CollateralApi.md#rankMarginCall) | **POST** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/$rank | [EXPERIMENTAL] RankMarginCall: [EXPERIMENTAL] RankMarginCall: Rank the collateral for a margin call again, with the caller&#39;s choices. |
@@ -811,6 +813,103 @@ public class CollateralApiExample {
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 
+## listCollateralSubstitutions
+
+> PagedResourceListOfCollateralSubstitution listCollateralSubstitutions(effectiveAt, page, limit, filter)
+
+[EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions.
+
+List the substitutions in force for a business date: those of the latest run for the date whose allocation  pass completed over each agreement, with an agreement that run could not value served from the most recent  run that did. Restricted to substitutions under agreements the caller may read.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.CollateralApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class CollateralApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // CollateralApi apiInstance = apiFactory.build(CollateralApi.class);
+
+        CollateralApi apiInstance = ApiFactoryBuilder.build(fileName).build(CollateralApi.class);
+        String effectiveAt = "effectiveAt_example"; // String | The business date, datetime or cut label to list the current substitutions for. Defaults to today if not specified.
+        String page = "page_example"; // String | The pagination token to use to continue listing substitutions; this value is returned from the previous call.
+        Integer limit = 56; // Integer | When paginating, limit the results to this number. Defaults to 100 if not specified.
+        String filter = "filter_example"; // String | Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
+        try {
+            // uncomment the below to set overrides at the request level
+            // PagedResourceListOfCollateralSubstitution result = apiInstance.listCollateralSubstitutions(effectiveAt, page, limit, filter).execute(opts);
+
+            PagedResourceListOfCollateralSubstitution result = apiInstance.listCollateralSubstitutions(effectiveAt, page, limit, filter).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CollateralApi#listCollateralSubstitutions");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **effectiveAt** | **String**| The business date, datetime or cut label to list the current substitutions for. Defaults to today if not specified. | [optional] |
+| **page** | **String**| The pagination token to use to continue listing substitutions; this value is returned from the previous call. | [optional] |
+| **limit** | **Integer**| When paginating, limit the results to this number. Defaults to 100 if not specified. | [optional] |
+| **filter** | **String**| Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. | [optional] |
+
+### Return type
+
+[**PagedResourceListOfCollateralSubstitution**](PagedResourceListOfCollateralSubstitution.md)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested substitutions. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+
 ## listMarginCallLines
 
 > PagedResourceListOfMarginLine listMarginCallLines(runId, agreementScope, agreementCode, item, marginType, direction, page, limit, filter)
@@ -1211,6 +1310,103 @@ public class CollateralApiExample {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The requested recommendations. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+
+## listMarginRunSubstitutions
+
+> PagedResourceListOfCollateralSubstitution listMarginRunSubstitutions(runId, page, limit, filter)
+
+[EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run&#39;s collateral substitutions.
+
+List, for each margin item of an agreement that opted in, the swap of posted collateral for cheaper free  collateral the run&#39;s allocation pass found, or why it found none. Empty until the pass has completed.  Restricted to substitutions under agreements the caller may read.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.CollateralApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class CollateralApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // CollateralApi apiInstance = apiFactory.build(CollateralApi.class);
+
+        CollateralApi apiInstance = ApiFactoryBuilder.build(fileName).build(CollateralApi.class);
+        String runId = "runId_example"; // String | The identifier of the margin run.
+        String page = "page_example"; // String | The pagination token to use to continue listing substitutions; this value is returned from the previous call.
+        Integer limit = 56; // Integer | When paginating, limit the results to this number. Defaults to 100 if not specified.
+        String filter = "filter_example"; // String | Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid.
+        try {
+            // uncomment the below to set overrides at the request level
+            // PagedResourceListOfCollateralSubstitution result = apiInstance.listMarginRunSubstitutions(runId, page, limit, filter).execute(opts);
+
+            PagedResourceListOfCollateralSubstitution result = apiInstance.listMarginRunSubstitutions(runId, page, limit, filter).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling CollateralApi#listMarginRunSubstitutions");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **runId** | **String**| The identifier of the margin run. | |
+| **page** | **String**| The pagination token to use to continue listing substitutions; this value is returned from the previous call. | [optional] |
+| **limit** | **Integer**| When paginating, limit the results to this number. Defaults to 100 if not specified. | [optional] |
+| **filter** | **String**| Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. | [optional] |
+
+### Return type
+
+[**PagedResourceListOfCollateralSubstitution**](PagedResourceListOfCollateralSubstitution.md)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The requested substitutions. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

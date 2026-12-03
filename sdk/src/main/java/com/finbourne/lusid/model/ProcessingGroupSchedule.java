@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.ResourceId;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -48,7 +49,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * Specification of the dates on which a Processing Group is executed: a date range plus  tenor / roll / business-day conventions and holiday calendars that generate the schedule,  or an explicit override set of dates. Modelled on the valuation schedule shape, without the  bitemporal timeline fields.
+ * A schedule line of a Processing Group: a date range plus tenor / roll / business-day conventions and holiday  calendars that generate the dates, or an explicit override set of dates, run at the line&#39;s times of day.  Modelled on the valuation schedule shape, without the bitemporal timeline fields.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ProcessingGroupSchedule {
@@ -92,6 +93,18 @@ public class ProcessingGroupSchedule {
   @SerializedName(SERIALIZED_NAME_DATE_EXCEPTIONS)
   private List<String> dateExceptions;
 
+  public static final String SERIALIZED_NAME_TIMES_OF_DAY = "timesOfDay";
+  @SerializedName(SERIALIZED_NAME_TIMES_OF_DAY)
+  private List<String> timesOfDay;
+
+  public static final String SERIALIZED_NAME_NAV_PRODUCTION_STAGE = "navProductionStage";
+  @SerializedName(SERIALIZED_NAME_NAV_PRODUCTION_STAGE)
+  private String navProductionStage;
+
+  public static final String SERIALIZED_NAME_HOLIDAY_CALENDAR_IDS = "holidayCalendarIds";
+  @SerializedName(SERIALIZED_NAME_HOLIDAY_CALENDAR_IDS)
+  private List<ResourceId> holidayCalendarIds;
+
   public ProcessingGroupSchedule() {
   }
 
@@ -123,7 +136,7 @@ public class ProcessingGroupSchedule {
   }
 
    /**
-   * The end of the date range over which the schedule is generated.
+   * The end of the date range over which the schedule is generated. Optional: without it the line is open-ended  and runs until it is given an end.
    * @return effectiveAt
   **/
   @jakarta.annotation.Nullable
@@ -194,7 +207,7 @@ public class ProcessingGroupSchedule {
   }
 
    /**
-   * The holiday calendar(s), by name, used when determining business days for the schedule.
+   * The holiday calendar(s), by name, in the scope of the Processing Group, used when determining business days  for the schedule. Combined with HolidayCalendarIds.
    * @return holidayCalendars
   **/
   @jakarta.annotation.Nullable
@@ -223,7 +236,7 @@ public class ProcessingGroupSchedule {
   }
 
    /**
-   * If given, the exact set of dates on which to execute. Overrides the generated schedule.
+   * If given, the exact set of dates on which to execute. Overrides the generated schedule. On a line with  TimesOfDay a date-only entry runs at each time of day, and an entry with a time runs at that local time.
    * @return scheduleDates
   **/
   @jakarta.annotation.Nullable
@@ -265,7 +278,7 @@ public class ProcessingGroupSchedule {
   }
 
    /**
-   * The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) the schedule is expressed in.  Informational for consumers of the schedule: the generated schedule dates are calendar dates  and are not adjusted by this time zone. Optional.
+   * The IANA approved time zone (tzdb id, e.g. \&quot;Europe/London\&quot;) of the schedule, when given as the Processing  Group&#39;s single schedule: it is then the group&#39;s time zone. On a schedule line leave it empty and give the  time zone on the group. Optional.
    * @return timeZone
   **/
   @jakarta.annotation.Nullable
@@ -286,7 +299,7 @@ public class ProcessingGroupSchedule {
   }
 
    /**
-   * If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Cannot be combined with ScheduleDates.
+   * If given, the number of good business days (per the holiday calendars) added to each generated  date. Can be negative. For example, the 10th business day of each month is a \&quot;1M\&quot; tenor with an  \&quot;EndOfMonth\&quot; roll convention and a business day offset of 10. Not applied to explicit ScheduleDates, which run as given.
    * minimum: -366
    * maximum: 366
    * @return businessDayOffset
@@ -317,7 +330,7 @@ public class ProcessingGroupSchedule {
   }
 
    /**
-   * Dates, in yyyy-MM-dd format, on which the Processing Group does not run. These are removed  from the generated schedule after all other conventions and offsets have been applied.
+   * The date exceptions of the schedule, when given as the Processing Group&#39;s single schedule: they are then the  group&#39;s DateExceptions. On a schedule line leave them empty and give them on the group.
    * @return dateExceptions
   **/
   @jakarta.annotation.Nullable
@@ -328,6 +341,85 @@ public class ProcessingGroupSchedule {
 
   public void setDateExceptions(List<String> dateExceptions) {
     this.dateExceptions = dateExceptions;
+  }
+
+
+  public ProcessingGroupSchedule timesOfDay(List<String> timesOfDay) {
+    
+    this.timesOfDay = timesOfDay;
+    return this;
+  }
+
+  public ProcessingGroupSchedule addTimesOfDayItem(String timesOfDayItem) {
+    if (this.timesOfDay == null) {
+      this.timesOfDay = new ArrayList<>();
+    }
+    this.timesOfDay.add(timesOfDayItem);
+    return this;
+  }
+
+   /**
+   * The local times of day, as HH:mm in the TimeZone, at which the line runs on each of its dates, e.g.  [\&quot;13:00\&quot;, \&quot;15:00\&quot;]. Either every schedule line of a group has times of day or none does.
+   * @return timesOfDay
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getTimesOfDay() {
+    return timesOfDay;
+  }
+
+
+  public void setTimesOfDay(List<String> timesOfDay) {
+    this.timesOfDay = timesOfDay;
+  }
+
+
+  public ProcessingGroupSchedule navProductionStage(String navProductionStage) {
+    
+    this.navProductionStage = navProductionStage;
+    return this;
+  }
+
+   /**
+   * The NAV production stage the line&#39;s NAV points produce: Estimate, Candidate or Final. Defaults to Estimate.  Where two lines give the same NAV point, the more advanced stage applies. Available values: Estimate, Candidate, Final.
+   * @return navProductionStage
+  **/
+  @jakarta.annotation.Nullable
+  public String getNavProductionStage() {
+    return navProductionStage;
+  }
+
+
+  public void setNavProductionStage(String navProductionStage) {
+    this.navProductionStage = navProductionStage;
+  }
+
+
+  public ProcessingGroupSchedule holidayCalendarIds(List<ResourceId> holidayCalendarIds) {
+    
+    this.holidayCalendarIds = holidayCalendarIds;
+    return this;
+  }
+
+  public ProcessingGroupSchedule addHolidayCalendarIdsItem(ResourceId holidayCalendarIdsItem) {
+    if (this.holidayCalendarIds == null) {
+      this.holidayCalendarIds = new ArrayList<>();
+    }
+    this.holidayCalendarIds.add(holidayCalendarIdsItem);
+    return this;
+  }
+
+   /**
+   * The holiday calendar(s), by scope and code, used when determining business days for the schedule. A  calendar from any scope can be given. Combined with HolidayCalendars.
+   * @return holidayCalendarIds
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getHolidayCalendarIds() {
+    return holidayCalendarIds;
+  }
+
+
+  public void setHolidayCalendarIds(List<ResourceId> holidayCalendarIds) {
+    this.holidayCalendarIds = holidayCalendarIds;
   }
 
 
@@ -350,7 +442,10 @@ public class ProcessingGroupSchedule {
         Objects.equals(this.businessDayConvention, processingGroupSchedule.businessDayConvention) &&
         Objects.equals(this.timeZone, processingGroupSchedule.timeZone) &&
         Objects.equals(this.businessDayOffset, processingGroupSchedule.businessDayOffset) &&
-        Objects.equals(this.dateExceptions, processingGroupSchedule.dateExceptions);
+        Objects.equals(this.dateExceptions, processingGroupSchedule.dateExceptions) &&
+        Objects.equals(this.timesOfDay, processingGroupSchedule.timesOfDay) &&
+        Objects.equals(this.navProductionStage, processingGroupSchedule.navProductionStage) &&
+        Objects.equals(this.holidayCalendarIds, processingGroupSchedule.holidayCalendarIds);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -359,7 +454,7 @@ public class ProcessingGroupSchedule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectiveFrom, effectiveAt, tenor, rollConvention, holidayCalendars, scheduleDates, businessDayConvention, timeZone, businessDayOffset, dateExceptions);
+    return Objects.hash(effectiveFrom, effectiveAt, tenor, rollConvention, holidayCalendars, scheduleDates, businessDayConvention, timeZone, businessDayOffset, dateExceptions, timesOfDay, navProductionStage, holidayCalendarIds);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -383,6 +478,9 @@ public class ProcessingGroupSchedule {
     sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
     sb.append("    businessDayOffset: ").append(toIndentedString(businessDayOffset)).append("\n");
     sb.append("    dateExceptions: ").append(toIndentedString(dateExceptions)).append("\n");
+    sb.append("    timesOfDay: ").append(toIndentedString(timesOfDay)).append("\n");
+    sb.append("    navProductionStage: ").append(toIndentedString(navProductionStage)).append("\n");
+    sb.append("    holidayCalendarIds: ").append(toIndentedString(holidayCalendarIds)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -415,6 +513,9 @@ public class ProcessingGroupSchedule {
     openapiFields.add("timeZone");
     openapiFields.add("businessDayOffset");
     openapiFields.add("dateExceptions");
+    openapiFields.add("timesOfDay");
+    openapiFields.add("navProductionStage");
+    openapiFields.add("holidayCalendarIds");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -462,6 +563,27 @@ public class ProcessingGroupSchedule {
       // ensure the optional json data is an array if present
       if (jsonObj.get("dateExceptions") != null && !jsonObj.get("dateExceptions").isJsonNull() && !jsonObj.get("dateExceptions").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `dateExceptions` to be an array in the JSON string but got `%s`", jsonObj.get("dateExceptions").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("timesOfDay") != null && !jsonObj.get("timesOfDay").isJsonNull() && !jsonObj.get("timesOfDay").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `timesOfDay` to be an array in the JSON string but got `%s`", jsonObj.get("timesOfDay").toString()));
+      }
+      if ((jsonObj.get("navProductionStage") != null && !jsonObj.get("navProductionStage").isJsonNull()) && !jsonObj.get("navProductionStage").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `navProductionStage` to be a primitive type in the JSON string but got `%s`", jsonObj.get("navProductionStage").toString()));
+      }
+      if (jsonObj.get("holidayCalendarIds") != null && !jsonObj.get("holidayCalendarIds").isJsonNull()) {
+        JsonArray jsonArrayholidayCalendarIds = jsonObj.getAsJsonArray("holidayCalendarIds");
+        if (jsonArrayholidayCalendarIds != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("holidayCalendarIds").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `holidayCalendarIds` to be an array in the JSON string but got `%s`", jsonObj.get("holidayCalendarIds").toString()));
+          }
+
+          // validate the optional field `holidayCalendarIds` (array)
+          for (int i = 0; i < jsonArrayholidayCalendarIds.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayholidayCalendarIds.get(i));
+          };
+        }
       }
   }
 

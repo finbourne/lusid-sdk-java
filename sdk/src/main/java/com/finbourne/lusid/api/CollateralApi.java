@@ -36,6 +36,7 @@ import com.finbourne.lusid.model.MarginCall;
 import com.finbourne.lusid.model.MarginExplanation;
 import com.finbourne.lusid.model.MarginRun;
 import com.finbourne.lusid.model.MarginRunRequest;
+import com.finbourne.lusid.model.PagedResourceListOfCollateralSubstitution;
 import com.finbourne.lusid.model.PagedResourceListOfMarginCall;
 import com.finbourne.lusid.model.PagedResourceListOfMarginLine;
 import com.finbourne.lusid.model.PagedResourceListOfMarginRun;
@@ -2221,6 +2222,289 @@ public class CollateralApi {
     public APIgetMarginRunRequest getMarginRun(String runId) {
         return new APIgetMarginRunRequest(runId);
     }
+    private okhttp3.Call listCollateralSubstitutionsCall(String effectiveAt, String page, Integer limit, String filter, final ApiCallback _callback) throws ApiException {
+        return listCollateralSubstitutionsCall(effectiveAt, page, limit, filter,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call listCollateralSubstitutionsCall(String effectiveAt, String page, Integer limit, String filter, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/collateral/substitutions";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listCollateralSubstitutionsValidateBeforeCall(String effectiveAt, String page, Integer limit, String filter, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return listCollateralSubstitutionsCall(effectiveAt, page, limit, filter, _callback, opts);
+
+    }
+
+
+    private ApiResponse<PagedResourceListOfCollateralSubstitution> listCollateralSubstitutionsWithHttpInfo(String effectiveAt, String page, Integer limit, String filter) throws ApiException {
+        okhttp3.Call localVarCall = listCollateralSubstitutionsValidateBeforeCall(effectiveAt, page, limit, filter, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfCollateralSubstitution>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<PagedResourceListOfCollateralSubstitution> listCollateralSubstitutionsWithHttpInfo(String effectiveAt, String page, Integer limit, String filter, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listCollateralSubstitutionsValidateBeforeCall(effectiveAt, page, limit, filter, null, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfCollateralSubstitution>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listCollateralSubstitutionsAsync(String effectiveAt, String page, Integer limit, String filter, final ApiCallback<PagedResourceListOfCollateralSubstitution> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listCollateralSubstitutionsValidateBeforeCall(effectiveAt, page, limit, filter, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfCollateralSubstitution>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call listCollateralSubstitutionsAsync(String effectiveAt, String page, Integer limit, String filter, final ApiCallback<PagedResourceListOfCollateralSubstitution> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = listCollateralSubstitutionsValidateBeforeCall(effectiveAt, page, limit, filter, _callback, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfCollateralSubstitution>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistCollateralSubstitutionsRequest {
+        private String effectiveAt;
+        private String page;
+        private Integer limit;
+        private String filter;
+
+        private APIlistCollateralSubstitutionsRequest() {
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The business date, datetime or cut label to list the current substitutions for. Defaults to today if not specified. (optional)
+         * @return APIlistCollateralSubstitutionsRequest
+         */
+        public APIlistCollateralSubstitutionsRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing substitutions; this value is returned from the previous call. (optional)
+         * @return APIlistCollateralSubstitutionsRequest
+         */
+        public APIlistCollateralSubstitutionsRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
+         * @return APIlistCollateralSubstitutionsRequest
+         */
+        public APIlistCollateralSubstitutionsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
+         * @return APIlistCollateralSubstitutionsRequest
+         */
+        public APIlistCollateralSubstitutionsRequest filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Build call for listCollateralSubstitutions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listCollateralSubstitutionsCall(effectiveAt, page, limit, filter, _callback);
+        }
+
+        /**
+         * Execute listCollateralSubstitutions request
+         * @return PagedResourceListOfCollateralSubstitution
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfCollateralSubstitution execute() throws ApiException {
+            ApiResponse<PagedResourceListOfCollateralSubstitution> localVarResp = listCollateralSubstitutionsWithHttpInfo(effectiveAt, page, limit, filter);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCollateralSubstitutions request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfCollateralSubstitution
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfCollateralSubstitution execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfCollateralSubstitution> localVarResp = listCollateralSubstitutionsWithHttpInfo(effectiveAt, page, limit, filter, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listCollateralSubstitutions request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfCollateralSubstitution&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfCollateralSubstitution> executeWithHttpInfo() throws ApiException {
+            return listCollateralSubstitutionsWithHttpInfo(effectiveAt, page, limit, filter);
+        }
+
+        /**
+         * Execute listCollateralSubstitutions request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfCollateralSubstitution&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfCollateralSubstitution> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listCollateralSubstitutionsWithHttpInfo(effectiveAt, page, limit, filter, opts);
+        }
+
+        /**
+         * Execute listCollateralSubstitutions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfCollateralSubstitution> _callback) throws ApiException {
+            return listCollateralSubstitutionsAsync(effectiveAt, page, limit, filter, _callback);
+        }
+
+        /**
+         * Execute listCollateralSubstitutions request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfCollateralSubstitution> _callback, ConfigurationOptions opts) throws ApiException {
+            return listCollateralSubstitutionsAsync(effectiveAt, page, limit, filter, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions.
+     * List the substitutions in force for a business date: those of the latest run for the date whose allocation  pass completed over each agreement, with an agreement that run could not value served from the most recent  run that did. Restricted to substitutions under agreements the caller may read.
+     * @return APIlistCollateralSubstitutionsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistCollateralSubstitutionsRequest listCollateralSubstitutions() {
+        return new APIlistCollateralSubstitutionsRequest();
+    }
     private okhttp3.Call listMarginCallLinesCall(String runId, String agreementScope, String agreementCode, String item, String marginType, String direction, String page, Integer limit, String filter, final ApiCallback _callback) throws ApiException {
         return listMarginCallLinesCall(runId, agreementScope, agreementCode, item, marginType, direction, page, limit, filter,  _callback, new ConfigurationOptions());
     }
@@ -3439,6 +3723,283 @@ public class CollateralApi {
      */
     public APIlistMarginRunRecommendationsRequest listMarginRunRecommendations(String runId) {
         return new APIlistMarginRunRecommendationsRequest(runId);
+    }
+    private okhttp3.Call listMarginRunSubstitutionsCall(String runId, String page, Integer limit, String filter, final ApiCallback _callback) throws ApiException {
+        return listMarginRunSubstitutionsCall(runId, page, limit, filter,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call listMarginRunSubstitutionsCall(String runId, String page, Integer limit, String filter, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/collateral/runs/{runId}/substitutions"
+            .replace("{" + "runId" + "}", localVarApiClient.escapeString(runId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listMarginRunSubstitutionsValidateBeforeCall(String runId, String page, Integer limit, String filter, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'runId' is set
+        if (runId == null) {
+            throw new ApiException("Missing the required parameter 'runId' when calling listMarginRunSubstitutions(Async)");
+        }
+
+        return listMarginRunSubstitutionsCall(runId, page, limit, filter, _callback, opts);
+
+    }
+
+
+    private ApiResponse<PagedResourceListOfCollateralSubstitution> listMarginRunSubstitutionsWithHttpInfo(String runId, String page, Integer limit, String filter) throws ApiException {
+        okhttp3.Call localVarCall = listMarginRunSubstitutionsValidateBeforeCall(runId, page, limit, filter, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfCollateralSubstitution>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<PagedResourceListOfCollateralSubstitution> listMarginRunSubstitutionsWithHttpInfo(String runId, String page, Integer limit, String filter, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listMarginRunSubstitutionsValidateBeforeCall(runId, page, limit, filter, null, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfCollateralSubstitution>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listMarginRunSubstitutionsAsync(String runId, String page, Integer limit, String filter, final ApiCallback<PagedResourceListOfCollateralSubstitution> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listMarginRunSubstitutionsValidateBeforeCall(runId, page, limit, filter, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfCollateralSubstitution>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call listMarginRunSubstitutionsAsync(String runId, String page, Integer limit, String filter, final ApiCallback<PagedResourceListOfCollateralSubstitution> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = listMarginRunSubstitutionsValidateBeforeCall(runId, page, limit, filter, _callback, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfCollateralSubstitution>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistMarginRunSubstitutionsRequest {
+        private final String runId;
+        private String page;
+        private Integer limit;
+        private String filter;
+
+        private APIlistMarginRunSubstitutionsRequest(String runId) {
+            this.runId = runId;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing substitutions; this value is returned from the previous call. (optional)
+         * @return APIlistMarginRunSubstitutionsRequest
+         */
+        public APIlistMarginRunSubstitutionsRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
+         * @return APIlistMarginRunSubstitutionsRequest
+         */
+        public APIlistMarginRunSubstitutionsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Expression to filter the results. The filterable fields are RunId, Outcome, AgreementId.Scope, AgreementId.Code, Item, SubstitutedValue, CarryBeforePerDay, CarryAfterPerDay and SavingPerDay. For more information about filtering results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
+         * @return APIlistMarginRunSubstitutionsRequest
+         */
+        public APIlistMarginRunSubstitutionsRequest filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Build call for listMarginRunSubstitutions
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listMarginRunSubstitutionsCall(runId, page, limit, filter, _callback);
+        }
+
+        /**
+         * Execute listMarginRunSubstitutions request
+         * @return PagedResourceListOfCollateralSubstitution
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfCollateralSubstitution execute() throws ApiException {
+            ApiResponse<PagedResourceListOfCollateralSubstitution> localVarResp = listMarginRunSubstitutionsWithHttpInfo(runId, page, limit, filter);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarginRunSubstitutions request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfCollateralSubstitution
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfCollateralSubstitution execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfCollateralSubstitution> localVarResp = listMarginRunSubstitutionsWithHttpInfo(runId, page, limit, filter, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listMarginRunSubstitutions request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfCollateralSubstitution&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfCollateralSubstitution> executeWithHttpInfo() throws ApiException {
+            return listMarginRunSubstitutionsWithHttpInfo(runId, page, limit, filter);
+        }
+
+        /**
+         * Execute listMarginRunSubstitutions request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfCollateralSubstitution&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfCollateralSubstitution> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listMarginRunSubstitutionsWithHttpInfo(runId, page, limit, filter, opts);
+        }
+
+        /**
+         * Execute listMarginRunSubstitutions request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfCollateralSubstitution> _callback) throws ApiException {
+            return listMarginRunSubstitutionsAsync(runId, page, limit, filter, _callback);
+        }
+
+        /**
+         * Execute listMarginRunSubstitutions request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfCollateralSubstitution> _callback, ConfigurationOptions opts) throws ApiException {
+            return listMarginRunSubstitutionsAsync(runId, page, limit, filter, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run&#39;s collateral substitutions.
+     * List, for each margin item of an agreement that opted in, the swap of posted collateral for cheaper free  collateral the run&#39;s allocation pass found, or why it found none. Empty until the pass has completed.  Restricted to substitutions under agreements the caller may read.
+     * @param runId The identifier of the margin run. (required)
+     * @return APIlistMarginRunSubstitutionsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested substitutions. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistMarginRunSubstitutionsRequest listMarginRunSubstitutions(String runId) {
+        return new APIlistMarginRunSubstitutionsRequest(runId);
     }
     private okhttp3.Call listMarginRunsCall(String page, Integer limit, String filter, final ApiCallback _callback) throws ApiException {
         return listMarginRunsCall(page, limit, filter,  _callback, new ConfigurationOptions());

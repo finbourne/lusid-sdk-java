@@ -19,6 +19,10 @@ Name | Type | Description | Notes
 **postingId** | **String** | The identifier of the receipt posting on the investor&#39;s line. | [optional] [default to String]
 **settledLineId** | **String** | The register line the receipt settled, as the booking posted it. Written by the booking, not by the caller; absent on a receipt recorded before the line was kept. | [optional] [default to String]
 **reference** | **String** | The caller&#39;s reference the receipt was recorded under, as sent. Absent on a receipt sent without one. | [optional] [default to String]
+**stands** | **Boolean** | Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing. | [optional] [default to Boolean]
+**isCure** | **Boolean** | Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state. | [optional] [default to Boolean]
+**cured** | **java.math.BigDecimal** | How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt. | [optional] [default to java.math.BigDecimal]
+**reversedOn** | [**OffsetDateTime**](OffsetDateTime.md) | The date the receipt&#39;s reversal was posted at, when it has been reversed. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.AllocationEventReceipt;
@@ -40,6 +44,10 @@ java.math.BigDecimal ShortfallWrittenOff = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable String PostingId = "example PostingId";
 @jakarta.annotation.Nullable String SettledLineId = "example SettledLineId";
 @jakarta.annotation.Nullable String Reference = "example Reference";
+Boolean Stands = true;
+Boolean IsCure = true;
+java.math.BigDecimal Cured = new java.math.BigDecimal("100.00");
+@jakarta.annotation.Nullable OffsetDateTime ReversedOn = OffsetDateTime.now();
 
 
 AllocationEventReceipt allocationEventReceiptInstance = new AllocationEventReceipt()
@@ -56,7 +64,11 @@ AllocationEventReceipt allocationEventReceiptInstance = new AllocationEventRecei
     .ShortfallWrittenOff(ShortfallWrittenOff)
     .PostingId(PostingId)
     .SettledLineId(SettledLineId)
-    .Reference(Reference);
+    .Reference(Reference)
+    .Stands(Stands)
+    .IsCure(IsCure)
+    .Cured(Cured)
+    .ReversedOn(ReversedOn);
 ```
 
 

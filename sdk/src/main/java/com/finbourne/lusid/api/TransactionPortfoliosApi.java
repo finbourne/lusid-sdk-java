@@ -34,6 +34,7 @@ import com.finbourne.lusid.model.BatchUpsertPortfolioTransactionsResponse;
 import com.finbourne.lusid.model.BatchUpsertTransactionSettlementInstructionResponse;
 import com.finbourne.lusid.model.BucketedCashFlowRequest;
 import com.finbourne.lusid.model.BucketedCashFlowResponse;
+import com.finbourne.lusid.model.BuildTransactionsForPortfoliosRequest;
 import com.finbourne.lusid.model.CancelSingleHoldingAdjustmentRequest;
 import com.finbourne.lusid.model.CreatePortfolioDetails;
 import com.finbourne.lusid.model.CreateTradeTicketsResponse;
@@ -2724,6 +2725,361 @@ public class TransactionPortfoliosApi {
      */
     public APIbuildTransactionsRequest buildTransactions(String scope, String code, TransactionQueryParameters transactionQueryParameters) {
         return new APIbuildTransactionsRequest(scope, code, transactionQueryParameters);
+    }
+    private okhttp3.Call buildTransactionsForPortfoliosCall(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest, OffsetDateTime asAt, String filter, List<String> propertyKeys, Integer limit, String page, String dataModelScope, String dataModelCode, String membershipType, final ApiCallback _callback) throws ApiException {
+        return buildTransactionsForPortfoliosCall(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call buildTransactionsForPortfoliosCall(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest, OffsetDateTime asAt, String filter, List<String> propertyKeys, Integer limit, String page, String dataModelScope, String dataModelCode, String membershipType, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = buildTransactionsForPortfoliosRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/transactionportfolios/transactions/$build";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        if (propertyKeys != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "propertyKeys", propertyKeys));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (dataModelScope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("dataModelScope", dataModelScope));
+        }
+
+        if (dataModelCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("dataModelCode", dataModelCode));
+        }
+
+        if (membershipType != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("membershipType", membershipType));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call buildTransactionsForPortfoliosValidateBeforeCall(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest, OffsetDateTime asAt, String filter, List<String> propertyKeys, Integer limit, String page, String dataModelScope, String dataModelCode, String membershipType, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'buildTransactionsForPortfoliosRequest' is set
+        if (buildTransactionsForPortfoliosRequest == null) {
+            throw new ApiException("Missing the required parameter 'buildTransactionsForPortfoliosRequest' when calling buildTransactionsForPortfolios(Async)");
+        }
+
+        return buildTransactionsForPortfoliosCall(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, _callback, opts);
+
+    }
+
+
+    private ApiResponse<VersionedResourceListOfOutputTransaction> buildTransactionsForPortfoliosWithHttpInfo(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest, OffsetDateTime asAt, String filter, List<String> propertyKeys, Integer limit, String page, String dataModelScope, String dataModelCode, String membershipType) throws ApiException {
+        okhttp3.Call localVarCall = buildTransactionsForPortfoliosValidateBeforeCall(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<VersionedResourceListOfOutputTransaction>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<VersionedResourceListOfOutputTransaction> buildTransactionsForPortfoliosWithHttpInfo(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest, OffsetDateTime asAt, String filter, List<String> propertyKeys, Integer limit, String page, String dataModelScope, String dataModelCode, String membershipType, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = buildTransactionsForPortfoliosValidateBeforeCall(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, null, opts);
+        Type localVarReturnType = new TypeToken<VersionedResourceListOfOutputTransaction>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call buildTransactionsForPortfoliosAsync(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest, OffsetDateTime asAt, String filter, List<String> propertyKeys, Integer limit, String page, String dataModelScope, String dataModelCode, String membershipType, final ApiCallback<VersionedResourceListOfOutputTransaction> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = buildTransactionsForPortfoliosValidateBeforeCall(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<VersionedResourceListOfOutputTransaction>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call buildTransactionsForPortfoliosAsync(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest, OffsetDateTime asAt, String filter, List<String> propertyKeys, Integer limit, String page, String dataModelScope, String dataModelCode, String membershipType, final ApiCallback<VersionedResourceListOfOutputTransaction> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = buildTransactionsForPortfoliosValidateBeforeCall(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, _callback, opts);
+        Type localVarReturnType = new TypeToken<VersionedResourceListOfOutputTransaction>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIbuildTransactionsForPortfoliosRequest {
+        private final BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest;
+        private OffsetDateTime asAt;
+        private String filter;
+        private List<String> propertyKeys;
+        private Integer limit;
+        private String page;
+        private String dataModelScope;
+        private String dataModelCode;
+        private String membershipType;
+
+        private APIbuildTransactionsForPortfoliosRequest(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest) {
+            this.buildTransactionsForPortfoliosRequest = buildTransactionsForPortfoliosRequest;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to build the transactions. Defaults to return the latest   version of each transaction if not specified. (optional)
+         * @return APIbuildTransactionsForPortfoliosRequest
+         */
+        public APIbuildTransactionsForPortfoliosRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Expression to filter the result set.   For example, to return only transactions with a transaction type of &#39;Buy&#39;, specify \&quot;type eq &#39;Buy&#39;\&quot;.   For more information about filtering LUSID results, see https://support.lusid.com/docs/filtering-information-retrieved-from-lusid. (optional)
+         * @return APIbuildTransactionsForPortfoliosRequest
+         */
+        public APIbuildTransactionsForPortfoliosRequest filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Set propertyKeys
+         * @param propertyKeys A list of property keys from the \&quot;Instrument\&quot;, \&quot;Transaction\&quot;, \&quot;Portfolio\&quot; or \&quot;CustodianAccount\&quot;   domain to decorate onto the transactions. These take the format {domain}/{scope}/{code} e.g. \&quot;Instrument/system/Name\&quot; or   \&quot;Transaction/strategy/quantsignal\&quot;. (optional)
+         * @return APIbuildTransactionsForPortfoliosRequest
+         */
+        public APIbuildTransactionsForPortfoliosRequest propertyKeys(List<String> propertyKeys) {
+            this.propertyKeys = propertyKeys;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the number of returned results to this many. Defaults to 100 if not specified. (optional)
+         * @return APIbuildTransactionsForPortfoliosRequest
+         */
+        public APIbuildTransactionsForPortfoliosRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing transactions from a previous call to BuildTransactionsForPortfolios. Supply the same request body as the call that returned the token. (optional)
+         * @return APIbuildTransactionsForPortfoliosRequest
+         */
+        public APIbuildTransactionsForPortfoliosRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set dataModelScope
+         * @param dataModelScope The optional scope of a Custom Data Model to use (optional)
+         * @return APIbuildTransactionsForPortfoliosRequest
+         */
+        public APIbuildTransactionsForPortfoliosRequest dataModelScope(String dataModelScope) {
+            this.dataModelScope = dataModelScope;
+            return this;
+        }
+
+        /**
+         * Set dataModelCode
+         * @param dataModelCode The optional code of a Custom Data Model to use (optional)
+         * @return APIbuildTransactionsForPortfoliosRequest
+         */
+        public APIbuildTransactionsForPortfoliosRequest dataModelCode(String dataModelCode) {
+            this.dataModelCode = dataModelCode;
+            return this;
+        }
+
+        /**
+         * Set membershipType
+         * @param membershipType The membership types of the specified Custom Data Model to return. Default value: Member. Available values: All, Member, Candidate. (optional)
+         * @return APIbuildTransactionsForPortfoliosRequest
+         */
+        public APIbuildTransactionsForPortfoliosRequest membershipType(String membershipType) {
+            this.membershipType = membershipType;
+            return this;
+        }
+
+        /**
+         * Build call for buildTransactionsForPortfolios
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested transactions from the specified transaction portfolios </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return buildTransactionsForPortfoliosCall(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, _callback);
+        }
+
+        /**
+         * Execute buildTransactionsForPortfolios request
+         * @return VersionedResourceListOfOutputTransaction
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested transactions from the specified transaction portfolios </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public VersionedResourceListOfOutputTransaction execute() throws ApiException {
+            ApiResponse<VersionedResourceListOfOutputTransaction> localVarResp = buildTransactionsForPortfoliosWithHttpInfo(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute buildTransactionsForPortfolios request. Use any specified configuration options to override any other configuration for this request only.
+         * @return VersionedResourceListOfOutputTransaction
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested transactions from the specified transaction portfolios </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public VersionedResourceListOfOutputTransaction execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<VersionedResourceListOfOutputTransaction> localVarResp = buildTransactionsForPortfoliosWithHttpInfo(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute buildTransactionsForPortfolios request with HTTP info returned
+         * @return ApiResponse&lt;VersionedResourceListOfOutputTransaction&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested transactions from the specified transaction portfolios </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<VersionedResourceListOfOutputTransaction> executeWithHttpInfo() throws ApiException {
+            return buildTransactionsForPortfoliosWithHttpInfo(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType);
+        }
+
+        /**
+         * Execute buildTransactionsForPortfolios request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;VersionedResourceListOfOutputTransaction&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested transactions from the specified transaction portfolios </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<VersionedResourceListOfOutputTransaction> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return buildTransactionsForPortfoliosWithHttpInfo(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, opts);
+        }
+
+        /**
+         * Execute buildTransactionsForPortfolios request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested transactions from the specified transaction portfolios </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<VersionedResourceListOfOutputTransaction> _callback) throws ApiException {
+            return buildTransactionsForPortfoliosAsync(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, _callback);
+        }
+
+        /**
+         * Execute buildTransactionsForPortfolios request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The requested transactions from the specified transaction portfolios </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<VersionedResourceListOfOutputTransaction> _callback, ConfigurationOptions opts) throws ApiException {
+            return buildTransactionsForPortfoliosAsync(buildTransactionsForPortfoliosRequest, asAt, filter, propertyKeys, limit, page, dataModelScope, dataModelCode, membershipType, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] BuildTransactionsForPortfolios: Build transactions for portfolios
+     * Builds and returns all transactions that affect the holdings of a set of transaction portfolios over a given  interval of effective time into a single set of output transactions, in one movement engine run. This includes  transactions automatically generated by LUSID such as holding adjustments.     Transactions are returned grouped by portfolio; the order of the portfolios is not guaranteed. A portfolio listed  more than once is built once. The Transaction/default/PortfolioScope and Transaction/default/PortfolioId  properties of each transaction identify the requested portfolio it was built for. A transaction can appear  once for each requested portfolio it affects, for example a derived portfolio and its parent, so identify a  transaction by these properties together with its transaction id.     The request is atomic: if any portfolio cannot be built, the whole request fails. A portfolio that does not exist,  or that you are not entitled to read, returns 404 naming that portfolio. Reference and simple position portfolios  are not supported. The timelineScope and timelineCode fields of the query parameters are ignored.
+     * @param buildTransactionsForPortfoliosRequest The portfolios to build and the query parameters which control how the output   transactions are built. (required)
+     * @return APIbuildTransactionsForPortfoliosRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The requested transactions from the specified transaction portfolios </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIbuildTransactionsForPortfoliosRequest buildTransactionsForPortfolios(BuildTransactionsForPortfoliosRequest buildTransactionsForPortfoliosRequest) {
+        return new APIbuildTransactionsForPortfoliosRequest(buildTransactionsForPortfoliosRequest);
     }
     private okhttp3.Call cancelAdjustHoldingsCall(String scope, String code, String effectiveAt, final ApiCallback _callback) throws ApiException {
         return cancelAdjustHoldingsCall(scope, code, effectiveAt,  _callback, new ConfigurationOptions());

@@ -12,6 +12,7 @@ package com.finbourne.lusid.model;
 
 import java.util.Objects;
 import com.finbourne.lusid.model.Property;
+import com.finbourne.lusid.model.ResourceId;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -19,8 +20,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -93,6 +96,10 @@ public class UpsertValuationPointRequest {
   public static final String SERIALIZED_NAME_UPDATE_INCLUSION_DATE_NAV_ADJUSTMENTS = "updateInclusionDateNavAdjustments";
   @SerializedName(SERIALIZED_NAME_UPDATE_INCLUSION_DATE_NAV_ADJUSTMENTS)
   private Boolean updateInclusionDateNavAdjustments;
+
+  public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public UpsertValuationPointRequest() {
   }
@@ -315,6 +322,35 @@ public class UpsertValuationPointRequest {
   }
 
 
+  public UpsertValuationPointRequest applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public UpsertValuationPointRequest addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+   /**
+   * Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once.
+   * @return applyDeemedDisposals
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -334,7 +370,8 @@ public class UpsertValuationPointRequest {
         Objects.equals(this.applyClearDown, upsertValuationPointRequest.applyClearDown) &&
         Objects.equals(this.holdingsAsAtOverride, upsertValuationPointRequest.holdingsAsAtOverride) &&
         Objects.equals(this.valuationsAsAtOverride, upsertValuationPointRequest.valuationsAsAtOverride) &&
-        Objects.equals(this.updateInclusionDateNavAdjustments, upsertValuationPointRequest.updateInclusionDateNavAdjustments);
+        Objects.equals(this.updateInclusionDateNavAdjustments, upsertValuationPointRequest.updateInclusionDateNavAdjustments) &&
+        Objects.equals(this.applyDeemedDisposals, upsertValuationPointRequest.applyDeemedDisposals);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -343,7 +380,7 @@ public class UpsertValuationPointRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(diaryEntryCode, diaryEntryVariant, name, effectiveAt, queryAsAt, properties, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, updateInclusionDateNavAdjustments);
+    return Objects.hash(diaryEntryCode, diaryEntryVariant, name, effectiveAt, queryAsAt, properties, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, updateInclusionDateNavAdjustments, applyDeemedDisposals);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -367,6 +404,7 @@ public class UpsertValuationPointRequest {
     sb.append("    holdingsAsAtOverride: ").append(toIndentedString(holdingsAsAtOverride)).append("\n");
     sb.append("    valuationsAsAtOverride: ").append(toIndentedString(valuationsAsAtOverride)).append("\n");
     sb.append("    updateInclusionDateNavAdjustments: ").append(toIndentedString(updateInclusionDateNavAdjustments)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -399,6 +437,7 @@ public class UpsertValuationPointRequest {
     openapiFields.add("holdingsAsAtOverride");
     openapiFields.add("valuationsAsAtOverride");
     openapiFields.add("updateInclusionDateNavAdjustments");
+    openapiFields.add("applyDeemedDisposals");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -434,6 +473,20 @@ public class UpsertValuationPointRequest {
       }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      if (jsonObj.get("applyDeemedDisposals") != null && !jsonObj.get("applyDeemedDisposals").isJsonNull()) {
+        JsonArray jsonArrayapplyDeemedDisposals = jsonObj.getAsJsonArray("applyDeemedDisposals");
+        if (jsonArrayapplyDeemedDisposals != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("applyDeemedDisposals").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `applyDeemedDisposals` to be an array in the JSON string but got `%s`", jsonObj.get("applyDeemedDisposals").toString()));
+          }
+
+          // validate the optional field `applyDeemedDisposals` (array)
+          for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
+          };
+        }
       }
   }
 

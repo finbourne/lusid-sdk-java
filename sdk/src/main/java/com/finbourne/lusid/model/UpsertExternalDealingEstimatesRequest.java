@@ -75,6 +75,10 @@ public class UpsertExternalDealingEstimatesRequest {
   @SerializedName(SERIALIZED_NAME_LINES)
   private Map<String, ExternalDealingEstimateLine> lines = new HashMap<>();
 
+  public static final String SERIALIZED_NAME_MODE = "mode";
+  @SerializedName(SERIALIZED_NAME_MODE)
+  private String mode;
+
   public UpsertExternalDealingEstimatesRequest() {
   }
 
@@ -191,6 +195,27 @@ public class UpsertExternalDealingEstimatesRequest {
   }
 
 
+  public UpsertExternalDealingEstimatesRequest mode(String mode) {
+    
+    this.mode = mode;
+    return this;
+  }
+
+   /**
+   * Available values: Replace, Add.
+   * @return mode
+  **/
+  @jakarta.annotation.Nullable
+  public String getMode() {
+    return mode;
+  }
+
+
+  public void setMode(String mode) {
+    this.mode = mode;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -205,7 +230,8 @@ public class UpsertExternalDealingEstimatesRequest {
         Objects.equals(this.source, upsertExternalDealingEstimatesRequest.source) &&
         Objects.equals(this.complete, upsertExternalDealingEstimatesRequest.complete) &&
         Objects.equals(this.sentAt, upsertExternalDealingEstimatesRequest.sentAt) &&
-        Objects.equals(this.lines, upsertExternalDealingEstimatesRequest.lines);
+        Objects.equals(this.lines, upsertExternalDealingEstimatesRequest.lines) &&
+        Objects.equals(this.mode, upsertExternalDealingEstimatesRequest.mode);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -214,7 +240,7 @@ public class UpsertExternalDealingEstimatesRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dealingPoint, source, complete, sentAt, lines);
+    return Objects.hash(dealingPoint, source, complete, sentAt, lines, mode);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -233,6 +259,7 @@ public class UpsertExternalDealingEstimatesRequest {
     sb.append("    complete: ").append(toIndentedString(complete)).append("\n");
     sb.append("    sentAt: ").append(toIndentedString(sentAt)).append("\n");
     sb.append("    lines: ").append(toIndentedString(lines)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -260,6 +287,7 @@ public class UpsertExternalDealingEstimatesRequest {
     openapiFields.add("complete");
     openapiFields.add("sentAt");
     openapiFields.add("lines");
+    openapiFields.add("mode");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -290,6 +318,9 @@ public class UpsertExternalDealingEstimatesRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `source`
       ExternalDealingEstimateSource.validateJsonElement(jsonObj.get("source"));
+      if ((jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) && !jsonObj.get("mode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

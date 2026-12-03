@@ -116,6 +116,7 @@ PropertyDomain method = PropertyDomain.COLLATERALAGREEMENT;
 PropertyDomain method = PropertyDomain.ELIGIBLECOLLATERALSCHEDULE;
 PropertyDomain method = PropertyDomain.RELATIONALDATASETDEFINITION;
 PropertyDomain method = PropertyDomain.COMPLIANCERULEV3;
+PropertyDomain method = PropertyDomain.COMPLIANCEBREACHV3;
 ```
 
 

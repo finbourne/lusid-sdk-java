@@ -14,6 +14,7 @@ import java.util.Objects;
 import com.finbourne.lusid.model.EstimateVariant;
 import com.finbourne.lusid.model.Link;
 import com.finbourne.lusid.model.PreviousValuationPoint;
+import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.StagedModificationsInfo;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -77,6 +78,10 @@ public class RevertValuationPointResponse {
   public static final String SERIALIZED_NAME_APPLY_CLEAR_DOWN = "applyClearDown";
   @SerializedName(SERIALIZED_NAME_APPLY_CLEAR_DOWN)
   private Boolean applyClearDown;
+
+  public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String SERIALIZED_NAME_EFFECTIVE_AT = "effectiveAt";
   @SerializedName(SERIALIZED_NAME_EFFECTIVE_AT)
@@ -203,6 +208,35 @@ public class RevertValuationPointResponse {
 
   public void setApplyClearDown(Boolean applyClearDown) {
     this.applyClearDown = applyClearDown;
+  }
+
+
+  public RevertValuationPointResponse applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public RevertValuationPointResponse addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+   /**
+   * The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
   }
 
 
@@ -342,6 +376,7 @@ public class RevertValuationPointResponse {
         Objects.equals(this.navTypeCode, revertValuationPointResponse.navTypeCode) &&
         Objects.equals(this.status, revertValuationPointResponse.status) &&
         Objects.equals(this.applyClearDown, revertValuationPointResponse.applyClearDown) &&
+        Objects.equals(this.applyDeemedDisposals, revertValuationPointResponse.applyDeemedDisposals) &&
         Objects.equals(this.effectiveAt, revertValuationPointResponse.effectiveAt) &&
         Objects.equals(this.previous, revertValuationPointResponse.previous) &&
         Objects.equals(this.variants, revertValuationPointResponse.variants) &&
@@ -355,7 +390,7 @@ public class RevertValuationPointResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, valuationPointCode, navTypeCode, status, applyClearDown, effectiveAt, previous, variants, stagedModifications, links);
+    return Objects.hash(href, valuationPointCode, navTypeCode, status, applyClearDown, applyDeemedDisposals, effectiveAt, previous, variants, stagedModifications, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -374,6 +409,7 @@ public class RevertValuationPointResponse {
     sb.append("    navTypeCode: ").append(toIndentedString(navTypeCode)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    applyClearDown: ").append(toIndentedString(applyClearDown)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("    previous: ").append(toIndentedString(previous)).append("\n");
     sb.append("    variants: ").append(toIndentedString(variants)).append("\n");
@@ -406,6 +442,7 @@ public class RevertValuationPointResponse {
     openapiFields.add("navTypeCode");
     openapiFields.add("status");
     openapiFields.add("applyClearDown");
+    openapiFields.add("applyDeemedDisposals");
     openapiFields.add("effectiveAt");
     openapiFields.add("previous");
     openapiFields.add("variants");
@@ -449,6 +486,20 @@ public class RevertValuationPointResponse {
       }
       if (!jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      }
+      if (jsonObj.get("applyDeemedDisposals") != null && !jsonObj.get("applyDeemedDisposals").isJsonNull()) {
+        JsonArray jsonArrayapplyDeemedDisposals = jsonObj.getAsJsonArray("applyDeemedDisposals");
+        if (jsonArrayapplyDeemedDisposals != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("applyDeemedDisposals").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `applyDeemedDisposals` to be an array in the JSON string but got `%s`", jsonObj.get("applyDeemedDisposals").toString()));
+          }
+
+          // validate the optional field `applyDeemedDisposals` (array)
+          for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
+          };
+        }
       }
       // validate the optional field `previous`
       if (jsonObj.get("previous") != null && !jsonObj.get("previous").isJsonNull()) {

@@ -18,6 +18,7 @@ import com.finbourne.lusid.model.FundDetails;
 import com.finbourne.lusid.model.FundValuationPointData;
 import com.finbourne.lusid.model.Link;
 import com.finbourne.lusid.model.PartnerInterestShare;
+import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.ShareClassData;
 import com.finbourne.lusid.model.StagedModificationsInfo;
 import com.finbourne.lusid.model.ValuationPointDiagnostic;
@@ -126,6 +127,10 @@ public class ValuationPointDataResponse {
   public static final String SERIALIZED_NAME_PARTNER_INTEREST_SHARES = "partnerInterestShares";
   @SerializedName(SERIALIZED_NAME_PARTNER_INTEREST_SHARES)
   private List<PartnerInterestShare> partnerInterestShares;
+
+  public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -518,6 +523,35 @@ public class ValuationPointDataResponse {
   }
 
 
+  public ValuationPointDataResponse applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public ValuationPointDataResponse addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+   /**
+   * The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.
+   * @return applyDeemedDisposals
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public ValuationPointDataResponse links(List<Link> links) {
     
     this.links = links;
@@ -573,6 +607,7 @@ public class ValuationPointDataResponse {
         Objects.equals(this.diagnostics, valuationPointDataResponse.diagnostics) &&
         Objects.equals(this.bucketSetSeeds, valuationPointDataResponse.bucketSetSeeds) &&
         Objects.equals(this.partnerInterestShares, valuationPointDataResponse.partnerInterestShares) &&
+        Objects.equals(this.applyDeemedDisposals, valuationPointDataResponse.applyDeemedDisposals) &&
         Objects.equals(this.links, valuationPointDataResponse.links);
   }
 
@@ -582,7 +617,7 @@ public class ValuationPointDataResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, type, status, fundDetails, fundValuationPointData, shareClassData, valuationPointCode, previousValuationPointCode, apportionmentResults, bucketSetResults, stagedModifications, isBackfilled, applyClearDown, diagnostics, bucketSetSeeds, partnerInterestShares, links);
+    return Objects.hash(href, type, status, fundDetails, fundValuationPointData, shareClassData, valuationPointCode, previousValuationPointCode, apportionmentResults, bucketSetResults, stagedModifications, isBackfilled, applyClearDown, diagnostics, bucketSetSeeds, partnerInterestShares, applyDeemedDisposals, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -612,6 +647,7 @@ public class ValuationPointDataResponse {
     sb.append("    diagnostics: ").append(toIndentedString(diagnostics)).append("\n");
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
     sb.append("    partnerInterestShares: ").append(toIndentedString(partnerInterestShares)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -651,6 +687,7 @@ public class ValuationPointDataResponse {
     openapiFields.add("diagnostics");
     openapiFields.add("bucketSetSeeds");
     openapiFields.add("partnerInterestShares");
+    openapiFields.add("applyDeemedDisposals");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -782,6 +819,20 @@ public class ValuationPointDataResponse {
           // validate the optional field `partnerInterestShares` (array)
           for (int i = 0; i < jsonArraypartnerInterestShares.size(); i++) {
             PartnerInterestShare.validateJsonElement(jsonArraypartnerInterestShares.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("applyDeemedDisposals") != null && !jsonObj.get("applyDeemedDisposals").isJsonNull()) {
+        JsonArray jsonArrayapplyDeemedDisposals = jsonObj.getAsJsonArray("applyDeemedDisposals");
+        if (jsonArrayapplyDeemedDisposals != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("applyDeemedDisposals").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `applyDeemedDisposals` to be an array in the JSON string but got `%s`", jsonObj.get("applyDeemedDisposals").toString()));
+          }
+
+          // validate the optional field `applyDeemedDisposals` (array)
+          for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
           };
         }
       }

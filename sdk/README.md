@@ -160,10 +160,12 @@ Class | Method | HTTP request | Description
 *CollateralApi* | [**getMarginCallExplanation**](docs/CollateralApi.md#getmargincallexplanation) | **GET** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/$explain | [EXPERIMENTAL] GetMarginCallExplanation: Explain a margin call.
 *CollateralApi* | [**getMarginLineExplanation**](docs/CollateralApi.md#getmarginlineexplanation) | **GET** /api/collateral/runs/{runId}/lines/{lineKey}/$explain | [EXPERIMENTAL] GetMarginLineExplanation: Explain a margin line.
 *CollateralApi* | [**getMarginRun**](docs/CollateralApi.md#getmarginrun) | **GET** /api/collateral/runs/{runId} | [EXPERIMENTAL] GetMarginRun: Get a margin run.
+*CollateralApi* | [**listCollateralSubstitutions**](docs/CollateralApi.md#listcollateralsubstitutions) | **GET** /api/collateral/substitutions | [EXPERIMENTAL] ListCollateralSubstitutions: List the current collateral substitutions.
 *CollateralApi* | [**listMarginCallLines**](docs/CollateralApi.md#listmargincalllines) | **GET** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/lines | [EXPERIMENTAL] ListMarginCallLines: List the margin lines of a call.
 *CollateralApi* | [**listMarginCalls**](docs/CollateralApi.md#listmargincalls) | **GET** /api/collateral/margincalls | [EXPERIMENTAL] ListMarginCalls: List margin calls.
 *CollateralApi* | [**listMarginLines**](docs/CollateralApi.md#listmarginlines) | **GET** /api/collateral/runs/{runId}/lines | [EXPERIMENTAL] ListMarginLines: List the margin lines of a run.
 *CollateralApi* | [**listMarginRunRecommendations**](docs/CollateralApi.md#listmarginrunrecommendations) | **GET** /api/collateral/runs/{runId}/recommendations | [EXPERIMENTAL] ListMarginRunRecommendations: List a margin run's netting recommendations.
+*CollateralApi* | [**listMarginRunSubstitutions**](docs/CollateralApi.md#listmarginrunsubstitutions) | **GET** /api/collateral/runs/{runId}/substitutions | [EXPERIMENTAL] ListMarginRunSubstitutions: List a margin run's collateral substitutions.
 *CollateralApi* | [**listMarginRuns**](docs/CollateralApi.md#listmarginruns) | **GET** /api/collateral/runs | [EXPERIMENTAL] ListMarginRuns: List margin runs.
 *CollateralApi* | [**listNettingRecommendations**](docs/CollateralApi.md#listnettingrecommendations) | **GET** /api/collateral/recommendations | [EXPERIMENTAL] ListNettingRecommendations: List the current netting recommendations.
 *CollateralApi* | [**rankMarginCall**](docs/CollateralApi.md#rankmargincall) | **POST** /api/collateral/margincalls/{runId}/{agreementScope}/{agreementCode}/{item}/{marginType}/{direction}/$rank | [EXPERIMENTAL] RankMarginCall: [EXPERIMENTAL] RankMarginCall: Rank the collateral for a margin call again, with the caller's choices.
@@ -181,25 +183,32 @@ Class | Method | HTTP request | Description
 *ComplexMarketDataApi* | [**listComplexMarketData**](docs/ComplexMarketDataApi.md#listcomplexmarketdata) | **GET** /api/complexmarketdata | ListComplexMarketData: List the set of ComplexMarketData
 *ComplexMarketDataApi* | [**upsertAppendComplexMarketData**](docs/ComplexMarketDataApi.md#upsertappendcomplexmarketdata) | **POST** /api/complexmarketdata/{scope}/$append | [EARLY ACCESS] UpsertAppendComplexMarketData: Appends a new point to the end of a ComplexMarketData definition.
 *ComplexMarketDataApi* | [**upsertComplexMarketData**](docs/ComplexMarketDataApi.md#upsertcomplexmarketdata) | **POST** /api/complexmarketdata/{scope} | UpsertComplexMarketData: Upsert a set of complex market data items. This creates or updates the data in Lusid.
+*ComplianceApi* | [**closeComplianceBreachesV3**](docs/ComplianceApi.md#closecompliancebreachesv3) | **POST** /api/compliance/v3/breaches/$close | [EXPERIMENTAL] CloseComplianceBreachesV3: [EXPERIMENTAL] Close V3 compliance breaches.
 *ComplianceApi* | [**createComplianceTemplate**](docs/ComplianceApi.md#createcompliancetemplate) | **POST** /api/compliance/templates/{scope} | [EARLY ACCESS] CreateComplianceTemplate: Create a Compliance Rule Template
 *ComplianceApi* | [**deleteComplianceRule**](docs/ComplianceApi.md#deletecompliancerule) | **DELETE** /api/compliance/rules/{scope}/{code} | [EARLY ACCESS] DeleteComplianceRule: Delete compliance rule.
 *ComplianceApi* | [**deleteComplianceRuleGroupV3**](docs/ComplianceApi.md#deletecompliancerulegroupv3) | **DELETE** /api/compliance/v3/rulegroups/{scope}/{code} | [EXPERIMENTAL] DeleteComplianceRuleGroupV3: [EXPERIMENTAL] Delete a V3 compliance rule group.
 *ComplianceApi* | [**deleteComplianceRuleV3**](docs/ComplianceApi.md#deletecompliancerulev3) | **DELETE** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] DeleteComplianceRuleV3: [EXPERIMENTAL] Delete a V3 compliance rule.
 *ComplianceApi* | [**deleteComplianceTemplate**](docs/ComplianceApi.md#deletecompliancetemplate) | **DELETE** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] DeleteComplianceTemplate: Delete a ComplianceRuleTemplate
 *ComplianceApi* | [**describeComplianceRuleV3**](docs/ComplianceApi.md#describecompliancerulev3) | **GET** /api/compliance/v3/rules/{scope}/{code}/$describe | [EXPERIMENTAL] DescribeComplianceRuleV3: [EXPERIMENTAL] Describe a V3 compliance rule in plain English.
+*ComplianceApi* | [**getComplianceBreachV3**](docs/ComplianceApi.md#getcompliancebreachv3) | **GET** /api/compliance/v3/breaches/{scope}/{code} | [EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance breach.
 *ComplianceApi* | [**getComplianceRule**](docs/ComplianceApi.md#getcompliancerule) | **GET** /api/compliance/rules/{scope}/{code} | [EARLY ACCESS] GetComplianceRule: Get compliance rule.
 *ComplianceApi* | [**getComplianceRuleBreakdown**](docs/ComplianceApi.md#getcompliancerulebreakdown) | **GET** /api/compliance/runs/breakdown/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleBreakdown: Get the position-level breakdown for a single rule of a compliance run.
 *ComplianceApi* | [**getComplianceRuleGroupV3**](docs/ComplianceApi.md#getcompliancerulegroupv3) | **GET** /api/compliance/v3/rulegroups/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleGroupV3: [EXPERIMENTAL] Get a V3 compliance rule group.
 *ComplianceApi* | [**getComplianceRuleResult**](docs/ComplianceApi.md#getcomplianceruleresult) | **GET** /api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run.
 *ComplianceApi* | [**getComplianceRuleV3**](docs/ComplianceApi.md#getcompliancerulev3) | **GET** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule.
+*ComplianceApi* | [**getComplianceRunV3**](docs/ComplianceApi.md#getcompliancerunv3) | **GET** /api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
 *ComplianceApi* | [**getComplianceTemplate**](docs/ComplianceApi.md#getcompliancetemplate) | **GET** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
 *ComplianceApi* | [**getDecoratedComplianceRunSummary**](docs/ComplianceApi.md#getdecoratedcompliancerunsummary) | **GET** /api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
 *ComplianceApi* | [**getFilteredDecoratedComplianceRunSummary**](docs/ComplianceApi.md#getfiltereddecoratedcompliancerunsummary) | **POST** /api/compliance/runs/summary/$decorate | [EARLY ACCESS] GetFilteredDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run, optionally restricted to a set of portfolios or portfolio groups.
+*ComplianceApi* | [**getLatestComplianceRunV3PortfolioResult**](docs/ComplianceApi.md#getlatestcompliancerunv3portfolioresult) | **GET** /api/compliance/v3/runs/portfolioresults/{portfolioScope}/{portfolioCode}/$latest | [EXPERIMENTAL] GetLatestComplianceRunV3PortfolioResult: [EXPERIMENTAL] Get the latest Standard pre-trade V3 compliance result for a portfolio.
+*ComplianceApi* | [**listComplianceBreachesV3**](docs/ComplianceApi.md#listcompliancebreachesv3) | **GET** /api/compliance/v3/breaches | [EXPERIMENTAL] ListComplianceBreachesV3: [EXPERIMENTAL] List V3 compliance breaches.
 *ComplianceApi* | [**listComplianceRules**](docs/ComplianceApi.md#listcompliancerules) | **GET** /api/compliance/rules | [EARLY ACCESS] ListComplianceRules: List compliance rules.
 *ComplianceApi* | [**listComplianceRulesV3**](docs/ComplianceApi.md#listcompliancerulesv3) | **GET** /api/compliance/v3/rules | [EXPERIMENTAL] ListComplianceRulesV3: [EXPERIMENTAL] List V3 compliance rules.
+*ComplianceApi* | [**listComplianceRunV3PortfolioResults**](docs/ComplianceApi.md#listcompliancerunv3portfolioresults) | **GET** /api/compliance/v3/runs/portfolioresults | [EXPERIMENTAL] ListComplianceRunV3PortfolioResults: [EXPERIMENTAL] List saved V3 compliance run portfolio results.
 *ComplianceApi* | [**listComplianceRuns**](docs/ComplianceApi.md#listcomplianceruns) | **GET** /api/compliance/runs | [EARLY ACCESS] ListComplianceRuns: List historical compliance run identifiers.
+*ComplianceApi* | [**listComplianceRunsV3**](docs/ComplianceApi.md#listcompliancerunsv3) | **GET** /api/compliance/v3/runs | [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs.
 *ComplianceApi* | [**listComplianceTemplates**](docs/ComplianceApi.md#listcompliancetemplates) | **GET** /api/compliance/templates | [EARLY ACCESS] ListComplianceTemplates: List compliance templates.
-*ComplianceApi* | [**listOrderBreachHistory**](docs/ComplianceApi.md#listorderbreachhistory) | **GET** /api/compliance/runs/breaches | [EXPERIMENTAL] ListOrderBreachHistory: List Historical Order Breaches.
+*ComplianceApi* | [**listOrderBreachHistory**](docs/ComplianceApi.md#listorderbreachhistory) | **GET** /api/compliance/runs/breaches | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches.
 *ComplianceApi* | [**runCompliance**](docs/ComplianceApi.md#runcompliance) | **POST** /api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check.
 *ComplianceApi* | [**runCompliancePreview**](docs/ComplianceApi.md#runcompliancepreview) | **POST** /api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check.
 *ComplianceApi* | [**runComplianceV3**](docs/ComplianceApi.md#runcompliancev3) | **POST** /api/compliance/v3/runs | [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
@@ -448,7 +457,9 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**revertValuationPointToEstimate**](docs/FundsApi.md#revertvaluationpointtoestimate) | **POST** /api/funds/{scope}/{code}/valuationpoints/$reverttoestimate | [EARLY ACCESS] RevertValuationPointToEstimate: Reverts a Final Valuation Point to Estimate.
 *FundsApi* | [**runPartnerAllocations**](docs/FundsApi.md#runpartnerallocations) | **POST** /api/funds/{scope}/{code}/partnerallocations/$run | [EARLY ACCESS] RunPartnerAllocations: [EXPERIMENTAL] RunPartnerAllocations: Allocate a period's income to the Fund's partners.
 *FundsApi* | [**sendBackTaxReturn**](docs/FundsApi.md#sendbacktaxreturn) | **POST** /api/funds/{scope}/{code}/tax/return/send-back | [EARLY ACCESS] SendBackTaxReturn: [EARLY ACCESS] SendBackTaxReturn: Send the tax return back one workflow step.
+*FundsApi* | [**setExternalDealingEstimatesCompleteness**](docs/FundsApi.md#setexternaldealingestimatescompleteness) | **POST** /api/funds/{scope}/{code}/dealingestimates/$external/completeness | [EARLY ACCESS] SetExternalDealingEstimatesCompleteness: [EARLY ACCESS] SetExternalDealingEstimatesCompleteness: Declare a dealing point's external dealing estimates complete or not
 *FundsApi* | [**setHoldingsForFund**](docs/FundsApi.md#setholdingsforfund) | **PUT** /api/funds/{scope}/{code}/holdings | [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund.
+*FundsApi* | [**setHoldingsForNavTypesForFund**](docs/FundsApi.md#setholdingsfornavtypesforfund) | **PUT** /api/funds/{scope}/{code}/navtypes/holdings | [EXPERIMENTAL] SetHoldingsForNavTypesForFund: [EXPERIMENTAL] SetHoldingsForNavTypesForFund: Set holdings for multiple NAV types of a Fund.
 *FundsApi* | [**setShareClassInstruments**](docs/FundsApi.md#setshareclassinstruments) | **PUT** /api/funds/{scope}/{code}/shareclasses | [EARLY ACCESS] SetShareClassInstruments: Set the ShareClass Instruments on a Fund.
 *FundsApi* | [**updateFacility**](docs/FundsApi.md#updatefacility) | **PUT** /api/funds/{scope}/{code}/facilities/{facilityCode} | [EARLY ACCESS] UpdateFacility: [EARLY ACCESS] UpdateFacility: Update a Facility.
 *FundsApi* | [**updateValuationPoint**](docs/FundsApi.md#updatevaluationpoint) | **PUT** /api/funds/{scope}/{code}/valuationpoints | [EARLY ACCESS] UpdateValuationPoint: Update a Valuation Point.
@@ -684,6 +695,7 @@ Class | Method | HTTP request | Description
 *ProcessingGroupApi* | [**createProcessingGroup**](docs/ProcessingGroupApi.md#createprocessinggroup) | **POST** /api/processinggroups/{scope} | [EXPERIMENTAL] CreateProcessingGroup: Create a Processing Group.
 *ProcessingGroupApi* | [**deleteProcessingGroup**](docs/ProcessingGroupApi.md#deleteprocessinggroup) | **DELETE** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] DeleteProcessingGroup: Delete a Processing Group.
 *ProcessingGroupApi* | [**getProcessingGroup**](docs/ProcessingGroupApi.md#getprocessinggroup) | **GET** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] GetProcessingGroup: Get a Processing Group.
+*ProcessingGroupApi* | [**getProcessingGroupNavPoints**](docs/ProcessingGroupApi.md#getprocessinggroupnavpoints) | **GET** /api/processinggroups/{scope}/{code}/$navpoints | [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
 *ProcessingGroupApi* | [**getProcessingGroupNextScheduledDetails**](docs/ProcessingGroupApi.md#getprocessinggroupnextscheduleddetails) | **GET** /api/processinggroups/{scope}/{code}/schedule/$next | [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
 *ProcessingGroupApi* | [**getResolvedProcessingGroupSchedule**](docs/ProcessingGroupApi.md#getresolvedprocessinggroupschedule) | **GET** /api/processinggroups/{scope}/{code}/schedule/$dates | [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
 *ProcessingGroupApi* | [**listProcessingGroups**](docs/ProcessingGroupApi.md#listprocessinggroups) | **GET** /api/processinggroups | [EXPERIMENTAL] ListProcessingGroups: List Processing Groups.
@@ -906,6 +918,7 @@ Class | Method | HTTP request | Description
 *TransactionPortfoliosApi* | [**batchUpsertTransactions**](docs/TransactionPortfoliosApi.md#batchupserttransactions) | **POST** /api/transactionportfolios/{scope}/{code}/transactions/$batchUpsert | BatchUpsertTransactions: Batch upsert transactions
 *TransactionPortfoliosApi* | [**buildSettlementInstructions**](docs/TransactionPortfoliosApi.md#buildsettlementinstructions) | **POST** /api/transactionportfolios/{scope}/{code}/settlementinstructions/$build | [EARLY ACCESS] BuildSettlementInstructions: Build Settlement Instructions
 *TransactionPortfoliosApi* | [**buildTransactions**](docs/TransactionPortfoliosApi.md#buildtransactions) | **POST** /api/transactionportfolios/{scope}/{code}/transactions/$build | BuildTransactions: Build transactions
+*TransactionPortfoliosApi* | [**buildTransactionsForPortfolios**](docs/TransactionPortfoliosApi.md#buildtransactionsforportfolios) | **POST** /api/transactionportfolios/transactions/$build | [EXPERIMENTAL] BuildTransactionsForPortfolios: Build transactions for portfolios
 *TransactionPortfoliosApi* | [**cancelAdjustHoldings**](docs/TransactionPortfoliosApi.md#canceladjustholdings) | **DELETE** /api/transactionportfolios/{scope}/{code}/holdings | CancelAdjustHoldings: Cancel adjust holdings
 *TransactionPortfoliosApi* | [**cancelSingleAdjustHolding**](docs/TransactionPortfoliosApi.md#cancelsingleadjustholding) | **POST** /api/transactionportfolios/{scope}/{code}/holdings/$cancelAdjustment | CancelSingleAdjustHolding: Cancel single holding adjustment.
 *TransactionPortfoliosApi* | [**cancelTransactions**](docs/TransactionPortfoliosApi.md#canceltransactions) | **DELETE** /api/transactionportfolios/{scope}/{code}/transactions | CancelTransactions: Cancel transactions
@@ -963,10 +976,13 @@ Class | Method | HTTP request | Description
 *TransfersApi* | [**listTransfers**](docs/TransfersApi.md#listtransfers) | **GET** /api/transfers | [EXPERIMENTAL] ListTransfers: List transfers
 *TranslationApi* | [**translateInstrumentDefinitions**](docs/TranslationApi.md#translateinstrumentdefinitions) | **POST** /api/translation/instrumentdefinitions | [EXPERIMENTAL] TranslateInstrumentDefinitions: Translate instruments
 *TranslationApi* | [**translateTradeTickets**](docs/TranslationApi.md#translatetradetickets) | **POST** /api/translation/tradetickets | [EXPERIMENTAL] TranslateTradeTickets: Translate trade ticket
+*WithholdingTaxApi* | [**batchDeleteWithholdingTaxClaimDeadlines**](docs/WithholdingTaxApi.md#batchdeletewithholdingtaxclaimdeadlines) | **POST** /api/withholdingtax/claimdeadlines/{scope}/{code}/$batchDelete | [EARLY ACCESS] BatchDeleteWithholdingTaxClaimDeadlines: Batch delete Withholding Tax claim deadlines from a claim deadline dataset.
 *WithholdingTaxApi* | [**batchDeleteWithholdingTaxDeMinimisCutOffs**](docs/WithholdingTaxApi.md#batchdeletewithholdingtaxdeminimiscutoffs) | **POST** /api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchDelete | [EARLY ACCESS] BatchDeleteWithholdingTaxDeMinimisCutOffs: Batch delete Withholding Tax de minimis cut-offs from a cut-off dataset.
 *WithholdingTaxApi* | [**batchDeleteWithholdingTaxRates**](docs/WithholdingTaxApi.md#batchdeletewithholdingtaxrates) | **POST** /api/withholdingtax/rates/{scope}/{code}/$batchDelete | [EARLY ACCESS] BatchDeleteWithholdingTaxRates: Batch delete Withholding Tax rate rows from a rate dataset.
+*WithholdingTaxApi* | [**batchUpsertWithholdingTaxClaimDeadlines**](docs/WithholdingTaxApi.md#batchupsertwithholdingtaxclaimdeadlines) | **POST** /api/withholdingtax/claimdeadlines/{scope}/{code}/$batchUpsert | [EARLY ACCESS] BatchUpsertWithholdingTaxClaimDeadlines: Batch upsert Withholding Tax claim deadlines.
 *WithholdingTaxApi* | [**batchUpsertWithholdingTaxDeMinimisCutOffs**](docs/WithholdingTaxApi.md#batchupsertwithholdingtaxdeminimiscutoffs) | **POST** /api/withholdingtax/deminimiscutoffs/{scope}/{code}/$batchUpsert | [EARLY ACCESS] BatchUpsertWithholdingTaxDeMinimisCutOffs: Batch upsert Withholding Tax de minimis cut-offs.
 *WithholdingTaxApi* | [**batchUpsertWithholdingTaxRates**](docs/WithholdingTaxApi.md#batchupsertwithholdingtaxrates) | **POST** /api/withholdingtax/rates/{scope}/{code}/$batchUpsert | [EARLY ACCESS] BatchUpsertWithholdingTaxRates: Batch upsert Withholding Tax rate rows, applying the write-time gates before any row lands.
+*WithholdingTaxApi* | [**createWithholdingTaxClaimDeadlineDatasetDefinition**](docs/WithholdingTaxApi.md#createwithholdingtaxclaimdeadlinedatasetdefinition) | **POST** /api/withholdingtax/datasetdefinitions/claimdeadline | [EARLY ACCESS] CreateWithholdingTaxClaimDeadlineDatasetDefinition: Create a Withholding Tax claim deadline dataset definition.
 *WithholdingTaxApi* | [**createWithholdingTaxDatasetDefinitions**](docs/WithholdingTaxApi.md#createwithholdingtaxdatasetdefinitions) | **POST** /api/withholdingtax/datasetdefinitions | [EARLY ACCESS] CreateWithholdingTaxDatasetDefinitions: Create the Withholding Tax dataset definitions.
 *WithholdingTaxApi* | [**createWithholdingTaxDeMinimisCutOffDatasetDefinition**](docs/WithholdingTaxApi.md#createwithholdingtaxdeminimiscutoffdatasetdefinition) | **POST** /api/withholdingtax/datasetdefinitions/deminimiscutoff | [EARLY ACCESS] CreateWithholdingTaxDeMinimisCutOffDatasetDefinition: Create a Withholding Tax de minimis cut-off dataset definition.
 *WithholdingTaxApi* | [**deleteWithholdingTaxConfiguration**](docs/WithholdingTaxApi.md#deletewithholdingtaxconfiguration) | **DELETE** /api/withholdingtax/configurations/{scope}/{code} | [EARLY ACCESS] DeleteWithholdingTaxConfiguration: Delete a Withholding Tax Configuration.
@@ -1188,6 +1204,7 @@ Class | Method | HTTP request | Description
  - [BatchUpsertPropertyDefinitionPropertiesResponse](docs/BatchUpsertPropertyDefinitionPropertiesResponse.md)
  - [BatchUpsertRelationalDatasetsResponse](docs/BatchUpsertRelationalDatasetsResponse.md)
  - [BatchUpsertTransactionSettlementInstructionResponse](docs/BatchUpsertTransactionSettlementInstructionResponse.md)
+ - [BatchUpsertWithholdingTaxClaimDeadlinesResponse](docs/BatchUpsertWithholdingTaxClaimDeadlinesResponse.md)
  - [BatchUpsertWithholdingTaxDeMinimisCutOffsResponse](docs/BatchUpsertWithholdingTaxDeMinimisCutOffsResponse.md)
  - [BatchUpsertWithholdingTaxRatesResponse](docs/BatchUpsertWithholdingTaxRatesResponse.md)
  - [Block](docs/Block.md)
@@ -1243,6 +1260,7 @@ Class | Method | HTTP request | Description
  - [BucketedCashFlowRequest](docs/BucketedCashFlowRequest.md)
  - [BucketedCashFlowResponse](docs/BucketedCashFlowResponse.md)
  - [BucketingSchedule](docs/BucketingSchedule.md)
+ - [BuildTransactionsForPortfoliosRequest](docs/BuildTransactionsForPortfoliosRequest.md)
  - [CalculateOrderDatesRequest](docs/CalculateOrderDatesRequest.md)
  - [CalculateOrderDatesResponse](docs/CalculateOrderDatesResponse.md)
  - [CalculationInfo](docs/CalculationInfo.md)
@@ -1295,6 +1313,7 @@ Class | Method | HTTP request | Description
  - [CashLadderRecord](docs/CashLadderRecord.md)
  - [CashOfferConstituent](docs/CashOfferConstituent.md)
  - [CashOfferElection](docs/CashOfferElection.md)
+ - [CashOnAccountEvent](docs/CashOnAccountEvent.md)
  - [CashPerpetual](docs/CashPerpetual.md)
  - [CategorySettlementStatus](docs/CategorySettlementStatus.md)
  - [CdsCreditEvent](docs/CdsCreditEvent.md)
@@ -1330,6 +1349,8 @@ Class | Method | HTTP request | Description
  - [CleardownModuleRule](docs/CleardownModuleRule.md)
  - [CleardownModuleRulesUpdatedResponse](docs/CleardownModuleRulesUpdatedResponse.md)
  - [Client](docs/Client.md)
+ - [CloseComplianceBreachesV3Request](docs/CloseComplianceBreachesV3Request.md)
+ - [CloseComplianceBreachesV3Response](docs/CloseComplianceBreachesV3Response.md)
  - [CloseEvent](docs/CloseEvent.md)
  - [ClosePeriodDiaryEntryRequest](docs/ClosePeriodDiaryEntryRequest.md)
  - [ClosedPeriod](docs/ClosedPeriod.md)
@@ -1344,6 +1365,7 @@ Class | Method | HTTP request | Description
  - [CollateralFundingTerms](docs/CollateralFundingTerms.md)
  - [CollateralInstrument](docs/CollateralInstrument.md)
  - [CollateralOptimisationTerms](docs/CollateralOptimisationTerms.md)
+ - [CollateralSubstitution](docs/CollateralSubstitution.md)
  - [CollateralSubstitutionConstituent](docs/CollateralSubstitutionConstituent.md)
  - [CommodityCalendarSchedule](docs/CommodityCalendarSchedule.md)
  - [CommodityCalendarSwap](docs/CommodityCalendarSwap.md)
@@ -1360,6 +1382,8 @@ Class | Method | HTTP request | Description
  - [ComplexMarketDataActivity](docs/ComplexMarketDataActivity.md)
  - [ComplexMarketDataActivityAdjustment](docs/ComplexMarketDataActivityAdjustment.md)
  - [ComplexMarketDataId](docs/ComplexMarketDataId.md)
+ - [ComplianceBreachV3Response](docs/ComplianceBreachV3Response.md)
+ - [ComplianceBreachV3RunResponse](docs/ComplianceBreachV3RunResponse.md)
  - [ComplianceBreachedOrderInfo](docs/ComplianceBreachedOrderInfo.md)
  - [ComplianceBreakdownGroupCounts](docs/ComplianceBreakdownGroupCounts.md)
  - [ComplianceComparison](docs/ComplianceComparison.md)
@@ -1399,6 +1423,12 @@ Class | Method | HTTP request | Description
  - [ComplianceRunConfiguration](docs/ComplianceRunConfiguration.md)
  - [ComplianceRunInfo](docs/ComplianceRunInfo.md)
  - [ComplianceRunInfoV2](docs/ComplianceRunInfoV2.md)
+ - [ComplianceRunV3Info](docs/ComplianceRunV3Info.md)
+ - [ComplianceRunV3MissingDataItem](docs/ComplianceRunV3MissingDataItem.md)
+ - [ComplianceRunV3PortfolioGroupResult](docs/ComplianceRunV3PortfolioGroupResult.md)
+ - [ComplianceRunV3PortfolioOutcome](docs/ComplianceRunV3PortfolioOutcome.md)
+ - [ComplianceRunV3PortfolioResultInfo](docs/ComplianceRunV3PortfolioResultInfo.md)
+ - [ComplianceRunV3PortfolioRuleResult](docs/ComplianceRunV3PortfolioRuleResult.md)
  - [ComplianceRunV3Response](docs/ComplianceRunV3Response.md)
  - [ComplianceStep](docs/ComplianceStep.md)
  - [ComplianceStepRequest](docs/ComplianceStepRequest.md)
@@ -1500,6 +1530,7 @@ Class | Method | HTTP request | Description
  - [CreateTransferResponse](docs/CreateTransferResponse.md)
  - [CreateUnitDefinition](docs/CreateUnitDefinition.md)
  - [CreateValuationPointRequest](docs/CreateValuationPointRequest.md)
+ - [CreateWithholdingTaxClaimDeadlineDatasetRequest](docs/CreateWithholdingTaxClaimDeadlineDatasetRequest.md)
  - [CreateWithholdingTaxDataset](docs/CreateWithholdingTaxDataset.md)
  - [CreateWithholdingTaxDatasetDefinitionsRequest](docs/CreateWithholdingTaxDatasetDefinitionsRequest.md)
  - [CreateWithholdingTaxDeMinimisCutOffDatasetRequest](docs/CreateWithholdingTaxDeMinimisCutOffDatasetRequest.md)
@@ -1586,6 +1617,7 @@ Class | Method | HTTP request | Description
  - [DeleteTransferAgencyOrderRequest](docs/DeleteTransferAgencyOrderRequest.md)
  - [DeleteTransferAgencyOrderResult](docs/DeleteTransferAgencyOrderResult.md)
  - [DeleteTransferAgencyOrdersResponse](docs/DeleteTransferAgencyOrdersResponse.md)
+ - [DeleteWithholdingTaxClaimDeadlineRequest](docs/DeleteWithholdingTaxClaimDeadlineRequest.md)
  - [DeleteWithholdingTaxDeMinimisCutOffRequest](docs/DeleteWithholdingTaxDeMinimisCutOffRequest.md)
  - [DeleteWithholdingTaxRateRequest](docs/DeleteWithholdingTaxRateRequest.md)
  - [DeletedEntityResponse](docs/DeletedEntityResponse.md)
@@ -1742,6 +1774,7 @@ Class | Method | HTTP request | Description
  - [ForwardRateAgreement](docs/ForwardRateAgreement.md)
  - [FractionalUnitsTrueUpConfiguration](docs/FractionalUnitsTrueUpConfiguration.md)
  - [FromRecipe](docs/FromRecipe.md)
+ - [FullCallEvent](docs/FullCallEvent.md)
  - [Fund](docs/Fund.md)
  - [FundA2BDataRecord](docs/FundA2BDataRecord.md)
  - [FundA2BMovementRecord](docs/FundA2BMovementRecord.md)
@@ -2106,6 +2139,8 @@ Class | Method | HTTP request | Description
  - [NavType](docs/NavType.md)
  - [NavTypeCatchUp](docs/NavTypeCatchUp.md)
  - [NavTypeDefinition](docs/NavTypeDefinition.md)
+ - [NavTypeFallback](docs/NavTypeFallback.md)
+ - [NavTypeHoldingsRequest](docs/NavTypeHoldingsRequest.md)
  - [NavTypeSelection](docs/NavTypeSelection.md)
  - [NettingRecommendation](docs/NettingRecommendation.md)
  - [NewInstrument](docs/NewInstrument.md)
@@ -2190,9 +2225,13 @@ Class | Method | HTTP request | Description
  - [PagedResourceListOfCleardownModuleRule](docs/PagedResourceListOfCleardownModuleRule.md)
  - [PagedResourceListOfClosedPeriod](docs/PagedResourceListOfClosedPeriod.md)
  - [PagedResourceListOfCollateralAgreement](docs/PagedResourceListOfCollateralAgreement.md)
+ - [PagedResourceListOfCollateralSubstitution](docs/PagedResourceListOfCollateralSubstitution.md)
+ - [PagedResourceListOfComplianceBreachV3Response](docs/PagedResourceListOfComplianceBreachV3Response.md)
  - [PagedResourceListOfComplianceRuleResponse](docs/PagedResourceListOfComplianceRuleResponse.md)
  - [PagedResourceListOfComplianceRuleV3Response](docs/PagedResourceListOfComplianceRuleV3Response.md)
  - [PagedResourceListOfComplianceRunInfoV2](docs/PagedResourceListOfComplianceRunInfoV2.md)
+ - [PagedResourceListOfComplianceRunV3Info](docs/PagedResourceListOfComplianceRunV3Info.md)
+ - [PagedResourceListOfComplianceRunV3PortfolioResultInfo](docs/PagedResourceListOfComplianceRunV3PortfolioResultInfo.md)
  - [PagedResourceListOfComplianceTemplate](docs/PagedResourceListOfComplianceTemplate.md)
  - [PagedResourceListOfCorporateActionSource](docs/PagedResourceListOfCorporateActionSource.md)
  - [PagedResourceListOfCurrencyGroupResponse](docs/PagedResourceListOfCurrencyGroupResponse.md)
@@ -2282,6 +2321,7 @@ Class | Method | HTTP request | Description
  - [PagedResourceListOfWorkspace](docs/PagedResourceListOfWorkspace.md)
  - [PagedResourceListOfWorkspaceItem](docs/PagedResourceListOfWorkspaceItem.md)
  - [PariPassuEvent](docs/PariPassuEvent.md)
+ - [PartialCallEvent](docs/PartialCallEvent.md)
  - [PartialClosureConstituent](docs/PartialClosureConstituent.md)
  - [PartialDefeasanceEvent](docs/PartialDefeasanceEvent.md)
  - [PartialRedemptionWithoutReductionOfNominalValueEvent](docs/PartialRedemptionWithoutReductionOfNominalValueEvent.md)
@@ -2422,6 +2462,11 @@ Class | Method | HTTP request | Description
  - [PriorityIssueEvent](docs/PriorityIssueEvent.md)
  - [ProcessedCommand](docs/ProcessedCommand.md)
  - [ProcessingGroup](docs/ProcessingGroup.md)
+ - [ProcessingGroupExtraNavPoint](docs/ProcessingGroupExtraNavPoint.md)
+ - [ProcessingGroupMemberOverride](docs/ProcessingGroupMemberOverride.md)
+ - [ProcessingGroupNavPoint](docs/ProcessingGroupNavPoint.md)
+ - [ProcessingGroupNavPointMember](docs/ProcessingGroupNavPointMember.md)
+ - [ProcessingGroupNavPoints](docs/ProcessingGroupNavPoints.md)
  - [ProcessingGroupNextScheduledDetails](docs/ProcessingGroupNextScheduledDetails.md)
  - [ProcessingGroupRequest](docs/ProcessingGroupRequest.md)
  - [ProcessingGroupSchedule](docs/ProcessingGroupSchedule.md)
@@ -2788,6 +2833,10 @@ Class | Method | HTTP request | Description
  - [SeriesIdentifierField](docs/SeriesIdentifierField.md)
  - [ServiceApiEndpoints](docs/ServiceApiEndpoints.md)
  - [SetAmortisationRulesRequest](docs/SetAmortisationRulesRequest.md)
+ - [SetExternalDealingEstimatesCompletenessRequest](docs/SetExternalDealingEstimatesCompletenessRequest.md)
+ - [SetExternalDealingEstimatesCompletenessResponse](docs/SetExternalDealingEstimatesCompletenessResponse.md)
+ - [SetHoldingsForNavTypesRequest](docs/SetHoldingsForNavTypesRequest.md)
+ - [SetHoldingsForNavTypesResponse](docs/SetHoldingsForNavTypesResponse.md)
  - [SetLegalEntityIdentifiersRequest](docs/SetLegalEntityIdentifiersRequest.md)
  - [SetLegalEntityPropertiesRequest](docs/SetLegalEntityPropertiesRequest.md)
  - [SetPersonIdentifiersRequest](docs/SetPersonIdentifiersRequest.md)
@@ -3148,6 +3197,7 @@ Class | Method | HTTP request | Description
  - [UpsertValuationAddressKeyTemplateRequest](docs/UpsertValuationAddressKeyTemplateRequest.md)
  - [UpsertValuationPointRequest](docs/UpsertValuationPointRequest.md)
  - [UpsertVirtualTransactionOverrideResponse](docs/UpsertVirtualTransactionOverrideResponse.md)
+ - [UpsertWithholdingTaxClaimDeadlineRequest](docs/UpsertWithholdingTaxClaimDeadlineRequest.md)
  - [UpsertWithholdingTaxConfigurationRequest](docs/UpsertWithholdingTaxConfigurationRequest.md)
  - [UpsertWithholdingTaxDeMinimisCutOffRequest](docs/UpsertWithholdingTaxDeMinimisCutOffRequest.md)
  - [UpsertWithholdingTaxRateRequest](docs/UpsertWithholdingTaxRateRequest.md)
@@ -3215,6 +3265,7 @@ Class | Method | HTTP request | Description
  - [WhtParameters](docs/WhtParameters.md)
  - [WithholdingTaxAlternativeMatch](docs/WithholdingTaxAlternativeMatch.md)
  - [WithholdingTaxClaim](docs/WithholdingTaxClaim.md)
+ - [WithholdingTaxClaimDeadline](docs/WithholdingTaxClaimDeadline.md)
  - [WithholdingTaxConfiguration](docs/WithholdingTaxConfiguration.md)
  - [WithholdingTaxDataset](docs/WithholdingTaxDataset.md)
  - [WithholdingTaxDatasetDefinitions](docs/WithholdingTaxDatasetDefinitions.md)

@@ -63,6 +63,14 @@ public class AllocationEventReverseRequest {
   @SerializedName(SERIALIZED_NAME_BACKDATED)
   private Boolean backdated;
 
+  public static final String SERIALIZED_NAME_RECEIPT_REFERENCE = "receiptReference";
+  @SerializedName(SERIALIZED_NAME_RECEIPT_REFERENCE)
+  private String receiptReference;
+
+  public static final String SERIALIZED_NAME_REFUND_PAYMENT_REFERENCE = "refundPaymentReference";
+  @SerializedName(SERIALIZED_NAME_REFUND_PAYMENT_REFERENCE)
+  private String refundPaymentReference;
+
   public AllocationEventReverseRequest() {
   }
 
@@ -129,6 +137,48 @@ public class AllocationEventReverseRequest {
   }
 
 
+  public AllocationEventReverseRequest receiptReference(String receiptReference) {
+    
+    this.receiptReference = receiptReference;
+    return this;
+  }
+
+   /**
+   * The reference, or posting id, of a cure receipt on the event to reverse instead of the event: the defaulter&#39;s receipt against its defaulted receivable. Its cash becomes a refund payable to the defaulter and the Default&#39;s defaulted receivable and overcall are restored. Refused while a refund payment the cure gave rise to stands.
+   * @return receiptReference
+  **/
+  @jakarta.annotation.Nullable
+  public String getReceiptReference() {
+    return receiptReference;
+  }
+
+
+  public void setReceiptReference(String receiptReference) {
+    this.receiptReference = receiptReference;
+  }
+
+
+  public AllocationEventReverseRequest refundPaymentReference(String refundPaymentReference) {
+    
+    this.refundPaymentReference = refundPaymentReference;
+    return this;
+  }
+
+   /**
+   * The reference of a refund payment on the event to reverse instead of the event: the refund becomes payable again and its cash comes back into the books.
+   * @return refundPaymentReference
+  **/
+  @jakarta.annotation.Nullable
+  public String getRefundPaymentReference() {
+    return refundPaymentReference;
+  }
+
+
+  public void setRefundPaymentReference(String refundPaymentReference) {
+    this.refundPaymentReference = refundPaymentReference;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -141,7 +191,9 @@ public class AllocationEventReverseRequest {
     AllocationEventReverseRequest allocationEventReverseRequest = (AllocationEventReverseRequest) o;
     return Objects.equals(this.reason, allocationEventReverseRequest.reason) &&
         Objects.equals(this.effectiveAt, allocationEventReverseRequest.effectiveAt) &&
-        Objects.equals(this.backdated, allocationEventReverseRequest.backdated);
+        Objects.equals(this.backdated, allocationEventReverseRequest.backdated) &&
+        Objects.equals(this.receiptReference, allocationEventReverseRequest.receiptReference) &&
+        Objects.equals(this.refundPaymentReference, allocationEventReverseRequest.refundPaymentReference);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -150,7 +202,7 @@ public class AllocationEventReverseRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(reason, effectiveAt, backdated);
+    return Objects.hash(reason, effectiveAt, backdated, receiptReference, refundPaymentReference);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -167,6 +219,8 @@ public class AllocationEventReverseRequest {
     sb.append("    reason: ").append(toIndentedString(reason)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("    backdated: ").append(toIndentedString(backdated)).append("\n");
+    sb.append("    receiptReference: ").append(toIndentedString(receiptReference)).append("\n");
+    sb.append("    refundPaymentReference: ").append(toIndentedString(refundPaymentReference)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -192,6 +246,8 @@ public class AllocationEventReverseRequest {
     openapiFields.add("reason");
     openapiFields.add("effectiveAt");
     openapiFields.add("backdated");
+    openapiFields.add("receiptReference");
+    openapiFields.add("refundPaymentReference");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -220,6 +276,12 @@ public class AllocationEventReverseRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("reason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `reason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reason").toString()));
+      }
+      if ((jsonObj.get("receiptReference") != null && !jsonObj.get("receiptReference").isJsonNull()) && !jsonObj.get("receiptReference").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `receiptReference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("receiptReference").toString()));
+      }
+      if ((jsonObj.get("refundPaymentReference") != null && !jsonObj.get("refundPaymentReference").isJsonNull()) && !jsonObj.get("refundPaymentReference").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `refundPaymentReference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("refundPaymentReference").toString()));
       }
   }
 

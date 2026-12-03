@@ -7,6 +7,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**createProcessingGroup**](ProcessingGroupApi.md#createProcessingGroup) | **POST** /api/processinggroups/{scope} | [EXPERIMENTAL] CreateProcessingGroup: Create a Processing Group. |
 | [**deleteProcessingGroup**](ProcessingGroupApi.md#deleteProcessingGroup) | **DELETE** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] DeleteProcessingGroup: Delete a Processing Group. |
 | [**getProcessingGroup**](ProcessingGroupApi.md#getProcessingGroup) | **GET** /api/processinggroups/{scope}/{code} | [EXPERIMENTAL] GetProcessingGroup: Get a Processing Group. |
+| [**getProcessingGroupNavPoints**](ProcessingGroupApi.md#getProcessingGroupNavPoints) | **GET** /api/processinggroups/{scope}/{code}/$navpoints | [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each. |
 | [**getProcessingGroupNextScheduledDetails**](ProcessingGroupApi.md#getProcessingGroupNextScheduledDetails) | **GET** /api/processinggroups/{scope}/{code}/schedule/$next | [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group. |
 | [**getResolvedProcessingGroupSchedule**](ProcessingGroupApi.md#getResolvedProcessingGroupSchedule) | **GET** /api/processinggroups/{scope}/{code}/schedule/$dates | [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group. |
 | [**listProcessingGroups**](ProcessingGroupApi.md#listProcessingGroups) | **GET** /api/processinggroups | [EXPERIMENTAL] ListProcessingGroups: List Processing Groups. |
@@ -297,13 +298,112 @@ public class ProcessingGroupApiExample {
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 
+## getProcessingGroupNavPoints
+
+> ProcessingGroupNavPoints getProcessingGroupNavPoints(scope, code, fromEffectiveAt, toEffectiveAt, asAt)
+
+[EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+
+Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.ProcessingGroupApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ProcessingGroupApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // ProcessingGroupApi apiInstance = apiFactory.build(ProcessingGroupApi.class);
+
+        ProcessingGroupApi apiInstance = ApiFactoryBuilder.build(fileName).build(ProcessingGroupApi.class);
+        String scope = "scope_example"; // String | The scope of the Processing Group.
+        String code = "code_example"; // String | The code of the Processing Group.
+        String fromEffectiveAt = "fromEffectiveAt_example"; // String | The inclusive start of the date range of the NAV points.
+        String toEffectiveAt = "toEffectiveAt_example"; // String | The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day.
+        OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ProcessingGroupNavPoints result = apiInstance.getProcessingGroupNavPoints(scope, code, fromEffectiveAt, toEffectiveAt, asAt).execute(opts);
+
+            ProcessingGroupNavPoints result = apiInstance.getProcessingGroupNavPoints(scope, code, fromEffectiveAt, toEffectiveAt, asAt).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ProcessingGroupApi#getProcessingGroupNavPoints");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The scope of the Processing Group. | |
+| **code** | **String**| The code of the Processing Group. | |
+| **fromEffectiveAt** | **String**| The inclusive start of the date range of the NAV points. | |
+| **toEffectiveAt** | **String**| The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day. | |
+| **asAt** | **OffsetDateTime**| The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. | [optional] |
+
+### Return type
+
+[**ProcessingGroupNavPoints**](ProcessingGroupNavPoints.md)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The NAV points within the range, each with the members due at it. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+
 ## getProcessingGroupNextScheduledDetails
 
 > ProcessingGroupNextScheduledDetails getProcessingGroupNextScheduledDetails(scope, code, effectiveAt, asAt)
 
 [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
 
-Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
 
 ### Example
 
@@ -401,7 +501,7 @@ public class ProcessingGroupApiExample {
 
 [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
 
-Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
 
 ### Example
 
@@ -601,7 +701,7 @@ public class ProcessingGroupApiExample {
 
 [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
 
-Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
 
 ### Example
 

@@ -15,6 +15,7 @@ import com.finbourne.lusid.model.BucketSetSeed;
 import com.finbourne.lusid.model.Link;
 import com.finbourne.lusid.model.PreviousValuationPoint;
 import com.finbourne.lusid.model.Property;
+import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.StagedModificationsInfo;
 import com.finbourne.lusid.model.Version;
 import com.google.gson.TypeAdapter;
@@ -121,6 +122,10 @@ public class ValuationPoint {
   public static final String SERIALIZED_NAME_BUCKET_SET_SEEDS = "bucketSetSeeds";
   @SerializedName(SERIALIZED_NAME_BUCKET_SET_SEEDS)
   private List<BucketSetSeed> bucketSetSeeds;
+
+  public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -460,6 +465,35 @@ public class ValuationPoint {
   }
 
 
+  public ValuationPoint applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public ValuationPoint addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+   /**
+   * The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public ValuationPoint links(List<Link> links) {
     
     this.links = links;
@@ -514,6 +548,7 @@ public class ValuationPoint {
         Objects.equals(this.version, valuationPoint.version) &&
         Objects.equals(this.stagedModifications, valuationPoint.stagedModifications) &&
         Objects.equals(this.bucketSetSeeds, valuationPoint.bucketSetSeeds) &&
+        Objects.equals(this.applyDeemedDisposals, valuationPoint.applyDeemedDisposals) &&
         Objects.equals(this.links, valuationPoint.links);
   }
 
@@ -523,7 +558,7 @@ public class ValuationPoint {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, valuationPointCode, variant, name, status, applyClearDown, effectiveAt, queryAsAt, holdingsAsAt, valuationAsAt, previous, properties, version, stagedModifications, bucketSetSeeds, links);
+    return Objects.hash(href, valuationPointCode, variant, name, status, applyClearDown, effectiveAt, queryAsAt, holdingsAsAt, valuationAsAt, previous, properties, version, stagedModifications, bucketSetSeeds, applyDeemedDisposals, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -552,6 +587,7 @@ public class ValuationPoint {
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    stagedModifications: ").append(toIndentedString(stagedModifications)).append("\n");
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -590,6 +626,7 @@ public class ValuationPoint {
     openapiFields.add("version");
     openapiFields.add("stagedModifications");
     openapiFields.add("bucketSetSeeds");
+    openapiFields.add("applyDeemedDisposals");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -656,6 +693,20 @@ public class ValuationPoint {
           // validate the optional field `bucketSetSeeds` (array)
           for (int i = 0; i < jsonArraybucketSetSeeds.size(); i++) {
             BucketSetSeed.validateJsonElement(jsonArraybucketSetSeeds.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("applyDeemedDisposals") != null && !jsonObj.get("applyDeemedDisposals").isJsonNull()) {
+        JsonArray jsonArrayapplyDeemedDisposals = jsonObj.getAsJsonArray("applyDeemedDisposals");
+        if (jsonArrayapplyDeemedDisposals != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("applyDeemedDisposals").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `applyDeemedDisposals` to be an array in the JSON string but got `%s`", jsonObj.get("applyDeemedDisposals").toString()));
+          }
+
+          // validate the optional field `applyDeemedDisposals` (array)
+          for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
           };
         }
       }

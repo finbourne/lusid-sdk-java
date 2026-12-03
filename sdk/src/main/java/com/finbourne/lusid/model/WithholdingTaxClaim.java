@@ -133,6 +133,18 @@ public class WithholdingTaxClaim {
   @SerializedName(SERIALIZED_NAME_CORRECTED_UP_BY)
   private java.math.BigDecimal correctedUpBy;
 
+  public static final String SERIALIZED_NAME_HELD = "held";
+  @SerializedName(SERIALIZED_NAME_HELD)
+  private java.math.BigDecimal held;
+
+  public static final String SERIALIZED_NAME_OVERRECEIVED_BY = "overreceivedBy";
+  @SerializedName(SERIALIZED_NAME_OVERRECEIVED_BY)
+  private java.math.BigDecimal overreceivedBy;
+
+  public static final String SERIALIZED_NAME_WINDFALL = "windfall";
+  @SerializedName(SERIALIZED_NAME_WINDFALL)
+  private java.math.BigDecimal windfall;
+
   public WithholdingTaxClaim() {
   }
 
@@ -551,6 +563,69 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim held(java.math.BigDecimal held) {
+    
+    this.held = held;
+    return this;
+  }
+
+   /**
+   * The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.
+   * @return held
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getHeld() {
+    return held;
+  }
+
+
+  public void setHeld(java.math.BigDecimal held) {
+    this.held = held;
+  }
+
+
+  public WithholdingTaxClaim overreceivedBy(java.math.BigDecimal overreceivedBy) {
+    
+    this.overreceivedBy = overreceivedBy;
+    return this;
+  }
+
+   /**
+   * The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
+   * @return overreceivedBy
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getOverreceivedBy() {
+    return overreceivedBy;
+  }
+
+
+  public void setOverreceivedBy(java.math.BigDecimal overreceivedBy) {
+    this.overreceivedBy = overreceivedBy;
+  }
+
+
+  public WithholdingTaxClaim windfall(java.math.BigDecimal windfall) {
+    
+    this.windfall = windfall;
+    return this;
+  }
+
+   /**
+   * The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
+   * @return windfall
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getWindfall() {
+    return windfall;
+  }
+
+
+  public void setWindfall(java.math.BigDecimal windfall) {
+    this.windfall = windfall;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -579,7 +654,10 @@ public class WithholdingTaxClaim {
         (this.outstanding.compareTo(withholdingTaxClaim.getOutstanding()) == 0) &&
         Objects.equals(this.ageInDays, withholdingTaxClaim.ageInDays) &&
         Objects.equals(this.instructionIds, withholdingTaxClaim.instructionIds) &&
-        (this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0);
+        (this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0) &&
+        (this.held.compareTo(withholdingTaxClaim.getHeld()) == 0) &&
+        (this.overreceivedBy.compareTo(withholdingTaxClaim.getOverreceivedBy()) == 0) &&
+        (this.windfall.compareTo(withholdingTaxClaim.getWindfall()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -588,7 +666,7 @@ public class WithholdingTaxClaim {
 
   @Override
   public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -621,6 +699,9 @@ public class WithholdingTaxClaim {
     sb.append("    ageInDays: ").append(toIndentedString(ageInDays)).append("\n");
     sb.append("    instructionIds: ").append(toIndentedString(instructionIds)).append("\n");
     sb.append("    correctedUpBy: ").append(toIndentedString(correctedUpBy)).append("\n");
+    sb.append("    held: ").append(toIndentedString(held)).append("\n");
+    sb.append("    overreceivedBy: ").append(toIndentedString(overreceivedBy)).append("\n");
+    sb.append("    windfall: ").append(toIndentedString(windfall)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -662,6 +743,9 @@ public class WithholdingTaxClaim {
     openapiFields.add("ageInDays");
     openapiFields.add("instructionIds");
     openapiFields.add("correctedUpBy");
+    openapiFields.add("held");
+    openapiFields.add("overreceivedBy");
+    openapiFields.add("windfall");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

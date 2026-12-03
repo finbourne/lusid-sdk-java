@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **holdingsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **valuationsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **updateInclusionDateNavAdjustments** | **Boolean** | Defaults to false. Set to true if you have the required licence and want the InclusionDate property values to be used to determine whether items should be automatically included in the post close activities. | [optional] [default to Boolean]
+**applyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. | [optional] [default to List<ResourceId>]
 
 ```java
 import com.finbourne.lusid.model.UpsertValuationPointRequest;
@@ -32,6 +33,7 @@ Boolean ApplyClearDown = true;
 @jakarta.annotation.Nullable OffsetDateTime HoldingsAsAtOverride = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime ValuationsAsAtOverride = OffsetDateTime.now();
 Boolean UpdateInclusionDateNavAdjustments = true;
+@jakarta.annotation.Nullable List<ResourceId> ApplyDeemedDisposals = new List<ResourceId>();
 
 
 UpsertValuationPointRequest upsertValuationPointRequestInstance = new UpsertValuationPointRequest()
@@ -44,7 +46,8 @@ UpsertValuationPointRequest upsertValuationPointRequestInstance = new UpsertValu
     .ApplyClearDown(ApplyClearDown)
     .HoldingsAsAtOverride(HoldingsAsAtOverride)
     .ValuationsAsAtOverride(ValuationsAsAtOverride)
-    .UpdateInclusionDateNavAdjustments(UpdateInclusionDateNavAdjustments);
+    .UpdateInclusionDateNavAdjustments(UpdateInclusionDateNavAdjustments)
+    .ApplyDeemedDisposals(ApplyDeemedDisposals);
 ```
 
 

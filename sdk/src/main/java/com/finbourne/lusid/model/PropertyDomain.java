@@ -227,7 +227,9 @@ public enum PropertyDomain {
   
   RELATIONALDATASETDEFINITION("RelationalDatasetDefinition"),
   
-  COMPLIANCERULEV3("ComplianceRuleV3");
+  COMPLIANCERULEV3("ComplianceRuleV3"),
+  
+  COMPLIANCEBREACHV3("ComplianceBreachV3");
 
   private String value;
 

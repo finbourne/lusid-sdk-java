@@ -46,7 +46,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * How far the allocation pass over a run&#39;s base calls got: whether it ran, how many calls it proposed collateral  for, and what it left out.
+ * How far the allocation pass over a run&#39;s base calls got: whether it ran, how many calls it proposed collateral  for, how many swaps of posted collateral it found, and what it left out.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class MarginRunAllocation {
@@ -61,6 +61,10 @@ public class MarginRunAllocation {
   public static final String SERIALIZED_NAME_DETAIL = "detail";
   @SerializedName(SERIALIZED_NAME_DETAIL)
   private String detail;
+
+  public static final String SERIALIZED_NAME_SUBSTITUTION_COUNT = "substitutionCount";
+  @SerializedName(SERIALIZED_NAME_SUBSTITUTION_COUNT)
+  private Integer substitutionCount;
 
   public MarginRunAllocation() {
   }
@@ -128,6 +132,27 @@ public class MarginRunAllocation {
   }
 
 
+  public MarginRunAllocation substitutionCount(Integer substitutionCount) {
+    
+    this.substitutionCount = substitutionCount;
+    return this;
+  }
+
+   /**
+   * How many swaps of posted collateral for cheaper free collateral the pass found. Zero when no agreement opted in or none had a worthwhile swap.
+   * @return substitutionCount
+  **/
+  @jakarta.annotation.Nonnull
+  public Integer getSubstitutionCount() {
+    return substitutionCount;
+  }
+
+
+  public void setSubstitutionCount(Integer substitutionCount) {
+    this.substitutionCount = substitutionCount;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -140,7 +165,8 @@ public class MarginRunAllocation {
     MarginRunAllocation marginRunAllocation = (MarginRunAllocation) o;
     return Objects.equals(this.status, marginRunAllocation.status) &&
         Objects.equals(this.allocatedCallCount, marginRunAllocation.allocatedCallCount) &&
-        Objects.equals(this.detail, marginRunAllocation.detail);
+        Objects.equals(this.detail, marginRunAllocation.detail) &&
+        Objects.equals(this.substitutionCount, marginRunAllocation.substitutionCount);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -149,7 +175,7 @@ public class MarginRunAllocation {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, allocatedCallCount, detail);
+    return Objects.hash(status, allocatedCallCount, detail, substitutionCount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -166,6 +192,7 @@ public class MarginRunAllocation {
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    allocatedCallCount: ").append(toIndentedString(allocatedCallCount)).append("\n");
     sb.append("    detail: ").append(toIndentedString(detail)).append("\n");
+    sb.append("    substitutionCount: ").append(toIndentedString(substitutionCount)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -191,11 +218,13 @@ public class MarginRunAllocation {
     openapiFields.add("status");
     openapiFields.add("allocatedCallCount");
     openapiFields.add("detail");
+    openapiFields.add("substitutionCount");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("status");
     openapiRequiredFields.add("allocatedCallCount");
+    openapiRequiredFields.add("substitutionCount");
   }
 
  /**

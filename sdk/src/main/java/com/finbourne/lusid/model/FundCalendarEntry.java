@@ -24,8 +24,10 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -161,6 +163,10 @@ public class FundCalendarEntry {
   public static final String SERIALIZED_NAME_VALUATIONS_AS_AT_OVERRIDE = "valuationsAsAtOverride";
   @SerializedName(SERIALIZED_NAME_VALUATIONS_AS_AT_OVERRIDE)
   private OffsetDateTime valuationsAsAtOverride;
+
+  public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String SERIALIZED_NAME_PROPERTIES = "properties";
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
@@ -479,6 +485,35 @@ public class FundCalendarEntry {
   }
 
 
+  public FundCalendarEntry applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public FundCalendarEntry addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+   /**
+   * The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public FundCalendarEntry properties(Map<String, Property> properties) {
     
     this.properties = properties;
@@ -616,6 +651,7 @@ public class FundCalendarEntry {
         Objects.equals(this.applyClearDown, fundCalendarEntry.applyClearDown) &&
         Objects.equals(this.holdingsAsAtOverride, fundCalendarEntry.holdingsAsAtOverride) &&
         Objects.equals(this.valuationsAsAtOverride, fundCalendarEntry.valuationsAsAtOverride) &&
+        Objects.equals(this.applyDeemedDisposals, fundCalendarEntry.applyDeemedDisposals) &&
         Objects.equals(this.properties, fundCalendarEntry.properties) &&
         Objects.equals(this.version, fundCalendarEntry.version) &&
         Objects.equals(this.href, fundCalendarEntry.href) &&
@@ -629,7 +665,7 @@ public class FundCalendarEntry {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, variant, displayName, description, navTypeCode, timelineId, previousEntry, effectiveAt, asAt, entryType, status, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, properties, version, href, leaderNavTypeCode, stagedModifications);
+    return Objects.hash(code, variant, displayName, description, navTypeCode, timelineId, previousEntry, effectiveAt, asAt, entryType, status, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, applyDeemedDisposals, properties, version, href, leaderNavTypeCode, stagedModifications);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -657,6 +693,7 @@ public class FundCalendarEntry {
     sb.append("    applyClearDown: ").append(toIndentedString(applyClearDown)).append("\n");
     sb.append("    holdingsAsAtOverride: ").append(toIndentedString(holdingsAsAtOverride)).append("\n");
     sb.append("    valuationsAsAtOverride: ").append(toIndentedString(valuationsAsAtOverride)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");
@@ -698,6 +735,7 @@ public class FundCalendarEntry {
     openapiFields.add("applyClearDown");
     openapiFields.add("holdingsAsAtOverride");
     openapiFields.add("valuationsAsAtOverride");
+    openapiFields.add("applyDeemedDisposals");
     openapiFields.add("properties");
     openapiFields.add("version");
     openapiFields.add("href");
@@ -763,6 +801,20 @@ public class FundCalendarEntry {
       }
       if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));
+      }
+      if (jsonObj.get("applyDeemedDisposals") != null && !jsonObj.get("applyDeemedDisposals").isJsonNull()) {
+        JsonArray jsonArrayapplyDeemedDisposals = jsonObj.getAsJsonArray("applyDeemedDisposals");
+        if (jsonArrayapplyDeemedDisposals != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("applyDeemedDisposals").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `applyDeemedDisposals` to be an array in the JSON string but got `%s`", jsonObj.get("applyDeemedDisposals").toString()));
+          }
+
+          // validate the optional field `applyDeemedDisposals` (array)
+          for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
+          };
+        }
       }
       // validate the required field `version`
       Version.validateJsonElement(jsonObj.get("version"));

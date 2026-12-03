@@ -26,10 +26,13 @@ import java.io.IOException;
 
 
 import com.finbourne.lusid.model.BatchDeleteRelationalDataResponse;
+import com.finbourne.lusid.model.BatchUpsertWithholdingTaxClaimDeadlinesResponse;
 import com.finbourne.lusid.model.BatchUpsertWithholdingTaxDeMinimisCutOffsResponse;
 import com.finbourne.lusid.model.BatchUpsertWithholdingTaxRatesResponse;
+import com.finbourne.lusid.model.CreateWithholdingTaxClaimDeadlineDatasetRequest;
 import com.finbourne.lusid.model.CreateWithholdingTaxDatasetDefinitionsRequest;
 import com.finbourne.lusid.model.CreateWithholdingTaxDeMinimisCutOffDatasetRequest;
+import com.finbourne.lusid.model.DeleteWithholdingTaxClaimDeadlineRequest;
 import com.finbourne.lusid.model.DeleteWithholdingTaxDeMinimisCutOffRequest;
 import com.finbourne.lusid.model.DeleteWithholdingTaxRateRequest;
 import com.finbourne.lusid.model.DeletedEntityResponse;
@@ -42,6 +45,7 @@ import com.finbourne.lusid.model.PagedResourceListOfWithholdingTaxDataset;
 import com.finbourne.lusid.model.QueryWithholdingTaxClaimsRequest;
 import com.finbourne.lusid.model.ResolveWithholdingTaxRequest;
 import com.finbourne.lusid.model.ResourceListOfWithholdingTaxClaim;
+import com.finbourne.lusid.model.UpsertWithholdingTaxClaimDeadlineRequest;
 import com.finbourne.lusid.model.UpsertWithholdingTaxConfigurationRequest;
 import com.finbourne.lusid.model.UpsertWithholdingTaxDeMinimisCutOffRequest;
 import com.finbourne.lusid.model.UpsertWithholdingTaxRateRequest;
@@ -93,6 +97,274 @@ public class WithholdingTaxApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call batchDeleteWithholdingTaxClaimDeadlinesCall(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback _callback) throws ApiException {
+        return batchDeleteWithholdingTaxClaimDeadlinesCall(scope, code, requestBody, successMode,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call batchDeleteWithholdingTaxClaimDeadlinesCall(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = requestBody;
+
+        // create path and map variables
+        String localVarPath = "/api/withholdingtax/claimdeadlines/{scope}/{code}/$batchDelete"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (successMode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("successMode", successMode));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call batchDeleteWithholdingTaxClaimDeadlinesValidateBeforeCall(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling batchDeleteWithholdingTaxClaimDeadlines(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling batchDeleteWithholdingTaxClaimDeadlines(Async)");
+        }
+
+        // verify the required parameter 'requestBody' is set
+        if (requestBody == null) {
+            throw new ApiException("Missing the required parameter 'requestBody' when calling batchDeleteWithholdingTaxClaimDeadlines(Async)");
+        }
+
+        return batchDeleteWithholdingTaxClaimDeadlinesCall(scope, code, requestBody, successMode, _callback, opts);
+
+    }
+
+
+    private ApiResponse<BatchDeleteRelationalDataResponse> batchDeleteWithholdingTaxClaimDeadlinesWithHttpInfo(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody, String successMode) throws ApiException {
+        okhttp3.Call localVarCall = batchDeleteWithholdingTaxClaimDeadlinesValidateBeforeCall(scope, code, requestBody, successMode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BatchDeleteRelationalDataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<BatchDeleteRelationalDataResponse> batchDeleteWithholdingTaxClaimDeadlinesWithHttpInfo(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = batchDeleteWithholdingTaxClaimDeadlinesValidateBeforeCall(scope, code, requestBody, successMode, null, opts);
+        Type localVarReturnType = new TypeToken<BatchDeleteRelationalDataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call batchDeleteWithholdingTaxClaimDeadlinesAsync(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback<BatchDeleteRelationalDataResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = batchDeleteWithholdingTaxClaimDeadlinesValidateBeforeCall(scope, code, requestBody, successMode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BatchDeleteRelationalDataResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call batchDeleteWithholdingTaxClaimDeadlinesAsync(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback<BatchDeleteRelationalDataResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = batchDeleteWithholdingTaxClaimDeadlinesValidateBeforeCall(scope, code, requestBody, successMode, _callback, opts);
+        Type localVarReturnType = new TypeToken<BatchDeleteRelationalDataResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIbatchDeleteWithholdingTaxClaimDeadlinesRequest {
+        private final String scope;
+        private final String code;
+        private final Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody;
+        private String successMode;
+
+        private APIbatchDeleteWithholdingTaxClaimDeadlinesRequest(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody) {
+            this.scope = scope;
+            this.code = code;
+            this.requestBody = requestBody;
+        }
+
+        /**
+         * Set successMode
+         * @param successMode Atomic or Partial; defaults to Atomic. In Partial mode failures are returned   in the response body with a 200 status. (optional, default to Atomic)
+         * @return APIbatchDeleteWithholdingTaxClaimDeadlinesRequest
+         */
+        public APIbatchDeleteWithholdingTaxClaimDeadlinesRequest successMode(String successMode) {
+            this.successMode = successMode;
+            return this;
+        }
+
+        /**
+         * Build call for batchDeleteWithholdingTaxClaimDeadlines
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax claim deadline that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return batchDeleteWithholdingTaxClaimDeadlinesCall(scope, code, requestBody, successMode, _callback);
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxClaimDeadlines request
+         * @return BatchDeleteRelationalDataResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax claim deadline that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BatchDeleteRelationalDataResponse execute() throws ApiException {
+            ApiResponse<BatchDeleteRelationalDataResponse> localVarResp = batchDeleteWithholdingTaxClaimDeadlinesWithHttpInfo(scope, code, requestBody, successMode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxClaimDeadlines request. Use any specified configuration options to override any other configuration for this request only.
+         * @return BatchDeleteRelationalDataResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax claim deadline that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BatchDeleteRelationalDataResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<BatchDeleteRelationalDataResponse> localVarResp = batchDeleteWithholdingTaxClaimDeadlinesWithHttpInfo(scope, code, requestBody, successMode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxClaimDeadlines request with HTTP info returned
+         * @return ApiResponse&lt;BatchDeleteRelationalDataResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax claim deadline that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BatchDeleteRelationalDataResponse> executeWithHttpInfo() throws ApiException {
+            return batchDeleteWithholdingTaxClaimDeadlinesWithHttpInfo(scope, code, requestBody, successMode);
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxClaimDeadlines request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;BatchDeleteRelationalDataResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax claim deadline that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BatchDeleteRelationalDataResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return batchDeleteWithholdingTaxClaimDeadlinesWithHttpInfo(scope, code, requestBody, successMode, opts);
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxClaimDeadlines request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax claim deadline that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BatchDeleteRelationalDataResponse> _callback) throws ApiException {
+            return batchDeleteWithholdingTaxClaimDeadlinesAsync(scope, code, requestBody, successMode, _callback);
+        }
+
+        /**
+         * Execute batchDeleteWithholdingTaxClaimDeadlines request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax claim deadline that was deleted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BatchDeleteRelationalDataResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return batchDeleteWithholdingTaxClaimDeadlinesAsync(scope, code, requestBody, successMode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] BatchDeleteWithholdingTaxClaimDeadlines: Batch delete Withholding Tax claim deadlines from a claim deadline dataset.
+     * Delete rows of a claim deadline dataset. A row is named by its fund, its tax market and its effectiveAt.  Leave out the fund to name the row that applies to every fund; no other row is deleted. There is no  effectiveTo field: a deadline stops when its row is deleted or superseded.     The dataset must have been created as a claim deadline dataset, and its fields must be unchanged since.  A batch holds at most 5,000 rows. Deletes are bitemporal, so rows stay readable at a prior asAt.
+     * @param scope The Scope of the claim deadline dataset&#39;s relational dataset definition. (required)
+     * @param code The Code of the claim deadline dataset&#39;s relational dataset definition. (required)
+     * @param requestBody The claim deadlines to delete, keyed by a correlation id echoed back in the response. A   claim deadline is named by its fund, its tax market and its effectiveAt. (required)
+     * @return APIbatchDeleteWithholdingTaxClaimDeadlinesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The asAt datetime of each Withholding Tax claim deadline that was deleted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIbatchDeleteWithholdingTaxClaimDeadlinesRequest batchDeleteWithholdingTaxClaimDeadlines(String scope, String code, Map<String, DeleteWithholdingTaxClaimDeadlineRequest> requestBody) {
+        return new APIbatchDeleteWithholdingTaxClaimDeadlinesRequest(scope, code, requestBody);
+    }
     private okhttp3.Call batchDeleteWithholdingTaxDeMinimisCutOffsCall(String scope, String code, Map<String, DeleteWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback _callback) throws ApiException {
         return batchDeleteWithholdingTaxDeMinimisCutOffsCall(scope, code, requestBody, successMode,  _callback, new ConfigurationOptions());
     }
@@ -644,6 +916,274 @@ public class WithholdingTaxApi {
     public APIbatchDeleteWithholdingTaxRatesRequest batchDeleteWithholdingTaxRates(String scope, String code, Map<String, DeleteWithholdingTaxRateRequest> requestBody) {
         return new APIbatchDeleteWithholdingTaxRatesRequest(scope, code, requestBody);
     }
+    private okhttp3.Call batchUpsertWithholdingTaxClaimDeadlinesCall(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback _callback) throws ApiException {
+        return batchUpsertWithholdingTaxClaimDeadlinesCall(scope, code, requestBody, successMode,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call batchUpsertWithholdingTaxClaimDeadlinesCall(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = requestBody;
+
+        // create path and map variables
+        String localVarPath = "/api/withholdingtax/claimdeadlines/{scope}/{code}/$batchUpsert"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (successMode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("successMode", successMode));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call batchUpsertWithholdingTaxClaimDeadlinesValidateBeforeCall(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling batchUpsertWithholdingTaxClaimDeadlines(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling batchUpsertWithholdingTaxClaimDeadlines(Async)");
+        }
+
+        // verify the required parameter 'requestBody' is set
+        if (requestBody == null) {
+            throw new ApiException("Missing the required parameter 'requestBody' when calling batchUpsertWithholdingTaxClaimDeadlines(Async)");
+        }
+
+        return batchUpsertWithholdingTaxClaimDeadlinesCall(scope, code, requestBody, successMode, _callback, opts);
+
+    }
+
+
+    private ApiResponse<BatchUpsertWithholdingTaxClaimDeadlinesResponse> batchUpsertWithholdingTaxClaimDeadlinesWithHttpInfo(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody, String successMode) throws ApiException {
+        okhttp3.Call localVarCall = batchUpsertWithholdingTaxClaimDeadlinesValidateBeforeCall(scope, code, requestBody, successMode, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BatchUpsertWithholdingTaxClaimDeadlinesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<BatchUpsertWithholdingTaxClaimDeadlinesResponse> batchUpsertWithholdingTaxClaimDeadlinesWithHttpInfo(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = batchUpsertWithholdingTaxClaimDeadlinesValidateBeforeCall(scope, code, requestBody, successMode, null, opts);
+        Type localVarReturnType = new TypeToken<BatchUpsertWithholdingTaxClaimDeadlinesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call batchUpsertWithholdingTaxClaimDeadlinesAsync(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback<BatchUpsertWithholdingTaxClaimDeadlinesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = batchUpsertWithholdingTaxClaimDeadlinesValidateBeforeCall(scope, code, requestBody, successMode, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BatchUpsertWithholdingTaxClaimDeadlinesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call batchUpsertWithholdingTaxClaimDeadlinesAsync(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody, String successMode, final ApiCallback<BatchUpsertWithholdingTaxClaimDeadlinesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = batchUpsertWithholdingTaxClaimDeadlinesValidateBeforeCall(scope, code, requestBody, successMode, _callback, opts);
+        Type localVarReturnType = new TypeToken<BatchUpsertWithholdingTaxClaimDeadlinesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIbatchUpsertWithholdingTaxClaimDeadlinesRequest {
+        private final String scope;
+        private final String code;
+        private final Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody;
+        private String successMode;
+
+        private APIbatchUpsertWithholdingTaxClaimDeadlinesRequest(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody) {
+            this.scope = scope;
+            this.code = code;
+            this.requestBody = requestBody;
+        }
+
+        /**
+         * Set successMode
+         * @param successMode Atomic or Partial; defaults to Atomic. In Partial mode failures are returned   in the response body with a 200 status. (optional, default to Atomic)
+         * @return APIbatchUpsertWithholdingTaxClaimDeadlinesRequest
+         */
+        public APIbatchUpsertWithholdingTaxClaimDeadlinesRequest successMode(String successMode) {
+            this.successMode = successMode;
+            return this;
+        }
+
+        /**
+         * Build call for batchUpsertWithholdingTaxClaimDeadlines
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax claim deadlines that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return batchUpsertWithholdingTaxClaimDeadlinesCall(scope, code, requestBody, successMode, _callback);
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxClaimDeadlines request
+         * @return BatchUpsertWithholdingTaxClaimDeadlinesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax claim deadlines that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BatchUpsertWithholdingTaxClaimDeadlinesResponse execute() throws ApiException {
+            ApiResponse<BatchUpsertWithholdingTaxClaimDeadlinesResponse> localVarResp = batchUpsertWithholdingTaxClaimDeadlinesWithHttpInfo(scope, code, requestBody, successMode);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxClaimDeadlines request. Use any specified configuration options to override any other configuration for this request only.
+         * @return BatchUpsertWithholdingTaxClaimDeadlinesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax claim deadlines that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BatchUpsertWithholdingTaxClaimDeadlinesResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<BatchUpsertWithholdingTaxClaimDeadlinesResponse> localVarResp = batchUpsertWithholdingTaxClaimDeadlinesWithHttpInfo(scope, code, requestBody, successMode, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxClaimDeadlines request with HTTP info returned
+         * @return ApiResponse&lt;BatchUpsertWithholdingTaxClaimDeadlinesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax claim deadlines that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BatchUpsertWithholdingTaxClaimDeadlinesResponse> executeWithHttpInfo() throws ApiException {
+            return batchUpsertWithholdingTaxClaimDeadlinesWithHttpInfo(scope, code, requestBody, successMode);
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxClaimDeadlines request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;BatchUpsertWithholdingTaxClaimDeadlinesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax claim deadlines that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BatchUpsertWithholdingTaxClaimDeadlinesResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return batchUpsertWithholdingTaxClaimDeadlinesWithHttpInfo(scope, code, requestBody, successMode, opts);
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxClaimDeadlines request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax claim deadlines that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BatchUpsertWithholdingTaxClaimDeadlinesResponse> _callback) throws ApiException {
+            return batchUpsertWithholdingTaxClaimDeadlinesAsync(scope, code, requestBody, successMode, _callback);
+        }
+
+        /**
+         * Execute batchUpsertWithholdingTaxClaimDeadlines request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Withholding Tax claim deadlines that were upserted. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BatchUpsertWithholdingTaxClaimDeadlinesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return batchUpsertWithholdingTaxClaimDeadlinesAsync(scope, code, requestBody, successMode, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] BatchUpsertWithholdingTaxClaimDeadlines: Batch upsert Withholding Tax claim deadlines.
+     * Upsert rows of a claim deadline dataset. A row holds the whole number of months after which a Withholding Tax  reclaim claim expires, and the date the months count from: the pay date of the claim, or the end of the  calendar year of the pay date. Every row names a tax market. A row with no fund applies to every fund.     Row identity is the fund and the tax market plus effectiveAt; a deadline is superseded by loading a row with a  later effectiveAt for the same fund and tax market. The dataset must have been created as a claim deadline  dataset, and its fields must be unchanged since. A batch holds at most 5,000 rows. To read the rows, query the  relational dataset.
+     * @param scope The Scope of the claim deadline dataset&#39;s relational dataset definition. (required)
+     * @param code The Code of the claim deadline dataset&#39;s relational dataset definition. (required)
+     * @param requestBody The claim deadlines to upsert, keyed by a correlation id echoed back in the response. (required)
+     * @return APIbatchUpsertWithholdingTaxClaimDeadlinesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Withholding Tax claim deadlines that were upserted. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIbatchUpsertWithholdingTaxClaimDeadlinesRequest batchUpsertWithholdingTaxClaimDeadlines(String scope, String code, Map<String, UpsertWithholdingTaxClaimDeadlineRequest> requestBody) {
+        return new APIbatchUpsertWithholdingTaxClaimDeadlinesRequest(scope, code, requestBody);
+    }
     private okhttp3.Call batchUpsertWithholdingTaxDeMinimisCutOffsCall(String scope, String code, Map<String, UpsertWithholdingTaxDeMinimisCutOffRequest> requestBody, String successMode, final ApiCallback _callback) throws ApiException {
         return batchUpsertWithholdingTaxDeMinimisCutOffsCall(scope, code, requestBody, successMode,  _callback, new ConfigurationOptions());
     }
@@ -1194,6 +1734,241 @@ public class WithholdingTaxApi {
      */
     public APIbatchUpsertWithholdingTaxRatesRequest batchUpsertWithholdingTaxRates(String scope, String code, Map<String, UpsertWithholdingTaxRateRequest> requestBody) {
         return new APIbatchUpsertWithholdingTaxRatesRequest(scope, code, requestBody);
+    }
+    private okhttp3.Call createWithholdingTaxClaimDeadlineDatasetDefinitionCall(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest, final ApiCallback _callback) throws ApiException {
+        return createWithholdingTaxClaimDeadlineDatasetDefinitionCall(createWithholdingTaxClaimDeadlineDatasetRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call createWithholdingTaxClaimDeadlineDatasetDefinitionCall(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = createWithholdingTaxClaimDeadlineDatasetRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/withholdingtax/datasetdefinitions/claimdeadline";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createWithholdingTaxClaimDeadlineDatasetDefinitionValidateBeforeCall(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'createWithholdingTaxClaimDeadlineDatasetRequest' is set
+        if (createWithholdingTaxClaimDeadlineDatasetRequest == null) {
+            throw new ApiException("Missing the required parameter 'createWithholdingTaxClaimDeadlineDatasetRequest' when calling createWithholdingTaxClaimDeadlineDatasetDefinition(Async)");
+        }
+
+        return createWithholdingTaxClaimDeadlineDatasetDefinitionCall(createWithholdingTaxClaimDeadlineDatasetRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<WithholdingTaxDataset> createWithholdingTaxClaimDeadlineDatasetDefinitionWithHttpInfo(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWithholdingTaxClaimDeadlineDatasetDefinitionValidateBeforeCall(createWithholdingTaxClaimDeadlineDatasetRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<WithholdingTaxDataset>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<WithholdingTaxDataset> createWithholdingTaxClaimDeadlineDatasetDefinitionWithHttpInfo(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = createWithholdingTaxClaimDeadlineDatasetDefinitionValidateBeforeCall(createWithholdingTaxClaimDeadlineDatasetRequest, null, opts);
+        Type localVarReturnType = new TypeToken<WithholdingTaxDataset>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call createWithholdingTaxClaimDeadlineDatasetDefinitionAsync(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest, final ApiCallback<WithholdingTaxDataset> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createWithholdingTaxClaimDeadlineDatasetDefinitionValidateBeforeCall(createWithholdingTaxClaimDeadlineDatasetRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<WithholdingTaxDataset>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call createWithholdingTaxClaimDeadlineDatasetDefinitionAsync(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest, final ApiCallback<WithholdingTaxDataset> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = createWithholdingTaxClaimDeadlineDatasetDefinitionValidateBeforeCall(createWithholdingTaxClaimDeadlineDatasetRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<WithholdingTaxDataset>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIcreateWithholdingTaxClaimDeadlineDatasetDefinitionRequest {
+        private final CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest;
+
+        private APIcreateWithholdingTaxClaimDeadlineDatasetDefinitionRequest(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest) {
+            this.createWithholdingTaxClaimDeadlineDatasetRequest = createWithholdingTaxClaimDeadlineDatasetRequest;
+        }
+
+        /**
+         * Build call for createWithholdingTaxClaimDeadlineDatasetDefinition
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created claim deadline dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return createWithholdingTaxClaimDeadlineDatasetDefinitionCall(createWithholdingTaxClaimDeadlineDatasetRequest, _callback);
+        }
+
+        /**
+         * Execute createWithholdingTaxClaimDeadlineDatasetDefinition request
+         * @return WithholdingTaxDataset
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created claim deadline dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public WithholdingTaxDataset execute() throws ApiException {
+            ApiResponse<WithholdingTaxDataset> localVarResp = createWithholdingTaxClaimDeadlineDatasetDefinitionWithHttpInfo(createWithholdingTaxClaimDeadlineDatasetRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWithholdingTaxClaimDeadlineDatasetDefinition request. Use any specified configuration options to override any other configuration for this request only.
+         * @return WithholdingTaxDataset
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created claim deadline dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public WithholdingTaxDataset execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<WithholdingTaxDataset> localVarResp = createWithholdingTaxClaimDeadlineDatasetDefinitionWithHttpInfo(createWithholdingTaxClaimDeadlineDatasetRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute createWithholdingTaxClaimDeadlineDatasetDefinition request with HTTP info returned
+         * @return ApiResponse&lt;WithholdingTaxDataset&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created claim deadline dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WithholdingTaxDataset> executeWithHttpInfo() throws ApiException {
+            return createWithholdingTaxClaimDeadlineDatasetDefinitionWithHttpInfo(createWithholdingTaxClaimDeadlineDatasetRequest);
+        }
+
+        /**
+         * Execute createWithholdingTaxClaimDeadlineDatasetDefinition request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;WithholdingTaxDataset&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created claim deadline dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<WithholdingTaxDataset> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return createWithholdingTaxClaimDeadlineDatasetDefinitionWithHttpInfo(createWithholdingTaxClaimDeadlineDatasetRequest, opts);
+        }
+
+        /**
+         * Execute createWithholdingTaxClaimDeadlineDatasetDefinition request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created claim deadline dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WithholdingTaxDataset> _callback) throws ApiException {
+            return createWithholdingTaxClaimDeadlineDatasetDefinitionAsync(createWithholdingTaxClaimDeadlineDatasetRequest, _callback);
+        }
+
+        /**
+         * Execute createWithholdingTaxClaimDeadlineDatasetDefinition request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 201 </td><td> The created claim deadline dataset definition. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<WithholdingTaxDataset> _callback, ConfigurationOptions opts) throws ApiException {
+            return createWithholdingTaxClaimDeadlineDatasetDefinitionAsync(createWithholdingTaxClaimDeadlineDatasetRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] CreateWithholdingTaxClaimDeadlineDatasetDefinition: Create a Withholding Tax claim deadline dataset definition.
+     * Create one relational dataset definition that holds claim deadlines: the number of months after which a  Withholding Tax reclaim claim expires, by tax market and fund. The months count from the claim&#39;s pay date, or  from the end of the calendar year of its pay date.     The definition is constructed rather than accepted as given, and it has no customer-defined dimensions. LUSID  adds its fields: taxMarket as a required series identifier, fundScope and fundCode as optional series  identifiers, and deadlineMonths and deadlineBasis as required value fields. A row that leaves out fundScope  and fundCode applies to every fund. The tax market of a claim is the country of the instrument that paid the  income, not the tax country of the holder.
+     * @param createWithholdingTaxClaimDeadlineDatasetRequest The scope and code of the claim deadline dataset to create. (required)
+     * @return APIcreateWithholdingTaxClaimDeadlineDatasetDefinitionRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 201 </td><td> The created claim deadline dataset definition. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIcreateWithholdingTaxClaimDeadlineDatasetDefinitionRequest createWithholdingTaxClaimDeadlineDatasetDefinition(CreateWithholdingTaxClaimDeadlineDatasetRequest createWithholdingTaxClaimDeadlineDatasetRequest) {
+        return new APIcreateWithholdingTaxClaimDeadlineDatasetDefinitionRequest(createWithholdingTaxClaimDeadlineDatasetRequest);
     }
     private okhttp3.Call createWithholdingTaxDatasetDefinitionsCall(CreateWithholdingTaxDatasetDefinitionsRequest createWithholdingTaxDatasetDefinitionsRequest, final ApiCallback _callback) throws ApiException {
         return createWithholdingTaxDatasetDefinitionsCall(createWithholdingTaxDatasetDefinitionsRequest,  _callback, new ConfigurationOptions());
@@ -2132,7 +2907,7 @@ public class WithholdingTaxApi {
 
     /**
      * [EARLY ACCESS] DeleteWithholdingTaxDatasetDefinition: Delete a Withholding Tax dataset definition.
-     * Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.
+     * Delete one Withholding Tax relational dataset definition of any kind, subject to the platform&#39;s own rules on  what may be changed on a populated dataset.     The delete is rejected while a Withholding Tax Configuration names the dataset as its anomaly, main or claim  deadline dataset.
      * @param scope The scope of the dataset definition to be deleted. (required)
      * @param code The code of the dataset definition to be deleted. Together with the scope this uniquely identifies the definition. (required)
      * @return APIdeleteWithholdingTaxDatasetDefinitionRequest
@@ -2644,7 +3419,7 @@ public class WithholdingTaxApi {
 
     /**
      * [EARLY ACCESS] GetWithholdingTaxDatasetDefinition: Get a Withholding Tax dataset definition.
-     * Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset has  fixed fields, so it returns no dimensions. The fields LUSID adds are not returned here; read the full field  schema from the relational dataset definition at the returned href.
+     * Retrieve one Withholding Tax dataset definition of any kind by scope and code, in the same shape its create  returns: the dataset type and the matching dimensions the caller supplied. A de minimis cut-off dataset and a  claim deadline dataset have fixed fields, so they return no dimensions. The fields LUSID adds are not returned  here; read the full field schema from the relational dataset definition at the returned href.
      * @param scope The scope of the dataset definition. (required)
      * @param code The code of the dataset definition. Together with the scope this uniquely identifies the definition. (required)
      * @return APIgetWithholdingTaxDatasetDefinitionRequest
@@ -3492,7 +4267,7 @@ public class WithholdingTaxApi {
 
     /**
      * [EARLY ACCESS] PatchWithholdingTaxDatasetDefinition: Patch a Withholding Tax dataset definition.
-     * Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset has fixed fields and no matching dimensions, so a patch of one is rejected.     Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.     A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.     The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
+     * Amend one Withholding Tax rate dataset definition, anomaly or main, adding a matching dimension being the  common case. Subject to the platform&#39;s own rules on what may be changed on a populated dataset. A de minimis  cut-off dataset and a claim deadline dataset have fixed fields and no matching dimensions, so a patch of one  is rejected.     Only the matching dimensions the document addresses are affected; a dimension it does not address is left as  it is. Append a dimension with an add on \&quot;/dimensions/-\&quot;, insert one at a position with an add on its index,  and remove one with a remove on its index. To amend a dimension, remove it and add it again.     A dimension whose name collides with a mandatory core field is rejected, as is any attempt to add a rate tier:  the tier set is fixed at four and cannot be extended by schema evolution, because the engine could never read  a tier it does not know by name. The mandatory core is not addressable by this endpoint at all.     The amended dataset is returned in the same shape the get and the list return: the matching dimensions alone.  Read the full field schema from the relational dataset definition at the returned href.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: Dimensions.
      * @param scope The scope of the dataset definition to amend. (required)
      * @param code The code of the dataset definition to amend. Together with the scope this uniquely identifies the definition. (required)
      * @param operation The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)
@@ -4305,7 +5080,7 @@ public class WithholdingTaxApi {
 
     /**
      * [EARLY ACCESS] UpsertWithholdingTaxConfiguration: Upsert a Withholding Tax Configuration.
-     * Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.     The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.
+     * Create or replace the Withholding Tax Configuration at the given scope and code. The write is a full replace  on the object rather than a partial update, so the request must carry the complete configuration.     The write is rejected if either referenced dataset does not exist, if either is missing a mandatory core field  or has one in the wrong field category, if any customer-defined dimension in either dataset has no value source  declaration, or if a declaration names a dimension neither dataset has. Errors name the specific field.     A claim deadline dataset is optional. When one is given, the write is rejected if it does not exist or was not  created as a claim deadline dataset. A request that leaves it out clears it.
      * @param scope The scope of the Withholding Tax Configuration. (required)
      * @param code The code of the Withholding Tax Configuration. Together with the scope this uniquely identifies the configuration. (required)
      * @param upsertWithholdingTaxConfigurationRequest The complete Withholding Tax Configuration to create or replace. (required)

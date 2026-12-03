@@ -107,7 +107,7 @@ public class EntitlementLegRequest {
   }
 
    /**
-   * The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces
+   * The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain &#39;-&#39;
    * @return legId
   **/
   @jakarta.annotation.Nonnull

@@ -14,6 +14,7 @@ import java.util.Objects;
 import com.finbourne.lusid.model.BucketSetSeedRequest;
 import com.finbourne.lusid.model.PricingMethodologyOverrideRequest;
 import com.finbourne.lusid.model.Property;
+import com.finbourne.lusid.model.ResourceId;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -88,6 +89,10 @@ public class UpdateValuationPointRequest {
   public static final String SERIALIZED_NAME_BUCKET_SET_SEEDS = "bucketSetSeeds";
   @SerializedName(SERIALIZED_NAME_BUCKET_SET_SEEDS)
   private List<BucketSetSeedRequest> bucketSetSeeds;
+
+  public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public UpdateValuationPointRequest() {
   }
@@ -276,6 +281,35 @@ public class UpdateValuationPointRequest {
   }
 
 
+  public UpdateValuationPointRequest applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public UpdateValuationPointRequest addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+   /**
+   * Defaults to null. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. They replace the definitions this variant of the valuation point applied, and none removes them. Null leaves them as they are. Each definition must exist and may be named once. The selection cannot be changed once the valuation point is finalised.
+   * @return applyDeemedDisposals
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -293,7 +327,8 @@ public class UpdateValuationPointRequest {
         Objects.equals(this.applyClearDown, updateValuationPointRequest.applyClearDown) &&
         Objects.equals(this.updateInclusionDateNavAdjustments, updateValuationPointRequest.updateInclusionDateNavAdjustments) &&
         Objects.equals(this.pricingMethodologyOverride, updateValuationPointRequest.pricingMethodologyOverride) &&
-        Objects.equals(this.bucketSetSeeds, updateValuationPointRequest.bucketSetSeeds);
+        Objects.equals(this.bucketSetSeeds, updateValuationPointRequest.bucketSetSeeds) &&
+        Objects.equals(this.applyDeemedDisposals, updateValuationPointRequest.applyDeemedDisposals);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -302,7 +337,7 @@ public class UpdateValuationPointRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(valuationPointCode, variant, name, properties, applyClearDown, updateInclusionDateNavAdjustments, pricingMethodologyOverride, bucketSetSeeds);
+    return Objects.hash(valuationPointCode, variant, name, properties, applyClearDown, updateInclusionDateNavAdjustments, pricingMethodologyOverride, bucketSetSeeds, applyDeemedDisposals);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -324,6 +359,7 @@ public class UpdateValuationPointRequest {
     sb.append("    updateInclusionDateNavAdjustments: ").append(toIndentedString(updateInclusionDateNavAdjustments)).append("\n");
     sb.append("    pricingMethodologyOverride: ").append(toIndentedString(pricingMethodologyOverride)).append("\n");
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -354,6 +390,7 @@ public class UpdateValuationPointRequest {
     openapiFields.add("updateInclusionDateNavAdjustments");
     openapiFields.add("pricingMethodologyOverride");
     openapiFields.add("bucketSetSeeds");
+    openapiFields.add("applyDeemedDisposals");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -404,6 +441,20 @@ public class UpdateValuationPointRequest {
           // validate the optional field `bucketSetSeeds` (array)
           for (int i = 0; i < jsonArraybucketSetSeeds.size(); i++) {
             BucketSetSeedRequest.validateJsonElement(jsonArraybucketSetSeeds.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("applyDeemedDisposals") != null && !jsonObj.get("applyDeemedDisposals").isJsonNull()) {
+        JsonArray jsonArrayapplyDeemedDisposals = jsonObj.getAsJsonArray("applyDeemedDisposals");
+        if (jsonArrayapplyDeemedDisposals != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("applyDeemedDisposals").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `applyDeemedDisposals` to be an array in the JSON string but got `%s`", jsonObj.get("applyDeemedDisposals").toString()));
+          }
+
+          // validate the optional field `applyDeemedDisposals` (array)
+          for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
           };
         }
       }

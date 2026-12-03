@@ -66,13 +66,13 @@ public class RunComplianceV3Request {
   @SerializedName(SERIALIZED_NAME_RECIPE_ID)
   private ResourceId recipeId;
 
-  public static final String SERIALIZED_NAME_EFFECTIVE_AT = "effectiveAt";
-  @SerializedName(SERIALIZED_NAME_EFFECTIVE_AT)
-  private OffsetDateTime effectiveAt;
+  public static final String SERIALIZED_NAME_EVALUATION_EFFECTIVE_AT = "evaluationEffectiveAt";
+  @SerializedName(SERIALIZED_NAME_EVALUATION_EFFECTIVE_AT)
+  private OffsetDateTime evaluationEffectiveAt;
 
-  public static final String SERIALIZED_NAME_AS_AT = "asAt";
-  @SerializedName(SERIALIZED_NAME_AS_AT)
-  private OffsetDateTime asAt;
+  public static final String SERIALIZED_NAME_EVALUATION_AS_AT = "evaluationAsAt";
+  @SerializedName(SERIALIZED_NAME_EVALUATION_AS_AT)
+  private OffsetDateTime evaluationAsAt;
 
   public RunComplianceV3Request() {
   }
@@ -156,45 +156,45 @@ public class RunComplianceV3Request {
   }
 
 
-  public RunComplianceV3Request effectiveAt(OffsetDateTime effectiveAt) {
+  public RunComplianceV3Request evaluationEffectiveAt(OffsetDateTime evaluationEffectiveAt) {
     
-    this.effectiveAt = effectiveAt;
+    this.evaluationEffectiveAt = evaluationEffectiveAt;
     return this;
   }
 
    /**
-   * Get effectiveAt
-   * @return effectiveAt
+   * Get evaluationEffectiveAt
+   * @return evaluationEffectiveAt
   **/
   @jakarta.annotation.Nullable
-  public OffsetDateTime getEffectiveAt() {
-    return effectiveAt;
+  public OffsetDateTime getEvaluationEffectiveAt() {
+    return evaluationEffectiveAt;
   }
 
 
-  public void setEffectiveAt(OffsetDateTime effectiveAt) {
-    this.effectiveAt = effectiveAt;
+  public void setEvaluationEffectiveAt(OffsetDateTime evaluationEffectiveAt) {
+    this.evaluationEffectiveAt = evaluationEffectiveAt;
   }
 
 
-  public RunComplianceV3Request asAt(OffsetDateTime asAt) {
+  public RunComplianceV3Request evaluationAsAt(OffsetDateTime evaluationAsAt) {
     
-    this.asAt = asAt;
+    this.evaluationAsAt = evaluationAsAt;
     return this;
   }
 
    /**
-   * Get asAt
-   * @return asAt
+   * Get evaluationAsAt
+   * @return evaluationAsAt
   **/
   @jakarta.annotation.Nullable
-  public OffsetDateTime getAsAt() {
-    return asAt;
+  public OffsetDateTime getEvaluationAsAt() {
+    return evaluationAsAt;
   }
 
 
-  public void setAsAt(OffsetDateTime asAt) {
-    this.asAt = asAt;
+  public void setEvaluationAsAt(OffsetDateTime evaluationAsAt) {
+    this.evaluationAsAt = evaluationAsAt;
   }
 
 
@@ -211,8 +211,8 @@ public class RunComplianceV3Request {
     return Objects.equals(this.ruleIds, runComplianceV3Request.ruleIds) &&
         Objects.equals(this.portfolioIds, runComplianceV3Request.portfolioIds) &&
         Objects.equals(this.recipeId, runComplianceV3Request.recipeId) &&
-        Objects.equals(this.effectiveAt, runComplianceV3Request.effectiveAt) &&
-        Objects.equals(this.asAt, runComplianceV3Request.asAt);
+        Objects.equals(this.evaluationEffectiveAt, runComplianceV3Request.evaluationEffectiveAt) &&
+        Objects.equals(this.evaluationAsAt, runComplianceV3Request.evaluationAsAt);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -221,7 +221,7 @@ public class RunComplianceV3Request {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ruleIds, portfolioIds, recipeId, effectiveAt, asAt);
+    return Objects.hash(ruleIds, portfolioIds, recipeId, evaluationEffectiveAt, evaluationAsAt);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -238,8 +238,8 @@ public class RunComplianceV3Request {
     sb.append("    ruleIds: ").append(toIndentedString(ruleIds)).append("\n");
     sb.append("    portfolioIds: ").append(toIndentedString(portfolioIds)).append("\n");
     sb.append("    recipeId: ").append(toIndentedString(recipeId)).append("\n");
-    sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
-    sb.append("    asAt: ").append(toIndentedString(asAt)).append("\n");
+    sb.append("    evaluationEffectiveAt: ").append(toIndentedString(evaluationEffectiveAt)).append("\n");
+    sb.append("    evaluationAsAt: ").append(toIndentedString(evaluationAsAt)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -265,8 +265,8 @@ public class RunComplianceV3Request {
     openapiFields.add("ruleIds");
     openapiFields.add("portfolioIds");
     openapiFields.add("recipeId");
-    openapiFields.add("effectiveAt");
-    openapiFields.add("asAt");
+    openapiFields.add("evaluationEffectiveAt");
+    openapiFields.add("evaluationAsAt");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

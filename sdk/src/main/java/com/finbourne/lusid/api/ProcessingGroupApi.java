@@ -32,6 +32,7 @@ import java.time.OffsetDateTime;
 import com.finbourne.lusid.model.Operation;
 import com.finbourne.lusid.model.PagedResourceListOfProcessingGroup;
 import com.finbourne.lusid.model.ProcessingGroup;
+import com.finbourne.lusid.model.ProcessingGroupNavPoints;
 import com.finbourne.lusid.model.ProcessingGroupNextScheduledDetails;
 import com.finbourne.lusid.model.ProcessingGroupRequest;
 
@@ -834,6 +835,286 @@ public class ProcessingGroupApi {
     public APIgetProcessingGroupRequest getProcessingGroup(String scope, String code) {
         return new APIgetProcessingGroupRequest(scope, code);
     }
+    private okhttp3.Call getProcessingGroupNavPointsCall(String scope, String code, String fromEffectiveAt, String toEffectiveAt, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getProcessingGroupNavPointsCall(scope, code, fromEffectiveAt, toEffectiveAt, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call getProcessingGroupNavPointsCall(String scope, String code, String fromEffectiveAt, String toEffectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/processinggroups/{scope}/{code}/$navpoints"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (fromEffectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("fromEffectiveAt", fromEffectiveAt));
+        }
+
+        if (toEffectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("toEffectiveAt", toEffectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getProcessingGroupNavPointsValidateBeforeCall(String scope, String code, String fromEffectiveAt, String toEffectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getProcessingGroupNavPoints(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getProcessingGroupNavPoints(Async)");
+        }
+
+        // verify the required parameter 'fromEffectiveAt' is set
+        if (fromEffectiveAt == null) {
+            throw new ApiException("Missing the required parameter 'fromEffectiveAt' when calling getProcessingGroupNavPoints(Async)");
+        }
+
+        // verify the required parameter 'toEffectiveAt' is set
+        if (toEffectiveAt == null) {
+            throw new ApiException("Missing the required parameter 'toEffectiveAt' when calling getProcessingGroupNavPoints(Async)");
+        }
+
+        return getProcessingGroupNavPointsCall(scope, code, fromEffectiveAt, toEffectiveAt, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ProcessingGroupNavPoints> getProcessingGroupNavPointsWithHttpInfo(String scope, String code, String fromEffectiveAt, String toEffectiveAt, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = getProcessingGroupNavPointsValidateBeforeCall(scope, code, fromEffectiveAt, toEffectiveAt, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ProcessingGroupNavPoints>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ProcessingGroupNavPoints> getProcessingGroupNavPointsWithHttpInfo(String scope, String code, String fromEffectiveAt, String toEffectiveAt, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getProcessingGroupNavPointsValidateBeforeCall(scope, code, fromEffectiveAt, toEffectiveAt, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<ProcessingGroupNavPoints>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getProcessingGroupNavPointsAsync(String scope, String code, String fromEffectiveAt, String toEffectiveAt, OffsetDateTime asAt, final ApiCallback<ProcessingGroupNavPoints> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getProcessingGroupNavPointsValidateBeforeCall(scope, code, fromEffectiveAt, toEffectiveAt, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ProcessingGroupNavPoints>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call getProcessingGroupNavPointsAsync(String scope, String code, String fromEffectiveAt, String toEffectiveAt, OffsetDateTime asAt, final ApiCallback<ProcessingGroupNavPoints> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = getProcessingGroupNavPointsValidateBeforeCall(scope, code, fromEffectiveAt, toEffectiveAt, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<ProcessingGroupNavPoints>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetProcessingGroupNavPointsRequest {
+        private final String scope;
+        private final String code;
+        private final String fromEffectiveAt;
+        private final String toEffectiveAt;
+        private OffsetDateTime asAt;
+
+        private APIgetProcessingGroupNavPointsRequest(String scope, String code, String fromEffectiveAt, String toEffectiveAt) {
+            this.scope = scope;
+            this.code = code;
+            this.fromEffectiveAt = fromEffectiveAt;
+            this.toEffectiveAt = toEffectiveAt;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the Processing Group, its holiday calendars, its reference list and the funds. (optional)
+         * @return APIgetProcessingGroupNavPointsRequest
+         */
+        public APIgetProcessingGroupNavPointsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getProcessingGroupNavPoints
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The NAV points within the range, each with the members due at it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getProcessingGroupNavPointsCall(scope, code, fromEffectiveAt, toEffectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getProcessingGroupNavPoints request
+         * @return ProcessingGroupNavPoints
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The NAV points within the range, each with the members due at it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ProcessingGroupNavPoints execute() throws ApiException {
+            ApiResponse<ProcessingGroupNavPoints> localVarResp = getProcessingGroupNavPointsWithHttpInfo(scope, code, fromEffectiveAt, toEffectiveAt, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProcessingGroupNavPoints request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ProcessingGroupNavPoints
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The NAV points within the range, each with the members due at it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ProcessingGroupNavPoints execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ProcessingGroupNavPoints> localVarResp = getProcessingGroupNavPointsWithHttpInfo(scope, code, fromEffectiveAt, toEffectiveAt, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getProcessingGroupNavPoints request with HTTP info returned
+         * @return ApiResponse&lt;ProcessingGroupNavPoints&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The NAV points within the range, each with the members due at it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ProcessingGroupNavPoints> executeWithHttpInfo() throws ApiException {
+            return getProcessingGroupNavPointsWithHttpInfo(scope, code, fromEffectiveAt, toEffectiveAt, asAt);
+        }
+
+        /**
+         * Execute getProcessingGroupNavPoints request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ProcessingGroupNavPoints&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The NAV points within the range, each with the members due at it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ProcessingGroupNavPoints> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getProcessingGroupNavPointsWithHttpInfo(scope, code, fromEffectiveAt, toEffectiveAt, asAt, opts);
+        }
+
+        /**
+         * Execute getProcessingGroupNavPoints request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The NAV points within the range, each with the members due at it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ProcessingGroupNavPoints> _callback) throws ApiException {
+            return getProcessingGroupNavPointsAsync(scope, code, fromEffectiveAt, toEffectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getProcessingGroupNavPoints request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The NAV points within the range, each with the members due at it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ProcessingGroupNavPoints> _callback, ConfigurationOptions opts) throws ApiException {
+            return getProcessingGroupNavPointsAsync(scope, code, fromEffectiveAt, toEffectiveAt, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetProcessingGroupNavPoints: Get the NAV points of a Processing Group with the members due at each.
+     * Resolve the Processing Group&#39;s NAV points in the given range, as GetResolvedProcessingGroupSchedule does, and the  members due at each: the fund list resolved at the NAV point, less the list exception filter, less funds whose  inception date is after the point, less member Removes, plus member Adds. A member Add at an instant with no other  NAV point is a point at which only the members added there are due. Each point also gives its NAV production  stage, its valuation date and the business day before it. Only funds the caller can read are returned. The  Processing Group&#39;s internal identifier is returned too, which runs and history are keyed on.  Fails if the reference list does not hold funds.
+     * @param scope The scope of the Processing Group. (required)
+     * @param code The code of the Processing Group. (required)
+     * @param fromEffectiveAt The inclusive start of the date range of the NAV points. (required)
+     * @param toEffectiveAt The inclusive end of the date range of the NAV points. A date-only end on a group with times of day covers that whole day. (required)
+     * @return APIgetProcessingGroupNavPointsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The NAV points within the range, each with the members due at it. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetProcessingGroupNavPointsRequest getProcessingGroupNavPoints(String scope, String code, String fromEffectiveAt, String toEffectiveAt) {
+        return new APIgetProcessingGroupNavPointsRequest(scope, code, fromEffectiveAt, toEffectiveAt);
+    }
     private okhttp3.Call getProcessingGroupNextScheduledDetailsCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
         return getProcessingGroupNextScheduledDetailsCall(scope, code, effectiveAt, asAt,  _callback, new ConfigurationOptions());
     }
@@ -1093,7 +1374,7 @@ public class ProcessingGroupApi {
 
     /**
      * [EXPERIMENTAL] GetProcessingGroupNextScheduledDetails: Get the next scheduled date of a Processing Group.
-     * Return the first execution date strictly after the given date, bounded by the schedule&#39;s end,  together with the reference list resolved at that date.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
+     * Return the first NAV point strictly after the given date, bounded by the ends of the schedule lines,  together with the reference list resolved at that point.  Returns 404 if the schedule has no further dates or the referenced reference list no longer exists,  and fails rather than returning a date without a list if the list cannot be resolved.
      * @param scope The scope of the Processing Group. (required)
      * @param code The code of the Processing Group. (required)
      * @param effectiveAt The date after which to find the next scheduled date. (required)
@@ -1373,7 +1654,7 @@ public class ProcessingGroupApi {
 
     /**
      * [EXPERIMENTAL] GetResolvedProcessingGroupSchedule: Get the resolved schedule of a Processing Group.
-     * Resolve the Processing Group&#39;s schedule into the concrete set of execution dates that fall within the  given range, applying its tenor, roll convention, business-day convention and holiday calendars.
+     * Resolve the Processing Group&#39;s schedule lines into the NAV points that fall within the given range, applying  each line&#39;s tenor, roll convention, business-day convention, holiday calendars and times of day in the group&#39;s  time zone, then its date exceptions and extra NAV points. A group without times of day runs at UTC midnight on  each date; with times of day each point is its UTC instant, and a date-only end of the range covers that whole day.
      * @param scope The scope of the Processing Group. (required)
      * @param code The code of the Processing Group. (required)
      * @param fromEffectiveAt The inclusive start of the date range over which to resolve the schedule. (required)
@@ -1940,7 +2221,7 @@ public class ProcessingGroupApi {
 
     /**
      * [EXPERIMENTAL] PatchProcessingGroup: Patch a Processing Group.
-     * Create or update certain fields (display name, description, schedule) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, WorkflowId, ListExceptionFilter.
+     * Create or update certain fields (display name, description, schedule or schedule lines, time zone, date exceptions,  extra NAV points, member overrides, workflow, run-as user, list exception filter) for a particular Processing Group.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, Schedule, ScheduleLines, TimeZone, DateExceptions, ExtraNavPoints, MemberOverrides, WorkflowId, RunAsUserId, ListExceptionFilter.
      * @param scope The scope of the Processing Group. (required)
      * @param code The code of the Processing Group. Together with the scope this uniquely identifies the Processing Group. (required)
      * @param operation The json patch document. For more information see: https://datatracker.ietf.org/doc/html/rfc6902. (required)

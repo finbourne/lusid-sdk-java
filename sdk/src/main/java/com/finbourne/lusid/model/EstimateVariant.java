@@ -12,6 +12,7 @@ package com.finbourne.lusid.model;
 
 import java.util.Objects;
 import com.finbourne.lusid.model.Property;
+import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.Version;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -20,8 +21,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -82,6 +85,10 @@ public class EstimateVariant {
   public static final String SERIALIZED_NAME_DATE_OF_LAST_PCA_SCAN = "dateOfLastPcaScan";
   @SerializedName(SERIALIZED_NAME_DATE_OF_LAST_PCA_SCAN)
   private OffsetDateTime dateOfLastPcaScan;
+
+  public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String SERIALIZED_NAME_PROPERTIES = "properties";
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
@@ -241,6 +248,35 @@ public class EstimateVariant {
   }
 
 
+  public EstimateVariant applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public EstimateVariant addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+   /**
+   * The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public EstimateVariant properties(Map<String, Property> properties) {
     
     this.properties = properties;
@@ -308,6 +344,7 @@ public class EstimateVariant {
         Objects.equals(this.holdingsAsAtOverride, estimateVariant.holdingsAsAtOverride) &&
         Objects.equals(this.valuationsAsAtOverride, estimateVariant.valuationsAsAtOverride) &&
         Objects.equals(this.dateOfLastPcaScan, estimateVariant.dateOfLastPcaScan) &&
+        Objects.equals(this.applyDeemedDisposals, estimateVariant.applyDeemedDisposals) &&
         Objects.equals(this.properties, estimateVariant.properties) &&
         Objects.equals(this.version, estimateVariant.version);
   }
@@ -318,7 +355,7 @@ public class EstimateVariant {
 
   @Override
   public int hashCode() {
-    return Objects.hash(variant, displayName, description, asAt, holdingsAsAtOverride, valuationsAsAtOverride, dateOfLastPcaScan, properties, version);
+    return Objects.hash(variant, displayName, description, asAt, holdingsAsAtOverride, valuationsAsAtOverride, dateOfLastPcaScan, applyDeemedDisposals, properties, version);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -339,6 +376,7 @@ public class EstimateVariant {
     sb.append("    holdingsAsAtOverride: ").append(toIndentedString(holdingsAsAtOverride)).append("\n");
     sb.append("    valuationsAsAtOverride: ").append(toIndentedString(valuationsAsAtOverride)).append("\n");
     sb.append("    dateOfLastPcaScan: ").append(toIndentedString(dateOfLastPcaScan)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("}");
@@ -370,6 +408,7 @@ public class EstimateVariant {
     openapiFields.add("holdingsAsAtOverride");
     openapiFields.add("valuationsAsAtOverride");
     openapiFields.add("dateOfLastPcaScan");
+    openapiFields.add("applyDeemedDisposals");
     openapiFields.add("properties");
     openapiFields.add("version");
 
@@ -408,6 +447,20 @@ public class EstimateVariant {
       }
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
+      }
+      if (jsonObj.get("applyDeemedDisposals") != null && !jsonObj.get("applyDeemedDisposals").isJsonNull()) {
+        JsonArray jsonArrayapplyDeemedDisposals = jsonObj.getAsJsonArray("applyDeemedDisposals");
+        if (jsonArrayapplyDeemedDisposals != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("applyDeemedDisposals").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `applyDeemedDisposals` to be an array in the JSON string but got `%s`", jsonObj.get("applyDeemedDisposals").toString()));
+          }
+
+          // validate the optional field `applyDeemedDisposals` (array)
+          for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
+          };
+        }
       }
       // validate the required field `version`
       Version.validateJsonElement(jsonObj.get("version"));

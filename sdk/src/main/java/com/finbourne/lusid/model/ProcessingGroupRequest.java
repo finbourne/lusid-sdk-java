@@ -11,6 +11,8 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.ProcessingGroupExtraNavPoint;
+import com.finbourne.lusid.model.ProcessingGroupMemberOverride;
 import com.finbourne.lusid.model.ProcessingGroupSchedule;
 import com.finbourne.lusid.model.ResourceId;
 import com.google.gson.TypeAdapter;
@@ -19,7 +21,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -68,6 +72,26 @@ public class ProcessingGroupRequest {
   @SerializedName(SERIALIZED_NAME_SCHEDULE)
   private ProcessingGroupSchedule schedule;
 
+  public static final String SERIALIZED_NAME_SCHEDULE_LINES = "scheduleLines";
+  @SerializedName(SERIALIZED_NAME_SCHEDULE_LINES)
+  private List<ProcessingGroupSchedule> scheduleLines;
+
+  public static final String SERIALIZED_NAME_TIME_ZONE = "timeZone";
+  @SerializedName(SERIALIZED_NAME_TIME_ZONE)
+  private String timeZone;
+
+  public static final String SERIALIZED_NAME_DATE_EXCEPTIONS = "dateExceptions";
+  @SerializedName(SERIALIZED_NAME_DATE_EXCEPTIONS)
+  private List<String> dateExceptions;
+
+  public static final String SERIALIZED_NAME_EXTRA_NAV_POINTS = "extraNavPoints";
+  @SerializedName(SERIALIZED_NAME_EXTRA_NAV_POINTS)
+  private List<ProcessingGroupExtraNavPoint> extraNavPoints;
+
+  public static final String SERIALIZED_NAME_MEMBER_OVERRIDES = "memberOverrides";
+  @SerializedName(SERIALIZED_NAME_MEMBER_OVERRIDES)
+  private List<ProcessingGroupMemberOverride> memberOverrides;
+
   public static final String SERIALIZED_NAME_REFERENCE_LIST_ID = "referenceListId";
   @SerializedName(SERIALIZED_NAME_REFERENCE_LIST_ID)
   private ResourceId referenceListId;
@@ -75,6 +99,10 @@ public class ProcessingGroupRequest {
   public static final String SERIALIZED_NAME_WORKFLOW_ID = "workflowId";
   @SerializedName(SERIALIZED_NAME_WORKFLOW_ID)
   private ResourceId workflowId;
+
+  public static final String SERIALIZED_NAME_RUN_AS_USER_ID = "runAsUserId";
+  @SerializedName(SERIALIZED_NAME_RUN_AS_USER_ID)
+  private String runAsUserId;
 
   public static final String SERIALIZED_NAME_LIST_EXCEPTION_FILTER = "listExceptionFilter";
   @SerializedName(SERIALIZED_NAME_LIST_EXCEPTION_FILTER)
@@ -156,7 +184,7 @@ public class ProcessingGroupRequest {
    * Get schedule
    * @return schedule
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public ProcessingGroupSchedule getSchedule() {
     return schedule;
   }
@@ -164,6 +192,143 @@ public class ProcessingGroupRequest {
 
   public void setSchedule(ProcessingGroupSchedule schedule) {
     this.schedule = schedule;
+  }
+
+
+  public ProcessingGroupRequest scheduleLines(List<ProcessingGroupSchedule> scheduleLines) {
+    
+    this.scheduleLines = scheduleLines;
+    return this;
+  }
+
+  public ProcessingGroupRequest addScheduleLinesItem(ProcessingGroupSchedule scheduleLinesItem) {
+    if (this.scheduleLines == null) {
+      this.scheduleLines = new ArrayList<>();
+    }
+    this.scheduleLines.add(scheduleLinesItem);
+    return this;
+  }
+
+   /**
+   * The schedule lines of the Processing Group, each with its own effectiveFrom / effectiveAt, dates rule, times of day and NAV production stage. Their NAV points are unioned, and the same instant from two lines counts once, at the more advanced NAV production stage. Give either this or schedule, not both.
+   * @return scheduleLines
+  **/
+  @jakarta.annotation.Nullable
+  public List<ProcessingGroupSchedule> getScheduleLines() {
+    return scheduleLines;
+  }
+
+
+  public void setScheduleLines(List<ProcessingGroupSchedule> scheduleLines) {
+    this.scheduleLines = scheduleLines;
+  }
+
+
+  public ProcessingGroupRequest timeZone(String timeZone) {
+    
+    this.timeZone = timeZone;
+    return this;
+  }
+
+   /**
+   * The IANA time zone (tzdb id, e.g. Europe/London) the times of day of every schedule line are local to. Required when the schedule lines have times of day; without them each date runs at UTC midnight. Defaults to the time zone of schedule when that is given.
+   * @return timeZone
+  **/
+  @jakarta.annotation.Nullable
+  public String getTimeZone() {
+    return timeZone;
+  }
+
+
+  public void setTimeZone(String timeZone) {
+    this.timeZone = timeZone;
+  }
+
+
+  public ProcessingGroupRequest dateExceptions(List<String> dateExceptions) {
+    
+    this.dateExceptions = dateExceptions;
+    return this;
+  }
+
+  public ProcessingGroupRequest addDateExceptionsItem(String dateExceptionsItem) {
+    if (this.dateExceptions == null) {
+      this.dateExceptions = new ArrayList<>();
+    }
+    this.dateExceptions.add(dateExceptionsItem);
+    return this;
+  }
+
+   /**
+   * Local dates (yyyy-MM-dd) in the time zone on which the Processing Group does not run, and, on a group with times of day, local date-times (yyyy-MM-ddTHH:mm) of single NAV points it skips. A date-time must match a scheduled NAV point. Defaults to the date exceptions of schedule when that is given.
+   * @return dateExceptions
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getDateExceptions() {
+    return dateExceptions;
+  }
+
+
+  public void setDateExceptions(List<String> dateExceptions) {
+    this.dateExceptions = dateExceptions;
+  }
+
+
+  public ProcessingGroupRequest extraNavPoints(List<ProcessingGroupExtraNavPoint> extraNavPoints) {
+    
+    this.extraNavPoints = extraNavPoints;
+    return this;
+  }
+
+  public ProcessingGroupRequest addExtraNavPointsItem(ProcessingGroupExtraNavPoint extraNavPointsItem) {
+    if (this.extraNavPoints == null) {
+      this.extraNavPoints = new ArrayList<>();
+    }
+    this.extraNavPoints.add(extraNavPointsItem);
+    return this;
+  }
+
+   /**
+   * One-off NAV points the Processing Group runs at in addition to its schedule lines, e.g. 24 December also at 16:00. Each must not already be scheduled.
+   * @return extraNavPoints
+  **/
+  @jakarta.annotation.Nullable
+  public List<ProcessingGroupExtraNavPoint> getExtraNavPoints() {
+    return extraNavPoints;
+  }
+
+
+  public void setExtraNavPoints(List<ProcessingGroupExtraNavPoint> extraNavPoints) {
+    this.extraNavPoints = extraNavPoints;
+  }
+
+
+  public ProcessingGroupRequest memberOverrides(List<ProcessingGroupMemberOverride> memberOverrides) {
+    
+    this.memberOverrides = memberOverrides;
+    return this;
+  }
+
+  public ProcessingGroupRequest addMemberOverridesItem(ProcessingGroupMemberOverride memberOverridesItem) {
+    if (this.memberOverrides == null) {
+      this.memberOverrides = new ArrayList<>();
+    }
+    this.memberOverrides.add(memberOverridesItem);
+    return this;
+  }
+
+   /**
+   * Member-level changes to the NAV points, each for one fund and NAV type at a local date and optional time in the time zone. An Add gives the member an extra NAV point, at which only the members added there are due, and still adds it where a date exception removes the point for everyone. A Remove leaves the member out at that point, or at every point on the local date when no time is given. The fund and NAV type must be a member of the group on the date, a Remove must remove a scheduled NAV point, and one member and point can have only one override.
+   * @return memberOverrides
+  **/
+  @jakarta.annotation.Nullable
+  public List<ProcessingGroupMemberOverride> getMemberOverrides() {
+    return memberOverrides;
+  }
+
+
+  public void setMemberOverrides(List<ProcessingGroupMemberOverride> memberOverrides) {
+    this.memberOverrides = memberOverrides;
   }
 
 
@@ -209,6 +374,27 @@ public class ProcessingGroupRequest {
   }
 
 
+  public ProcessingGroupRequest runAsUserId(String runAsUserId) {
+    
+    this.runAsUserId = runAsUserId;
+    return this;
+  }
+
+   /**
+   * The id of the user every run the Processing Group starts executes as, typically a service user. Required while a workflow is linked, and cannot be removed while one is.
+   * @return runAsUserId
+  **/
+  @jakarta.annotation.Nullable
+  public String getRunAsUserId() {
+    return runAsUserId;
+  }
+
+
+  public void setRunAsUserId(String runAsUserId) {
+    this.runAsUserId = runAsUserId;
+  }
+
+
   public ProcessingGroupRequest listExceptionFilter(String listExceptionFilter) {
     
     this.listExceptionFilter = listExceptionFilter;
@@ -244,8 +430,14 @@ public class ProcessingGroupRequest {
         Objects.equals(this.displayName, processingGroupRequest.displayName) &&
         Objects.equals(this.description, processingGroupRequest.description) &&
         Objects.equals(this.schedule, processingGroupRequest.schedule) &&
+        Objects.equals(this.scheduleLines, processingGroupRequest.scheduleLines) &&
+        Objects.equals(this.timeZone, processingGroupRequest.timeZone) &&
+        Objects.equals(this.dateExceptions, processingGroupRequest.dateExceptions) &&
+        Objects.equals(this.extraNavPoints, processingGroupRequest.extraNavPoints) &&
+        Objects.equals(this.memberOverrides, processingGroupRequest.memberOverrides) &&
         Objects.equals(this.referenceListId, processingGroupRequest.referenceListId) &&
         Objects.equals(this.workflowId, processingGroupRequest.workflowId) &&
+        Objects.equals(this.runAsUserId, processingGroupRequest.runAsUserId) &&
         Objects.equals(this.listExceptionFilter, processingGroupRequest.listExceptionFilter);
   }
 
@@ -255,7 +447,7 @@ public class ProcessingGroupRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, displayName, description, schedule, referenceListId, workflowId, listExceptionFilter);
+    return Objects.hash(code, displayName, description, schedule, scheduleLines, timeZone, dateExceptions, extraNavPoints, memberOverrides, referenceListId, workflowId, runAsUserId, listExceptionFilter);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -273,8 +465,14 @@ public class ProcessingGroupRequest {
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
+    sb.append("    scheduleLines: ").append(toIndentedString(scheduleLines)).append("\n");
+    sb.append("    timeZone: ").append(toIndentedString(timeZone)).append("\n");
+    sb.append("    dateExceptions: ").append(toIndentedString(dateExceptions)).append("\n");
+    sb.append("    extraNavPoints: ").append(toIndentedString(extraNavPoints)).append("\n");
+    sb.append("    memberOverrides: ").append(toIndentedString(memberOverrides)).append("\n");
     sb.append("    referenceListId: ").append(toIndentedString(referenceListId)).append("\n");
     sb.append("    workflowId: ").append(toIndentedString(workflowId)).append("\n");
+    sb.append("    runAsUserId: ").append(toIndentedString(runAsUserId)).append("\n");
     sb.append("    listExceptionFilter: ").append(toIndentedString(listExceptionFilter)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -302,15 +500,20 @@ public class ProcessingGroupRequest {
     openapiFields.add("displayName");
     openapiFields.add("description");
     openapiFields.add("schedule");
+    openapiFields.add("scheduleLines");
+    openapiFields.add("timeZone");
+    openapiFields.add("dateExceptions");
+    openapiFields.add("extraNavPoints");
+    openapiFields.add("memberOverrides");
     openapiFields.add("referenceListId");
     openapiFields.add("workflowId");
+    openapiFields.add("runAsUserId");
     openapiFields.add("listExceptionFilter");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("code");
     openapiRequiredFields.add("displayName");
-    openapiRequiredFields.add("schedule");
     openapiRequiredFields.add("referenceListId");
   }
 
@@ -343,13 +546,67 @@ public class ProcessingGroupRequest {
       if ((jsonObj.get("description") != null && !jsonObj.get("description").isJsonNull()) && !jsonObj.get("description").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `description` to be a primitive type in the JSON string but got `%s`", jsonObj.get("description").toString()));
       }
-      // validate the required field `schedule`
-      ProcessingGroupSchedule.validateJsonElement(jsonObj.get("schedule"));
+      // validate the optional field `schedule`
+      if (jsonObj.get("schedule") != null && !jsonObj.get("schedule").isJsonNull()) {
+        ProcessingGroupSchedule.validateJsonElement(jsonObj.get("schedule"));
+      }
+      if (jsonObj.get("scheduleLines") != null && !jsonObj.get("scheduleLines").isJsonNull()) {
+        JsonArray jsonArrayscheduleLines = jsonObj.getAsJsonArray("scheduleLines");
+        if (jsonArrayscheduleLines != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("scheduleLines").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `scheduleLines` to be an array in the JSON string but got `%s`", jsonObj.get("scheduleLines").toString()));
+          }
+
+          // validate the optional field `scheduleLines` (array)
+          for (int i = 0; i < jsonArrayscheduleLines.size(); i++) {
+            ProcessingGroupSchedule.validateJsonElement(jsonArrayscheduleLines.get(i));
+          };
+        }
+      }
+      if ((jsonObj.get("timeZone") != null && !jsonObj.get("timeZone").isJsonNull()) && !jsonObj.get("timeZone").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `timeZone` to be a primitive type in the JSON string but got `%s`", jsonObj.get("timeZone").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("dateExceptions") != null && !jsonObj.get("dateExceptions").isJsonNull() && !jsonObj.get("dateExceptions").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `dateExceptions` to be an array in the JSON string but got `%s`", jsonObj.get("dateExceptions").toString()));
+      }
+      if (jsonObj.get("extraNavPoints") != null && !jsonObj.get("extraNavPoints").isJsonNull()) {
+        JsonArray jsonArrayextraNavPoints = jsonObj.getAsJsonArray("extraNavPoints");
+        if (jsonArrayextraNavPoints != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("extraNavPoints").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `extraNavPoints` to be an array in the JSON string but got `%s`", jsonObj.get("extraNavPoints").toString()));
+          }
+
+          // validate the optional field `extraNavPoints` (array)
+          for (int i = 0; i < jsonArrayextraNavPoints.size(); i++) {
+            ProcessingGroupExtraNavPoint.validateJsonElement(jsonArrayextraNavPoints.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("memberOverrides") != null && !jsonObj.get("memberOverrides").isJsonNull()) {
+        JsonArray jsonArraymemberOverrides = jsonObj.getAsJsonArray("memberOverrides");
+        if (jsonArraymemberOverrides != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("memberOverrides").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `memberOverrides` to be an array in the JSON string but got `%s`", jsonObj.get("memberOverrides").toString()));
+          }
+
+          // validate the optional field `memberOverrides` (array)
+          for (int i = 0; i < jsonArraymemberOverrides.size(); i++) {
+            ProcessingGroupMemberOverride.validateJsonElement(jsonArraymemberOverrides.get(i));
+          };
+        }
+      }
       // validate the required field `referenceListId`
       ResourceId.validateJsonElement(jsonObj.get("referenceListId"));
       // validate the optional field `workflowId`
       if (jsonObj.get("workflowId") != null && !jsonObj.get("workflowId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("workflowId"));
+      }
+      if ((jsonObj.get("runAsUserId") != null && !jsonObj.get("runAsUserId").isJsonNull()) && !jsonObj.get("runAsUserId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `runAsUserId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("runAsUserId").toString()));
       }
       if ((jsonObj.get("listExceptionFilter") != null && !jsonObj.get("listExceptionFilter").isJsonNull()) && !jsonObj.get("listExceptionFilter").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `listExceptionFilter` to be a primitive type in the JSON string but got `%s`", jsonObj.get("listExceptionFilter").toString()));

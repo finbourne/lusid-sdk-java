@@ -24,8 +24,10 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -163,6 +165,10 @@ public class FinalisedValuationPoint extends FundCalendarEntries {
   public static final String SERIALIZED_NAME_VALUATIONS_AS_AT_OVERRIDE = "valuationsAsAtOverride";
   @SerializedName(SERIALIZED_NAME_VALUATIONS_AS_AT_OVERRIDE)
   private OffsetDateTime valuationsAsAtOverride;
+
+  public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
+  @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
+  private List<ResourceId> applyDeemedDisposals;
 
   public static final String SERIALIZED_NAME_PROPERTIES = "properties";
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
@@ -482,6 +488,35 @@ public class FinalisedValuationPoint extends FundCalendarEntries {
   }
 
 
+  public FinalisedValuationPoint applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    
+    this.applyDeemedDisposals = applyDeemedDisposals;
+    return this;
+  }
+
+  public FinalisedValuationPoint addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+    if (this.applyDeemedDisposals == null) {
+      this.applyDeemedDisposals = new ArrayList<>();
+    }
+    this.applyDeemedDisposals.add(applyDeemedDisposalsItem);
+    return this;
+  }
+
+   /**
+   * The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none.
+   * @return applyDeemedDisposals
+  **/
+  @jakarta.annotation.Nullable
+  public List<ResourceId> getApplyDeemedDisposals() {
+    return applyDeemedDisposals;
+  }
+
+
+  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+    this.applyDeemedDisposals = applyDeemedDisposals;
+  }
+
+
   public FinalisedValuationPoint properties(Map<String, Property> properties) {
     
     this.properties = properties;
@@ -619,6 +654,7 @@ public class FinalisedValuationPoint extends FundCalendarEntries {
         Objects.equals(this.applyClearDown, finalisedValuationPoint.applyClearDown) &&
         Objects.equals(this.holdingsAsAtOverride, finalisedValuationPoint.holdingsAsAtOverride) &&
         Objects.equals(this.valuationsAsAtOverride, finalisedValuationPoint.valuationsAsAtOverride) &&
+        Objects.equals(this.applyDeemedDisposals, finalisedValuationPoint.applyDeemedDisposals) &&
         Objects.equals(this.properties, finalisedValuationPoint.properties) &&
         Objects.equals(this.version, finalisedValuationPoint.version) &&
         Objects.equals(this.href, finalisedValuationPoint.href) &&
@@ -633,7 +669,7 @@ public class FinalisedValuationPoint extends FundCalendarEntries {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, finalisedFromVariant, displayName, description, navTypeCode, timelineId, previousEntry, effectiveAt, asAt, entryType, status, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, properties, version, href, leaderNavTypeCode, dateOfLastPcaScan, super.hashCode());
+    return Objects.hash(code, finalisedFromVariant, displayName, description, navTypeCode, timelineId, previousEntry, effectiveAt, asAt, entryType, status, applyClearDown, holdingsAsAtOverride, valuationsAsAtOverride, applyDeemedDisposals, properties, version, href, leaderNavTypeCode, dateOfLastPcaScan, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -662,6 +698,7 @@ public class FinalisedValuationPoint extends FundCalendarEntries {
     sb.append("    applyClearDown: ").append(toIndentedString(applyClearDown)).append("\n");
     sb.append("    holdingsAsAtOverride: ").append(toIndentedString(holdingsAsAtOverride)).append("\n");
     sb.append("    valuationsAsAtOverride: ").append(toIndentedString(valuationsAsAtOverride)).append("\n");
+    sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    href: ").append(toIndentedString(href)).append("\n");
@@ -704,6 +741,7 @@ public class FinalisedValuationPoint extends FundCalendarEntries {
     openapiFields.add("applyClearDown");
     openapiFields.add("holdingsAsAtOverride");
     openapiFields.add("valuationsAsAtOverride");
+    openapiFields.add("applyDeemedDisposals");
     openapiFields.add("properties");
     openapiFields.add("version");
     openapiFields.add("href");

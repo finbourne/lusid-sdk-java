@@ -46,7 +46,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * The capital balances of one register line, in the commitment currency, with what it paid outside the commitment in both currencies.
+ * The capital balances of one register line, in the commitment currency, with what it paid outside the commitment in both currencies  and the cash it holds on account.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class FundPartnerBalances {
@@ -93,6 +93,10 @@ public class FundPartnerBalances {
   public static final String SERIALIZED_NAME_CALLS_OUTSIDE_COMMITMENT_PORTFOLIO_CCY = "callsOutsideCommitmentPortfolioCcy";
   @SerializedName(SERIALIZED_NAME_CALLS_OUTSIDE_COMMITMENT_PORTFOLIO_CCY)
   private java.math.BigDecimal callsOutsideCommitmentPortfolioCcy;
+
+  public static final String SERIALIZED_NAME_CASH_ON_ACCOUNT = "cashOnAccount";
+  @SerializedName(SERIALIZED_NAME_CASH_ON_ACCOUNT)
+  private java.math.BigDecimal cashOnAccount;
 
   public FundPartnerBalances() {
   }
@@ -328,6 +332,27 @@ public class FundPartnerBalances {
   }
 
 
+  public FundPartnerBalances cashOnAccount(java.math.BigDecimal cashOnAccount) {
+    
+    this.cashOnAccount = cashOnAccount;
+    return this;
+  }
+
+   /**
+   * Cash a pre-funded partner has paid on account and not yet had drawn against a call or a Default, in the commitment currency: a liability to the partner, never capital, and not part of any balance above. Stays with the line when its interest is transferred, until it is withdrawn. Zero when the line holds none.
+   * @return cashOnAccount
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getCashOnAccount() {
+    return cashOnAccount;
+  }
+
+
+  public void setCashOnAccount(java.math.BigDecimal cashOnAccount) {
+    this.cashOnAccount = cashOnAccount;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -348,7 +373,8 @@ public class FundPartnerBalances {
         (this.outstandingCalls.compareTo(fundPartnerBalances.getOutstandingCalls()) == 0) &&
         (this.callCredit.compareTo(fundPartnerBalances.getCallCredit()) == 0) &&
         (this.callsOutsideCommitment.compareTo(fundPartnerBalances.getCallsOutsideCommitment()) == 0) &&
-        (this.callsOutsideCommitmentPortfolioCcy.compareTo(fundPartnerBalances.getCallsOutsideCommitmentPortfolioCcy()) == 0);
+        (this.callsOutsideCommitmentPortfolioCcy.compareTo(fundPartnerBalances.getCallsOutsideCommitmentPortfolioCcy()) == 0) &&
+        (this.cashOnAccount.compareTo(fundPartnerBalances.getCashOnAccount()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -357,7 +383,7 @@ public class FundPartnerBalances {
 
   @Override
   public int hashCode() {
-    return Objects.hash(committed, uncalledCommitment, paidIn, returned, recallable, unfunded, funded, outstandingCalls, callCredit, callsOutsideCommitment, callsOutsideCommitmentPortfolioCcy);
+    return Objects.hash(committed, uncalledCommitment, paidIn, returned, recallable, unfunded, funded, outstandingCalls, callCredit, callsOutsideCommitment, callsOutsideCommitmentPortfolioCcy, cashOnAccount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -382,6 +408,7 @@ public class FundPartnerBalances {
     sb.append("    callCredit: ").append(toIndentedString(callCredit)).append("\n");
     sb.append("    callsOutsideCommitment: ").append(toIndentedString(callsOutsideCommitment)).append("\n");
     sb.append("    callsOutsideCommitmentPortfolioCcy: ").append(toIndentedString(callsOutsideCommitmentPortfolioCcy)).append("\n");
+    sb.append("    cashOnAccount: ").append(toIndentedString(cashOnAccount)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -415,6 +442,7 @@ public class FundPartnerBalances {
     openapiFields.add("callCredit");
     openapiFields.add("callsOutsideCommitment");
     openapiFields.add("callsOutsideCommitmentPortfolioCcy");
+    openapiFields.add("cashOnAccount");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

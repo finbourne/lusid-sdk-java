@@ -91,6 +91,10 @@ import com.finbourne.lusid.model.ResourceListWithWarningsOfPartnerCapitalAccount
 import com.finbourne.lusid.model.RevertValuationPointDataRequest;
 import com.finbourne.lusid.model.RevertValuationPointResponse;
 import com.finbourne.lusid.model.SeriesDefinitionRequest;
+import com.finbourne.lusid.model.SetExternalDealingEstimatesCompletenessRequest;
+import com.finbourne.lusid.model.SetExternalDealingEstimatesCompletenessResponse;
+import com.finbourne.lusid.model.SetHoldingsForNavTypesRequest;
+import com.finbourne.lusid.model.SetHoldingsForNavTypesResponse;
 import com.finbourne.lusid.model.SetShareClassInstrumentsRequest;
 import com.finbourne.lusid.model.ShareClassDefinition;
 import com.finbourne.lusid.model.ShareClassProperties;
@@ -23607,7 +23611,7 @@ public class FundsApi {
 
     /**
      * [EXPERIMENTAL] PatchNavType: Patch a NAV type of a Fund.
-     * Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type&#39;s derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, CashCostReliefMethod.
+     * Update fields on one NAV type of a Fund, primary or additional, named by its code. Each path names one field of the NAV type, for example /transactionExclusionFilter; a list or an object inside the NAV type is replaced whole. The change is validated, and applied to the NAV type&#39;s derived portfolios, as replacing the whole NAV type with PatchFund is. The other NAV types of the Fund are not changed. The code and leaderNavTypeCode cannot be changed, an inactive NAV type cannot be patched, and NAV types cannot be added or removed here. A NAV type that has a Final valuation point can still be patched, as it can with PatchFund, and the patch does not change its existing valuation points.  The behaviour is defined by the JSON Patch specification.    Currently supported fields are: DisplayName, Description, ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration, ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId, TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing, NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime, CashCostReliefMethod, AmortisationHorizon.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param navTypeCode The code of the NAV type to patch. (required)
@@ -26192,6 +26196,259 @@ public class FundsApi {
     public APIsendBackTaxReturnRequest sendBackTaxReturn(String scope, String code, TaxReturnTransitionRequest taxReturnTransitionRequest) {
         return new APIsendBackTaxReturnRequest(scope, code, taxReturnTransitionRequest);
     }
+    private okhttp3.Call setExternalDealingEstimatesCompletenessCall(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest, final ApiCallback _callback) throws ApiException {
+        return setExternalDealingEstimatesCompletenessCall(scope, code, setExternalDealingEstimatesCompletenessRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call setExternalDealingEstimatesCompletenessCall(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setExternalDealingEstimatesCompletenessRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/dealingestimates/$external/completeness"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setExternalDealingEstimatesCompletenessValidateBeforeCall(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling setExternalDealingEstimatesCompleteness(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling setExternalDealingEstimatesCompleteness(Async)");
+        }
+
+        // verify the required parameter 'setExternalDealingEstimatesCompletenessRequest' is set
+        if (setExternalDealingEstimatesCompletenessRequest == null) {
+            throw new ApiException("Missing the required parameter 'setExternalDealingEstimatesCompletenessRequest' when calling setExternalDealingEstimatesCompleteness(Async)");
+        }
+
+        return setExternalDealingEstimatesCompletenessCall(scope, code, setExternalDealingEstimatesCompletenessRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<SetExternalDealingEstimatesCompletenessResponse> setExternalDealingEstimatesCompletenessWithHttpInfo(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest) throws ApiException {
+        okhttp3.Call localVarCall = setExternalDealingEstimatesCompletenessValidateBeforeCall(scope, code, setExternalDealingEstimatesCompletenessRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<SetExternalDealingEstimatesCompletenessResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<SetExternalDealingEstimatesCompletenessResponse> setExternalDealingEstimatesCompletenessWithHttpInfo(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = setExternalDealingEstimatesCompletenessValidateBeforeCall(scope, code, setExternalDealingEstimatesCompletenessRequest, null, opts);
+        Type localVarReturnType = new TypeToken<SetExternalDealingEstimatesCompletenessResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call setExternalDealingEstimatesCompletenessAsync(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest, final ApiCallback<SetExternalDealingEstimatesCompletenessResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setExternalDealingEstimatesCompletenessValidateBeforeCall(scope, code, setExternalDealingEstimatesCompletenessRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<SetExternalDealingEstimatesCompletenessResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call setExternalDealingEstimatesCompletenessAsync(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest, final ApiCallback<SetExternalDealingEstimatesCompletenessResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = setExternalDealingEstimatesCompletenessValidateBeforeCall(scope, code, setExternalDealingEstimatesCompletenessRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<SetExternalDealingEstimatesCompletenessResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsetExternalDealingEstimatesCompletenessRequest {
+        private final String scope;
+        private final String code;
+        private final SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest;
+
+        private APIsetExternalDealingEstimatesCompletenessRequest(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.setExternalDealingEstimatesCompletenessRequest = setExternalDealingEstimatesCompletenessRequest;
+        }
+
+        /**
+         * Build call for setExternalDealingEstimatesCompleteness
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The declaration made and each share class&#39;s resulting completeness. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return setExternalDealingEstimatesCompletenessCall(scope, code, setExternalDealingEstimatesCompletenessRequest, _callback);
+        }
+
+        /**
+         * Execute setExternalDealingEstimatesCompleteness request
+         * @return SetExternalDealingEstimatesCompletenessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The declaration made and each share class&#39;s resulting completeness. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SetExternalDealingEstimatesCompletenessResponse execute() throws ApiException {
+            ApiResponse<SetExternalDealingEstimatesCompletenessResponse> localVarResp = setExternalDealingEstimatesCompletenessWithHttpInfo(scope, code, setExternalDealingEstimatesCompletenessRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setExternalDealingEstimatesCompleteness request. Use any specified configuration options to override any other configuration for this request only.
+         * @return SetExternalDealingEstimatesCompletenessResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The declaration made and each share class&#39;s resulting completeness. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SetExternalDealingEstimatesCompletenessResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<SetExternalDealingEstimatesCompletenessResponse> localVarResp = setExternalDealingEstimatesCompletenessWithHttpInfo(scope, code, setExternalDealingEstimatesCompletenessRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setExternalDealingEstimatesCompleteness request with HTTP info returned
+         * @return ApiResponse&lt;SetExternalDealingEstimatesCompletenessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The declaration made and each share class&#39;s resulting completeness. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SetExternalDealingEstimatesCompletenessResponse> executeWithHttpInfo() throws ApiException {
+            return setExternalDealingEstimatesCompletenessWithHttpInfo(scope, code, setExternalDealingEstimatesCompletenessRequest);
+        }
+
+        /**
+         * Execute setExternalDealingEstimatesCompleteness request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;SetExternalDealingEstimatesCompletenessResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The declaration made and each share class&#39;s resulting completeness. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SetExternalDealingEstimatesCompletenessResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return setExternalDealingEstimatesCompletenessWithHttpInfo(scope, code, setExternalDealingEstimatesCompletenessRequest, opts);
+        }
+
+        /**
+         * Execute setExternalDealingEstimatesCompleteness request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The declaration made and each share class&#39;s resulting completeness. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SetExternalDealingEstimatesCompletenessResponse> _callback) throws ApiException {
+            return setExternalDealingEstimatesCompletenessAsync(scope, code, setExternalDealingEstimatesCompletenessRequest, _callback);
+        }
+
+        /**
+         * Execute setExternalDealingEstimatesCompleteness request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The declaration made and each share class&#39;s resulting completeness. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SetExternalDealingEstimatesCompletenessResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return setExternalDealingEstimatesCompletenessAsync(scope, code, setExternalDealingEstimatesCompletenessRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] SetExternalDealingEstimatesCompleteness: [EARLY ACCESS] SetExternalDealingEstimatesCompleteness: Declare a dealing point&#39;s external dealing estimates complete or not
+     * Declares the fund&#39;s external dealing estimates at a dealing point complete, or not, without resending or  changing any estimate. Leave the source system out to declare the whole dealing point, whatever systems  loaded it; name one to declare only that system&#39;s set. A system that loads estimates to the point  afterwards stands on its own set&#39;s completeness again. The dealing point is the exact date and time of the  valuation point that reads the estimates, and can be declared before that valuation point exists.
+     * @param scope The scope of the fund. (required)
+     * @param code The code of the fund. Together with the scope this uniquely identifies the fund. (required)
+     * @param setExternalDealingEstimatesCompletenessRequest The dealing point, its completeness, and optionally one source system and a reason. (required)
+     * @return APIsetExternalDealingEstimatesCompletenessRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The declaration made and each share class&#39;s resulting completeness. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompleteness(String scope, String code, SetExternalDealingEstimatesCompletenessRequest setExternalDealingEstimatesCompletenessRequest) {
+        return new APIsetExternalDealingEstimatesCompletenessRequest(scope, code, setExternalDealingEstimatesCompletenessRequest);
+    }
     private okhttp3.Call setHoldingsForFundCall(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest, String navTypeCode, List<String> reconciliationMethods, String overrideMovementName, String overrideOffsetMovementName, final ApiCallback _callback) throws ApiException {
         return setHoldingsForFundCall(scope, code, effectiveAt, adjustHoldingRequest, navTypeCode, reconciliationMethods, overrideMovementName, overrideOffsetMovementName,  _callback, new ConfigurationOptions());
     }
@@ -26516,6 +26773,271 @@ public class FundsApi {
      */
     public APIsetHoldingsForFundRequest setHoldingsForFund(String scope, String code, String effectiveAt, List<AdjustHoldingRequest> adjustHoldingRequest) {
         return new APIsetHoldingsForFundRequest(scope, code, effectiveAt, adjustHoldingRequest);
+    }
+    private okhttp3.Call setHoldingsForNavTypesForFundCall(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest, final ApiCallback _callback) throws ApiException {
+        return setHoldingsForNavTypesForFundCall(scope, code, effectiveAt, setHoldingsForNavTypesRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call setHoldingsForNavTypesForFundCall(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setHoldingsForNavTypesRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/navtypes/holdings"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setHoldingsForNavTypesForFundValidateBeforeCall(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling setHoldingsForNavTypesForFund(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling setHoldingsForNavTypesForFund(Async)");
+        }
+
+        // verify the required parameter 'effectiveAt' is set
+        if (effectiveAt == null) {
+            throw new ApiException("Missing the required parameter 'effectiveAt' when calling setHoldingsForNavTypesForFund(Async)");
+        }
+
+        // verify the required parameter 'setHoldingsForNavTypesRequest' is set
+        if (setHoldingsForNavTypesRequest == null) {
+            throw new ApiException("Missing the required parameter 'setHoldingsForNavTypesRequest' when calling setHoldingsForNavTypesForFund(Async)");
+        }
+
+        return setHoldingsForNavTypesForFundCall(scope, code, effectiveAt, setHoldingsForNavTypesRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<SetHoldingsForNavTypesResponse> setHoldingsForNavTypesForFundWithHttpInfo(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest) throws ApiException {
+        okhttp3.Call localVarCall = setHoldingsForNavTypesForFundValidateBeforeCall(scope, code, effectiveAt, setHoldingsForNavTypesRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<SetHoldingsForNavTypesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<SetHoldingsForNavTypesResponse> setHoldingsForNavTypesForFundWithHttpInfo(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = setHoldingsForNavTypesForFundValidateBeforeCall(scope, code, effectiveAt, setHoldingsForNavTypesRequest, null, opts);
+        Type localVarReturnType = new TypeToken<SetHoldingsForNavTypesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call setHoldingsForNavTypesForFundAsync(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest, final ApiCallback<SetHoldingsForNavTypesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setHoldingsForNavTypesForFundValidateBeforeCall(scope, code, effectiveAt, setHoldingsForNavTypesRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<SetHoldingsForNavTypesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call setHoldingsForNavTypesForFundAsync(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest, final ApiCallback<SetHoldingsForNavTypesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = setHoldingsForNavTypesForFundValidateBeforeCall(scope, code, effectiveAt, setHoldingsForNavTypesRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<SetHoldingsForNavTypesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsetHoldingsForNavTypesForFundRequest {
+        private final String scope;
+        private final String code;
+        private final String effectiveAt;
+        private final SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest;
+
+        private APIsetHoldingsForNavTypesForFundRequest(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.effectiveAt = effectiveAt;
+            this.setHoldingsForNavTypesRequest = setHoldingsForNavTypesRequest;
+        }
+
+        /**
+         * Build call for setHoldingsForNavTypesForFund
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Per-NAV-type results of the set-holdings operation </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return setHoldingsForNavTypesForFundCall(scope, code, effectiveAt, setHoldingsForNavTypesRequest, _callback);
+        }
+
+        /**
+         * Execute setHoldingsForNavTypesForFund request
+         * @return SetHoldingsForNavTypesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Per-NAV-type results of the set-holdings operation </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SetHoldingsForNavTypesResponse execute() throws ApiException {
+            ApiResponse<SetHoldingsForNavTypesResponse> localVarResp = setHoldingsForNavTypesForFundWithHttpInfo(scope, code, effectiveAt, setHoldingsForNavTypesRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setHoldingsForNavTypesForFund request. Use any specified configuration options to override any other configuration for this request only.
+         * @return SetHoldingsForNavTypesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Per-NAV-type results of the set-holdings operation </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SetHoldingsForNavTypesResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<SetHoldingsForNavTypesResponse> localVarResp = setHoldingsForNavTypesForFundWithHttpInfo(scope, code, effectiveAt, setHoldingsForNavTypesRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setHoldingsForNavTypesForFund request with HTTP info returned
+         * @return ApiResponse&lt;SetHoldingsForNavTypesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Per-NAV-type results of the set-holdings operation </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SetHoldingsForNavTypesResponse> executeWithHttpInfo() throws ApiException {
+            return setHoldingsForNavTypesForFundWithHttpInfo(scope, code, effectiveAt, setHoldingsForNavTypesRequest);
+        }
+
+        /**
+         * Execute setHoldingsForNavTypesForFund request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;SetHoldingsForNavTypesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Per-NAV-type results of the set-holdings operation </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SetHoldingsForNavTypesResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return setHoldingsForNavTypesForFundWithHttpInfo(scope, code, effectiveAt, setHoldingsForNavTypesRequest, opts);
+        }
+
+        /**
+         * Execute setHoldingsForNavTypesForFund request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Per-NAV-type results of the set-holdings operation </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SetHoldingsForNavTypesResponse> _callback) throws ApiException {
+            return setHoldingsForNavTypesForFundAsync(scope, code, effectiveAt, setHoldingsForNavTypesRequest, _callback);
+        }
+
+        /**
+         * Execute setHoldingsForNavTypesForFund request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Per-NAV-type results of the set-holdings operation </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SetHoldingsForNavTypesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return setHoldingsForNavTypesForFundAsync(scope, code, effectiveAt, setHoldingsForNavTypesRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] SetHoldingsForNavTypesForFund: [EXPERIMENTAL] SetHoldingsForNavTypesForFund: Set holdings for multiple NAV types of a Fund.
+     * Set the holdings of the derived portfolios a Fund maintains for multiple NAV types in a single request.  LUSID will automatically construct adjustment transactions to ensure that the entire set of holdings for each  derived portfolio are always set to the provided targets for the specified effective datetime.  All NAV types are validated upfront; writes proceed sequentially per NAV type, with per-NAV-type results.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param effectiveAt The effective datetime or cut label at which the holdings should be set to the provided targets. (required)
+     * @param setHoldingsForNavTypesRequest The holdings to set per NAV type. (required)
+     * @return APIsetHoldingsForNavTypesForFundRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Per-NAV-type results of the set-holdings operation </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsetHoldingsForNavTypesForFundRequest setHoldingsForNavTypesForFund(String scope, String code, String effectiveAt, SetHoldingsForNavTypesRequest setHoldingsForNavTypesRequest) {
+        return new APIsetHoldingsForNavTypesForFundRequest(scope, code, effectiveAt, setHoldingsForNavTypesRequest);
     }
     private okhttp3.Call setShareClassInstrumentsCall(String scope, String code, SetShareClassInstrumentsRequest setShareClassInstrumentsRequest, final ApiCallback _callback) throws ApiException {
         return setShareClassInstrumentsCall(scope, code, setShareClassInstrumentsRequest,  _callback, new ConfigurationOptions());
@@ -28081,7 +28603,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] UpsertExternalDealingEstimates: Load dealing estimates sent by an external transfer agent
-     * Loads the dealing estimates a third-party transfer agent dealt for the fund at a dealing point. Each request  key names one set: a dealing point, the sending source and the orders it dealt, each keyed by the source&#39;s own  line id. The orders are written in the fund&#39;s scope with the code  &#x60;{fundCode}-{source}-{yyyyMMddHHmmss}-{lineId}&#x60;, the dealing point written in UTC to the second, in the  External order state, priced at the dealing point, so the fund&#39;s External dealing source reads them at that  valuation point. A line whose code would exceed 64 characters is refused.     A set replaces what the same source sent before: every External order of that source for the fund&#39;s share  classes at the dealing point that the set does not restate is deleted, and the response names them. Two  sets in one request naming the same source and dealing point are refused after the first.     The fund must list External among its dealing estimate sources. Each line must name a share class of the  fund and exactly one of a positive number of units or a positive amount in a valid currency. A set sent  after its dealing point is loaded and flagged late; one sent exactly at the dealing point is on time.  Whether the set is complete is recorded on each order and is not yet enforced at pricing.     Each order carries the properties &#x60;Order/TA/PriceDate&#x60; (date), &#x60;Order/TA/DealingSource&#x60; (string),  &#x60;Order/TA/DealingSourceReference&#x60; (string), &#x60;Order/TA/Complete&#x60; (string, &#x60;True&#x60; or &#x60;False&#x60;),  &#x60;Order/TA/Late&#x60; (string, &#x60;True&#x60; or &#x60;False&#x60;) and &#x60;Order/TA/SentAt&#x60; (date). LUSID defines these as transfer  agency system properties.     Sets are validated independently: a set that fails validation is reported under failures and the others  still load. The sets that pass are then written together in one command, so a reader never sees half a  dealing point, and a refusal at write time fails the whole request and leaves the book as it was. A request  carries at most 200 sets and at most 2000 lines across all of them.
+     * Loads the dealing estimates a third-party transfer agent dealt for the fund at a dealing point. Each request  key names one set: a dealing point, the sending source and the orders it dealt, each keyed by the source&#39;s own  line id. The orders are written in the fund&#39;s scope with the code  &#x60;{fundCode}-{source}-{yyyyMMddHHmmss}-{lineId}&#x60;, the dealing point written in UTC to the second, in the  External order state, priced at the dealing point, so the fund&#39;s External dealing source reads them at that  valuation point. A line whose code would exceed 64 characters is refused.     A set replaces what the same source sent before: every External order of that source for the fund&#39;s share  classes at the dealing point that the set does not restate is deleted, and the response names them. Two  sets in one request naming the same source and dealing point are refused after the first.     The fund must list External among its dealing estimate sources. Each line must name a share class of the  fund and exactly one of a positive number of units or a positive amount in a valid currency. A set sent  after its dealing point is loaded and flagged late; one sent exactly at the dealing point is on time.  Whether the set is complete is recorded on each order and is not yet enforced at pricing.     Each order carries the properties &#x60;Order/TA/PriceDate&#x60; (date), &#x60;Order/TA/DealingSource&#x60; (string),  &#x60;Order/TA/DealingSourceReference&#x60; (string), &#x60;Order/TA/Complete&#x60; (string, &#x60;True&#x60; or &#x60;False&#x60;),  &#x60;Order/TA/Late&#x60; (string, &#x60;True&#x60; or &#x60;False&#x60;) and &#x60;Order/TA/SentAt&#x60; (date). LUSID defines these as transfer  agency system properties.     Sets are validated independently: a set that fails validation is reported under failures and the others  still load. The sets that pass are then written together in one command, so a reader never sees half a  dealing point, and a refusal at write time fails the whole request and leaves the book as it was. A request  carries at most 200 sets and at most 2000 lines across all of them.  Each set&#39;s mode says whether it replaces what its source sent for the point before (Replace, the default) or adds to it (Add).
      * @param scope The scope of the fund. (required)
      * @param code The code of the fund. Together with the scope this uniquely identifies the fund. (required)
      * @param requestBody The sets to load, keyed by a correlation key of the caller&#39;s choosing. (required)

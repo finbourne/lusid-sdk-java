@@ -148,6 +148,9 @@ InstrumentEventType method = InstrumentEventType.INCREASEINVALUEEVENT;
 InstrumentEventType method = InstrumentEventType.FLEXIBLEREPOCOLLATERALSUBSTITUTIONEVENT;
 InstrumentEventType method = InstrumentEventType.DECREASEINVALUEEVENT;
 InstrumentEventType method = InstrumentEventType.ODDLOTSALEPURCHASEEVENT;
+InstrumentEventType method = InstrumentEventType.FULLCALLEVENT;
+InstrumentEventType method = InstrumentEventType.PARTIALCALLEVENT;
+InstrumentEventType method = InstrumentEventType.CASHONACCOUNTEVENT;
 ```
 
 

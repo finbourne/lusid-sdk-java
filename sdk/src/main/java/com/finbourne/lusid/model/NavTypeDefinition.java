@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.AmortisationHorizon;
 import com.finbourne.lusid.model.NavSettlementConfiguration;
 import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.SwingPricingRule;
@@ -102,6 +103,10 @@ public class NavTypeDefinition {
   public static final String SERIALIZED_NAME_AMORTISATION_METHOD = "amortisationMethod";
   @SerializedName(SERIALIZED_NAME_AMORTISATION_METHOD)
   private String amortisationMethod;
+
+  public static final String SERIALIZED_NAME_AMORTISATION_HORIZON = "amortisationHorizon";
+  @SerializedName(SERIALIZED_NAME_AMORTISATION_HORIZON)
+  private AmortisationHorizon amortisationHorizon;
 
   public static final String SERIALIZED_NAME_TRANSACTION_TYPE_SCOPE = "transactionTypeScope";
   @SerializedName(SERIALIZED_NAME_TRANSACTION_TYPE_SCOPE)
@@ -430,6 +435,27 @@ public class NavTypeDefinition {
   }
 
 
+  public NavTypeDefinition amortisationHorizon(AmortisationHorizon amortisationHorizon) {
+    
+    this.amortisationHorizon = amortisationHorizon;
+    return this;
+  }
+
+   /**
+   * Get amortisationHorizon
+   * @return amortisationHorizon
+  **/
+  @jakarta.annotation.Nullable
+  public AmortisationHorizon getAmortisationHorizon() {
+    return amortisationHorizon;
+  }
+
+
+  public void setAmortisationHorizon(AmortisationHorizon amortisationHorizon) {
+    this.amortisationHorizon = amortisationHorizon;
+  }
+
+
   public NavTypeDefinition transactionTypeScope(String transactionTypeScope) {
     
     this.transactionTypeScope = transactionTypeScope;
@@ -704,6 +730,7 @@ public class NavTypeDefinition {
         Objects.equals(this.accountingMethod, navTypeDefinition.accountingMethod) &&
         Objects.equals(this.subHoldingKeys, navTypeDefinition.subHoldingKeys) &&
         Objects.equals(this.amortisationMethod, navTypeDefinition.amortisationMethod) &&
+        Objects.equals(this.amortisationHorizon, navTypeDefinition.amortisationHorizon) &&
         Objects.equals(this.transactionTypeScope, navTypeDefinition.transactionTypeScope) &&
         Objects.equals(this.cashGainLossCalculationDate, navTypeDefinition.cashGainLossCalculationDate) &&
         Objects.equals(this.amortisationRuleSetId, navTypeDefinition.amortisationRuleSetId) &&
@@ -724,7 +751,7 @@ public class NavTypeDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
+    return Objects.hash(code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -750,6 +777,7 @@ public class NavTypeDefinition {
     sb.append("    accountingMethod: ").append(toIndentedString(accountingMethod)).append("\n");
     sb.append("    subHoldingKeys: ").append(toIndentedString(subHoldingKeys)).append("\n");
     sb.append("    amortisationMethod: ").append(toIndentedString(amortisationMethod)).append("\n");
+    sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    transactionTypeScope: ").append(toIndentedString(transactionTypeScope)).append("\n");
     sb.append("    cashGainLossCalculationDate: ").append(toIndentedString(cashGainLossCalculationDate)).append("\n");
     sb.append("    amortisationRuleSetId: ").append(toIndentedString(amortisationRuleSetId)).append("\n");
@@ -796,6 +824,7 @@ public class NavTypeDefinition {
     openapiFields.add("accountingMethod");
     openapiFields.add("subHoldingKeys");
     openapiFields.add("amortisationMethod");
+    openapiFields.add("amortisationHorizon");
     openapiFields.add("transactionTypeScope");
     openapiFields.add("cashGainLossCalculationDate");
     openapiFields.add("amortisationRuleSetId");
@@ -876,6 +905,10 @@ public class NavTypeDefinition {
       }
       if (!jsonObj.get("amortisationMethod").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `amortisationMethod` to be a primitive type in the JSON string but got `%s`", jsonObj.get("amortisationMethod").toString()));
+      }
+      // validate the optional field `amortisationHorizon`
+      if (jsonObj.get("amortisationHorizon") != null && !jsonObj.get("amortisationHorizon").isJsonNull()) {
+        AmortisationHorizon.validateJsonElement(jsonObj.get("amortisationHorizon"));
       }
       if (!jsonObj.get("transactionTypeScope").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `transactionTypeScope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transactionTypeScope").toString()));

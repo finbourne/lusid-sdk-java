@@ -23,6 +23,9 @@ Name | Type | Description | Notes
 **ageInDays** | **Integer** | The age of the claim in whole days, from its pay date to the effective datetime of the query. It is negative before the pay date. | [default to Integer]
 **instructionIds** | **List&lt;String&gt;** | The ids of the settlement instructions that settled or wrote off the claim, in settlement date order. | [default to List<String>]
 **correctedUpBy** | **java.math.BigDecimal** | The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes. | [optional] [default to java.math.BigDecimal]
+**held** | **java.math.BigDecimal** | The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none. | [optional] [default to java.math.BigDecimal]
+**overreceivedBy** | **java.math.BigDecimal** | The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash. | [optional] [default to java.math.BigDecimal]
+**windfall** | **java.math.BigDecimal** | The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.lusid.model.WithholdingTaxClaim;
@@ -49,6 +52,9 @@ java.math.BigDecimal Outstanding = new java.math.BigDecimal("100.00");
 Integer AgeInDays = new Integer("100.00");
 List<String> InstructionIds = new List<String>();
 @jakarta.annotation.Nullable java.math.BigDecimal CorrectedUpBy = new java.math.BigDecimal("100.00");
+java.math.BigDecimal Held = new java.math.BigDecimal("100.00");
+@jakarta.annotation.Nullable java.math.BigDecimal OverreceivedBy = new java.math.BigDecimal("100.00");
+java.math.BigDecimal Windfall = new java.math.BigDecimal("100.00");
 
 
 WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim()
@@ -70,7 +76,10 @@ WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim()
     .Outstanding(Outstanding)
     .AgeInDays(AgeInDays)
     .InstructionIds(InstructionIds)
-    .CorrectedUpBy(CorrectedUpBy);
+    .CorrectedUpBy(CorrectedUpBy)
+    .Held(Held)
+    .OverreceivedBy(OverreceivedBy)
+    .Windfall(Windfall);
 ```
 
 

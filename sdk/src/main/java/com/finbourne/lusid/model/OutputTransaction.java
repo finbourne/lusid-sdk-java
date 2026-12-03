@@ -230,6 +230,10 @@ public class OutputTransaction {
   @SerializedName(SERIALIZED_NAME_SOURCE_INSTRUMENT_EVENT_ID)
   private String sourceInstrumentEventId;
 
+  public static final String SERIALIZED_NAME_SOURCE_HOLDING_ENTITLEMENT_ID = "sourceHoldingEntitlementId";
+  @SerializedName(SERIALIZED_NAME_SOURCE_HOLDING_ENTITLEMENT_ID)
+  private String sourceHoldingEntitlementId;
+
   public static final String SERIALIZED_NAME_CUSTODIAN_ACCOUNT = "custodianAccount";
   @SerializedName(SERIALIZED_NAME_CUSTODIAN_ACCOUNT)
   private CustodianAccount custodianAccount;
@@ -839,7 +843,7 @@ public class OutputTransaction {
   }
 
    /**
-   * The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal.
+   * The type of source that the transaction originated from. Available values: Unknown, InputTransaction, InstrumentEvent, HoldingAdjustment, OverriddenVirtualTransaction, Reversal, HoldingEntitlement.
    * @return sourceType
   **/
   @jakarta.annotation.Nullable
@@ -871,6 +875,27 @@ public class OutputTransaction {
 
   public void setSourceInstrumentEventId(String sourceInstrumentEventId) {
     this.sourceInstrumentEventId = sourceInstrumentEventId;
+  }
+
+
+  public OutputTransaction sourceHoldingEntitlementId(String sourceHoldingEntitlementId) {
+    
+    this.sourceHoldingEntitlementId = sourceHoldingEntitlementId;
+    return this;
+  }
+
+   /**
+   * The unique ID of the holding entitlement that the transaction is from.
+   * @return sourceHoldingEntitlementId
+  **/
+  @jakarta.annotation.Nullable
+  public String getSourceHoldingEntitlementId() {
+    return sourceHoldingEntitlementId;
+  }
+
+
+  public void setSourceHoldingEntitlementId(String sourceHoldingEntitlementId) {
+    this.sourceHoldingEntitlementId = sourceHoldingEntitlementId;
   }
 
 
@@ -1390,6 +1415,7 @@ public class OutputTransaction {
         Objects.equals(this.holdingIds, outputTransaction.holdingIds) &&
         Objects.equals(this.sourceType, outputTransaction.sourceType) &&
         Objects.equals(this.sourceInstrumentEventId, outputTransaction.sourceInstrumentEventId) &&
+        Objects.equals(this.sourceHoldingEntitlementId, outputTransaction.sourceHoldingEntitlementId) &&
         Objects.equals(this.custodianAccount, outputTransaction.custodianAccount) &&
         Objects.equals(this.transactionGroupId, outputTransaction.transactionGroupId) &&
         Objects.equals(this.resolvedTransactionTypeDetails, outputTransaction.resolvedTransactionTypeDetails) &&
@@ -1419,7 +1445,7 @@ public class OutputTransaction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, type, description, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionAmount, transactionPrice, totalConsideration, exchangeRate, transactionToPortfolioRate, transactionCurrency, properties, counterpartyId, source, transactionStatus, entryDateTime, cancelDateTime, realisedGainLoss, holdingIds, sourceType, sourceInstrumentEventId, custodianAccount, transactionGroupId, resolvedTransactionTypeDetails, grossTransactionAmount, otcConfirmation, orderId, allocationId, accountingDate, economics, dataModelMembership, sequence, sequencePriority, settlementSummary, version, stagedModifications, custodianEntries, resolvedCustodianAccounts, unresolvedCustodianAccounts, isExcluded, entityLinks, sourcePortfolioId);
+    return Objects.hash(transactionId, type, description, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionAmount, transactionPrice, totalConsideration, exchangeRate, transactionToPortfolioRate, transactionCurrency, properties, counterpartyId, source, transactionStatus, entryDateTime, cancelDateTime, realisedGainLoss, holdingIds, sourceType, sourceInstrumentEventId, sourceHoldingEntitlementId, custodianAccount, transactionGroupId, resolvedTransactionTypeDetails, grossTransactionAmount, otcConfirmation, orderId, allocationId, accountingDate, economics, dataModelMembership, sequence, sequencePriority, settlementSummary, version, stagedModifications, custodianEntries, resolvedCustodianAccounts, unresolvedCustodianAccounts, isExcluded, entityLinks, sourcePortfolioId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1458,6 +1484,7 @@ public class OutputTransaction {
     sb.append("    holdingIds: ").append(toIndentedString(holdingIds)).append("\n");
     sb.append("    sourceType: ").append(toIndentedString(sourceType)).append("\n");
     sb.append("    sourceInstrumentEventId: ").append(toIndentedString(sourceInstrumentEventId)).append("\n");
+    sb.append("    sourceHoldingEntitlementId: ").append(toIndentedString(sourceHoldingEntitlementId)).append("\n");
     sb.append("    custodianAccount: ").append(toIndentedString(custodianAccount)).append("\n");
     sb.append("    transactionGroupId: ").append(toIndentedString(transactionGroupId)).append("\n");
     sb.append("    resolvedTransactionTypeDetails: ").append(toIndentedString(resolvedTransactionTypeDetails)).append("\n");
@@ -1526,6 +1553,7 @@ public class OutputTransaction {
     openapiFields.add("holdingIds");
     openapiFields.add("sourceType");
     openapiFields.add("sourceInstrumentEventId");
+    openapiFields.add("sourceHoldingEntitlementId");
     openapiFields.add("custodianAccount");
     openapiFields.add("transactionGroupId");
     openapiFields.add("resolvedTransactionTypeDetails");
@@ -1636,6 +1664,9 @@ public class OutputTransaction {
       }
       if ((jsonObj.get("sourceInstrumentEventId") != null && !jsonObj.get("sourceInstrumentEventId").isJsonNull()) && !jsonObj.get("sourceInstrumentEventId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `sourceInstrumentEventId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sourceInstrumentEventId").toString()));
+      }
+      if ((jsonObj.get("sourceHoldingEntitlementId") != null && !jsonObj.get("sourceHoldingEntitlementId").isJsonNull()) && !jsonObj.get("sourceHoldingEntitlementId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `sourceHoldingEntitlementId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sourceHoldingEntitlementId").toString()));
       }
       // validate the optional field `custodianAccount`
       if (jsonObj.get("custodianAccount") != null && !jsonObj.get("custodianAccount").isJsonNull()) {

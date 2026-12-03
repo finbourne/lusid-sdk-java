@@ -70,6 +70,10 @@ public class UpsertWithholdingTaxConfigurationRequest {
   @SerializedName(SERIALIZED_NAME_VALUE_SOURCES)
   private List<WithholdingTaxValueSource> valueSources;
 
+  public static final String SERIALIZED_NAME_CLAIM_DEADLINE_DATASET = "claimDeadlineDataset";
+  @SerializedName(SERIALIZED_NAME_CLAIM_DEADLINE_DATASET)
+  private ResourceId claimDeadlineDataset;
+
   public UpsertWithholdingTaxConfigurationRequest() {
   }
 
@@ -173,6 +177,27 @@ public class UpsertWithholdingTaxConfigurationRequest {
   }
 
 
+  public UpsertWithholdingTaxConfigurationRequest claimDeadlineDataset(ResourceId claimDeadlineDataset) {
+    
+    this.claimDeadlineDataset = claimDeadlineDataset;
+    return this;
+  }
+
+   /**
+   * Get claimDeadlineDataset
+   * @return claimDeadlineDataset
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getClaimDeadlineDataset() {
+    return claimDeadlineDataset;
+  }
+
+
+  public void setClaimDeadlineDataset(ResourceId claimDeadlineDataset) {
+    this.claimDeadlineDataset = claimDeadlineDataset;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -186,7 +211,8 @@ public class UpsertWithholdingTaxConfigurationRequest {
     return Objects.equals(this.anomalyDataset, upsertWithholdingTaxConfigurationRequest.anomalyDataset) &&
         Objects.equals(this.mainDataset, upsertWithholdingTaxConfigurationRequest.mainDataset) &&
         Objects.equals(this.sourcePriority, upsertWithholdingTaxConfigurationRequest.sourcePriority) &&
-        Objects.equals(this.valueSources, upsertWithholdingTaxConfigurationRequest.valueSources);
+        Objects.equals(this.valueSources, upsertWithholdingTaxConfigurationRequest.valueSources) &&
+        Objects.equals(this.claimDeadlineDataset, upsertWithholdingTaxConfigurationRequest.claimDeadlineDataset);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -195,7 +221,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(anomalyDataset, mainDataset, sourcePriority, valueSources);
+    return Objects.hash(anomalyDataset, mainDataset, sourcePriority, valueSources, claimDeadlineDataset);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -213,6 +239,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
     sb.append("    mainDataset: ").append(toIndentedString(mainDataset)).append("\n");
     sb.append("    sourcePriority: ").append(toIndentedString(sourcePriority)).append("\n");
     sb.append("    valueSources: ").append(toIndentedString(valueSources)).append("\n");
+    sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -239,6 +266,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
     openapiFields.add("mainDataset");
     openapiFields.add("sourcePriority");
     openapiFields.add("valueSources");
+    openapiFields.add("claimDeadlineDataset");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -287,6 +315,10 @@ public class UpsertWithholdingTaxConfigurationRequest {
             WithholdingTaxValueSource.validateJsonElement(jsonArrayvalueSources.get(i));
           };
         }
+      }
+      // validate the optional field `claimDeadlineDataset`
+      if (jsonObj.get("claimDeadlineDataset") != null && !jsonObj.get("claimDeadlineDataset").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("claimDeadlineDataset"));
       }
   }
 

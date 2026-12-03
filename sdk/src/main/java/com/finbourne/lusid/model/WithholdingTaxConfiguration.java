@@ -85,6 +85,10 @@ public class WithholdingTaxConfiguration {
   @SerializedName(SERIALIZED_NAME_VERSION)
   private Version version;
 
+  public static final String SERIALIZED_NAME_CLAIM_DEADLINE_DATASET = "claimDeadlineDataset";
+  @SerializedName(SERIALIZED_NAME_CLAIM_DEADLINE_DATASET)
+  private ResourceId claimDeadlineDataset;
+
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
   private List<Link> links;
@@ -255,6 +259,27 @@ public class WithholdingTaxConfiguration {
   }
 
 
+  public WithholdingTaxConfiguration claimDeadlineDataset(ResourceId claimDeadlineDataset) {
+    
+    this.claimDeadlineDataset = claimDeadlineDataset;
+    return this;
+  }
+
+   /**
+   * Get claimDeadlineDataset
+   * @return claimDeadlineDataset
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getClaimDeadlineDataset() {
+    return claimDeadlineDataset;
+  }
+
+
+  public void setClaimDeadlineDataset(ResourceId claimDeadlineDataset) {
+    this.claimDeadlineDataset = claimDeadlineDataset;
+  }
+
+
   public WithholdingTaxConfiguration links(List<Link> links) {
     
     this.links = links;
@@ -301,6 +326,7 @@ public class WithholdingTaxConfiguration {
         Objects.equals(this.sourcePriority, withholdingTaxConfiguration.sourcePriority) &&
         Objects.equals(this.valueSources, withholdingTaxConfiguration.valueSources) &&
         Objects.equals(this.version, withholdingTaxConfiguration.version) &&
+        Objects.equals(this.claimDeadlineDataset, withholdingTaxConfiguration.claimDeadlineDataset) &&
         Objects.equals(this.links, withholdingTaxConfiguration.links);
   }
 
@@ -310,7 +336,7 @@ public class WithholdingTaxConfiguration {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, links);
+    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -331,6 +357,7 @@ public class WithholdingTaxConfiguration {
     sb.append("    sourcePriority: ").append(toIndentedString(sourcePriority)).append("\n");
     sb.append("    valueSources: ").append(toIndentedString(valueSources)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
+    sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -361,6 +388,7 @@ public class WithholdingTaxConfiguration {
     openapiFields.add("sourcePriority");
     openapiFields.add("valueSources");
     openapiFields.add("version");
+    openapiFields.add("claimDeadlineDataset");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -420,6 +448,10 @@ public class WithholdingTaxConfiguration {
       // validate the optional field `version`
       if (jsonObj.get("version") != null && !jsonObj.get("version").isJsonNull()) {
         Version.validateJsonElement(jsonObj.get("version"));
+      }
+      // validate the optional field `claimDeadlineDataset`
+      if (jsonObj.get("claimDeadlineDataset") != null && !jsonObj.get("claimDeadlineDataset").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("claimDeadlineDataset"));
       }
       if (jsonObj.get("links") != null && !jsonObj.get("links").isJsonNull()) {
         JsonArray jsonArraylinks = jsonObj.getAsJsonArray("links");

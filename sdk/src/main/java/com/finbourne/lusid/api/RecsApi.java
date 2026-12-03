@@ -2178,7 +2178,7 @@ public class RecsApi {
 
         /**
          * Set propertyKeys
-         * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec   definition. These must have the format {domain}/{scope}/{code}, for example   &#39;RecDefinition/Workflow/WorkflowId&#39;. (optional)
+         * @param propertyKeys A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec   definition. These must have the format {domain}/{scope}/{code}, for example   &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. (optional)
          * @return APIgetRecDefinitionRequest
          */
         public APIgetRecDefinitionRequest propertyKeys(List<String> propertyKeys) {

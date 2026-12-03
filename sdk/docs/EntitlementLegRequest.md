@@ -5,7 +5,7 @@ One child position or cash movement produced by a holding entitlement.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**legId** | **String** | The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces | [default to String]
+**legId** | **String** | The identifier of this leg, unique within the entitlement and included in the identifiers of the transactions it produces. It must not contain &#39;-&#39; | [default to String]
 **instrumentScope** | **String** | The scope of the instrument this leg receives. Given together with the instrument identifier | [optional] [default to String]
 **instrumentId** | **String** | The LUSID instrument identifier of the instrument this leg receives. Required for CarryCost, ReceiveAndSell, ReceiveInterestInKind and ReceiveDividendInKind, optional for RealiseAtAmount where its absence settles the proceeds to cash, and absent for every treatment that produces no position | [optional] [default to String]
 **units** | **java.math.BigDecimal** | The units this leg receives. Required where the leg names an instrument and absent where it does not | [optional] [default to java.math.BigDecimal]

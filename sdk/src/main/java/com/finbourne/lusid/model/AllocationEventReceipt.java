@@ -107,6 +107,22 @@ public class AllocationEventReceipt {
   @SerializedName(SERIALIZED_NAME_REFERENCE)
   private String reference;
 
+  public static final String SERIALIZED_NAME_STANDS = "stands";
+  @SerializedName(SERIALIZED_NAME_STANDS)
+  private Boolean stands;
+
+  public static final String SERIALIZED_NAME_IS_CURE = "isCure";
+  @SerializedName(SERIALIZED_NAME_IS_CURE)
+  private Boolean isCure;
+
+  public static final String SERIALIZED_NAME_CURED = "cured";
+  @SerializedName(SERIALIZED_NAME_CURED)
+  private java.math.BigDecimal cured;
+
+  public static final String SERIALIZED_NAME_REVERSED_ON = "reversedOn";
+  @SerializedName(SERIALIZED_NAME_REVERSED_ON)
+  private OffsetDateTime reversedOn;
+
   public AllocationEventReceipt() {
   }
 
@@ -404,6 +420,90 @@ public class AllocationEventReceipt {
   }
 
 
+  public AllocationEventReceipt stands(Boolean stands) {
+    
+    this.stands = stands;
+    return this;
+  }
+
+   /**
+   * Whether the receipt still stands. False once it has been reversed, which only a cure is: it then settles nothing.
+   * @return stands
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getStands() {
+    return stands;
+  }
+
+
+  public void setStands(Boolean stands) {
+    this.stands = stands;
+  }
+
+
+  public AllocationEventReceipt isCure(Boolean isCure) {
+    
+    this.isCure = isCure;
+    return this;
+  }
+
+   /**
+   * Whether the receipt cured a defaulted receivable: part of it settled what a Default moved to the defaulted state.
+   * @return isCure
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getIsCure() {
+    return isCure;
+  }
+
+
+  public void setIsCure(Boolean isCure) {
+    this.isCure = isCure;
+  }
+
+
+  public AllocationEventReceipt cured(java.math.BigDecimal cured) {
+    
+    this.cured = cured;
+    return this;
+  }
+
+   /**
+   * How much of what the receipt applied cured a defaulted receivable; 0 for any other receipt.
+   * @return cured
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getCured() {
+    return cured;
+  }
+
+
+  public void setCured(java.math.BigDecimal cured) {
+    this.cured = cured;
+  }
+
+
+  public AllocationEventReceipt reversedOn(OffsetDateTime reversedOn) {
+    
+    this.reversedOn = reversedOn;
+    return this;
+  }
+
+   /**
+   * The date the receipt&#39;s reversal was posted at, when it has been reversed.
+   * @return reversedOn
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getReversedOn() {
+    return reversedOn;
+  }
+
+
+  public void setReversedOn(OffsetDateTime reversedOn) {
+    this.reversedOn = reversedOn;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -427,7 +527,11 @@ public class AllocationEventReceipt {
         (this.shortfallWrittenOff.compareTo(allocationEventReceipt.getShortfallWrittenOff()) == 0) &&
         Objects.equals(this.postingId, allocationEventReceipt.postingId) &&
         Objects.equals(this.settledLineId, allocationEventReceipt.settledLineId) &&
-        Objects.equals(this.reference, allocationEventReceipt.reference);
+        Objects.equals(this.reference, allocationEventReceipt.reference) &&
+        Objects.equals(this.stands, allocationEventReceipt.stands) &&
+        Objects.equals(this.isCure, allocationEventReceipt.isCure) &&
+        (this.cured.compareTo(allocationEventReceipt.getCured()) == 0) &&
+        Objects.equals(this.reversedOn, allocationEventReceipt.reversedOn);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -436,7 +540,7 @@ public class AllocationEventReceipt {
 
   @Override
   public int hashCode() {
-    return Objects.hash(investorRecordId, amount, receiptDate, applied, refund, paymentCurrency, paymentFxRate, fxDifference, bankCharge, bankChargeBearer, shortfallWrittenOff, postingId, settledLineId, reference);
+    return Objects.hash(investorRecordId, amount, receiptDate, applied, refund, paymentCurrency, paymentFxRate, fxDifference, bankCharge, bankChargeBearer, shortfallWrittenOff, postingId, settledLineId, reference, stands, isCure, cured, reversedOn);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -464,6 +568,10 @@ public class AllocationEventReceipt {
     sb.append("    postingId: ").append(toIndentedString(postingId)).append("\n");
     sb.append("    settledLineId: ").append(toIndentedString(settledLineId)).append("\n");
     sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
+    sb.append("    stands: ").append(toIndentedString(stands)).append("\n");
+    sb.append("    isCure: ").append(toIndentedString(isCure)).append("\n");
+    sb.append("    cured: ").append(toIndentedString(cured)).append("\n");
+    sb.append("    reversedOn: ").append(toIndentedString(reversedOn)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -500,6 +608,10 @@ public class AllocationEventReceipt {
     openapiFields.add("postingId");
     openapiFields.add("settledLineId");
     openapiFields.add("reference");
+    openapiFields.add("stands");
+    openapiFields.add("isCure");
+    openapiFields.add("cured");
+    openapiFields.add("reversedOn");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

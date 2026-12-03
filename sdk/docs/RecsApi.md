@@ -823,7 +823,7 @@ public class RecsApiExample {
         String scope = "scope_example"; // String | The scope of the rec definition.
         String code = "code_example"; // String | The code of the rec definition. Together with the scope this uniquely identifies the rec definition.
         OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified.
-        List<String> propertyKeys = Arrays.asList(); // List<String> | A list of property keys from the 'RecDefinition' domain to decorate onto the rec   definition. These must have the format {domain}/{scope}/{code}, for example   'RecDefinition/Workflow/WorkflowId'.
+        List<String> propertyKeys = Arrays.asList(); // List<String> | A list of property keys from the 'RecDefinition' domain to decorate onto the rec   definition. These must have the format {domain}/{scope}/{code}, for example   'RecDefinition/Workflow/WorkflowId'. If not supplied, all of the rec definition's properties are returned.
         try {
             // uncomment the below to set overrides at the request level
             // RecDefinition result = apiInstance.getRecDefinition(scope, code, asAt, propertyKeys).execute(opts);
@@ -848,7 +848,7 @@ public class RecsApiExample {
 | **scope** | **String**| The scope of the rec definition. | |
 | **code** | **String**| The code of the rec definition. Together with the scope this uniquely identifies the rec definition. | |
 | **asAt** | **OffsetDateTime**| The asAt datetime at which to retrieve the rec definition. Defaults to latest if not specified. | [optional] |
-| **propertyKeys** | [**List&lt;String&gt;**](String.md)| A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec   definition. These must have the format {domain}/{scope}/{code}, for example   &#39;RecDefinition/Workflow/WorkflowId&#39;. | [optional] |
+| **propertyKeys** | [**List&lt;String&gt;**](String.md)| A list of property keys from the &#39;RecDefinition&#39; domain to decorate onto the rec   definition. These must have the format {domain}/{scope}/{code}, for example   &#39;RecDefinition/Workflow/WorkflowId&#39;. If not supplied, all of the rec definition&#39;s properties are returned. | [optional] |
 
 ### Return type
 

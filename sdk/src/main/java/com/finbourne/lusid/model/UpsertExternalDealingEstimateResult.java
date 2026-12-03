@@ -74,6 +74,10 @@ public class UpsertExternalDealingEstimateResult {
   @SerializedName(SERIALIZED_NAME_DELETED_ESTIMATES)
   private List<ResourceId> deletedEstimates;
 
+  public static final String SERIALIZED_NAME_MODE = "mode";
+  @SerializedName(SERIALIZED_NAME_MODE)
+  private String mode;
+
   public UpsertExternalDealingEstimateResult() {
   }
 
@@ -198,6 +202,27 @@ public class UpsertExternalDealingEstimateResult {
   }
 
 
+  public UpsertExternalDealingEstimateResult mode(String mode) {
+    
+    this.mode = mode;
+    return this;
+  }
+
+   /**
+   * Get mode
+   * @return mode
+  **/
+  @jakarta.annotation.Nullable
+  public String getMode() {
+    return mode;
+  }
+
+
+  public void setMode(String mode) {
+    this.mode = mode;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -212,7 +237,8 @@ public class UpsertExternalDealingEstimateResult {
         Objects.equals(this.dealingPoint, upsertExternalDealingEstimateResult.dealingPoint) &&
         Objects.equals(this.late, upsertExternalDealingEstimateResult.late) &&
         Objects.equals(this.upsertedEstimates, upsertExternalDealingEstimateResult.upsertedEstimates) &&
-        Objects.equals(this.deletedEstimates, upsertExternalDealingEstimateResult.deletedEstimates);
+        Objects.equals(this.deletedEstimates, upsertExternalDealingEstimateResult.deletedEstimates) &&
+        Objects.equals(this.mode, upsertExternalDealingEstimateResult.mode);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -221,7 +247,7 @@ public class UpsertExternalDealingEstimateResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(fundId, dealingPoint, late, upsertedEstimates, deletedEstimates);
+    return Objects.hash(fundId, dealingPoint, late, upsertedEstimates, deletedEstimates, mode);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -240,6 +266,7 @@ public class UpsertExternalDealingEstimateResult {
     sb.append("    late: ").append(toIndentedString(late)).append("\n");
     sb.append("    upsertedEstimates: ").append(toIndentedString(upsertedEstimates)).append("\n");
     sb.append("    deletedEstimates: ").append(toIndentedString(deletedEstimates)).append("\n");
+    sb.append("    mode: ").append(toIndentedString(mode)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -267,6 +294,7 @@ public class UpsertExternalDealingEstimateResult {
     openapiFields.add("late");
     openapiFields.add("upsertedEstimates");
     openapiFields.add("deletedEstimates");
+    openapiFields.add("mode");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -316,6 +344,9 @@ public class UpsertExternalDealingEstimateResult {
             ResourceId.validateJsonElement(jsonArraydeletedEstimates.get(i));
           };
         }
+      }
+      if ((jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) && !jsonObj.get("mode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode").toString()));
       }
   }
 

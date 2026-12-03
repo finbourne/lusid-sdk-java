@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **applyClearDown** | **Boolean** | Set to true if that closed period should have the clear down applied. | [default to Boolean]
 **holdingsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for building holdings in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
 **valuationsAsAtOverride** | [**OffsetDateTime**](OffsetDateTime.md) | The optional AsAt Override to use for performing valuations in the Valuation Point. Defaults to QueryAsAt. | [optional] [default to OffsetDateTime]
+**applyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] [default to List<ResourceId>]
 **properties** | [**Map&lt;String, Property&gt;**](Property.md) | The properties for the Calendar Entry. These will be from the &#39;ClosedPeriod&#39; domain. | [optional] [default to Map<String, Property>]
 **version** | [**Version**](Version.md) |  | [default to Version]
 **href** | [**URI**](URI.md) | The specific Uniform Resource Identifier (URI) for this resource at the requested asAt datetime. | [optional] [default to URI]
@@ -44,6 +45,7 @@ String EntryType = "example EntryType";
 Boolean ApplyClearDown = true;
 @jakarta.annotation.Nullable OffsetDateTime HoldingsAsAtOverride = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime ValuationsAsAtOverride = OffsetDateTime.now();
+@jakarta.annotation.Nullable List<ResourceId> ApplyDeemedDisposals = new List<ResourceId>();
 @jakarta.annotation.Nullable Map<String, Property> Properties = new Map<String, Property>();
 Version Version = new Version();
 @jakarta.annotation.Nullable URI Href = URI.create("http://example.com/Href");
@@ -66,6 +68,7 @@ FundCalendarEntry fundCalendarEntryInstance = new FundCalendarEntry()
     .ApplyClearDown(ApplyClearDown)
     .HoldingsAsAtOverride(HoldingsAsAtOverride)
     .ValuationsAsAtOverride(ValuationsAsAtOverride)
+    .ApplyDeemedDisposals(ApplyDeemedDisposals)
     .Properties(Properties)
     .Version(Version)
     .Href(Href)

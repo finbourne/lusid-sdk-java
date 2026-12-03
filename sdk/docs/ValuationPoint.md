@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **stagedModifications** | [**StagedModificationsInfo**](StagedModificationsInfo.md) |  | [optional] [default to StagedModificationsInfo]
 **bucketSetSeeds** | [**List&lt;BucketSetSeed&gt;**](BucketSetSeed.md) | The bucket set seeds set on this variant of the Valuation Point. Null when it has none. | [optional] [default to List<BucketSetSeed>]
+**applyDeemedDisposals** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none. | [optional] [default to List<ResourceId>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -42,6 +43,7 @@ PreviousValuationPoint Previous = new PreviousValuationPoint();
 Version Version = new Version();
 StagedModificationsInfo StagedModifications = new StagedModificationsInfo();
 @jakarta.annotation.Nullable List<BucketSetSeed> BucketSetSeeds = new List<BucketSetSeed>();
+@jakarta.annotation.Nullable List<ResourceId> ApplyDeemedDisposals = new List<ResourceId>();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -61,6 +63,7 @@ ValuationPoint valuationPointInstance = new ValuationPoint()
     .Version(Version)
     .StagedModifications(StagedModifications)
     .BucketSetSeeds(BucketSetSeeds)
+    .ApplyDeemedDisposals(ApplyDeemedDisposals)
     .Links(Links);
 ```
 

@@ -19,6 +19,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -65,6 +66,10 @@ public class AllocationEventRefundPaymentRequest {
   public static final String SERIALIZED_NAME_REFERENCE = "reference";
   @SerializedName(SERIALIZED_NAME_REFERENCE)
   private String reference;
+
+  public static final String SERIALIZED_NAME_COMMITMENT_LINE_ID = "commitmentLineId";
+  @SerializedName(SERIALIZED_NAME_COMMITMENT_LINE_ID)
+  private String commitmentLineId;
 
   public AllocationEventRefundPaymentRequest() {
   }
@@ -118,7 +123,7 @@ public class AllocationEventRefundPaymentRequest {
   }
 
    /**
-   * The date the cash was paid out. Not before the receipt that created the refund payable.
+   * The date the cash was paid out. Not before the receipt that created the refund payable, and not in a closed period (a Final or Candidate valuation point ending on or after it).
    * @return paidDate
   **/
   @jakarta.annotation.Nonnull
@@ -153,6 +158,27 @@ public class AllocationEventRefundPaymentRequest {
   }
 
 
+  public AllocationEventRefundPaymentRequest commitmentLineId(String commitmentLineId) {
+    
+    this.commitmentLineId = commitmentLineId;
+    return this;
+  }
+
+   /**
+   * The commitment line whose refund is paid. Optional when only one of the investor record&#39;s lines has a refund owed on the event; required when several do.
+   * @return commitmentLineId
+  **/
+  @jakarta.annotation.Nullable
+  public String getCommitmentLineId() {
+    return commitmentLineId;
+  }
+
+
+  public void setCommitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -166,12 +192,24 @@ public class AllocationEventRefundPaymentRequest {
     return Objects.equals(this.investorRecordId, allocationEventRefundPaymentRequest.investorRecordId) &&
         (this.amount.compareTo(allocationEventRefundPaymentRequest.getAmount()) == 0) &&
         Objects.equals(this.paidDate, allocationEventRefundPaymentRequest.paidDate) &&
-        Objects.equals(this.reference, allocationEventRefundPaymentRequest.reference);
+        Objects.equals(this.reference, allocationEventRefundPaymentRequest.reference) &&
+        Objects.equals(this.commitmentLineId, allocationEventRefundPaymentRequest.commitmentLineId);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(investorRecordId, amount, paidDate, reference);
+    return Objects.hash(investorRecordId, amount, paidDate, reference, commitmentLineId);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -182,6 +220,7 @@ public class AllocationEventRefundPaymentRequest {
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    paidDate: ").append(toIndentedString(paidDate)).append("\n");
     sb.append("    reference: ").append(toIndentedString(reference)).append("\n");
+    sb.append("    commitmentLineId: ").append(toIndentedString(commitmentLineId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -208,6 +247,7 @@ public class AllocationEventRefundPaymentRequest {
     openapiFields.add("amount");
     openapiFields.add("paidDate");
     openapiFields.add("reference");
+    openapiFields.add("commitmentLineId");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -242,6 +282,9 @@ public class AllocationEventRefundPaymentRequest {
       }
       if (!jsonObj.get("reference").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `reference` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reference").toString()));
+      }
+      if ((jsonObj.get("commitmentLineId") != null && !jsonObj.get("commitmentLineId").isJsonNull()) && !jsonObj.get("commitmentLineId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `commitmentLineId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("commitmentLineId").toString()));
       }
   }
 
