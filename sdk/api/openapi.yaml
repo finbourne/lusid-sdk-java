@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10851
+  version: 0.11.10853
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -213358,13 +213358,21 @@ components:
           $ref: '#/components/schemas/ResourceId'
         eventType:
           description: "The type of the event: CapitalCall, Distribution, FeeExpense,\
-            \ ValuationMove, Equalisation, RecallExpiry, Transfer, Default, Commitment\
-            \ or DealFunding. Selects the basis rule from the map. A recall is a CapitalCall\
-            \ with a Recall component. A Commitment event is not shared from a basis:\
-            \ its basis values are the signed commitment amounts per commitment line,\
-            \ and they must sum to the amount. Available values: CapitalCall, Distribution,\
-            \ FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer,\
-            \ Default, DealFunding."
+            \ ValuationMove, Equalisation, RecallExpiry, Transfer, Default, Commitment,\
+            \ DealFunding or PartnerReallocation. Selects the basis rule from the\
+            \ map. A recall is a CapitalCall with a Recall component. A Commitment\
+            \ event is not shared from a basis: its basis values are the signed commitment\
+            \ amounts per commitment line, and they must sum to the amount. A PartnerReallocation\
+            \ event moves profit and loss already allocated between partners' capital\
+            \ accounts with no cash and is not shared from a basis either: its amount\
+            \ is 0, it declares no components, its description says why it is made,\
+            \ and its basis values are two or more signed entries, one per partner\
+            \ and commitment line, in the event currency, which must net to zero.\
+            \ A positive entry adds to the partner's capital. An entry names the commitment\
+            \ line when the partner holds more than one. It is booked by a user other\
+            \ than the one who created it or last changed it. Available values: CapitalCall,\
+            \ Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry,\
+            \ Transfer, Default, DealFunding, PartnerReallocation."
           minLength: 1
           type: string
         amount:
@@ -215071,13 +215079,21 @@ components:
           $ref: '#/components/schemas/ResourceId'
         eventType:
           description: "The type of the event: CapitalCall, Distribution, FeeExpense,\
-            \ ValuationMove, Equalisation, RecallExpiry, Transfer, Default, Commitment\
-            \ or DealFunding. Selects the basis rule from the map. A recall is a CapitalCall\
-            \ with a Recall component. A Commitment event is not shared from a basis:\
-            \ its basis values are the signed commitment amounts per commitment line,\
-            \ and they must sum to the amount. Available values: CapitalCall, Distribution,\
-            \ FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry, Transfer,\
-            \ Default, DealFunding."
+            \ ValuationMove, Equalisation, RecallExpiry, Transfer, Default, Commitment,\
+            \ DealFunding or PartnerReallocation. Selects the basis rule from the\
+            \ map. A recall is a CapitalCall with a Recall component. A Commitment\
+            \ event is not shared from a basis: its basis values are the signed commitment\
+            \ amounts per commitment line, and they must sum to the amount. A PartnerReallocation\
+            \ event moves profit and loss already allocated between partners' capital\
+            \ accounts with no cash and is not shared from a basis either: its amount\
+            \ is 0, it declares no components, its description says why it is made,\
+            \ and its basis values are two or more signed entries, one per partner\
+            \ and commitment line, in the event currency, which must net to zero.\
+            \ A positive entry adds to the partner's capital. An entry names the commitment\
+            \ line when the partner holds more than one. It is booked by a user other\
+            \ than the one who created it or last changed it. Available values: CapitalCall,\
+            \ Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry,\
+            \ Transfer, Default, DealFunding, PartnerReallocation."
           minLength: 1
           type: string
         amount:
@@ -216113,7 +216129,7 @@ components:
             \ Distribution, FeeExpense, ValuationMove, Equalisation, RecallExpiry,\
             \ Transfer, Default, Commitment or DealFunding. Available values: CapitalCall,\
             \ Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry,\
-            \ Transfer, Default, DealFunding."
+            \ Transfer, Default, DealFunding, PartnerReallocation."
           minLength: 1
           type: string
         basis:
@@ -216229,7 +216245,7 @@ components:
             \ to: CapitalCall, Distribution, FeeExpense, ValuationMove, Equalisation,\
             \ RecallExpiry, Transfer, Default or Commitment. Available values: CapitalCall,\
             \ Distribution, FeeExpense, ValuationMove, Commitment, Equalisation, RecallExpiry,\
-            \ Transfer, Default, DealFunding."
+            \ Transfer, Default, DealFunding, PartnerReallocation."
           minLength: 1
           type: string
         ilpaTransactionType:
@@ -216512,7 +216528,7 @@ components:
         eventType:
           description: "The kind of allocation event that was resolved. Available\
             \ values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment,\
-            \ Equalisation, RecallExpiry, Transfer, Default, DealFunding."
+            \ Equalisation, RecallExpiry, Transfer, Default, DealFunding, PartnerReallocation."
           nullable: true
           type: string
         amount:
@@ -216591,7 +216607,7 @@ components:
           description: "The kind of allocation event to resolve: CapitalCall, Distribution,\
             \ FeeExpense or ValuationMove. The map must define a basis for it. Available\
             \ values: CapitalCall, Distribution, FeeExpense, ValuationMove, Commitment,\
-            \ Equalisation, RecallExpiry, Transfer, Default, DealFunding."
+            \ Equalisation, RecallExpiry, Transfer, Default, DealFunding, PartnerReallocation."
           minLength: 1
           type: string
         amount:
@@ -354736,11 +354752,14 @@ components:
             \ ManagementFeeOffsets, RealisedGainLoss, UnrealisedGainLoss, CarriedInterest,\
             \ EndingCapital, EqualisationInterest (equalisation interest credited\
             \ to the partner's capital with no cash, reported after ending capital,\
-            \ which counts it, and only when there is some) or CallCredit (a memo\
-            \ of the call credit equalisations kept for the partner against its future\
-            \ calls: the quarter-to-date and year-to-date columns are its movement\
-            \ in each and inception to date is the credit left at the period end.\
-            \ It is a liability of the fund to the partner, not capital, so ending\
+            \ which counts it, and only when there is some), SubsequentCloseReallocation\
+            \ (reallocation from subsequent closes: profit and loss a booked PartnerReallocation\
+            \ event moved to or from the partner with no cash, reported above ending\
+            \ capital, which counts it, and only when there is some) or CallCredit\
+            \ (a memo of the call credit equalisations kept for the partner against\
+            \ its future calls: the quarter-to-date and year-to-date columns are its\
+            \ movement in each and inception to date is the credit left at the period\
+            \ end. It is a liability of the fund to the partner, not capital, so ending\
             \ capital does not count it. Reported last, and only while a credit is\
             \ left or one moved in the year)."
           minLength: 1
