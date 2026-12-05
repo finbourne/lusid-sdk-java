@@ -34,6 +34,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**listPortfoliosForScope**](PortfoliosApi.md#listPortfoliosForScope) | **GET** /api/portfolios/{scope} | ListPortfoliosForScope: List portfolios for scope |
 | [**patchPortfolio**](PortfoliosApi.md#patchPortfolio) | **PATCH** /api/portfolios/{scope}/{code} | PatchPortfolio: Patch portfolio. |
 | [**patchPortfolioAccessMetadata**](PortfoliosApi.md#patchPortfolioAccessMetadata) | **PATCH** /api/portfolios/{scope}/{code}/metadata | [EARLY ACCESS] PatchPortfolioAccessMetadata: Patch Access Metadata rules for a Portfolio. |
+| [**queryApplicableHoldingEntitlements**](PortfoliosApi.md#queryApplicableHoldingEntitlements) | **POST** /api/portfolios/{scope}/{code}/holdingentitlements/$queryApplicable | [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements |
 | [**updatePortfolio**](PortfoliosApi.md#updatePortfolio) | **PUT** /api/portfolios/{scope}/{code} | UpdatePortfolio: Update portfolio |
 | [**upsertHoldingEntitlements**](PortfoliosApi.md#upsertHoldingEntitlements) | **POST** /api/portfolios/{scope}/{code}/holdingentitlements | [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements |
 | [**upsertInstrumentEventInstructions**](PortfoliosApi.md#upsertInstrumentEventInstructions) | **POST** /api/portfolios/{scope}/{code}/instrumenteventinstructions | [EARLY ACCESS] UpsertInstrumentEventInstructions: Upsert Instrument Event Instructions |
@@ -3089,6 +3090,107 @@ public class PortfoliosApiExample {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The successfully patched items. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+
+## queryApplicableHoldingEntitlements
+
+> ResourceListOfApplicableHoldingEntitlement queryApplicableHoldingEntitlements(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest)
+
+[EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
+
+Returns, for each holding entitlement of a particular portfolio and its hierarchy with an ex date in the window, the  transactions it booked, or why it booked nothing.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.PortfoliosApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class PortfoliosApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // PortfoliosApi apiInstance = apiFactory.build(PortfoliosApi.class);
+
+        PortfoliosApi apiInstance = ApiFactoryBuilder.build(fileName).build(PortfoliosApi.class);
+        String scope = "scope_example"; // String | The scope of the portfolio.
+        String code = "code_example"; // String | The code of the portfolio. Together with the scope this uniquely identifies the portfolio.
+        OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | The as at time to use. Defaults to latest if not specified.
+        Integer limit = 100; // Integer | Optional. When paginating, limit the number of returned results to this many. If not specified, a default  of 100 is used.
+        String page = "page_example"; // String | Optional. The pagination token to use to continue listing items from a previous call. Page values are  returned from list calls, and must be supplied exactly as returned.
+        QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest = new QueryApplicableHoldingEntitlementsRequest(); // QueryApplicableHoldingEntitlementsRequest | The window of ex dates, and the optional timeline, to report on.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ResourceListOfApplicableHoldingEntitlement result = apiInstance.queryApplicableHoldingEntitlements(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest).execute(opts);
+
+            ResourceListOfApplicableHoldingEntitlement result = apiInstance.queryApplicableHoldingEntitlements(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PortfoliosApi#queryApplicableHoldingEntitlements");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The scope of the portfolio. | |
+| **code** | **String**| The code of the portfolio. Together with the scope this uniquely identifies the portfolio. | |
+| **asAt** | **OffsetDateTime**| The as at time to use. Defaults to latest if not specified. | [optional] |
+| **limit** | **Integer**| Optional. When paginating, limit the number of returned results to this many. If not specified, a default  of 100 is used. | [optional] [default to 100] |
+| **page** | **String**| Optional. The pagination token to use to continue listing items from a previous call. Page values are  returned from list calls, and must be supplied exactly as returned. | [optional] |
+| **queryApplicableHoldingEntitlementsRequest** | [**QueryApplicableHoldingEntitlementsRequest**](QueryApplicableHoldingEntitlementsRequest.md)| The window of ex dates, and the optional timeline, to report on. | [optional] |
+
+### Return type
+
+[**ResourceListOfApplicableHoldingEntitlement**](ResourceListOfApplicableHoldingEntitlement.md)
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Applicable holding entitlements |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

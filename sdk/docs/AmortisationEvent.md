@@ -9,6 +9,11 @@ Name | Type | Description | Notes
 **domCcy** | **String** | Domestic currency of the originating instrument | [default to String]
 **payReceive** | **String** | Is this event in relation to the Pay or Receive leg | [default to String]
 **paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the principal payment is to be made. | [default to OffsetDateTime]
+**settlementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date the notional step settles: the payment date rolled by the leg&#39;s payment calendar. | [default to OffsetDateTime]
+**notionalBeforePerUnit** | **java.math.BigDecimal** | The leg&#39;s notional per unit before this step. | [default to java.math.BigDecimal]
+**notionalAfterPerUnit** | **java.math.BigDecimal** | The leg&#39;s notional per unit after this step. | [default to java.math.BigDecimal]
+**notionalChangePerUnit** | **java.math.BigDecimal** | The signed change in notional per unit at this step: notional after minus notional before, so a  reduction is negative. AmountReduced carries the same change as a positive magnitude. | [readonly] [default to java.math.BigDecimal]
+**notionalExchangeType** | **String** | The leg&#39;s notional exchange type: None, Initial, Final or Both. Only legs with None book a  SwapNotionalStep memo, since on the others the step is already a principal cash flow. | [default to String]
 
 ```java
 import com.finbourne.lusid.model.AmortisationEvent;
@@ -20,13 +25,23 @@ java.math.BigDecimal AmountReduced = new java.math.BigDecimal("100.00");
 String DomCcy = "example DomCcy";
 String PayReceive = "example PayReceive";
 OffsetDateTime PaymentDate = OffsetDateTime.now();
+OffsetDateTime SettlementDate = OffsetDateTime.now();
+java.math.BigDecimal NotionalBeforePerUnit = new java.math.BigDecimal("100.00");
+java.math.BigDecimal NotionalAfterPerUnit = new java.math.BigDecimal("100.00");
+java.math.BigDecimal NotionalChangePerUnit = new java.math.BigDecimal("100.00");
+String NotionalExchangeType = "example NotionalExchangeType";
 
 
 AmortisationEvent amortisationEventInstance = new AmortisationEvent()
     .AmountReduced(AmountReduced)
     .DomCcy(DomCcy)
     .PayReceive(PayReceive)
-    .PaymentDate(PaymentDate);
+    .PaymentDate(PaymentDate)
+    .SettlementDate(SettlementDate)
+    .NotionalBeforePerUnit(NotionalBeforePerUnit)
+    .NotionalAfterPerUnit(NotionalAfterPerUnit)
+    .NotionalChangePerUnit(NotionalChangePerUnit)
+    .NotionalExchangeType(NotionalExchangeType);
 ```
 
 

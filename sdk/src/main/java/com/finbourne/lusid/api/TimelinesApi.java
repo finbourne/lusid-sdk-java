@@ -36,7 +36,10 @@ import java.time.OffsetDateTime;
 import com.finbourne.lusid.model.PagedResourceListOfClosedPeriod;
 import com.finbourne.lusid.model.PagedResourceListOfTimeline;
 import com.finbourne.lusid.model.PostCloseActivitiesRequest;
+import com.finbourne.lusid.model.RecloseClosedPeriodRequest;
+import com.finbourne.lusid.model.RecloseClosedPeriodResponse;
 import com.finbourne.lusid.model.ResourceListOfClosedPeriod;
+import com.finbourne.lusid.model.ResourceListOfClosedPeriodVersion;
 import com.finbourne.lusid.model.Timeline;
 import com.finbourne.lusid.model.UnconfirmClosedPeriodRequest;
 import com.finbourne.lusid.model.UpdateTimelineRequest;
@@ -2132,6 +2135,271 @@ public class TimelinesApi {
     public APIgetClosedPeriodRequest getClosedPeriod(String scope, String code, String closedPeriodId) {
         return new APIgetClosedPeriodRequest(scope, code, closedPeriodId);
     }
+    private okhttp3.Call getClosedPeriodHistoryCall(String scope, String code, String closedPeriodId, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getClosedPeriodHistoryCall(scope, code, closedPeriodId, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call getClosedPeriodHistoryCall(String scope, String code, String closedPeriodId, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$history"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "closedPeriodId" + "}", localVarApiClient.escapeString(closedPeriodId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getClosedPeriodHistoryValidateBeforeCall(String scope, String code, String closedPeriodId, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getClosedPeriodHistory(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getClosedPeriodHistory(Async)");
+        }
+
+        // verify the required parameter 'closedPeriodId' is set
+        if (closedPeriodId == null) {
+            throw new ApiException("Missing the required parameter 'closedPeriodId' when calling getClosedPeriodHistory(Async)");
+        }
+
+        return getClosedPeriodHistoryCall(scope, code, closedPeriodId, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ResourceListOfClosedPeriodVersion> getClosedPeriodHistoryWithHttpInfo(String scope, String code, String closedPeriodId, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = getClosedPeriodHistoryValidateBeforeCall(scope, code, closedPeriodId, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfClosedPeriodVersion>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ResourceListOfClosedPeriodVersion> getClosedPeriodHistoryWithHttpInfo(String scope, String code, String closedPeriodId, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getClosedPeriodHistoryValidateBeforeCall(scope, code, closedPeriodId, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfClosedPeriodVersion>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getClosedPeriodHistoryAsync(String scope, String code, String closedPeriodId, OffsetDateTime asAt, final ApiCallback<ResourceListOfClosedPeriodVersion> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getClosedPeriodHistoryValidateBeforeCall(scope, code, closedPeriodId, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfClosedPeriodVersion>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call getClosedPeriodHistoryAsync(String scope, String code, String closedPeriodId, OffsetDateTime asAt, final ApiCallback<ResourceListOfClosedPeriodVersion> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = getClosedPeriodHistoryValidateBeforeCall(scope, code, closedPeriodId, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfClosedPeriodVersion>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetClosedPeriodHistoryRequest {
+        private final String scope;
+        private final String code;
+        private final String closedPeriodId;
+        private OffsetDateTime asAt;
+
+        private APIgetClosedPeriodHistoryRequest(String scope, String code, String closedPeriodId) {
+            this.scope = scope;
+            this.code = code;
+            this.closedPeriodId = closedPeriodId;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime up to which to list versions. Defaults to the latest. (optional)
+         * @return APIgetClosedPeriodHistoryRequest
+         */
+        public APIgetClosedPeriodHistoryRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getClosedPeriodHistory
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The versions of the Closed Period </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getClosedPeriodHistoryCall(scope, code, closedPeriodId, asAt, _callback);
+        }
+
+        /**
+         * Execute getClosedPeriodHistory request
+         * @return ResourceListOfClosedPeriodVersion
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The versions of the Closed Period </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfClosedPeriodVersion execute() throws ApiException {
+            ApiResponse<ResourceListOfClosedPeriodVersion> localVarResp = getClosedPeriodHistoryWithHttpInfo(scope, code, closedPeriodId, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getClosedPeriodHistory request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ResourceListOfClosedPeriodVersion
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The versions of the Closed Period </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfClosedPeriodVersion execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListOfClosedPeriodVersion> localVarResp = getClosedPeriodHistoryWithHttpInfo(scope, code, closedPeriodId, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getClosedPeriodHistory request with HTTP info returned
+         * @return ApiResponse&lt;ResourceListOfClosedPeriodVersion&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The versions of the Closed Period </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfClosedPeriodVersion> executeWithHttpInfo() throws ApiException {
+            return getClosedPeriodHistoryWithHttpInfo(scope, code, closedPeriodId, asAt);
+        }
+
+        /**
+         * Execute getClosedPeriodHistory request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ResourceListOfClosedPeriodVersion&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The versions of the Closed Period </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfClosedPeriodVersion> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getClosedPeriodHistoryWithHttpInfo(scope, code, closedPeriodId, asAt, opts);
+        }
+
+        /**
+         * Execute getClosedPeriodHistory request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The versions of the Closed Period </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfClosedPeriodVersion> _callback) throws ApiException {
+            return getClosedPeriodHistoryAsync(scope, code, closedPeriodId, asAt, _callback);
+        }
+
+        /**
+         * Execute getClosedPeriodHistory request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The versions of the Closed Period </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfClosedPeriodVersion> _callback, ConfigurationOptions opts) throws ApiException {
+            return getClosedPeriodHistoryAsync(scope, code, closedPeriodId, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetClosedPeriodHistory: [EXPERIMENTAL] List the versions of a Closed Period
+     * Lists every version of a Closed Period, oldest first, with why it was written and the cut-offs it was left with.  To read a Closed Period, or holdings or transactions on its Timeline, as an earlier version left them, query with  asAt set to that version&#39;s versionAsAt. The closes are the versions whose causes include Created, Reclosed,  CloseAsAtsRaised, PredecessorReclosed or PostCloseActivitiesChanged. The Closed Period&#39;s version.asAtVersionNumber  counts every change, including renames, so it is not a count of closes. A deleted Closed Period has no history.
+     * @param scope The scope of the specified Timeline. (required)
+     * @param code The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline. (required)
+     * @param closedPeriodId The id of the Closed Period. (required)
+     * @return APIgetClosedPeriodHistoryRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The versions of the Closed Period </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetClosedPeriodHistoryRequest getClosedPeriodHistory(String scope, String code, String closedPeriodId) {
+        return new APIgetClosedPeriodHistoryRequest(scope, code, closedPeriodId);
+    }
     private okhttp3.Call getTimelineCall(String scope, String code, OffsetDateTime asAt, String effectiveAt, List<String> propertyKeys, final ApiCallback _callback) throws ApiException {
         return getTimelineCall(scope, code, asAt, effectiveAt, propertyKeys,  _callback, new ConfigurationOptions());
     }
@@ -3076,6 +3344,268 @@ public class TimelinesApi {
      */
     public APIlistTimelinesRequest listTimelines() {
         return new APIlistTimelinesRequest();
+    }
+    private okhttp3.Call recloseClosedPeriodCall(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest, final ApiCallback _callback) throws ApiException {
+        return recloseClosedPeriodCall(scope, code, closedPeriodId, recloseClosedPeriodRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call recloseClosedPeriodCall(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = recloseClosedPeriodRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/timelines/{scope}/{code}/closedperiods/{closedPeriodId}/$reclose"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "closedPeriodId" + "}", localVarApiClient.escapeString(closedPeriodId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call recloseClosedPeriodValidateBeforeCall(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling recloseClosedPeriod(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling recloseClosedPeriod(Async)");
+        }
+
+        // verify the required parameter 'closedPeriodId' is set
+        if (closedPeriodId == null) {
+            throw new ApiException("Missing the required parameter 'closedPeriodId' when calling recloseClosedPeriod(Async)");
+        }
+
+        // verify the required parameter 'recloseClosedPeriodRequest' is set
+        if (recloseClosedPeriodRequest == null) {
+            throw new ApiException("Missing the required parameter 'recloseClosedPeriodRequest' when calling recloseClosedPeriod(Async)");
+        }
+
+        return recloseClosedPeriodCall(scope, code, closedPeriodId, recloseClosedPeriodRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<RecloseClosedPeriodResponse> recloseClosedPeriodWithHttpInfo(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest) throws ApiException {
+        okhttp3.Call localVarCall = recloseClosedPeriodValidateBeforeCall(scope, code, closedPeriodId, recloseClosedPeriodRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<RecloseClosedPeriodResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<RecloseClosedPeriodResponse> recloseClosedPeriodWithHttpInfo(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = recloseClosedPeriodValidateBeforeCall(scope, code, closedPeriodId, recloseClosedPeriodRequest, null, opts);
+        Type localVarReturnType = new TypeToken<RecloseClosedPeriodResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call recloseClosedPeriodAsync(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest, final ApiCallback<RecloseClosedPeriodResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = recloseClosedPeriodValidateBeforeCall(scope, code, closedPeriodId, recloseClosedPeriodRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<RecloseClosedPeriodResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call recloseClosedPeriodAsync(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest, final ApiCallback<RecloseClosedPeriodResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = recloseClosedPeriodValidateBeforeCall(scope, code, closedPeriodId, recloseClosedPeriodRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<RecloseClosedPeriodResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIrecloseClosedPeriodRequest {
+        private final String scope;
+        private final String code;
+        private final String closedPeriodId;
+        private final RecloseClosedPeriodRequest recloseClosedPeriodRequest;
+
+        private APIrecloseClosedPeriodRequest(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.closedPeriodId = closedPeriodId;
+            this.recloseClosedPeriodRequest = recloseClosedPeriodRequest;
+        }
+
+        /**
+         * Build call for recloseClosedPeriod
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Closed Periods the re-close versioned </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return recloseClosedPeriodCall(scope, code, closedPeriodId, recloseClosedPeriodRequest, _callback);
+        }
+
+        /**
+         * Execute recloseClosedPeriod request
+         * @return RecloseClosedPeriodResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Closed Periods the re-close versioned </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public RecloseClosedPeriodResponse execute() throws ApiException {
+            ApiResponse<RecloseClosedPeriodResponse> localVarResp = recloseClosedPeriodWithHttpInfo(scope, code, closedPeriodId, recloseClosedPeriodRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute recloseClosedPeriod request. Use any specified configuration options to override any other configuration for this request only.
+         * @return RecloseClosedPeriodResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Closed Periods the re-close versioned </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public RecloseClosedPeriodResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<RecloseClosedPeriodResponse> localVarResp = recloseClosedPeriodWithHttpInfo(scope, code, closedPeriodId, recloseClosedPeriodRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute recloseClosedPeriod request with HTTP info returned
+         * @return ApiResponse&lt;RecloseClosedPeriodResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Closed Periods the re-close versioned </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<RecloseClosedPeriodResponse> executeWithHttpInfo() throws ApiException {
+            return recloseClosedPeriodWithHttpInfo(scope, code, closedPeriodId, recloseClosedPeriodRequest);
+        }
+
+        /**
+         * Execute recloseClosedPeriod request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;RecloseClosedPeriodResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Closed Periods the re-close versioned </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<RecloseClosedPeriodResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return recloseClosedPeriodWithHttpInfo(scope, code, closedPeriodId, recloseClosedPeriodRequest, opts);
+        }
+
+        /**
+         * Execute recloseClosedPeriod request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Closed Periods the re-close versioned </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<RecloseClosedPeriodResponse> _callback) throws ApiException {
+            return recloseClosedPeriodAsync(scope, code, closedPeriodId, recloseClosedPeriodRequest, _callback);
+        }
+
+        /**
+         * Execute recloseClosedPeriod request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Closed Periods the re-close versioned </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<RecloseClosedPeriodResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return recloseClosedPeriodAsync(scope, code, closedPeriodId, recloseClosedPeriodRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] RecloseClosedPeriod: [EXPERIMENTAL] Re-close a Closed Period at later cut-offs
+     * Moves a Closed Period&#39;s cut-offs later so that activity booked since it was closed is included in it. Every later  Closed Period whose cut-offs would otherwise be earlier is raised to the same cut-off, and the first Closed Period  after those is given a new version too, because the activity it carried as true-ups moves back. All of this is  written in one step, so every version shares one asAt; the earlier versions stay readable with that asAt.  Cut-offs only move later and never past the latest asAt in LUSID. Re-closing does not check that the restated  periods&#39; data still values; a recipe or market data that resolved at the old cut-off may not at the new one.  Closed Periods of Funds cannot be re-closed through this endpoint.
+     * @param scope The scope of the specified Timeline. (required)
+     * @param code The code of the specified Timeline. Together with the scope this uniquely identifies the Timeline. (required)
+     * @param closedPeriodId The id of the Closed Period to re-close. (required)
+     * @param recloseClosedPeriodRequest The new cut-offs, an optional reason, and whether to only preview the changes. (required)
+     * @return APIrecloseClosedPeriodRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Closed Periods the re-close versioned </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIrecloseClosedPeriodRequest recloseClosedPeriod(String scope, String code, String closedPeriodId, RecloseClosedPeriodRequest recloseClosedPeriodRequest) {
+        return new APIrecloseClosedPeriodRequest(scope, code, closedPeriodId, recloseClosedPeriodRequest);
     }
     private okhttp3.Call setPostCloseActivityCall(String scope, String code, String closedPeriodId, PostCloseActivitiesRequest postCloseActivitiesRequest, final ApiCallback _callback) throws ApiException {
         return setPostCloseActivityCall(scope, code, closedPeriodId, postCloseActivitiesRequest,  _callback, new ConfigurationOptions());

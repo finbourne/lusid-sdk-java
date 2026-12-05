@@ -68,7 +68,7 @@ public class WithholdingTaxValueSource {
   }
 
    /**
-   * The name of the matching dimension this declaration populates, as it appears in the dataset field schema. A declaration naming a dimension neither dataset has is rejected. The value read for the dimension named instrumentDomicile is also stamped on the transaction as its tax market, in the property Transaction/system/WhtTaxMarket, so give that dimension a source that reads the instrument&#39;s country. The name is case-sensitive: a dimension with any other name gives no tax market, and a name that differs from it only in case is rejected.
+   * The name of the matching dimension this declaration populates, as it appears in the dataset field schema. A declaration naming a dimension neither dataset has is rejected. The value read for the dimension named investmentCountry is also stamped on the transaction as its tax market, in the property Transaction/system/WhtTaxMarket, so give that dimension a source that reads the instrument&#39;s country. The name is case-sensitive: a dimension with any other name gives no tax market, and a name that differs from it only in case is rejected.
    * @return dimension
   **/
   @jakarta.annotation.Nonnull

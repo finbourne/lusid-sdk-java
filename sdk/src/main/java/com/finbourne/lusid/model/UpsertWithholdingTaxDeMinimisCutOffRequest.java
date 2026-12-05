@@ -51,9 +51,9 @@ import com.finbourne.lusid.JSON;
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class UpsertWithholdingTaxDeMinimisCutOffRequest {
-  public static final String SERIALIZED_NAME_FUND = "fund";
-  @SerializedName(SERIALIZED_NAME_FUND)
-  private ResourceId fund;
+  public static final String SERIALIZED_NAME_PORTFOLIO = "portfolio";
+  @SerializedName(SERIALIZED_NAME_PORTFOLIO)
+  private ResourceId portfolio;
 
   public static final String SERIALIZED_NAME_TAX_MARKET = "taxMarket";
   @SerializedName(SERIALIZED_NAME_TAX_MARKET)
@@ -71,27 +71,31 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
   @SerializedName(SERIALIZED_NAME_CUT_OFF_AMOUNT)
   private java.math.BigDecimal cutOffAmount;
 
+  public static final String SERIALIZED_NAME_BASE_CURRENCY = "baseCurrency";
+  @SerializedName(SERIALIZED_NAME_BASE_CURRENCY)
+  private String baseCurrency;
+
   public UpsertWithholdingTaxDeMinimisCutOffRequest() {
   }
 
-  public UpsertWithholdingTaxDeMinimisCutOffRequest fund(ResourceId fund) {
+  public UpsertWithholdingTaxDeMinimisCutOffRequest portfolio(ResourceId portfolio) {
     
-    this.fund = fund;
+    this.portfolio = portfolio;
     return this;
   }
 
    /**
-   * Get fund
-   * @return fund
+   * Get portfolio
+   * @return portfolio
   **/
   @jakarta.annotation.Nullable
-  public ResourceId getFund() {
-    return fund;
+  public ResourceId getPortfolio() {
+    return portfolio;
   }
 
 
-  public void setFund(ResourceId fund) {
-    this.fund = fund;
+  public void setPortfolio(ResourceId portfolio) {
+    this.portfolio = portfolio;
   }
 
 
@@ -123,7 +127,7 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
   }
 
    /**
-   * The instrument type the cut-off applies to: the LUSID instrument type of the instrument that paid the income. It is compared exactly and case-sensitively. Omitted for a cut-off that applies to every instrument type. Available values: Bond, CashPerpetual, CapFloor, CashSettled, CreditDefaultSwap, ForwardRateAgreement, Future, FxForward, FxOption, Index, InterestRateSwap, QuotedSecurity, Repo, ExoticInstrument, Equity, InterestRateSwaption, EquityOption, FixedLeg, FloatingLeg, BespokeCashFlowsLeg, StructuredInstrument, TermDeposit, ContractForDifference, EquitySwap, CdsIndex, Basket, FundingLeg, FxSwap, SimpleInstrument, ExchangeTradedOption, ReferenceInstrument, ComplexBond, InflationLinkedBond, InflationSwap, SimpleCashFlowLoan, TotalReturnSwap, InflationLeg, FundShareClass, FlexibleLoan, Cash, UnsettledCash, MasteredInstrument, LoanFacility, FlexibleDeposit, FlexibleRepo, ToBeAnnounced, VolatilitySwap, ToBeAnnouncedOption, CommodityForward, BondOption, CdsOption, CommodityCalendarSwap, CapitalInterest, BondForward, PreferredShare, WholeLoanFacility, StripBond, Unknown.
+   * The instrument type the cut-off applies to: your own class of the instrument that paid the income, the same value as in your withholding tax rate datasets. It is compared exactly and case-sensitively, and it is not trimmed. Omitted for a cut-off that applies to every instrument type.
    * @return instrumentType
   **/
   @jakarta.annotation.Nullable
@@ -144,7 +148,7 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
   }
 
    /**
-   * The effective datetime or cut label from which the cut-off applies. With the fund, the tax market and the instrument type it identifies the cut-off: a later effectiveAt for the same fund, tax market and instrument type supersedes it from then on.
+   * The effective datetime or cut label from which the cut-off applies. With the portfolio, the tax market, the instrument type and the base currency it identifies the cut-off: a later effectiveAt for the same portfolio, tax market, instrument type and base currency supersedes it from then on.
    * @return effectiveAt
   **/
   @jakarta.annotation.Nonnull
@@ -165,7 +169,7 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
   }
 
    /**
-   * The cut-off amount, in the base currency of the claim&#39;s fund. A withholding tax reclaim claim is de minimis when its outstanding amount, in base currency at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.
+   * The cut-off amount, in the cut-off&#39;s base currency. A withholding tax reclaim claim is de minimis when its outstanding amount, in the base currency of its portfolio at the trade-date rate, is at or below this amount. It must not be negative. At zero, no claim with an amount outstanding is de minimis.
    * @return cutOffAmount
   **/
   @jakarta.annotation.Nonnull
@@ -179,6 +183,27 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
   }
 
 
+  public UpsertWithholdingTaxDeMinimisCutOffRequest baseCurrency(String baseCurrency) {
+    
+    this.baseCurrency = baseCurrency;
+    return this;
+  }
+
+   /**
+   * The base currency of the portfolios the cut-off applies to, which is the currency of the cut-off amount. The cut-off applies only to a portfolio with this base currency, and its amount is never converted. It is compared exactly and case-sensitively.
+   * @return baseCurrency
+  **/
+  @jakarta.annotation.Nonnull
+  public String getBaseCurrency() {
+    return baseCurrency;
+  }
+
+
+  public void setBaseCurrency(String baseCurrency) {
+    this.baseCurrency = baseCurrency;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -189,11 +214,12 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
       return false;
     }
     UpsertWithholdingTaxDeMinimisCutOffRequest upsertWithholdingTaxDeMinimisCutOffRequest = (UpsertWithholdingTaxDeMinimisCutOffRequest) o;
-    return Objects.equals(this.fund, upsertWithholdingTaxDeMinimisCutOffRequest.fund) &&
+    return Objects.equals(this.portfolio, upsertWithholdingTaxDeMinimisCutOffRequest.portfolio) &&
         Objects.equals(this.taxMarket, upsertWithholdingTaxDeMinimisCutOffRequest.taxMarket) &&
         Objects.equals(this.instrumentType, upsertWithholdingTaxDeMinimisCutOffRequest.instrumentType) &&
         Objects.equals(this.effectiveAt, upsertWithholdingTaxDeMinimisCutOffRequest.effectiveAt) &&
-        (this.cutOffAmount.compareTo(upsertWithholdingTaxDeMinimisCutOffRequest.getCutOffAmount()) == 0);
+        (this.cutOffAmount.compareTo(upsertWithholdingTaxDeMinimisCutOffRequest.getCutOffAmount()) == 0) &&
+        Objects.equals(this.baseCurrency, upsertWithholdingTaxDeMinimisCutOffRequest.baseCurrency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -202,7 +228,7 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(fund, taxMarket, instrumentType, effectiveAt, cutOffAmount);
+    return Objects.hash(portfolio, taxMarket, instrumentType, effectiveAt, cutOffAmount, baseCurrency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -216,11 +242,12 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpsertWithholdingTaxDeMinimisCutOffRequest {\n");
-    sb.append("    fund: ").append(toIndentedString(fund)).append("\n");
+    sb.append("    portfolio: ").append(toIndentedString(portfolio)).append("\n");
     sb.append("    taxMarket: ").append(toIndentedString(taxMarket)).append("\n");
     sb.append("    instrumentType: ").append(toIndentedString(instrumentType)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("    cutOffAmount: ").append(toIndentedString(cutOffAmount)).append("\n");
+    sb.append("    baseCurrency: ").append(toIndentedString(baseCurrency)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -243,16 +270,18 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("fund");
+    openapiFields.add("portfolio");
     openapiFields.add("taxMarket");
     openapiFields.add("instrumentType");
     openapiFields.add("effectiveAt");
     openapiFields.add("cutOffAmount");
+    openapiFields.add("baseCurrency");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("effectiveAt");
     openapiRequiredFields.add("cutOffAmount");
+    openapiRequiredFields.add("baseCurrency");
   }
 
  /**
@@ -275,9 +304,9 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `fund`
-      if (jsonObj.get("fund") != null && !jsonObj.get("fund").isJsonNull()) {
-        ResourceId.validateJsonElement(jsonObj.get("fund"));
+      // validate the optional field `portfolio`
+      if (jsonObj.get("portfolio") != null && !jsonObj.get("portfolio").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("portfolio"));
       }
       if ((jsonObj.get("taxMarket") != null && !jsonObj.get("taxMarket").isJsonNull()) && !jsonObj.get("taxMarket").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `taxMarket` to be a primitive type in the JSON string but got `%s`", jsonObj.get("taxMarket").toString()));
@@ -287,6 +316,9 @@ public class UpsertWithholdingTaxDeMinimisCutOffRequest {
       }
       if (!jsonObj.get("effectiveAt").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `effectiveAt` to be a primitive type in the JSON string but got `%s`", jsonObj.get("effectiveAt").toString()));
+      }
+      if (!jsonObj.get("baseCurrency").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `baseCurrency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("baseCurrency").toString()));
       }
   }
 

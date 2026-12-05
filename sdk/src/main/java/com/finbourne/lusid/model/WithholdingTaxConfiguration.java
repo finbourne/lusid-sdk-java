@@ -89,6 +89,14 @@ public class WithholdingTaxConfiguration {
   @SerializedName(SERIALIZED_NAME_CLAIM_DEADLINE_DATASET)
   private ResourceId claimDeadlineDataset;
 
+  public static final String SERIALIZED_NAME_DEFAULT_REVIEW_TEAM = "defaultReviewTeam";
+  @SerializedName(SERIALIZED_NAME_DEFAULT_REVIEW_TEAM)
+  private String defaultReviewTeam;
+
+  public static final String SERIALIZED_NAME_OTHER_REVIEW_TEAMS = "otherReviewTeams";
+  @SerializedName(SERIALIZED_NAME_OTHER_REVIEW_TEAMS)
+  private List<String> otherReviewTeams;
+
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
   private List<Link> links;
@@ -280,6 +288,56 @@ public class WithholdingTaxConfiguration {
   }
 
 
+  public WithholdingTaxConfiguration defaultReviewTeam(String defaultReviewTeam) {
+    
+    this.defaultReviewTeam = defaultReviewTeam;
+    return this;
+  }
+
+   /**
+   * The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted.
+   * @return defaultReviewTeam
+  **/
+  @jakarta.annotation.Nullable
+  public String getDefaultReviewTeam() {
+    return defaultReviewTeam;
+  }
+
+
+  public void setDefaultReviewTeam(String defaultReviewTeam) {
+    this.defaultReviewTeam = defaultReviewTeam;
+  }
+
+
+  public WithholdingTaxConfiguration otherReviewTeams(List<String> otherReviewTeams) {
+    
+    this.otherReviewTeams = otherReviewTeams;
+    return this;
+  }
+
+  public WithholdingTaxConfiguration addOtherReviewTeamsItem(String otherReviewTeamsItem) {
+    if (this.otherReviewTeams == null) {
+      this.otherReviewTeams = new ArrayList<>();
+    }
+    this.otherReviewTeams.add(otherReviewTeamsItem);
+    return this;
+  }
+
+   /**
+   * The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents.
+   * @return otherReviewTeams
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getOtherReviewTeams() {
+    return otherReviewTeams;
+  }
+
+
+  public void setOtherReviewTeams(List<String> otherReviewTeams) {
+    this.otherReviewTeams = otherReviewTeams;
+  }
+
+
   public WithholdingTaxConfiguration links(List<Link> links) {
     
     this.links = links;
@@ -327,6 +385,8 @@ public class WithholdingTaxConfiguration {
         Objects.equals(this.valueSources, withholdingTaxConfiguration.valueSources) &&
         Objects.equals(this.version, withholdingTaxConfiguration.version) &&
         Objects.equals(this.claimDeadlineDataset, withholdingTaxConfiguration.claimDeadlineDataset) &&
+        Objects.equals(this.defaultReviewTeam, withholdingTaxConfiguration.defaultReviewTeam) &&
+        Objects.equals(this.otherReviewTeams, withholdingTaxConfiguration.otherReviewTeams) &&
         Objects.equals(this.links, withholdingTaxConfiguration.links);
   }
 
@@ -336,7 +396,7 @@ public class WithholdingTaxConfiguration {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, links);
+    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -358,6 +418,8 @@ public class WithholdingTaxConfiguration {
     sb.append("    valueSources: ").append(toIndentedString(valueSources)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
+    sb.append("    defaultReviewTeam: ").append(toIndentedString(defaultReviewTeam)).append("\n");
+    sb.append("    otherReviewTeams: ").append(toIndentedString(otherReviewTeams)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -389,6 +451,8 @@ public class WithholdingTaxConfiguration {
     openapiFields.add("valueSources");
     openapiFields.add("version");
     openapiFields.add("claimDeadlineDataset");
+    openapiFields.add("defaultReviewTeam");
+    openapiFields.add("otherReviewTeams");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -452,6 +516,13 @@ public class WithholdingTaxConfiguration {
       // validate the optional field `claimDeadlineDataset`
       if (jsonObj.get("claimDeadlineDataset") != null && !jsonObj.get("claimDeadlineDataset").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("claimDeadlineDataset"));
+      }
+      if ((jsonObj.get("defaultReviewTeam") != null && !jsonObj.get("defaultReviewTeam").isJsonNull()) && !jsonObj.get("defaultReviewTeam").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `defaultReviewTeam` to be a primitive type in the JSON string but got `%s`", jsonObj.get("defaultReviewTeam").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("otherReviewTeams") != null && !jsonObj.get("otherReviewTeams").isJsonNull() && !jsonObj.get("otherReviewTeams").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `otherReviewTeams` to be an array in the JSON string but got `%s`", jsonObj.get("otherReviewTeams").toString()));
       }
       if (jsonObj.get("links") != null && !jsonObj.get("links").isJsonNull()) {
         JsonArray jsonArraylinks = jsonObj.getAsJsonArray("links");

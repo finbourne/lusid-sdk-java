@@ -30,10 +30,10 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**listComplianceRunsV3**](ComplianceApi.md#listComplianceRunsV3) | **GET** /api/compliance/v3/runs | [EXPERIMENTAL] ListComplianceRunsV3: [EXPERIMENTAL] List saved V3 compliance runs. |
 | [**listComplianceTemplates**](ComplianceApi.md#listComplianceTemplates) | **GET** /api/compliance/templates | [EARLY ACCESS] ListComplianceTemplates: List compliance templates. |
 | [**listOrderBreachHistory**](ComplianceApi.md#listOrderBreachHistory) | **GET** /api/compliance/runs/breaches | [EARLY ACCESS] ListOrderBreachHistory: List Historical Order Breaches. |
+| [**markComplianceRunV3Incomplete**](ComplianceApi.md#markComplianceRunV3Incomplete) | **POST** /api/compliance/v3/runs/{scope}/{code}/$markincomplete | [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete. |
 | [**runCompliance**](ComplianceApi.md#runCompliance) | **POST** /api/compliance/runs | [EARLY ACCESS] RunCompliance: Run a compliance check. |
 | [**runCompliancePreview**](ComplianceApi.md#runCompliancePreview) | **POST** /api/compliance/preview/runs | [EARLY ACCESS] RunCompliancePreview: Run a compliance check. |
-| [**runComplianceV3**](ComplianceApi.md#runComplianceV3) | **POST** /api/compliance/v3/runs | [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios. |
-| [**runComplianceV3PreTrade**](ComplianceApi.md#runComplianceV3PreTrade) | **POST** /api/compliance/v3/runs/$pretrade | [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios. |
+| [**runComplianceV3Test**](ComplianceApi.md#runComplianceV3Test) | **POST** /api/compliance/v3/runs/$test | [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios. |
 | [**updateComplianceTemplate**](ComplianceApi.md#updateComplianceTemplate) | **PUT** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] UpdateComplianceTemplate: Update a ComplianceRuleTemplate |
 | [**upsertComplianceRule**](ComplianceApi.md#upsertComplianceRule) | **POST** /api/compliance/rules | [EARLY ACCESS] UpsertComplianceRule: Upsert a compliance rule. |
 | [**upsertComplianceRuleGroupV3**](ComplianceApi.md#upsertComplianceRuleGroupV3) | **POST** /api/compliance/v3/rulegroups | [EXPERIMENTAL] UpsertComplianceRuleGroupV3: [EXPERIMENTAL] Upsert a V3 compliance rule group. |
@@ -2549,6 +2549,101 @@ public class ComplianceApiExample {
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 
+## markComplianceRunV3Incomplete
+
+> ComplianceRunV3Info markComplianceRunV3Incomplete(scope, code, markComplianceRunV3IncompleteRequest)
+
+[EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+
+Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.ComplianceApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ComplianceApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // ComplianceApi apiInstance = apiFactory.build(ComplianceApi.class);
+
+        ComplianceApi apiInstance = ApiFactoryBuilder.build(fileName).build(ComplianceApi.class);
+        String scope = "scope_example"; // String | The run's scope.
+        String code = "code_example"; // String | The run's code.
+        MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest = new MarkComplianceRunV3IncompleteRequest(); // MarkComplianceRunV3IncompleteRequest | Why the run is marked Incomplete.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ComplianceRunV3Info result = apiInstance.markComplianceRunV3Incomplete(scope, code, markComplianceRunV3IncompleteRequest).execute(opts);
+
+            ComplianceRunV3Info result = apiInstance.markComplianceRunV3Incomplete(scope, code, markComplianceRunV3IncompleteRequest).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ComplianceApi#markComplianceRunV3Incomplete");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The run&#39;s scope. | |
+| **code** | **String**| The run&#39;s code. | |
+| **markComplianceRunV3IncompleteRequest** | [**MarkComplianceRunV3IncompleteRequest**](MarkComplianceRunV3IncompleteRequest.md)| Why the run is marked Incomplete. | |
+
+### Return type
+
+[**ComplianceRunV3Info**](ComplianceRunV3Info.md)
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The run, marked Incomplete. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+
 ## runCompliance
 
 > ComplianceRunInfoV2 runCompliance(runScope, ruleScope, isPreTrade, recipeIdScope, recipeIdCode)
@@ -2747,104 +2842,13 @@ public class ComplianceApiExample {
 [Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 
-## runComplianceV3
+## runComplianceV3Test
 
-> ComplianceRunV3Response runComplianceV3(runComplianceV3Request)
+> ComplianceRunV3Info runComplianceV3Test(runComplianceV3Request)
 
-[EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
+[EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
 
-Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
-
-### Example
-
-```java
-import com.finbourne.lusid.model.*;
-import com.finbourne.lusid.api.ComplianceApi;
-import com.finbourne.lusid.extensions.ApiConfigurationException;
-import com.finbourne.lusid.extensions.ApiFactoryBuilder;
-import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
-
-import java.io.FileNotFoundException;
-import java.io.PrintWriter;
-import java.io.UnsupportedEncodingException;
-
-public class ComplianceApiExample {
-
-    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
-        String fileName = "secrets.json";
-        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
-          writer.write("{" +
-            "\"api\": {" +
-            "    \"tokenUrl\": \"<your-token-url>\"," +
-            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
-            "    \"username\": \"<your-username>\"," +
-            "    \"password\": \"<your-password>\"," +
-            "    \"clientId\": \"<your-client-id>\"," +
-            "    \"clientSecret\": \"<your-client-secret>\"" +
-            "  }" +
-            "}");
-        }
-
-        // uncomment the below to use configuration overrides
-        // ConfigurationOptions opts = new ConfigurationOptions();
-        // opts.setTotalTimeoutMs(2000);
-        
-        // uncomment the below to use an api factory with overrides
-        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
-        // ComplianceApi apiInstance = apiFactory.build(ComplianceApi.class);
-
-        ComplianceApi apiInstance = ApiFactoryBuilder.build(fileName).build(ComplianceApi.class);
-        RunComplianceV3Request runComplianceV3Request = new RunComplianceV3Request(); // RunComplianceV3Request | 
-        try {
-            // uncomment the below to set overrides at the request level
-            // ComplianceRunV3Response result = apiInstance.runComplianceV3(runComplianceV3Request).execute(opts);
-
-            ComplianceRunV3Response result = apiInstance.runComplianceV3(runComplianceV3Request).execute();
-            System.out.println(result.toJson());
-        } catch (ApiException e) {
-            System.err.println("Exception when calling ComplianceApi#runComplianceV3");
-            System.err.println("Status code: " + e.getCode());
-            System.err.println("Reason: " + e.getResponseBody());
-            e.printStackTrace();
-        }
-    }
-}
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **runComplianceV3Request** | [**RunComplianceV3Request**](RunComplianceV3Request.md)|  | [optional] |
-
-### Return type
-
-[**ComplianceRunV3Response**](ComplianceRunV3Response.md)
-
-### HTTP request headers
-
-- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
-- **Accept**: text/plain, application/json, text/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | The result of each V3 compliance rule that was run. |  -  |
-| **400** | The details of the input related failure |  -  |
-| **0** | Error response |  -  |
-
-[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
-
-
-## runComplianceV3PreTrade
-
-> ComplianceRunV3Response runComplianceV3PreTrade(runComplianceV3Request)
-
-[EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
-
-Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
+Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
 
 ### Example
 
@@ -2885,15 +2889,15 @@ public class ComplianceApiExample {
         // ComplianceApi apiInstance = apiFactory.build(ComplianceApi.class);
 
         ComplianceApi apiInstance = ApiFactoryBuilder.build(fileName).build(ComplianceApi.class);
-        RunComplianceV3Request runComplianceV3Request = new RunComplianceV3Request(); // RunComplianceV3Request | 
+        RunComplianceV3Request runComplianceV3Request = new RunComplianceV3Request(); // RunComplianceV3Request | The rules and portfolios to run, the recipe, the schedule, and optionally the run's scope   and the datetimes to evaluate at.
         try {
             // uncomment the below to set overrides at the request level
-            // ComplianceRunV3Response result = apiInstance.runComplianceV3PreTrade(runComplianceV3Request).execute(opts);
+            // ComplianceRunV3Info result = apiInstance.runComplianceV3Test(runComplianceV3Request).execute(opts);
 
-            ComplianceRunV3Response result = apiInstance.runComplianceV3PreTrade(runComplianceV3Request).execute();
+            ComplianceRunV3Info result = apiInstance.runComplianceV3Test(runComplianceV3Request).execute();
             System.out.println(result.toJson());
         } catch (ApiException e) {
-            System.err.println("Exception when calling ComplianceApi#runComplianceV3PreTrade");
+            System.err.println("Exception when calling ComplianceApi#runComplianceV3Test");
             System.err.println("Status code: " + e.getCode());
             System.err.println("Reason: " + e.getResponseBody());
             e.printStackTrace();
@@ -2907,11 +2911,11 @@ public class ComplianceApiExample {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **runComplianceV3Request** | [**RunComplianceV3Request**](RunComplianceV3Request.md)|  | [optional] |
+| **runComplianceV3Request** | [**RunComplianceV3Request**](RunComplianceV3Request.md)| The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope   and the datetimes to evaluate at. | |
 
 ### Return type
 
-[**ComplianceRunV3Response**](ComplianceRunV3Response.md)
+[**ComplianceRunV3Info**](ComplianceRunV3Info.md)
 
 ### HTTP request headers
 
@@ -2922,7 +2926,7 @@ public class ComplianceApiExample {
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **200** | The result of each V3 compliance rule that was run pre-trade. |  -  |
+| **202** | The run as created, Pending. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

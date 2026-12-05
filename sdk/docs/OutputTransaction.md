@@ -52,6 +52,7 @@ Name | Type | Description | Notes
 **isExcluded** | **Boolean** | Whether the transaction was excluded from the portfolio&#39;s holdings by the portfolio&#39;s transaction exclusion filter. | [optional] [default to Boolean]
 **entityLinks** | [**List&lt;TransactionEntityLink&gt;**](TransactionEntityLink.md) | Links to the entities that manage this transaction. | [optional] [default to List<TransactionEntityLink>]
 **sourcePortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**settledToPortfolioRate** | **java.math.BigDecimal** | The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.lusid.model.OutputTransaction;
@@ -106,6 +107,7 @@ StagedModificationsInfo StagedModifications = new StagedModificationsInfo();
 Boolean IsExcluded = true;
 @jakarta.annotation.Nullable List<TransactionEntityLink> EntityLinks = new List<TransactionEntityLink>();
 ResourceId SourcePortfolioId = new ResourceId();
+@jakarta.annotation.Nullable java.math.BigDecimal SettledToPortfolioRate = new java.math.BigDecimal("100.00");
 
 
 OutputTransaction outputTransactionInstance = new OutputTransaction()
@@ -155,7 +157,8 @@ OutputTransaction outputTransactionInstance = new OutputTransaction()
     .UnresolvedCustodianAccounts(UnresolvedCustodianAccounts)
     .IsExcluded(IsExcluded)
     .EntityLinks(EntityLinks)
-    .SourcePortfolioId(SourcePortfolioId);
+    .SourcePortfolioId(SourcePortfolioId)
+    .SettledToPortfolioRate(SettledToPortfolioRate);
 ```
 
 

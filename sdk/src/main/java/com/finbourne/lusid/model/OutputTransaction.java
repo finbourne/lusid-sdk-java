@@ -318,6 +318,10 @@ public class OutputTransaction {
   @SerializedName(SERIALIZED_NAME_SOURCE_PORTFOLIO_ID)
   private ResourceId sourcePortfolioId;
 
+  public static final String SERIALIZED_NAME_SETTLED_TO_PORTFOLIO_RATE = "settledToPortfolioRate";
+  @SerializedName(SERIALIZED_NAME_SETTLED_TO_PORTFOLIO_RATE)
+  private java.math.BigDecimal settledToPortfolioRate;
+
   public OutputTransaction() {
   }
 
@@ -1380,6 +1384,27 @@ public class OutputTransaction {
   }
 
 
+  public OutputTransaction settledToPortfolioRate(java.math.BigDecimal settledToPortfolioRate) {
+    
+    this.settledToPortfolioRate = settledToPortfolioRate;
+    return this;
+  }
+
+   /**
+   * The exchange rate between the settlement and portfolio currency, on the trade date and unrounded. It is the rate LUSID applies to a transaction type side whose rate is SettledToPortfolioRate, and so can convert any settlement currency amount to the portfolio currency. It is the effective transaction to portfolio rate divided by the exchange rate, and is null when either is zero. Read only.
+   * @return settledToPortfolioRate
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getSettledToPortfolioRate() {
+    return settledToPortfolioRate;
+  }
+
+
+  public void setSettledToPortfolioRate(java.math.BigDecimal settledToPortfolioRate) {
+    this.settledToPortfolioRate = settledToPortfolioRate;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -1436,7 +1461,8 @@ public class OutputTransaction {
         Objects.equals(this.unresolvedCustodianAccounts, outputTransaction.unresolvedCustodianAccounts) &&
         Objects.equals(this.isExcluded, outputTransaction.isExcluded) &&
         Objects.equals(this.entityLinks, outputTransaction.entityLinks) &&
-        Objects.equals(this.sourcePortfolioId, outputTransaction.sourcePortfolioId);
+        Objects.equals(this.sourcePortfolioId, outputTransaction.sourcePortfolioId) &&
+        (this.settledToPortfolioRate.compareTo(outputTransaction.getSettledToPortfolioRate()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1445,7 +1471,7 @@ public class OutputTransaction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, type, description, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionAmount, transactionPrice, totalConsideration, exchangeRate, transactionToPortfolioRate, transactionCurrency, properties, counterpartyId, source, transactionStatus, entryDateTime, cancelDateTime, realisedGainLoss, holdingIds, sourceType, sourceInstrumentEventId, sourceHoldingEntitlementId, custodianAccount, transactionGroupId, resolvedTransactionTypeDetails, grossTransactionAmount, otcConfirmation, orderId, allocationId, accountingDate, economics, dataModelMembership, sequence, sequencePriority, settlementSummary, version, stagedModifications, custodianEntries, resolvedCustodianAccounts, unresolvedCustodianAccounts, isExcluded, entityLinks, sourcePortfolioId);
+    return Objects.hash(transactionId, type, description, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionAmount, transactionPrice, totalConsideration, exchangeRate, transactionToPortfolioRate, transactionCurrency, properties, counterpartyId, source, transactionStatus, entryDateTime, cancelDateTime, realisedGainLoss, holdingIds, sourceType, sourceInstrumentEventId, sourceHoldingEntitlementId, custodianAccount, transactionGroupId, resolvedTransactionTypeDetails, grossTransactionAmount, otcConfirmation, orderId, allocationId, accountingDate, economics, dataModelMembership, sequence, sequencePriority, settlementSummary, version, stagedModifications, custodianEntries, resolvedCustodianAccounts, unresolvedCustodianAccounts, isExcluded, entityLinks, sourcePortfolioId, settledToPortfolioRate);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1506,6 +1532,7 @@ public class OutputTransaction {
     sb.append("    isExcluded: ").append(toIndentedString(isExcluded)).append("\n");
     sb.append("    entityLinks: ").append(toIndentedString(entityLinks)).append("\n");
     sb.append("    sourcePortfolioId: ").append(toIndentedString(sourcePortfolioId)).append("\n");
+    sb.append("    settledToPortfolioRate: ").append(toIndentedString(settledToPortfolioRate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1575,6 +1602,7 @@ public class OutputTransaction {
     openapiFields.add("isExcluded");
     openapiFields.add("entityLinks");
     openapiFields.add("sourcePortfolioId");
+    openapiFields.add("settledToPortfolioRate");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

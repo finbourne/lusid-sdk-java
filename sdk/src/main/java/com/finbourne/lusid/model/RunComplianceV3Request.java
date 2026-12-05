@@ -50,7 +50,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio&#39;s live order flow.
+ * A request for a Test run: the given V3 compliance rules evaluated against each of the given portfolios on its own,  valuing holdings with the supplied recipe, and each portfolio&#39;s result saved. A PreTrade run also includes each  portfolio&#39;s live order flow.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class RunComplianceV3Request {
@@ -73,6 +73,14 @@ public class RunComplianceV3Request {
   public static final String SERIALIZED_NAME_EVALUATION_AS_AT = "evaluationAsAt";
   @SerializedName(SERIALIZED_NAME_EVALUATION_AS_AT)
   private OffsetDateTime evaluationAsAt;
+
+  public static final String SERIALIZED_NAME_SCHEDULE = "schedule";
+  @SerializedName(SERIALIZED_NAME_SCHEDULE)
+  private String schedule;
+
+  public static final String SERIALIZED_NAME_RUN_SCOPE = "runScope";
+  @SerializedName(SERIALIZED_NAME_RUN_SCOPE)
+  private String runScope;
 
   public RunComplianceV3Request() {
   }
@@ -198,6 +206,48 @@ public class RunComplianceV3Request {
   }
 
 
+  public RunComplianceV3Request schedule(String schedule) {
+    
+    this.schedule = schedule;
+    return this;
+  }
+
+   /**
+   * Available values: PreTrade, PostTrade.
+   * @return schedule
+  **/
+  @jakarta.annotation.Nonnull
+  public String getSchedule() {
+    return schedule;
+  }
+
+
+  public void setSchedule(String schedule) {
+    this.schedule = schedule;
+  }
+
+
+  public RunComplianceV3Request runScope(String runScope) {
+    
+    this.runScope = runScope;
+    return this;
+  }
+
+   /**
+   * Get runScope
+   * @return runScope
+  **/
+  @jakarta.annotation.Nullable
+  public String getRunScope() {
+    return runScope;
+  }
+
+
+  public void setRunScope(String runScope) {
+    this.runScope = runScope;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -212,7 +262,9 @@ public class RunComplianceV3Request {
         Objects.equals(this.portfolioIds, runComplianceV3Request.portfolioIds) &&
         Objects.equals(this.recipeId, runComplianceV3Request.recipeId) &&
         Objects.equals(this.evaluationEffectiveAt, runComplianceV3Request.evaluationEffectiveAt) &&
-        Objects.equals(this.evaluationAsAt, runComplianceV3Request.evaluationAsAt);
+        Objects.equals(this.evaluationAsAt, runComplianceV3Request.evaluationAsAt) &&
+        Objects.equals(this.schedule, runComplianceV3Request.schedule) &&
+        Objects.equals(this.runScope, runComplianceV3Request.runScope);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -221,7 +273,7 @@ public class RunComplianceV3Request {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ruleIds, portfolioIds, recipeId, evaluationEffectiveAt, evaluationAsAt);
+    return Objects.hash(ruleIds, portfolioIds, recipeId, evaluationEffectiveAt, evaluationAsAt, schedule, runScope);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -240,6 +292,8 @@ public class RunComplianceV3Request {
     sb.append("    recipeId: ").append(toIndentedString(recipeId)).append("\n");
     sb.append("    evaluationEffectiveAt: ").append(toIndentedString(evaluationEffectiveAt)).append("\n");
     sb.append("    evaluationAsAt: ").append(toIndentedString(evaluationAsAt)).append("\n");
+    sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
+    sb.append("    runScope: ").append(toIndentedString(runScope)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -267,12 +321,15 @@ public class RunComplianceV3Request {
     openapiFields.add("recipeId");
     openapiFields.add("evaluationEffectiveAt");
     openapiFields.add("evaluationAsAt");
+    openapiFields.add("schedule");
+    openapiFields.add("runScope");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("ruleIds");
     openapiRequiredFields.add("portfolioIds");
     openapiRequiredFields.add("recipeId");
+    openapiRequiredFields.add("schedule");
   }
 
  /**
@@ -317,6 +374,12 @@ public class RunComplianceV3Request {
       };
       // validate the required field `recipeId`
       ResourceId.validateJsonElement(jsonObj.get("recipeId"));
+      if (!jsonObj.get("schedule").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `schedule` to be a primitive type in the JSON string but got `%s`", jsonObj.get("schedule").toString()));
+      }
+      if ((jsonObj.get("runScope") != null && !jsonObj.get("runScope").isJsonNull()) && !jsonObj.get("runScope").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `runScope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("runScope").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -39,7 +39,6 @@ import com.finbourne.lusid.model.ComplianceRunConfiguration;
 import com.finbourne.lusid.model.ComplianceRunInfoV2;
 import com.finbourne.lusid.model.ComplianceRunV3Info;
 import com.finbourne.lusid.model.ComplianceRunV3PortfolioResultInfo;
-import com.finbourne.lusid.model.ComplianceRunV3Response;
 import com.finbourne.lusid.model.ComplianceTemplate;
 import com.finbourne.lusid.model.CreateComplianceTemplateRequest;
 import com.finbourne.lusid.model.DecoratedComplianceRunSummary;
@@ -47,6 +46,7 @@ import com.finbourne.lusid.model.DecoratedComplianceRunSummaryRequest;
 import com.finbourne.lusid.model.DeletedEntityResponse;
 import com.finbourne.lusid.model.LusidProblemDetails;
 import com.finbourne.lusid.model.LusidValidationProblemDetails;
+import com.finbourne.lusid.model.MarkComplianceRunV3IncompleteRequest;
 import java.time.OffsetDateTime;
 import com.finbourne.lusid.model.PagedResourceListOfComplianceBreachV3Response;
 import com.finbourne.lusid.model.PagedResourceListOfComplianceRuleResponse;
@@ -7129,6 +7129,259 @@ public class ComplianceApi {
     public APIlistOrderBreachHistoryRequest listOrderBreachHistory() {
         return new APIlistOrderBreachHistoryRequest();
     }
+    private okhttp3.Call markComplianceRunV3IncompleteCall(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, final ApiCallback _callback) throws ApiException {
+        return markComplianceRunV3IncompleteCall(scope, code, markComplianceRunV3IncompleteRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call markComplianceRunV3IncompleteCall(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = markComplianceRunV3IncompleteRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/compliance/v3/runs/{scope}/{code}/$markincomplete"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call markComplianceRunV3IncompleteValidateBeforeCall(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling markComplianceRunV3Incomplete(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling markComplianceRunV3Incomplete(Async)");
+        }
+
+        // verify the required parameter 'markComplianceRunV3IncompleteRequest' is set
+        if (markComplianceRunV3IncompleteRequest == null) {
+            throw new ApiException("Missing the required parameter 'markComplianceRunV3IncompleteRequest' when calling markComplianceRunV3Incomplete(Async)");
+        }
+
+        return markComplianceRunV3IncompleteCall(scope, code, markComplianceRunV3IncompleteRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ComplianceRunV3Info> markComplianceRunV3IncompleteWithHttpInfo(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest) throws ApiException {
+        okhttp3.Call localVarCall = markComplianceRunV3IncompleteValidateBeforeCall(scope, code, markComplianceRunV3IncompleteRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ComplianceRunV3Info> markComplianceRunV3IncompleteWithHttpInfo(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = markComplianceRunV3IncompleteValidateBeforeCall(scope, code, markComplianceRunV3IncompleteRequest, null, opts);
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call markComplianceRunV3IncompleteAsync(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = markComplianceRunV3IncompleteValidateBeforeCall(scope, code, markComplianceRunV3IncompleteRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call markComplianceRunV3IncompleteAsync(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest, final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = markComplianceRunV3IncompleteValidateBeforeCall(scope, code, markComplianceRunV3IncompleteRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APImarkComplianceRunV3IncompleteRequest {
+        private final String scope;
+        private final String code;
+        private final MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest;
+
+        private APImarkComplianceRunV3IncompleteRequest(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.markComplianceRunV3IncompleteRequest = markComplianceRunV3IncompleteRequest;
+        }
+
+        /**
+         * Build call for markComplianceRunV3Incomplete
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The run, marked Incomplete. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return markComplianceRunV3IncompleteCall(scope, code, markComplianceRunV3IncompleteRequest, _callback);
+        }
+
+        /**
+         * Execute markComplianceRunV3Incomplete request
+         * @return ComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The run, marked Incomplete. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3Info execute() throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = markComplianceRunV3IncompleteWithHttpInfo(scope, code, markComplianceRunV3IncompleteRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute markComplianceRunV3Incomplete request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The run, marked Incomplete. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3Info execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = markComplianceRunV3IncompleteWithHttpInfo(scope, code, markComplianceRunV3IncompleteRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute markComplianceRunV3Incomplete request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The run, marked Incomplete. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo() throws ApiException {
+            return markComplianceRunV3IncompleteWithHttpInfo(scope, code, markComplianceRunV3IncompleteRequest);
+        }
+
+        /**
+         * Execute markComplianceRunV3Incomplete request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The run, marked Incomplete. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return markComplianceRunV3IncompleteWithHttpInfo(scope, code, markComplianceRunV3IncompleteRequest, opts);
+        }
+
+        /**
+         * Execute markComplianceRunV3Incomplete request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The run, marked Incomplete. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+            return markComplianceRunV3IncompleteAsync(scope, code, markComplianceRunV3IncompleteRequest, _callback);
+        }
+
+        /**
+         * Execute markComplianceRunV3Incomplete request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The run, marked Incomplete. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+            return markComplianceRunV3IncompleteAsync(scope, code, markComplianceRunV3IncompleteRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] MarkComplianceRunV3Incomplete: [EXPERIMENTAL] Mark a stalled V3 compliance run Incomplete.
+     * Use this endpoint to end a Pending or Running run that is no longer being evaluated, recording why. The results  saved for it are kept, and its portfolio outcomes show which portfolios finished. A run that has already ended  is refused.
+     * @param scope The run&#39;s scope. (required)
+     * @param code The run&#39;s code. (required)
+     * @param markComplianceRunV3IncompleteRequest Why the run is marked Incomplete. (required)
+     * @return APImarkComplianceRunV3IncompleteRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The run, marked Incomplete. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APImarkComplianceRunV3IncompleteRequest markComplianceRunV3Incomplete(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest) {
+        return new APImarkComplianceRunV3IncompleteRequest(scope, code, markComplianceRunV3IncompleteRequest);
+    }
     private okhttp3.Call runComplianceCall(String runScope, String ruleScope, Boolean isPreTrade, String recipeIdScope, String recipeIdCode, final ApiCallback _callback) throws ApiException {
         return runComplianceCall(runScope, ruleScope, isPreTrade, recipeIdScope, recipeIdCode,  _callback, new ConfigurationOptions());
     }
@@ -7698,11 +7951,11 @@ public class ComplianceApi {
     public APIrunCompliancePreviewRequest runCompliancePreview(String runScope, String ruleScope, String recipeIdScope, String recipeIdCode) {
         return new APIrunCompliancePreviewRequest(runScope, ruleScope, recipeIdScope, recipeIdCode);
     }
-    private okhttp3.Call runComplianceV3Call(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback) throws ApiException {
-        return runComplianceV3Call(runComplianceV3Request,  _callback, new ConfigurationOptions());
+    private okhttp3.Call runComplianceV3TestCall(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback) throws ApiException {
+        return runComplianceV3TestCall(runComplianceV3Request,  _callback, new ConfigurationOptions());
     }
 
-    private okhttp3.Call runComplianceV3Call(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call runComplianceV3TestCall(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -7719,7 +7972,7 @@ public class ComplianceApi {
         Object localVarPostBody = runComplianceV3Request;
 
         // create path and map variables
-        String localVarPath = "/api/compliance/v3/runs";
+        String localVarPath = "/api/compliance/v3/runs/$test";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -7753,426 +8006,185 @@ public class ComplianceApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call runComplianceV3ValidateBeforeCall(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
-        return runComplianceV3Call(runComplianceV3Request, _callback, opts);
-
-    }
-
-
-    private ApiResponse<ComplianceRunV3Response> runComplianceV3WithHttpInfo(RunComplianceV3Request runComplianceV3Request) throws ApiException {
-        okhttp3.Call localVarCall = runComplianceV3ValidateBeforeCall(runComplianceV3Request, null, new ConfigurationOptions());
-        Type localVarReturnType = new TypeToken<ComplianceRunV3Response>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    private ApiResponse<ComplianceRunV3Response> runComplianceV3WithHttpInfo(RunComplianceV3Request runComplianceV3Request, ConfigurationOptions opts) throws ApiException {
-        okhttp3.Call localVarCall = runComplianceV3ValidateBeforeCall(runComplianceV3Request, null, opts);
-        Type localVarReturnType = new TypeToken<ComplianceRunV3Response>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    private okhttp3.Call runComplianceV3Async(RunComplianceV3Request runComplianceV3Request, final ApiCallback<ComplianceRunV3Response> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = runComplianceV3ValidateBeforeCall(runComplianceV3Request, _callback, new ConfigurationOptions());
-        Type localVarReturnType = new TypeToken<ComplianceRunV3Response>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-
-    private okhttp3.Call runComplianceV3Async(RunComplianceV3Request runComplianceV3Request, final ApiCallback<ComplianceRunV3Response> _callback, ConfigurationOptions opts) throws ApiException {
-
-        okhttp3.Call localVarCall = runComplianceV3ValidateBeforeCall(runComplianceV3Request, _callback, opts);
-        Type localVarReturnType = new TypeToken<ComplianceRunV3Response>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-
-    public class APIrunComplianceV3Request {
-        private RunComplianceV3Request runComplianceV3Request;
-
-        private APIrunComplianceV3Request() {
+    private okhttp3.Call runComplianceV3TestValidateBeforeCall(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'runComplianceV3Request' is set
+        if (runComplianceV3Request == null) {
+            throw new ApiException("Missing the required parameter 'runComplianceV3Request' when calling runComplianceV3Test(Async)");
         }
 
-        /**
-         * Set runComplianceV3Request
-         * @param runComplianceV3Request  (optional)
-         * @return APIrunComplianceV3Request
-         */
-        public APIrunComplianceV3Request runComplianceV3Request(RunComplianceV3Request runComplianceV3Request) {
+        return runComplianceV3TestCall(runComplianceV3Request, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ComplianceRunV3Info> runComplianceV3TestWithHttpInfo(RunComplianceV3Request runComplianceV3Request) throws ApiException {
+        okhttp3.Call localVarCall = runComplianceV3TestValidateBeforeCall(runComplianceV3Request, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ComplianceRunV3Info> runComplianceV3TestWithHttpInfo(RunComplianceV3Request runComplianceV3Request, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = runComplianceV3TestValidateBeforeCall(runComplianceV3Request, null, opts);
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call runComplianceV3TestAsync(RunComplianceV3Request runComplianceV3Request, final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = runComplianceV3TestValidateBeforeCall(runComplianceV3Request, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call runComplianceV3TestAsync(RunComplianceV3Request runComplianceV3Request, final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = runComplianceV3TestValidateBeforeCall(runComplianceV3Request, _callback, opts);
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIrunComplianceV3TestRequest {
+        private final RunComplianceV3Request runComplianceV3Request;
+
+        private APIrunComplianceV3TestRequest(RunComplianceV3Request runComplianceV3Request) {
             this.runComplianceV3Request = runComplianceV3Request;
-            return this;
         }
 
         /**
-         * Build call for runComplianceV3
+         * Build call for runComplianceV3Test
          * @param _callback ApiCallback API callback
          * @return Call to execute
          * @throws ApiException If fail to serialize the request body object
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run. </td><td>  -  </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return runComplianceV3Call(runComplianceV3Request, _callback);
+            return runComplianceV3TestCall(runComplianceV3Request, _callback);
         }
 
         /**
-         * Execute runComplianceV3 request
-         * @return ComplianceRunV3Response
+         * Execute runComplianceV3Test request
+         * @return ComplianceRunV3Info
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run. </td><td>  -  </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public ComplianceRunV3Response execute() throws ApiException {
-            ApiResponse<ComplianceRunV3Response> localVarResp = runComplianceV3WithHttpInfo(runComplianceV3Request);
+        public ComplianceRunV3Info execute() throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = runComplianceV3TestWithHttpInfo(runComplianceV3Request);
             return localVarResp.getData();
         }
 
         /**
-         * Execute runComplianceV3 request. Use any specified configuration options to override any other configuration for this request only.
-         * @return ComplianceRunV3Response
+         * Execute runComplianceV3Test request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRunV3Info
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run. </td><td>  -  </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public ComplianceRunV3Response execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ComplianceRunV3Response> localVarResp = runComplianceV3WithHttpInfo(runComplianceV3Request, opts);
+        public ComplianceRunV3Info execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = runComplianceV3TestWithHttpInfo(runComplianceV3Request, opts);
             return localVarResp.getData();
         }
 
         /**
-         * Execute runComplianceV3 request with HTTP info returned
-         * @return ApiResponse&lt;ComplianceRunV3Response&gt;
+         * Execute runComplianceV3Test request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run. </td><td>  -  </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public ApiResponse<ComplianceRunV3Response> executeWithHttpInfo() throws ApiException {
-            return runComplianceV3WithHttpInfo(runComplianceV3Request);
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo() throws ApiException {
+            return runComplianceV3TestWithHttpInfo(runComplianceV3Request);
         }
 
         /**
-         * Execute runComplianceV3 request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
-         * @return ApiResponse&lt;ComplianceRunV3Response&gt;
+         * Execute runComplianceV3Test request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
          * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run. </td><td>  -  </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public ApiResponse<ComplianceRunV3Response> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return runComplianceV3WithHttpInfo(runComplianceV3Request, opts);
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return runComplianceV3TestWithHttpInfo(runComplianceV3Request, opts);
         }
 
         /**
-         * Execute runComplianceV3 request (asynchronously)
+         * Execute runComplianceV3Test request (asynchronously)
          * @param _callback The callback to be executed when the API call finishes
          * @return The request call
          * @throws ApiException If fail to process the API call, e.g. serializing the request body object
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run. </td><td>  -  </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Response> _callback) throws ApiException {
-            return runComplianceV3Async(runComplianceV3Request, _callback);
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+            return runComplianceV3TestAsync(runComplianceV3Request, _callback);
         }
 
         /**
-         * Execute runComplianceV3 request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * Execute runComplianceV3Test request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
          * @param _callback The callback to be executed when the API call finishes
          * @return The request call
          * @throws ApiException If fail to process the API call, e.g. serializing the request body object
          * @http.response.details
          <table summary="Response Details" border="1">
             <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run. </td><td>  -  </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
             <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
             <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
          </table>
          */
-        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Response> _callback, ConfigurationOptions opts) throws ApiException {
-            return runComplianceV3Async(runComplianceV3Request, _callback, opts);
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+            return runComplianceV3TestAsync(runComplianceV3Request, _callback, opts);
         }
     }
 
     /**
-     * [EXPERIMENTAL] RunComplianceV3: [EXPERIMENTAL] Run V3 compliance rules against one or more individual portfolios.
-     * Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, valuing holdings with the supplied recipe, and return each rule&#39;s result.
-     * @return APIrunComplianceV3Request
+     * [EXPERIMENTAL] RunComplianceV3Test: [EXPERIMENTAL] Start a Test run of V3 compliance rules against one or more individual portfolios.
+     * Use this endpoint to evaluate one or more V3 compliance rules against one or more individual portfolios, each  evaluated on its own, valuing holdings with the supplied recipe. The Schedule picks a pre-trade run, which  includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose schedule includes it are  evaluated. The run is saved Pending and evaluated in the background: poll GetComplianceRunV3 for its progress,  and list each portfolio&#39;s result with ListComplianceRunV3PortfolioResults as it is saved. A Test run never reads  the portfolios&#39; attached rules, raises no breach and affects no order.
+     * @param runComplianceV3Request The rules and portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope   and the datetimes to evaluate at. (required)
+     * @return APIrunComplianceV3TestRequest
      * @http.response.details
      <table summary="Response Details" border="1">
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The result of each V3 compliance rule that was run. </td><td>  -  </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
         <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
         <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
      </table>
      */
-    public APIrunComplianceV3Request runComplianceV3() {
-        return new APIrunComplianceV3Request();
-    }
-    private okhttp3.Call runComplianceV3PreTradeCall(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback) throws ApiException {
-        return runComplianceV3PreTradeCall(runComplianceV3Request,  _callback, new ConfigurationOptions());
-    }
-
-    private okhttp3.Call runComplianceV3PreTradeCall(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = runComplianceV3Request;
-
-        // create path and map variables
-        String localVarPath = "/api/compliance/v3/runs/$pretrade";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "text/plain",
-            "application/json",
-            "text/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json-patch+json",
-            "application/json",
-            "text/json",
-            "application/*+json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] { "oauth2" };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call runComplianceV3PreTradeValidateBeforeCall(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
-        return runComplianceV3PreTradeCall(runComplianceV3Request, _callback, opts);
-
-    }
-
-
-    private ApiResponse<ComplianceRunV3Response> runComplianceV3PreTradeWithHttpInfo(RunComplianceV3Request runComplianceV3Request) throws ApiException {
-        okhttp3.Call localVarCall = runComplianceV3PreTradeValidateBeforeCall(runComplianceV3Request, null, new ConfigurationOptions());
-        Type localVarReturnType = new TypeToken<ComplianceRunV3Response>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    private ApiResponse<ComplianceRunV3Response> runComplianceV3PreTradeWithHttpInfo(RunComplianceV3Request runComplianceV3Request, ConfigurationOptions opts) throws ApiException {
-        okhttp3.Call localVarCall = runComplianceV3PreTradeValidateBeforeCall(runComplianceV3Request, null, opts);
-        Type localVarReturnType = new TypeToken<ComplianceRunV3Response>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    private okhttp3.Call runComplianceV3PreTradeAsync(RunComplianceV3Request runComplianceV3Request, final ApiCallback<ComplianceRunV3Response> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = runComplianceV3PreTradeValidateBeforeCall(runComplianceV3Request, _callback, new ConfigurationOptions());
-        Type localVarReturnType = new TypeToken<ComplianceRunV3Response>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-
-    private okhttp3.Call runComplianceV3PreTradeAsync(RunComplianceV3Request runComplianceV3Request, final ApiCallback<ComplianceRunV3Response> _callback, ConfigurationOptions opts) throws ApiException {
-
-        okhttp3.Call localVarCall = runComplianceV3PreTradeValidateBeforeCall(runComplianceV3Request, _callback, opts);
-        Type localVarReturnType = new TypeToken<ComplianceRunV3Response>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-
-    public class APIrunComplianceV3PreTradeRequest {
-        private RunComplianceV3Request runComplianceV3Request;
-
-        private APIrunComplianceV3PreTradeRequest() {
-        }
-
-        /**
-         * Set runComplianceV3Request
-         * @param runComplianceV3Request  (optional)
-         * @return APIrunComplianceV3PreTradeRequest
-         */
-        public APIrunComplianceV3PreTradeRequest runComplianceV3Request(RunComplianceV3Request runComplianceV3Request) {
-            this.runComplianceV3Request = runComplianceV3Request;
-            return this;
-        }
-
-        /**
-         * Build call for runComplianceV3PreTrade
-         * @param _callback ApiCallback API callback
-         * @return Call to execute
-         * @throws ApiException If fail to serialize the request body object
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run pre-trade. </td><td>  -  </td></tr>
-            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
-            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
-         </table>
-         */
-        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return runComplianceV3PreTradeCall(runComplianceV3Request, _callback);
-        }
-
-        /**
-         * Execute runComplianceV3PreTrade request
-         * @return ComplianceRunV3Response
-         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run pre-trade. </td><td>  -  </td></tr>
-            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
-            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
-         </table>
-         */
-        public ComplianceRunV3Response execute() throws ApiException {
-            ApiResponse<ComplianceRunV3Response> localVarResp = runComplianceV3PreTradeWithHttpInfo(runComplianceV3Request);
-            return localVarResp.getData();
-        }
-
-        /**
-         * Execute runComplianceV3PreTrade request. Use any specified configuration options to override any other configuration for this request only.
-         * @return ComplianceRunV3Response
-         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run pre-trade. </td><td>  -  </td></tr>
-            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
-            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
-         </table>
-         */
-        public ComplianceRunV3Response execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ComplianceRunV3Response> localVarResp = runComplianceV3PreTradeWithHttpInfo(runComplianceV3Request, opts);
-            return localVarResp.getData();
-        }
-
-        /**
-         * Execute runComplianceV3PreTrade request with HTTP info returned
-         * @return ApiResponse&lt;ComplianceRunV3Response&gt;
-         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run pre-trade. </td><td>  -  </td></tr>
-            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
-            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
-         </table>
-         */
-        public ApiResponse<ComplianceRunV3Response> executeWithHttpInfo() throws ApiException {
-            return runComplianceV3PreTradeWithHttpInfo(runComplianceV3Request);
-        }
-
-        /**
-         * Execute runComplianceV3PreTrade request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
-         * @return ApiResponse&lt;ComplianceRunV3Response&gt;
-         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run pre-trade. </td><td>  -  </td></tr>
-            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
-            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
-         </table>
-         */
-        public ApiResponse<ComplianceRunV3Response> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return runComplianceV3PreTradeWithHttpInfo(runComplianceV3Request, opts);
-        }
-
-        /**
-         * Execute runComplianceV3PreTrade request (asynchronously)
-         * @param _callback The callback to be executed when the API call finishes
-         * @return The request call
-         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run pre-trade. </td><td>  -  </td></tr>
-            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
-            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
-         </table>
-         */
-        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Response> _callback) throws ApiException {
-            return runComplianceV3PreTradeAsync(runComplianceV3Request, _callback);
-        }
-
-        /**
-         * Execute runComplianceV3PreTrade request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
-         * @param _callback The callback to be executed when the API call finishes
-         * @return The request call
-         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-         * @http.response.details
-         <table summary="Response Details" border="1">
-            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-            <tr><td> 200 </td><td> The result of each V3 compliance rule that was run pre-trade. </td><td>  -  </td></tr>
-            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
-            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
-         </table>
-         */
-        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Response> _callback, ConfigurationOptions opts) throws ApiException {
-            return runComplianceV3PreTradeAsync(runComplianceV3Request, _callback, opts);
-        }
-    }
-
-    /**
-     * [EXPERIMENTAL] RunComplianceV3PreTrade: [EXPERIMENTAL] Run V3 compliance rules pre-trade against one or more individual portfolios.
-     * Use this endpoint to run one or more V3 compliance rules against one or more individual portfolios,  each evaluated on its own, including each portfolio&#39;s live order flow (pre-trade), valuing holdings  with the supplied recipe, and return each rule&#39;s result.
-     * @return APIrunComplianceV3PreTradeRequest
-     * @http.response.details
-     <table summary="Response Details" border="1">
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The result of each V3 compliance rule that was run pre-trade. </td><td>  -  </td></tr>
-        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
-        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
-     </table>
-     */
-    public APIrunComplianceV3PreTradeRequest runComplianceV3PreTrade() {
-        return new APIrunComplianceV3PreTradeRequest();
+    public APIrunComplianceV3TestRequest runComplianceV3Test(RunComplianceV3Request runComplianceV3Request) {
+        return new APIrunComplianceV3TestRequest(runComplianceV3Request);
     }
     private okhttp3.Call updateComplianceTemplateCall(String scope, String code, UpdateComplianceTemplateRequest updateComplianceTemplateRequest, final ApiCallback _callback) throws ApiException {
         return updateComplianceTemplateCall(scope, code, updateComplianceTemplateRequest,  _callback, new ConfigurationOptions());

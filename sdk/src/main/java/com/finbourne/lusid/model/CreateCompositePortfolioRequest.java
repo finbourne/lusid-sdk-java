@@ -14,6 +14,7 @@ import java.util.Objects;
 import com.finbourne.lusid.model.CompositePortfolioConstituentRequest;
 import com.finbourne.lusid.model.FractionalUnitsTrueUpConfiguration;
 import com.finbourne.lusid.model.InstrumentEventConfiguration;
+import com.finbourne.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.lusid.model.Property;
 import com.finbourne.lusid.model.ResourceId;
 import com.google.gson.TypeAdapter;
@@ -131,6 +132,10 @@ public class CreateCompositePortfolioRequest {
   public static final String SERIALIZED_NAME_HOLDINGS_FUNGIBILITY = "holdingsFungibility";
   @SerializedName(SERIALIZED_NAME_HOLDINGS_FUNGIBILITY)
   private String holdingsFungibility;
+
+  public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public CreateCompositePortfolioRequest() {
   }
@@ -537,6 +542,27 @@ public class CreateCompositePortfolioRequest {
   }
 
 
+  public CreateCompositePortfolioRequest timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+   /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+  **/
+  @jakarta.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -564,7 +590,8 @@ public class CreateCompositePortfolioRequest {
         Objects.equals(this.transactionExclusionFilter, createCompositePortfolioRequest.transactionExclusionFilter) &&
         Objects.equals(this.taxLotSelectionCostBasis, createCompositePortfolioRequest.taxLotSelectionCostBasis) &&
         Objects.equals(this.fractionalUnitsTrueUpConfiguration, createCompositePortfolioRequest.fractionalUnitsTrueUpConfiguration) &&
-        Objects.equals(this.holdingsFungibility, createCompositePortfolioRequest.holdingsFungibility);
+        Objects.equals(this.holdingsFungibility, createCompositePortfolioRequest.holdingsFungibility) &&
+        Objects.equals(this.timeZoneConventions, createCompositePortfolioRequest.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -573,7 +600,7 @@ public class CreateCompositePortfolioRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayName, description, code, constituents, created, enablementDate, baseCurrency, accountingMethod, subHoldingKeys, properties, amortisationMethod, cashGainLossCalculationDate, amortisationRuleSetId, instrumentEventConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility);
+    return Objects.hash(displayName, description, code, constituents, created, enablementDate, baseCurrency, accountingMethod, subHoldingKeys, properties, amortisationMethod, cashGainLossCalculationDate, amortisationRuleSetId, instrumentEventConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -605,6 +632,7 @@ public class CreateCompositePortfolioRequest {
     sb.append("    taxLotSelectionCostBasis: ").append(toIndentedString(taxLotSelectionCostBasis)).append("\n");
     sb.append("    fractionalUnitsTrueUpConfiguration: ").append(toIndentedString(fractionalUnitsTrueUpConfiguration)).append("\n");
     sb.append("    holdingsFungibility: ").append(toIndentedString(holdingsFungibility)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -645,6 +673,7 @@ public class CreateCompositePortfolioRequest {
     openapiFields.add("taxLotSelectionCostBasis");
     openapiFields.add("fractionalUnitsTrueUpConfiguration");
     openapiFields.add("holdingsFungibility");
+    openapiFields.add("timeZoneConventions");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -729,6 +758,10 @@ public class CreateCompositePortfolioRequest {
       }
       if ((jsonObj.get("holdingsFungibility") != null && !jsonObj.get("holdingsFungibility").isJsonNull()) && !jsonObj.get("holdingsFungibility").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `holdingsFungibility` to be a primitive type in the JSON string but got `%s`", jsonObj.get("holdingsFungibility").toString()));
+      }
+      // validate the optional field `timeZoneConventions`
+      if (jsonObj.get("timeZoneConventions") != null && !jsonObj.get("timeZoneConventions").isJsonNull()) {
+        PortfolioTimeZoneConventions.validateJsonElement(jsonObj.get("timeZoneConventions"));
       }
   }
 

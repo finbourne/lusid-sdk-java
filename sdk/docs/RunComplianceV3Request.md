@@ -1,5 +1,5 @@
 # com.finbourne.lusid.model.RunComplianceV3Request
-A request to run one or more V3 compliance rules against one or more individual portfolios, valuing  holdings with the supplied recipe. Each portfolio is evaluated on its own. The pre-trade variant  additionally includes each portfolio's live order flow.
+A request for a Test run: the given V3 compliance rules evaluated against each of the given portfolios on its own,  valuing holdings with the supplied recipe, and each portfolio's result saved. A PreTrade run also includes each  portfolio's live order flow.
 
 ## Properties
 
@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **recipeId** | [**ResourceId**](ResourceId.md) |  | [default to ResourceId]
 **evaluationEffectiveAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
 **evaluationAsAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
+**schedule** | **String** | Available values: PreTrade, PostTrade. | [default to String]
+**runScope** | **String** |  | [optional] [default to String]
 
 ```java
 import com.finbourne.lusid.model.RunComplianceV3Request;
@@ -22,6 +24,8 @@ List<ResourceId> PortfolioIds = new List<ResourceId>();
 ResourceId RecipeId = new ResourceId();
 @jakarta.annotation.Nullable OffsetDateTime EvaluationEffectiveAt = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime EvaluationAsAt = OffsetDateTime.now();
+String Schedule = "example Schedule";
+@jakarta.annotation.Nullable String RunScope = "example RunScope";
 
 
 RunComplianceV3Request runComplianceV3RequestInstance = new RunComplianceV3Request()
@@ -29,7 +33,9 @@ RunComplianceV3Request runComplianceV3RequestInstance = new RunComplianceV3Reque
     .PortfolioIds(PortfolioIds)
     .RecipeId(RecipeId)
     .EvaluationEffectiveAt(EvaluationEffectiveAt)
-    .EvaluationAsAt(EvaluationAsAt);
+    .EvaluationAsAt(EvaluationAsAt)
+    .Schedule(Schedule)
+    .RunScope(RunScope);
 ```
 
 

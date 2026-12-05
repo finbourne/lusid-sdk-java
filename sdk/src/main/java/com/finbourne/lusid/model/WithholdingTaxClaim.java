@@ -145,6 +145,18 @@ public class WithholdingTaxClaim {
   @SerializedName(SERIALIZED_NAME_WINDFALL)
   private java.math.BigDecimal windfall;
 
+  public static final String SERIALIZED_NAME_TAX_MARKET = "taxMarket";
+  @SerializedName(SERIALIZED_NAME_TAX_MARKET)
+  private String taxMarket;
+
+  public static final String SERIALIZED_NAME_DEADLINE = "deadline";
+  @SerializedName(SERIALIZED_NAME_DEADLINE)
+  private OffsetDateTime deadline;
+
+  public static final String SERIALIZED_NAME_NO_DEADLINE_REASON = "noDeadlineReason";
+  @SerializedName(SERIALIZED_NAME_NO_DEADLINE_REASON)
+  private String noDeadlineReason;
+
   public WithholdingTaxClaim() {
   }
 
@@ -626,6 +638,69 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim taxMarket(String taxMarket) {
+    
+    this.taxMarket = taxMarket;
+    return this;
+  }
+
+   /**
+   * The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none.
+   * @return taxMarket
+  **/
+  @jakarta.annotation.Nullable
+  public String getTaxMarket() {
+    return taxMarket;
+  }
+
+
+  public void setTaxMarket(String taxMarket) {
+    this.taxMarket = taxMarket;
+  }
+
+
+  public WithholdingTaxClaim deadline(OffsetDateTime deadline) {
+    
+    this.deadline = deadline;
+    return this;
+  }
+
+   /**
+   * The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim.
+   * @return deadline
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getDeadline() {
+    return deadline;
+  }
+
+
+  public void setDeadline(OffsetDateTime deadline) {
+    this.deadline = deadline;
+  }
+
+
+  public WithholdingTaxClaim noDeadlineReason(String noDeadlineReason) {
+    
+    this.noDeadlineReason = noDeadlineReason;
+    return this;
+  }
+
+   /**
+   * Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket.
+   * @return noDeadlineReason
+  **/
+  @jakarta.annotation.Nullable
+  public String getNoDeadlineReason() {
+    return noDeadlineReason;
+  }
+
+
+  public void setNoDeadlineReason(String noDeadlineReason) {
+    this.noDeadlineReason = noDeadlineReason;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -657,7 +732,10 @@ public class WithholdingTaxClaim {
         (this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0) &&
         (this.held.compareTo(withholdingTaxClaim.getHeld()) == 0) &&
         (this.overreceivedBy.compareTo(withholdingTaxClaim.getOverreceivedBy()) == 0) &&
-        (this.windfall.compareTo(withholdingTaxClaim.getWindfall()) == 0);
+        (this.windfall.compareTo(withholdingTaxClaim.getWindfall()) == 0) &&
+        Objects.equals(this.taxMarket, withholdingTaxClaim.taxMarket) &&
+        Objects.equals(this.deadline, withholdingTaxClaim.deadline) &&
+        Objects.equals(this.noDeadlineReason, withholdingTaxClaim.noDeadlineReason);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -666,7 +744,7 @@ public class WithholdingTaxClaim {
 
   @Override
   public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall, taxMarket, deadline, noDeadlineReason);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -702,6 +780,9 @@ public class WithholdingTaxClaim {
     sb.append("    held: ").append(toIndentedString(held)).append("\n");
     sb.append("    overreceivedBy: ").append(toIndentedString(overreceivedBy)).append("\n");
     sb.append("    windfall: ").append(toIndentedString(windfall)).append("\n");
+    sb.append("    taxMarket: ").append(toIndentedString(taxMarket)).append("\n");
+    sb.append("    deadline: ").append(toIndentedString(deadline)).append("\n");
+    sb.append("    noDeadlineReason: ").append(toIndentedString(noDeadlineReason)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -746,6 +827,9 @@ public class WithholdingTaxClaim {
     openapiFields.add("held");
     openapiFields.add("overreceivedBy");
     openapiFields.add("windfall");
+    openapiFields.add("taxMarket");
+    openapiFields.add("deadline");
+    openapiFields.add("noDeadlineReason");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -811,6 +895,12 @@ public class WithholdingTaxClaim {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("instructionIds").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `instructionIds` to be an array in the JSON string but got `%s`", jsonObj.get("instructionIds").toString()));
+      }
+      if ((jsonObj.get("taxMarket") != null && !jsonObj.get("taxMarket").isJsonNull()) && !jsonObj.get("taxMarket").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `taxMarket` to be a primitive type in the JSON string but got `%s`", jsonObj.get("taxMarket").toString()));
+      }
+      if ((jsonObj.get("noDeadlineReason") != null && !jsonObj.get("noDeadlineReason").isJsonNull()) && !jsonObj.get("noDeadlineReason").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `noDeadlineReason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("noDeadlineReason").toString()));
       }
   }
 

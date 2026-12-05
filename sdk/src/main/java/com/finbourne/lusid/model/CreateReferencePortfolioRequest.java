@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.PortfolioTimeZoneConventions;
 import com.finbourne.lusid.model.Property;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -83,6 +84,10 @@ public class CreateReferencePortfolioRequest {
   public static final String SERIALIZED_NAME_BASE_CURRENCY = "baseCurrency";
   @SerializedName(SERIALIZED_NAME_BASE_CURRENCY)
   private String baseCurrency;
+
+  public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
+  private PortfolioTimeZoneConventions timeZoneConventions;
 
   public CreateReferencePortfolioRequest() {
   }
@@ -250,6 +255,27 @@ public class CreateReferencePortfolioRequest {
   }
 
 
+  public CreateReferencePortfolioRequest timeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+   /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+  **/
+  @jakarta.annotation.Nullable
+  public PortfolioTimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+
+  public void setTimeZoneConventions(PortfolioTimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -266,7 +292,8 @@ public class CreateReferencePortfolioRequest {
         Objects.equals(this.created, createReferencePortfolioRequest.created) &&
         Objects.equals(this.properties, createReferencePortfolioRequest.properties) &&
         Objects.equals(this.instrumentScopes, createReferencePortfolioRequest.instrumentScopes) &&
-        Objects.equals(this.baseCurrency, createReferencePortfolioRequest.baseCurrency);
+        Objects.equals(this.baseCurrency, createReferencePortfolioRequest.baseCurrency) &&
+        Objects.equals(this.timeZoneConventions, createReferencePortfolioRequest.timeZoneConventions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -275,7 +302,7 @@ public class CreateReferencePortfolioRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayName, description, code, created, properties, instrumentScopes, baseCurrency);
+    return Objects.hash(displayName, description, code, created, properties, instrumentScopes, baseCurrency, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -296,6 +323,7 @@ public class CreateReferencePortfolioRequest {
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    instrumentScopes: ").append(toIndentedString(instrumentScopes)).append("\n");
     sb.append("    baseCurrency: ").append(toIndentedString(baseCurrency)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -325,6 +353,7 @@ public class CreateReferencePortfolioRequest {
     openapiFields.add("properties");
     openapiFields.add("instrumentScopes");
     openapiFields.add("baseCurrency");
+    openapiFields.add("timeZoneConventions");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -367,6 +396,10 @@ public class CreateReferencePortfolioRequest {
       }
       if ((jsonObj.get("baseCurrency") != null && !jsonObj.get("baseCurrency").isJsonNull()) && !jsonObj.get("baseCurrency").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `baseCurrency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("baseCurrency").toString()));
+      }
+      // validate the optional field `timeZoneConventions`
+      if (jsonObj.get("timeZoneConventions") != null && !jsonObj.get("timeZoneConventions").isJsonNull()) {
+        PortfolioTimeZoneConventions.validateJsonElement(jsonObj.get("timeZoneConventions"));
       }
   }
 

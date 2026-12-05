@@ -20,6 +20,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,6 +56,10 @@ public class MaturityEvent extends InstrumentEvent {
   @SerializedName(SERIALIZED_NAME_MATURITY_DATE)
   private OffsetDateTime maturityDate;
 
+  public static final String SERIALIZED_NAME_PAYMENT_DATE = "paymentDate";
+  @SerializedName(SERIALIZED_NAME_PAYMENT_DATE)
+  private OffsetDateTime paymentDate;
+
   public MaturityEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
@@ -80,6 +85,27 @@ public class MaturityEvent extends InstrumentEvent {
   }
 
 
+  public MaturityEvent paymentDate(OffsetDateTime paymentDate) {
+    
+    this.paymentDate = paymentDate;
+    return this;
+  }
+
+   /**
+   * The date on which the final payments of the instrument (principal and interest) are made. The maturity  date is their ex date and is never adjusted; the payment date is the instrument&#39;s final payment date,  business-day adjusted and lagged as the schedule has it. Equal to the maturity date when the instrument has  no schedule or its final payment falls on the maturity date. Optional on input: defaults to the maturity date.
+   * @return paymentDate
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getPaymentDate() {
+    return paymentDate;
+  }
+
+
+  public void setPaymentDate(OffsetDateTime paymentDate) {
+    this.paymentDate = paymentDate;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -91,12 +117,24 @@ public class MaturityEvent extends InstrumentEvent {
     }
     MaturityEvent maturityEvent = (MaturityEvent) o;
     return Objects.equals(this.maturityDate, maturityEvent.maturityDate) &&
+        Objects.equals(this.paymentDate, maturityEvent.paymentDate) &&
         super.equals(o);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(maturityDate, super.hashCode());
+    return Objects.hash(maturityDate, paymentDate, super.hashCode());
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -105,6 +143,7 @@ public class MaturityEvent extends InstrumentEvent {
     sb.append("class MaturityEvent {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    maturityDate: ").append(toIndentedString(maturityDate)).append("\n");
+    sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -129,6 +168,7 @@ public class MaturityEvent extends InstrumentEvent {
     openapiFields = new HashSet<String>();
     openapiFields.add("instrumentEventType");
     openapiFields.add("maturityDate");
+    openapiFields.add("paymentDate");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

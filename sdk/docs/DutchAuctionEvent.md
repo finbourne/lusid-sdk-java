@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **minPieceSize** | **java.math.BigDecimal** | Optional minimum tradable piece of the accepted quantity, in face for a bond and in units otherwise.  Must be strictly positive when set. With AcceptedQuantityRounding RoundDown, an accepted quantity below it  is rounded to zero. | [optional] [default to java.math.BigDecimal]
 **minIncrement** | **java.math.BigDecimal** | Optional tradable increment above MinPieceSize, in the same unit. When set, MinPieceSize must also be set.  Must be strictly positive. With AcceptedQuantityRounding RoundDown, the accepted quantity is rounded down to  MinPieceSize plus a whole number of increments. | [optional] [default to java.math.BigDecimal]
 **acceptedQuantityRounding** | **String** | How a prorated accepted quantity that is not a whole tradable lot is disposed of. RoundDown rounds it down  to the tradable lot, or to a whole unit when no lot size is given, and the remainder stays in the holding.  CashInLieu accepts the unrounded quantity. When omitted the accepted quantity is not rounded. Available values: RoundDown, CashInLieu. | [optional] [default to String]
+**accruedInterestPerUnit** | **java.math.BigDecimal** | Optional per-unit interest accrued on the bond that the auction pays in cash. Taken from the notice and never  calculated. If supplied and above zero, a chosen security, cash-and-security or mixed-lot election books one  additional cash transaction per holding of settled quantity multiplied by this value. Bond and complex bond  instrument types only. Must be 0 or more. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.lusid.model.DutchAuctionEvent;
@@ -60,6 +61,7 @@ NewInstrument NewInstrument = new NewInstrument();
 @jakarta.annotation.Nullable java.math.BigDecimal MinPieceSize = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable java.math.BigDecimal MinIncrement = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable String AcceptedQuantityRounding = "example AcceptedQuantityRounding";
+@jakarta.annotation.Nullable java.math.BigDecimal AccruedInterestPerUnit = new java.math.BigDecimal("100.00");
 
 
 DutchAuctionEvent dutchAuctionEventInstance = new DutchAuctionEvent()
@@ -86,7 +88,8 @@ DutchAuctionEvent dutchAuctionEventInstance = new DutchAuctionEvent()
     .ElectionProrationRates(ElectionProrationRates)
     .MinPieceSize(MinPieceSize)
     .MinIncrement(MinIncrement)
-    .AcceptedQuantityRounding(AcceptedQuantityRounding);
+    .AcceptedQuantityRounding(AcceptedQuantityRounding)
+    .AccruedInterestPerUnit(AccruedInterestPerUnit);
 ```
 
 

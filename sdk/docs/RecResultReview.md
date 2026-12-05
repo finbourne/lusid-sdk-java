@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **status** | **String** | The review workflow state: NotRequired, Required or Reviewed. The review configuration sets it. A run sets it to Required when a Force Match no longer holds. Available values: NotRequired, Required, Reviewed. | [default to String]
 **decision** | **String** | The recorded review decision. Null until a decision is made. Available values: Acknowledge, FixAtSource, FixAsGroup, Accept, ForceMatch, Tolerate. | [optional] [default to String]
 **decisionGroup** | [**RecResultDecisionGroup**](RecResultDecisionGroup.md) |  | [optional] [default to RecResultDecisionGroup]
-**asAtDecided** | [**OffsetDateTime**](OffsetDateTime.md) | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. | [optional] [default to OffsetDateTime]
-**propagateUntil** | [**OffsetDateTime**](OffsetDateTime.md) | The propagation date given with the decision, or null if none was given. | [optional] [default to OffsetDateTime]
-**propagated** | **Boolean** | Whether the decision was propagated from the previous instance rather than recorded by a person. | [default to Boolean]
+**asAtDecided** | [**OffsetDateTime**](OffsetDateTime.md) | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction. | [optional] [default to OffsetDateTime]
+**propagateUntil** | [**OffsetDateTime**](OffsetDateTime.md) | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] [default to OffsetDateTime]
+**propagated** | **Boolean** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.RecResultReview;

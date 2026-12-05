@@ -40,6 +40,7 @@ import java.time.OffsetDateTime;
 import com.finbourne.lusid.model.OrderUpdateRequest;
 import com.finbourne.lusid.model.PlaceBlocksRequest;
 import com.finbourne.lusid.model.PlacementUpdateRequest;
+import com.finbourne.lusid.model.PreviewAllocationsRequest;
 import com.finbourne.lusid.model.PreviewBlocksRequest;
 import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.ResourceListOfBlockAndOrders;
@@ -47,6 +48,7 @@ import com.finbourne.lusid.model.ResourceListOfChangeIntervalWithOrderManagement
 import com.finbourne.lusid.model.ResourceListOfMovedOrderToDifferentBlockResponse;
 import com.finbourne.lusid.model.ResourceListOfPlacement;
 import com.finbourne.lusid.model.ResourceListOfProposedBlockAndOrders;
+import com.finbourne.lusid.model.SaveAllocationsRequest;
 import com.finbourne.lusid.model.SweepBlocksRequest;
 import com.finbourne.lusid.model.SweepBlocksResponse;
 import com.finbourne.lusid.model.UpdateOrdersResponse;
@@ -2038,6 +2040,256 @@ public class OrderManagementApi {
     public APIplaceBlocksRequest placeBlocks() {
         return new APIplaceBlocksRequest();
     }
+    private okhttp3.Call previewAllocationsCall(PreviewAllocationsRequest previewAllocationsRequest, String allocationAlgorithm, final ApiCallback _callback) throws ApiException {
+        return previewAllocationsCall(previewAllocationsRequest, allocationAlgorithm,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call previewAllocationsCall(PreviewAllocationsRequest previewAllocationsRequest, String allocationAlgorithm, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = previewAllocationsRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/ordermanagement/allocate/$preview";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (allocationAlgorithm != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("allocationAlgorithm", allocationAlgorithm));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call previewAllocationsValidateBeforeCall(PreviewAllocationsRequest previewAllocationsRequest, String allocationAlgorithm, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'previewAllocationsRequest' is set
+        if (previewAllocationsRequest == null) {
+            throw new ApiException("Missing the required parameter 'previewAllocationsRequest' when calling previewAllocations(Async)");
+        }
+
+        return previewAllocationsCall(previewAllocationsRequest, allocationAlgorithm, _callback, opts);
+
+    }
+
+
+    private ApiResponse<AllocationServiceRunResponse> previewAllocationsWithHttpInfo(PreviewAllocationsRequest previewAllocationsRequest, String allocationAlgorithm) throws ApiException {
+        okhttp3.Call localVarCall = previewAllocationsValidateBeforeCall(previewAllocationsRequest, allocationAlgorithm, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<AllocationServiceRunResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<AllocationServiceRunResponse> previewAllocationsWithHttpInfo(PreviewAllocationsRequest previewAllocationsRequest, String allocationAlgorithm, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = previewAllocationsValidateBeforeCall(previewAllocationsRequest, allocationAlgorithm, null, opts);
+        Type localVarReturnType = new TypeToken<AllocationServiceRunResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call previewAllocationsAsync(PreviewAllocationsRequest previewAllocationsRequest, String allocationAlgorithm, final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = previewAllocationsValidateBeforeCall(previewAllocationsRequest, allocationAlgorithm, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<AllocationServiceRunResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call previewAllocationsAsync(PreviewAllocationsRequest previewAllocationsRequest, String allocationAlgorithm, final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = previewAllocationsValidateBeforeCall(previewAllocationsRequest, allocationAlgorithm, _callback, opts);
+        Type localVarReturnType = new TypeToken<AllocationServiceRunResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIpreviewAllocationsRequest {
+        private final PreviewAllocationsRequest previewAllocationsRequest;
+        private String allocationAlgorithm;
+
+        private APIpreviewAllocationsRequest(PreviewAllocationsRequest previewAllocationsRequest) {
+            this.previewAllocationsRequest = previewAllocationsRequest;
+        }
+
+        /**
+         * Set allocationAlgorithm
+         * @param allocationAlgorithm A string representation of the allocation algorithm to preview with, as RunAllocationService takes it for a  block that has orders (defaults to \&quot;PR-FIFO\&quot;) and as RunAllocationServiceWithWeights takes it when  portfolio weights are given (defaults to \&quot;PR-LF\&quot;). (optional)
+         * @return APIpreviewAllocationsRequest
+         */
+        public APIpreviewAllocationsRequest allocationAlgorithm(String allocationAlgorithm) {
+            this.allocationAlgorithm = allocationAlgorithm;
+            return this;
+        }
+
+        /**
+         * Build call for previewAllocations
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return previewAllocationsCall(previewAllocationsRequest, allocationAlgorithm, _callback);
+        }
+
+        /**
+         * Execute previewAllocations request
+         * @return AllocationServiceRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public AllocationServiceRunResponse execute() throws ApiException {
+            ApiResponse<AllocationServiceRunResponse> localVarResp = previewAllocationsWithHttpInfo(previewAllocationsRequest, allocationAlgorithm);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute previewAllocations request. Use any specified configuration options to override any other configuration for this request only.
+         * @return AllocationServiceRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public AllocationServiceRunResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<AllocationServiceRunResponse> localVarResp = previewAllocationsWithHttpInfo(previewAllocationsRequest, allocationAlgorithm, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute previewAllocations request with HTTP info returned
+         * @return ApiResponse&lt;AllocationServiceRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AllocationServiceRunResponse> executeWithHttpInfo() throws ApiException {
+            return previewAllocationsWithHttpInfo(previewAllocationsRequest, allocationAlgorithm);
+        }
+
+        /**
+         * Execute previewAllocations request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;AllocationServiceRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AllocationServiceRunResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return previewAllocationsWithHttpInfo(previewAllocationsRequest, allocationAlgorithm, opts);
+        }
+
+        /**
+         * Execute previewAllocations request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
+            return previewAllocationsAsync(previewAllocationsRequest, allocationAlgorithm, _callback);
+        }
+
+        /**
+         * Execute previewAllocations request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return previewAllocationsAsync(previewAllocationsRequest, allocationAlgorithm, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] PreviewAllocations: Previews how a quantity that has not been placed yet would be allocated
+     * Returns the allocations that RunAllocationService or RunAllocationServiceWithWeights would create for a  placement of the given quantity on the block, were that placement executed in full by one execution.  Nothing is written. A block that has orders is allocated to those orders, allowing for what their other  placements have already been allocated; a block that has no orders is allocated to the portfolio weights  given. The placement, its execution and the allocations carry placeholder identifiers prefixed \&quot;preview-\&quot;,  and the allocations carry no price, currency or counterparty because none is known before the trade.  Where the block&#39;s orders cross, the crossed quantity is returned as allocations alongside the placed quantity.
+     * @param previewAllocationsRequest The block, the quantity to preview and, for a block without orders, the portfolio weights. (required)
+     * @return APIpreviewAllocationsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIpreviewAllocationsRequest previewAllocations(PreviewAllocationsRequest previewAllocationsRequest) {
+        return new APIpreviewAllocationsRequest(previewAllocationsRequest);
+    }
     private okhttp3.Call previewBlocksCall(PreviewBlocksRequest previewBlocksRequest, final ApiCallback _callback) throws ApiException {
         return previewBlocksCall(previewBlocksRequest,  _callback, new ConfigurationOptions());
     }
@@ -2833,6 +3085,241 @@ public class OrderManagementApi {
     public APIrunAllocationServiceWithWeightsRequest runAllocationServiceWithWeights(WeightedAllocationServiceRunRequest weightedAllocationServiceRunRequest) {
         return new APIrunAllocationServiceWithWeightsRequest(weightedAllocationServiceRunRequest);
     }
+    private okhttp3.Call saveAllocationsCall(SaveAllocationsRequest saveAllocationsRequest, final ApiCallback _callback) throws ApiException {
+        return saveAllocationsCall(saveAllocationsRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call saveAllocationsCall(SaveAllocationsRequest saveAllocationsRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = saveAllocationsRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/ordermanagement/allocate/$save";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call saveAllocationsValidateBeforeCall(SaveAllocationsRequest saveAllocationsRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'saveAllocationsRequest' is set
+        if (saveAllocationsRequest == null) {
+            throw new ApiException("Missing the required parameter 'saveAllocationsRequest' when calling saveAllocations(Async)");
+        }
+
+        return saveAllocationsCall(saveAllocationsRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<AllocationServiceRunResponse> saveAllocationsWithHttpInfo(SaveAllocationsRequest saveAllocationsRequest) throws ApiException {
+        okhttp3.Call localVarCall = saveAllocationsValidateBeforeCall(saveAllocationsRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<AllocationServiceRunResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<AllocationServiceRunResponse> saveAllocationsWithHttpInfo(SaveAllocationsRequest saveAllocationsRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = saveAllocationsValidateBeforeCall(saveAllocationsRequest, null, opts);
+        Type localVarReturnType = new TypeToken<AllocationServiceRunResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call saveAllocationsAsync(SaveAllocationsRequest saveAllocationsRequest, final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = saveAllocationsValidateBeforeCall(saveAllocationsRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<AllocationServiceRunResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call saveAllocationsAsync(SaveAllocationsRequest saveAllocationsRequest, final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = saveAllocationsValidateBeforeCall(saveAllocationsRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<AllocationServiceRunResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsaveAllocationsRequest {
+        private final SaveAllocationsRequest saveAllocationsRequest;
+
+        private APIsaveAllocationsRequest(SaveAllocationsRequest saveAllocationsRequest) {
+            this.saveAllocationsRequest = saveAllocationsRequest;
+        }
+
+        /**
+         * Build call for saveAllocations
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return saveAllocationsCall(saveAllocationsRequest, _callback);
+        }
+
+        /**
+         * Execute saveAllocations request
+         * @return AllocationServiceRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public AllocationServiceRunResponse execute() throws ApiException {
+            ApiResponse<AllocationServiceRunResponse> localVarResp = saveAllocationsWithHttpInfo(saveAllocationsRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute saveAllocations request. Use any specified configuration options to override any other configuration for this request only.
+         * @return AllocationServiceRunResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public AllocationServiceRunResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<AllocationServiceRunResponse> localVarResp = saveAllocationsWithHttpInfo(saveAllocationsRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute saveAllocations request with HTTP info returned
+         * @return ApiResponse&lt;AllocationServiceRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AllocationServiceRunResponse> executeWithHttpInfo() throws ApiException {
+            return saveAllocationsWithHttpInfo(saveAllocationsRequest);
+        }
+
+        /**
+         * Execute saveAllocations request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;AllocationServiceRunResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AllocationServiceRunResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return saveAllocationsWithHttpInfo(saveAllocationsRequest, opts);
+        }
+
+        /**
+         * Execute saveAllocations request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AllocationServiceRunResponse> _callback) throws ApiException {
+            return saveAllocationsAsync(saveAllocationsRequest, _callback);
+        }
+
+        /**
+         * Execute saveAllocations request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AllocationServiceRunResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return saveAllocationsAsync(saveAllocationsRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * SaveAllocations: Saves allocations as given, without running the allocation algorithm
+     * Stores the allocations given for each placement as they are given, such as those returned by a dry run of  RunAllocationService or RunAllocationServiceWithWeights with any changes made to them. Nothing is allocated  or recalculated. An allocation a dry run previewed is created under a new identifier in place of its  \&quot;preview-\&quot; one, an allocation given without a state has its state set from its quantity, and allocations  with booked transactions are skipped or corrected as cancelAndCorrect says. A warning is returned when the  placement&#39;s allocations take less than was executed. A later call to RunAllocationService or  RunAllocationServiceWithWeights recomputes these allocations.
+     * @param saveAllocationsRequest The placements to save allocations for, each with the allocations it is to hold. (required)
+     * @return APIsaveAllocationsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A list of Allocations </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsaveAllocationsRequest saveAllocations(SaveAllocationsRequest saveAllocationsRequest) {
+        return new APIsaveAllocationsRequest(saveAllocationsRequest);
+    }
     private okhttp3.Call sweepBlocksCall(SweepBlocksRequest sweepBlocksRequest, final ApiCallback _callback) throws ApiException {
         return sweepBlocksCall(sweepBlocksRequest,  _callback, new ConfigurationOptions());
     }
@@ -3053,8 +3540,8 @@ public class OrderManagementApi {
     }
 
     /**
-     * [EXPERIMENTAL] SweepBlocks: Sweeps specified blocks, for each block that meets the requirements. The request may be partially successful.
-     * The requirements are:  &lt;list type&#x3D;\&quot;bullet\&quot;&gt;&lt;term&gt;The block exists.&lt;/term&gt;&lt;term&gt;All orders have state \&quot;Closed\&quot;, \&quot;Cancelled\&quot;, \&quot;Canceled\&quot; or \&quot;Booked\&quot;.&lt;/term&gt;&lt;term&gt;All placements have state \&quot;Allocated\&quot; or \&quot;Over-allocated\&quot;.&lt;/term&gt;&lt;term&gt;All allocations have state \&quot;Closed\&quot;, \&quot;Cancelled\&quot;, \&quot;Canceled\&quot; or \&quot;Booked\&quot;.&lt;/term&gt;&lt;term&gt;No execution or allocation has been modified since the passed LatestAllowableModificationTime.&lt;/term&gt;&lt;/list&gt;
+     * [EXPERIMENTAL] SweepBlocks: Sweeps the specified blocks, or all unswept blocks when sweepAll is true. The request may be partially successful.
+     * Each block in blockIds is swept if it meets the requirements below, and is otherwise returned in failed.  A block that is already swept is returned in values, and is not swept again.     When sweepAll is true, up to 1000 blocks that meet the requirements are swept, most recently created first  by their createdDate. Blocks that are already swept, or do not meet the requirements, are passed over and  are not returned in values or failed.     The requirements are:  &lt;list type&#x3D;\&quot;bullet\&quot;&gt;&lt;term&gt;The block exists.&lt;/term&gt;&lt;term&gt;The block&#39;s createdDate is at or before LatestAllowableModificationTime.&lt;/term&gt;&lt;term&gt;All orders have state \&quot;Closed\&quot;, \&quot;Cancelled\&quot;, \&quot;Canceled\&quot; or \&quot;Booked\&quot;.&lt;/term&gt;&lt;term&gt;All placements have state \&quot;Allocated\&quot;, \&quot;Over-allocated\&quot;, \&quot;Cancelled\&quot; or \&quot;Canceled\&quot;.&lt;/term&gt;&lt;term&gt;All allocations have state \&quot;Closed\&quot;, \&quot;Cancelled\&quot;, \&quot;Canceled\&quot; or \&quot;Booked\&quot;.&lt;/term&gt;&lt;term&gt;No execution or allocation has been modified after LatestAllowableModificationTime.&lt;/term&gt;&lt;/list&gt;
      * @param sweepBlocksRequest  (required)
      * @return APIsweepBlocksRequest
      * @http.response.details

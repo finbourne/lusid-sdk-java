@@ -52,8 +52,10 @@ import com.finbourne.lusid.model.PerformanceReturn;
 import com.finbourne.lusid.model.Portfolio;
 import com.finbourne.lusid.model.PortfolioProperties;
 import com.finbourne.lusid.model.Property;
+import com.finbourne.lusid.model.QueryApplicableHoldingEntitlementsRequest;
 import com.finbourne.lusid.model.ResourceListOfAccessMetadataValueOf;
 import com.finbourne.lusid.model.ResourceListOfAggregatedReturn;
+import com.finbourne.lusid.model.ResourceListOfApplicableHoldingEntitlement;
 import com.finbourne.lusid.model.ResourceListOfPerformanceReturn;
 import com.finbourne.lusid.model.ResourceListOfPortfolio;
 import com.finbourne.lusid.model.ResourceListOfProcessedCommand;
@@ -9228,6 +9230,307 @@ public class PortfoliosApi {
      */
     public APIpatchPortfolioAccessMetadataRequest patchPortfolioAccessMetadata(String scope, String code, List<AccessMetadataOperation> accessMetadataOperation) {
         return new APIpatchPortfolioAccessMetadataRequest(scope, code, accessMetadataOperation);
+    }
+    private okhttp3.Call queryApplicableHoldingEntitlementsCall(String scope, String code, OffsetDateTime asAt, Integer limit, String page, QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest, final ApiCallback _callback) throws ApiException {
+        return queryApplicableHoldingEntitlementsCall(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call queryApplicableHoldingEntitlementsCall(String scope, String code, OffsetDateTime asAt, Integer limit, String page, QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = queryApplicableHoldingEntitlementsRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/portfolios/{scope}/{code}/holdingentitlements/$queryApplicable"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call queryApplicableHoldingEntitlementsValidateBeforeCall(String scope, String code, OffsetDateTime asAt, Integer limit, String page, QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling queryApplicableHoldingEntitlements(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling queryApplicableHoldingEntitlements(Async)");
+        }
+
+        return queryApplicableHoldingEntitlementsCall(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ResourceListOfApplicableHoldingEntitlement> queryApplicableHoldingEntitlementsWithHttpInfo(String scope, String code, OffsetDateTime asAt, Integer limit, String page, QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest) throws ApiException {
+        okhttp3.Call localVarCall = queryApplicableHoldingEntitlementsValidateBeforeCall(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfApplicableHoldingEntitlement>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ResourceListOfApplicableHoldingEntitlement> queryApplicableHoldingEntitlementsWithHttpInfo(String scope, String code, OffsetDateTime asAt, Integer limit, String page, QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = queryApplicableHoldingEntitlementsValidateBeforeCall(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, null, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfApplicableHoldingEntitlement>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call queryApplicableHoldingEntitlementsAsync(String scope, String code, OffsetDateTime asAt, Integer limit, String page, QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest, final ApiCallback<ResourceListOfApplicableHoldingEntitlement> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = queryApplicableHoldingEntitlementsValidateBeforeCall(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfApplicableHoldingEntitlement>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call queryApplicableHoldingEntitlementsAsync(String scope, String code, OffsetDateTime asAt, Integer limit, String page, QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest, final ApiCallback<ResourceListOfApplicableHoldingEntitlement> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = queryApplicableHoldingEntitlementsValidateBeforeCall(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfApplicableHoldingEntitlement>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIqueryApplicableHoldingEntitlementsRequest {
+        private final String scope;
+        private final String code;
+        private OffsetDateTime asAt;
+        private Integer limit;
+        private String page;
+        private QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest;
+
+        private APIqueryApplicableHoldingEntitlementsRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The as at time to use. Defaults to latest if not specified. (optional)
+         * @return APIqueryApplicableHoldingEntitlementsRequest
+         */
+        public APIqueryApplicableHoldingEntitlementsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit Optional. When paginating, limit the number of returned results to this many. If not specified, a default  of 100 is used. (optional, default to 100)
+         * @return APIqueryApplicableHoldingEntitlementsRequest
+         */
+        public APIqueryApplicableHoldingEntitlementsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page Optional. The pagination token to use to continue listing items from a previous call. Page values are  returned from list calls, and must be supplied exactly as returned. (optional)
+         * @return APIqueryApplicableHoldingEntitlementsRequest
+         */
+        public APIqueryApplicableHoldingEntitlementsRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set queryApplicableHoldingEntitlementsRequest
+         * @param queryApplicableHoldingEntitlementsRequest The window of ex dates, and the optional timeline, to report on. (optional)
+         * @return APIqueryApplicableHoldingEntitlementsRequest
+         */
+        public APIqueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest(QueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlementsRequest) {
+            this.queryApplicableHoldingEntitlementsRequest = queryApplicableHoldingEntitlementsRequest;
+            return this;
+        }
+
+        /**
+         * Build call for queryApplicableHoldingEntitlements
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Applicable holding entitlements </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return queryApplicableHoldingEntitlementsCall(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, _callback);
+        }
+
+        /**
+         * Execute queryApplicableHoldingEntitlements request
+         * @return ResourceListOfApplicableHoldingEntitlement
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Applicable holding entitlements </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfApplicableHoldingEntitlement execute() throws ApiException {
+            ApiResponse<ResourceListOfApplicableHoldingEntitlement> localVarResp = queryApplicableHoldingEntitlementsWithHttpInfo(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute queryApplicableHoldingEntitlements request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ResourceListOfApplicableHoldingEntitlement
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Applicable holding entitlements </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfApplicableHoldingEntitlement execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListOfApplicableHoldingEntitlement> localVarResp = queryApplicableHoldingEntitlementsWithHttpInfo(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute queryApplicableHoldingEntitlements request with HTTP info returned
+         * @return ApiResponse&lt;ResourceListOfApplicableHoldingEntitlement&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Applicable holding entitlements </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfApplicableHoldingEntitlement> executeWithHttpInfo() throws ApiException {
+            return queryApplicableHoldingEntitlementsWithHttpInfo(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest);
+        }
+
+        /**
+         * Execute queryApplicableHoldingEntitlements request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ResourceListOfApplicableHoldingEntitlement&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Applicable holding entitlements </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfApplicableHoldingEntitlement> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return queryApplicableHoldingEntitlementsWithHttpInfo(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, opts);
+        }
+
+        /**
+         * Execute queryApplicableHoldingEntitlements request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Applicable holding entitlements </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfApplicableHoldingEntitlement> _callback) throws ApiException {
+            return queryApplicableHoldingEntitlementsAsync(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, _callback);
+        }
+
+        /**
+         * Execute queryApplicableHoldingEntitlements request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> Applicable holding entitlements </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfApplicableHoldingEntitlement> _callback, ConfigurationOptions opts) throws ApiException {
+            return queryApplicableHoldingEntitlementsAsync(scope, code, asAt, limit, page, queryApplicableHoldingEntitlementsRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] QueryApplicableHoldingEntitlements: [EARLY ACCESS] Query Applicable Holding Entitlements
+     * Returns, for each holding entitlement of a particular portfolio and its hierarchy with an ex date in the window, the  transactions it booked, or why it booked nothing.
+     * @param scope The scope of the portfolio. (required)
+     * @param code The code of the portfolio. Together with the scope this uniquely identifies the portfolio. (required)
+     * @return APIqueryApplicableHoldingEntitlementsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Applicable holding entitlements </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIqueryApplicableHoldingEntitlementsRequest queryApplicableHoldingEntitlements(String scope, String code) {
+        return new APIqueryApplicableHoldingEntitlementsRequest(scope, code);
     }
     private okhttp3.Call updatePortfolioCall(String scope, String code, UpdatePortfolioRequest updatePortfolioRequest, String effectiveAt, final ApiCallback _callback) throws ApiException {
         return updatePortfolioCall(scope, code, updatePortfolioRequest, effectiveAt,  _callback, new ConfigurationOptions());

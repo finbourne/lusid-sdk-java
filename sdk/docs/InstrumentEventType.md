@@ -151,6 +151,7 @@ InstrumentEventType method = InstrumentEventType.ODDLOTSALEPURCHASEEVENT;
 InstrumentEventType method = InstrumentEventType.FULLCALLEVENT;
 InstrumentEventType method = InstrumentEventType.PARTIALCALLEVENT;
 InstrumentEventType method = InstrumentEventType.CASHONACCOUNTEVENT;
+InstrumentEventType method = InstrumentEventType.INFORMATIONNOTICEEVENT;
 ```
 
 

@@ -5,7 +5,7 @@ Pins an instrument to a treatment leaf in place of the system-derived one.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**treatment** | **String** | The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [default to String]
+**treatment** | **String** | The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt. | [default to String]
 **effectiveAt** | [**OffsetDateTime**](OffsetDateTime.md) | The effective date the override applies from. Defaults to the start of time if not specified. | [optional] [default to OffsetDateTime]
 
 ```java

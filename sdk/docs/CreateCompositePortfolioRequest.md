@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **taxLotSelectionCostBasis** | **String** | The cost figure that cost-referencing accounting methods evaluate when selecting tax lots for a disposal. This can be: Cost or AmortisedCost. Defaults to Cost if not specified. Supply Default to explicitly reset it; a reset or never-configured basis reads back as absent. Available values: Default, Cost, AmortisedCost. | [optional] [default to String]
 **fractionalUnitsTrueUpConfiguration** | [**FractionalUnitsTrueUpConfiguration**](FractionalUnitsTrueUpConfiguration.md) |  | [optional] [default to FractionalUnitsTrueUpConfiguration]
 **holdingsFungibility** | **String** | Whether the portfolio&#39;s holdings are fungible across the currencies of a currency group. This can be: Default or Enabled. Defaults to Default if not specified, which currently means holdings fungibility is not applied. Supply Default to explicitly reset it; a reset or never-configured flag reads back as absent. Available values: Default, Enabled. | [optional] [default to String]
+**timeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] [default to PortfolioTimeZoneConventions]
 
 ```java
 import com.finbourne.lusid.model.CreateCompositePortfolioRequest;
@@ -47,6 +48,7 @@ InstrumentEventConfiguration InstrumentEventConfiguration = new InstrumentEventC
 @jakarta.annotation.Nullable String TaxLotSelectionCostBasis = "example TaxLotSelectionCostBasis";
 FractionalUnitsTrueUpConfiguration FractionalUnitsTrueUpConfiguration = new FractionalUnitsTrueUpConfiguration();
 @jakarta.annotation.Nullable String HoldingsFungibility = "example HoldingsFungibility";
+PortfolioTimeZoneConventions TimeZoneConventions = new PortfolioTimeZoneConventions();
 
 
 CreateCompositePortfolioRequest createCompositePortfolioRequestInstance = new CreateCompositePortfolioRequest()
@@ -67,7 +69,8 @@ CreateCompositePortfolioRequest createCompositePortfolioRequestInstance = new Cr
     .TransactionExclusionFilter(TransactionExclusionFilter)
     .TaxLotSelectionCostBasis(TaxLotSelectionCostBasis)
     .FractionalUnitsTrueUpConfiguration(FractionalUnitsTrueUpConfiguration)
-    .HoldingsFungibility(HoldingsFungibility);
+    .HoldingsFungibility(HoldingsFungibility)
+    .TimeZoneConventions(TimeZoneConventions);
 ```
 
 

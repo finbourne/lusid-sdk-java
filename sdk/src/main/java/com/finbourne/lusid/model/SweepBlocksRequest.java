@@ -21,6 +21,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,13 +49,17 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * A request to sweep specified blocks.
+ * A request to sweep blocks, either those specified or all unswept blocks.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class SweepBlocksRequest {
   public static final String SERIALIZED_NAME_BLOCK_IDS = "blockIds";
   @SerializedName(SERIALIZED_NAME_BLOCK_IDS)
-  private List<ResourceId> blockIds = new ArrayList<>();
+  private List<ResourceId> blockIds;
+
+  public static final String SERIALIZED_NAME_SWEEP_ALL = "sweepAll";
+  @SerializedName(SERIALIZED_NAME_SWEEP_ALL)
+  private Boolean sweepAll;
 
   public static final String SERIALIZED_NAME_LATEST_ALLOWABLE_MODIFICATION_TIME = "latestAllowableModificationTime";
   @SerializedName(SERIALIZED_NAME_LATEST_ALLOWABLE_MODIFICATION_TIME)
@@ -82,10 +87,10 @@ public class SweepBlocksRequest {
   }
 
    /**
-   * The identifiers of the blocks to sweep.
+   * The identifiers of the blocks to sweep. Required unless sweepAll is true, and must not be provided when it is.
    * @return blockIds
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public List<ResourceId> getBlockIds() {
     return blockIds;
   }
@@ -96,6 +101,27 @@ public class SweepBlocksRequest {
   }
 
 
+  public SweepBlocksRequest sweepAll(Boolean sweepAll) {
+    
+    this.sweepAll = sweepAll;
+    return this;
+  }
+
+   /**
+   * When true, sweep all unswept blocks. It cannot be set to true when blockIds are set.
+   * @return sweepAll
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getSweepAll() {
+    return sweepAll;
+  }
+
+
+  public void setSweepAll(Boolean sweepAll) {
+    this.sweepAll = sweepAll;
+  }
+
+
   public SweepBlocksRequest latestAllowableModificationTime(String latestAllowableModificationTime) {
     
     this.latestAllowableModificationTime = latestAllowableModificationTime;
@@ -103,7 +129,7 @@ public class SweepBlocksRequest {
   }
 
    /**
-   * Timestamp, cut label or tenor. A block can only be swept if none of its executions or allocations were modified after this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)
+   * Timestamp, cut label or tenor. A block can only be swept if it was created, and none of its executions or allocations were modified, at or before this time. A tenor is relative to the current time, for example &#39;1D&#39; means one day ago. A business day tenor, for example &#39;1BD&#39;, requires calendarId. A tenor cannot go back further than 1 January 1900. For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)
    * @return latestAllowableModificationTime
   **/
   @jakarta.annotation.Nonnull
@@ -149,13 +175,25 @@ public class SweepBlocksRequest {
     }
     SweepBlocksRequest sweepBlocksRequest = (SweepBlocksRequest) o;
     return Objects.equals(this.blockIds, sweepBlocksRequest.blockIds) &&
+        Objects.equals(this.sweepAll, sweepBlocksRequest.sweepAll) &&
         Objects.equals(this.latestAllowableModificationTime, sweepBlocksRequest.latestAllowableModificationTime) &&
         Objects.equals(this.calendarId, sweepBlocksRequest.calendarId);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(blockIds, latestAllowableModificationTime, calendarId);
+    return Objects.hash(blockIds, sweepAll, latestAllowableModificationTime, calendarId);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -163,6 +201,7 @@ public class SweepBlocksRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class SweepBlocksRequest {\n");
     sb.append("    blockIds: ").append(toIndentedString(blockIds)).append("\n");
+    sb.append("    sweepAll: ").append(toIndentedString(sweepAll)).append("\n");
     sb.append("    latestAllowableModificationTime: ").append(toIndentedString(latestAllowableModificationTime)).append("\n");
     sb.append("    calendarId: ").append(toIndentedString(calendarId)).append("\n");
     sb.append("}");
@@ -188,12 +227,12 @@ public class SweepBlocksRequest {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("blockIds");
+    openapiFields.add("sweepAll");
     openapiFields.add("latestAllowableModificationTime");
     openapiFields.add("calendarId");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("blockIds");
     openapiRequiredFields.add("latestAllowableModificationTime");
   }
 
@@ -217,16 +256,20 @@ public class SweepBlocksRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // ensure the json data is an array
-      if (!jsonObj.get("blockIds").isJsonArray()) {
-        throw new IllegalArgumentException(String.format("Expected the field `blockIds` to be an array in the JSON string but got `%s`", jsonObj.get("blockIds").toString()));
-      }
+      if (jsonObj.get("blockIds") != null && !jsonObj.get("blockIds").isJsonNull()) {
+        JsonArray jsonArrayblockIds = jsonObj.getAsJsonArray("blockIds");
+        if (jsonArrayblockIds != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("blockIds").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `blockIds` to be an array in the JSON string but got `%s`", jsonObj.get("blockIds").toString()));
+          }
 
-      JsonArray jsonArrayblockIds = jsonObj.getAsJsonArray("blockIds");
-      // validate the required field `blockIds` (array)
-      for (int i = 0; i < jsonArrayblockIds.size(); i++) {
-        ResourceId.validateJsonElement(jsonArrayblockIds.get(i));
-      };
+          // validate the optional field `blockIds` (array)
+          for (int i = 0; i < jsonArrayblockIds.size(); i++) {
+            ResourceId.validateJsonElement(jsonArrayblockIds.get(i));
+          };
+        }
+      }
       if (!jsonObj.get("latestAllowableModificationTime").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `latestAllowableModificationTime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("latestAllowableModificationTime").toString()));
       }

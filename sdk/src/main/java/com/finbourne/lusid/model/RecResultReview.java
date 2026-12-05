@@ -149,7 +149,7 @@ public class RecResultReview {
   }
 
    /**
-   * When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed.
+   * When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction.
    * @return asAtDecided
   **/
   @jakarta.annotation.Nullable
@@ -170,7 +170,7 @@ public class RecResultReview {
   }
 
    /**
-   * The propagation date given with the decision, or null if none was given.
+   * The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction.
    * @return propagateUntil
   **/
   @jakarta.annotation.Nullable
@@ -191,7 +191,7 @@ public class RecResultReview {
   }
 
    /**
-   * Whether the decision was propagated from the previous instance rather than recorded by a person.
+   * Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable.
    * @return propagated
   **/
   @jakarta.annotation.Nonnull

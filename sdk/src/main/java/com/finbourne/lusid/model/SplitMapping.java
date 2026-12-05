@@ -23,6 +23,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -69,6 +70,10 @@ public class SplitMapping {
   public static final String SERIALIZED_NAME_TOTAL_RATE_ROUNDING = "totalRateRounding";
   @SerializedName(SERIALIZED_NAME_TOTAL_RATE_ROUNDING)
   private SplitRateRounding totalRateRounding;
+
+  public static final String SERIALIZED_NAME_POST_DILUTION_TO_FUND = "postDilutionToFund";
+  @SerializedName(SERIALIZED_NAME_POST_DILUTION_TO_FUND)
+  private Boolean postDilutionToFund;
 
   public SplitMapping() {
   }
@@ -173,6 +178,27 @@ public class SplitMapping {
   }
 
 
+  public SplitMapping postDilutionToFund(Boolean postDilutionToFund) {
+    
+    this.postDilutionToFund = postDilutionToFund;
+    return this;
+  }
+
+   /**
+   * Get postDilutionToFund
+   * @return postDilutionToFund
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getPostDilutionToFund() {
+    return postDilutionToFund;
+  }
+
+
+  public void setPostDilutionToFund(Boolean postDilutionToFund) {
+    this.postDilutionToFund = postDilutionToFund;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -186,12 +212,24 @@ public class SplitMapping {
     return Objects.equals(this.transactionClasses, splitMapping.transactionClasses) &&
         Objects.equals(this.bucketSet, splitMapping.bucketSet) &&
         Objects.equals(this.components, splitMapping.components) &&
-        Objects.equals(this.totalRateRounding, splitMapping.totalRateRounding);
+        Objects.equals(this.totalRateRounding, splitMapping.totalRateRounding) &&
+        Objects.equals(this.postDilutionToFund, splitMapping.postDilutionToFund);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionClasses, bucketSet, components, totalRateRounding);
+    return Objects.hash(transactionClasses, bucketSet, components, totalRateRounding, postDilutionToFund);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -202,6 +240,7 @@ public class SplitMapping {
     sb.append("    bucketSet: ").append(toIndentedString(bucketSet)).append("\n");
     sb.append("    components: ").append(toIndentedString(components)).append("\n");
     sb.append("    totalRateRounding: ").append(toIndentedString(totalRateRounding)).append("\n");
+    sb.append("    postDilutionToFund: ").append(toIndentedString(postDilutionToFund)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -228,6 +267,7 @@ public class SplitMapping {
     openapiFields.add("bucketSet");
     openapiFields.add("components");
     openapiFields.add("totalRateRounding");
+    openapiFields.add("postDilutionToFund");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

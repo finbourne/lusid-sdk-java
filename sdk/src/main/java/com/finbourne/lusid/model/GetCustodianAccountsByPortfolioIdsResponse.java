@@ -11,7 +11,8 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
-import com.finbourne.lusid.model.ComplianceRuleV3RuleResult;
+import com.finbourne.lusid.model.CustodianAccount;
+import com.finbourne.lusid.model.ErrorDetail;
 import com.finbourne.lusid.model.Link;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -21,7 +22,9 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -50,57 +53,90 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * The outcome of a V3 compliance run: the result of each rule that was run.
+ * The response from getting Custodian Accounts by portfolio id.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class ComplianceRunV3Response {
-  public static final String SERIALIZED_NAME_RULE_RESULTS = "ruleResults";
-  @SerializedName(SERIALIZED_NAME_RULE_RESULTS)
-  private List<ComplianceRuleV3RuleResult> ruleResults;
+public class GetCustodianAccountsByPortfolioIdsResponse {
+  public static final String SERIALIZED_NAME_VALUES = "values";
+  @SerializedName(SERIALIZED_NAME_VALUES)
+  private Map<String, List<CustodianAccount>> values;
+
+  public static final String SERIALIZED_NAME_FAILED = "failed";
+  @SerializedName(SERIALIZED_NAME_FAILED)
+  private Map<String, ErrorDetail> failed;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
   private List<Link> links;
 
-  public ComplianceRunV3Response() {
+  public GetCustodianAccountsByPortfolioIdsResponse() {
   }
 
-  public ComplianceRunV3Response ruleResults(List<ComplianceRuleV3RuleResult> ruleResults) {
+  public GetCustodianAccountsByPortfolioIdsResponse values(Map<String, List<CustodianAccount>> values) {
     
-    this.ruleResults = ruleResults;
+    this.values = values;
     return this;
   }
 
-  public ComplianceRunV3Response addRuleResultsItem(ComplianceRuleV3RuleResult ruleResultsItem) {
-    if (this.ruleResults == null) {
-      this.ruleResults = new ArrayList<>();
+  public GetCustodianAccountsByPortfolioIdsResponse putValuesItem(String key, List<CustodianAccount> valuesItem) {
+    if (this.values == null) {
+      this.values = new HashMap<>();
     }
-    this.ruleResults.add(ruleResultsItem);
+    this.values.put(key, valuesItem);
     return this;
   }
 
    /**
-   * Get ruleResults
-   * @return ruleResults
+   * The Custodian Accounts of each requested portfolio that has at least one, keyed by the portfolio&#39;s {scope}/{code}.
+   * @return values
   **/
   @jakarta.annotation.Nullable
-  public List<ComplianceRuleV3RuleResult> getRuleResults() {
-    return ruleResults;
+  public Map<String, List<CustodianAccount>> getValues() {
+    return values;
   }
 
 
-  public void setRuleResults(List<ComplianceRuleV3RuleResult> ruleResults) {
-    this.ruleResults = ruleResults;
+  public void setValues(Map<String, List<CustodianAccount>> values) {
+    this.values = values;
   }
 
 
-  public ComplianceRunV3Response links(List<Link> links) {
+  public GetCustodianAccountsByPortfolioIdsResponse failed(Map<String, ErrorDetail> failed) {
+    
+    this.failed = failed;
+    return this;
+  }
+
+  public GetCustodianAccountsByPortfolioIdsResponse putFailedItem(String key, ErrorDetail failedItem) {
+    if (this.failed == null) {
+      this.failed = new HashMap<>();
+    }
+    this.failed.put(key, failedItem);
+    return this;
+  }
+
+   /**
+   * The requested portfolios for which no Custodian Accounts are returned, keyed by the portfolio&#39;s {scope}/{code}, along with the nature of the failure.
+   * @return failed
+  **/
+  @jakarta.annotation.Nullable
+  public Map<String, ErrorDetail> getFailed() {
+    return failed;
+  }
+
+
+  public void setFailed(Map<String, ErrorDetail> failed) {
+    this.failed = failed;
+  }
+
+
+  public GetCustodianAccountsByPortfolioIdsResponse links(List<Link> links) {
     
     this.links = links;
     return this;
   }
 
-  public ComplianceRunV3Response addLinksItem(Link linksItem) {
+  public GetCustodianAccountsByPortfolioIdsResponse addLinksItem(Link linksItem) {
     if (this.links == null) {
       this.links = new ArrayList<>();
     }
@@ -132,9 +168,10 @@ public class ComplianceRunV3Response {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ComplianceRunV3Response complianceRunV3Response = (ComplianceRunV3Response) o;
-    return Objects.equals(this.ruleResults, complianceRunV3Response.ruleResults) &&
-        Objects.equals(this.links, complianceRunV3Response.links);
+    GetCustodianAccountsByPortfolioIdsResponse getCustodianAccountsByPortfolioIdsResponse = (GetCustodianAccountsByPortfolioIdsResponse) o;
+    return Objects.equals(this.values, getCustodianAccountsByPortfolioIdsResponse.values) &&
+        Objects.equals(this.failed, getCustodianAccountsByPortfolioIdsResponse.failed) &&
+        Objects.equals(this.links, getCustodianAccountsByPortfolioIdsResponse.links);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -143,7 +180,7 @@ public class ComplianceRunV3Response {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ruleResults, links);
+    return Objects.hash(values, failed, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -156,8 +193,9 @@ public class ComplianceRunV3Response {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ComplianceRunV3Response {\n");
-    sb.append("    ruleResults: ").append(toIndentedString(ruleResults)).append("\n");
+    sb.append("class GetCustodianAccountsByPortfolioIdsResponse {\n");
+    sb.append("    values: ").append(toIndentedString(values)).append("\n");
+    sb.append("    failed: ").append(toIndentedString(failed)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -181,7 +219,8 @@ public class ComplianceRunV3Response {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("ruleResults");
+    openapiFields.add("values");
+    openapiFields.add("failed");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -192,29 +231,15 @@ public class ComplianceRunV3Response {
   * Validates the JSON Element and throws an exception if issues found
   *
   * @param jsonElement JSON Element
-  * @throws IOException if the JSON Element is invalid with respect to ComplianceRunV3Response
+  * @throws IOException if the JSON Element is invalid with respect to GetCustodianAccountsByPortfolioIdsResponse
   */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!ComplianceRunV3Response.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in ComplianceRunV3Response is not found in the empty JSON string", ComplianceRunV3Response.openapiRequiredFields.toString()));
+        if (!GetCustodianAccountsByPortfolioIdsResponse.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format("The required field(s) %s in GetCustodianAccountsByPortfolioIdsResponse is not found in the empty JSON string", GetCustodianAccountsByPortfolioIdsResponse.openapiRequiredFields.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (jsonObj.get("ruleResults") != null && !jsonObj.get("ruleResults").isJsonNull()) {
-        JsonArray jsonArrayruleResults = jsonObj.getAsJsonArray("ruleResults");
-        if (jsonArrayruleResults != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("ruleResults").isJsonArray()) {
-            throw new IllegalArgumentException(String.format("Expected the field `ruleResults` to be an array in the JSON string but got `%s`", jsonObj.get("ruleResults").toString()));
-          }
-
-          // validate the optional field `ruleResults` (array)
-          for (int i = 0; i < jsonArrayruleResults.size(); i++) {
-            ComplianceRuleV3RuleResult.validateJsonElement(jsonArrayruleResults.get(i));
-          };
-        }
-      }
       if (jsonObj.get("links") != null && !jsonObj.get("links").isJsonNull()) {
         JsonArray jsonArraylinks = jsonObj.getAsJsonArray("links");
         if (jsonArraylinks != null) {
@@ -235,22 +260,22 @@ public class ComplianceRunV3Response {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ComplianceRunV3Response.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'ComplianceRunV3Response' and its subtypes
+       if (!GetCustodianAccountsByPortfolioIdsResponse.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'GetCustodianAccountsByPortfolioIdsResponse' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<ComplianceRunV3Response> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(ComplianceRunV3Response.class));
+       final TypeAdapter<GetCustodianAccountsByPortfolioIdsResponse> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(GetCustodianAccountsByPortfolioIdsResponse.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<ComplianceRunV3Response>() {
+       return (TypeAdapter<T>) new TypeAdapter<GetCustodianAccountsByPortfolioIdsResponse>() {
            @Override
-           public void write(JsonWriter out, ComplianceRunV3Response value) throws IOException {
+           public void write(JsonWriter out, GetCustodianAccountsByPortfolioIdsResponse value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public ComplianceRunV3Response read(JsonReader in) throws IOException {
+           public GetCustodianAccountsByPortfolioIdsResponse read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -261,18 +286,18 @@ public class ComplianceRunV3Response {
   }
 
  /**
-  * Create an instance of ComplianceRunV3Response given an JSON string
+  * Create an instance of GetCustodianAccountsByPortfolioIdsResponse given an JSON string
   *
   * @param jsonString JSON string
-  * @return An instance of ComplianceRunV3Response
-  * @throws IOException if the JSON string is invalid with respect to ComplianceRunV3Response
+  * @return An instance of GetCustodianAccountsByPortfolioIdsResponse
+  * @throws IOException if the JSON string is invalid with respect to GetCustodianAccountsByPortfolioIdsResponse
   */
-  public static ComplianceRunV3Response fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, ComplianceRunV3Response.class);
+  public static GetCustodianAccountsByPortfolioIdsResponse fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, GetCustodianAccountsByPortfolioIdsResponse.class);
   }
 
  /**
-  * Convert an instance of ComplianceRunV3Response to an JSON string
+  * Convert an instance of GetCustodianAccountsByPortfolioIdsResponse to an JSON string
   *
   * @return JSON string
   */

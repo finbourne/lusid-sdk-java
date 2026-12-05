@@ -69,7 +69,7 @@ public class UpsertTaxTreatmentOverrideRequest {
   }
 
    /**
-   * The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: OutsideBlagab, LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
+   * The treatment leaf to pin the instrument to, replacing the system-derived one. Available values: LoanRelationship, IndexLinkedGilt, PrivateEquity, RealEstate, FinancialFuture, PooledDerivative, DerivativeProfitAndLoss, NonTransparentScheme, BondFund, TransparentScheme, StandardEquity, Exempt.
    * @return treatment
   **/
   @jakarta.annotation.Nonnull

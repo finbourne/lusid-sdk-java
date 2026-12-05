@@ -158,6 +158,10 @@ public class DutchAuctionEvent extends InstrumentEvent {
   @SerializedName(SERIALIZED_NAME_ACCEPTED_QUANTITY_ROUNDING)
   private String acceptedQuantityRounding;
 
+  public static final String SERIALIZED_NAME_ACCRUED_INTEREST_PER_UNIT = "accruedInterestPerUnit";
+  @SerializedName(SERIALIZED_NAME_ACCRUED_INTEREST_PER_UNIT)
+  private java.math.BigDecimal accruedInterestPerUnit;
+
   public DutchAuctionEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
@@ -722,6 +726,27 @@ public class DutchAuctionEvent extends InstrumentEvent {
   }
 
 
+  public DutchAuctionEvent accruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+    return this;
+  }
+
+   /**
+   * Optional per-unit interest accrued on the bond that the auction pays in cash. Taken from the notice and never  calculated. If supplied and above zero, a chosen security, cash-and-security or mixed-lot election books one  additional cash transaction per holding of settled quantity multiplied by this value. Bond and complex bond  instrument types only. Must be 0 or more.
+   * @return accruedInterestPerUnit
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAccruedInterestPerUnit() {
+    return accruedInterestPerUnit;
+  }
+
+
+  public void setAccruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -756,6 +781,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
         (this.minPieceSize.compareTo(dutchAuctionEvent.getMinPieceSize()) == 0) &&
         (this.minIncrement.compareTo(dutchAuctionEvent.getMinIncrement()) == 0) &&
         Objects.equals(this.acceptedQuantityRounding, dutchAuctionEvent.acceptedQuantityRounding) &&
+        (this.accruedInterestPerUnit.compareTo(dutchAuctionEvent.getAccruedInterestPerUnit()) == 0) &&
         super.equals(o);
   }
 
@@ -765,7 +791,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentDate, marketDeadlineDate, currency, tenderOfferElections, securityOfferElections, cashAndSecurityOfferElections, lapseElections, mixedLotConstituentsElections, unknownProceedsElections, responseDeadlineDate, earlyResponseDeadline, exDate, recordDate, announcementDate, targetQuantity, prorationRate, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, bidPrice, electionProrationRates, minPieceSize, minIncrement, acceptedQuantityRounding, super.hashCode());
+    return Objects.hash(paymentDate, marketDeadlineDate, currency, tenderOfferElections, securityOfferElections, cashAndSecurityOfferElections, lapseElections, mixedLotConstituentsElections, unknownProceedsElections, responseDeadlineDate, earlyResponseDeadline, exDate, recordDate, announcementDate, targetQuantity, prorationRate, newInstrument, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, bidPrice, electionProrationRates, minPieceSize, minIncrement, acceptedQuantityRounding, accruedInterestPerUnit, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -804,6 +830,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
     sb.append("    minPieceSize: ").append(toIndentedString(minPieceSize)).append("\n");
     sb.append("    minIncrement: ").append(toIndentedString(minIncrement)).append("\n");
     sb.append("    acceptedQuantityRounding: ").append(toIndentedString(acceptedQuantityRounding)).append("\n");
+    sb.append("    accruedInterestPerUnit: ").append(toIndentedString(accruedInterestPerUnit)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -851,6 +878,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
     openapiFields.add("minPieceSize");
     openapiFields.add("minIncrement");
     openapiFields.add("acceptedQuantityRounding");
+    openapiFields.add("accruedInterestPerUnit");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
