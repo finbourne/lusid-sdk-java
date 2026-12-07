@@ -294,7 +294,7 @@ public class AggregatedReturn {
   }
 
    /**
-   * List of the warnings about the calculation of the aggregated return.
+   * List of the warnings about the calculation of the aggregated return. A day calculated on a zero or negative base is listed as ZeroOpeningValue or NegativeOpeningValue, followed by the day&#39;s date, opening and closing market values, base and return. A row that stands for several days lists the warnings of all of them.
    * @return warnings
   **/
   @jakarta.annotation.Nullable

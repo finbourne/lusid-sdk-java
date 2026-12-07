@@ -97,7 +97,7 @@ public class JournalEntryLineShareClassBreakdown {
   }
 
    /**
-   * The share class apportionment factor (capital ratio).
+   * The share of the journal entry line attributed to the share class: its capital ratio on a fund level line, its allocation group factor on a group line, or 1 on a line of the share class&#39;s own.
    * @return apportionmentFactor
   **/
   @jakarta.annotation.Nullable

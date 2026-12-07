@@ -118,6 +118,10 @@ public class SubscriptionDefinition {
   @SerializedName(SERIALIZED_NAME_REPORT_CURRENCY)
   private String reportCurrency;
 
+  public static final String SERIALIZED_NAME_TRANSACTION_PROPERTIES = "transactionProperties";
+  @SerializedName(SERIALIZED_NAME_TRANSACTION_PROPERTIES)
+  private List<String> transactionProperties;
+
   public SubscriptionDefinition() {
   }
 
@@ -475,6 +479,35 @@ public class SubscriptionDefinition {
   }
 
 
+  public SubscriptionDefinition transactionProperties(List<String> transactionProperties) {
+    
+    this.transactionProperties = transactionProperties;
+    return this;
+  }
+
+  public SubscriptionDefinition addTransactionPropertiesItem(String transactionPropertiesItem) {
+    if (this.transactionProperties == null) {
+      this.transactionProperties = new ArrayList<>();
+    }
+    this.transactionProperties.add(transactionPropertiesItem);
+    return this;
+  }
+
+   /**
+   * The property keys each published transaction carries, as for propertyKeys on the transactions API, for example  Transaction/MyScope/Broker or Instrument/MyScope/Sector. Each must be defined, in the Transaction, Instrument,  Leg or Portfolio domain, and readable by the caller; a derived property is supported. Each transaction  carries these keys as well as its stored properties and the system properties, each key once. At most 20.  Only valid for a transactions subscription.
+   * @return transactionProperties
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getTransactionProperties() {
+    return transactionProperties;
+  }
+
+
+  public void setTransactionProperties(List<String> transactionProperties) {
+    this.transactionProperties = transactionProperties;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -500,7 +533,8 @@ public class SubscriptionDefinition {
         Objects.equals(this.endEffectiveAt, subscriptionDefinition.endEffectiveAt) &&
         Objects.equals(this.effectiveForwardDays, subscriptionDefinition.effectiveForwardDays) &&
         Objects.equals(this.instrumentIdentifiers, subscriptionDefinition.instrumentIdentifiers) &&
-        Objects.equals(this.reportCurrency, subscriptionDefinition.reportCurrency);
+        Objects.equals(this.reportCurrency, subscriptionDefinition.reportCurrency) &&
+        Objects.equals(this.transactionProperties, subscriptionDefinition.transactionProperties);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -509,7 +543,7 @@ public class SubscriptionDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, portfolioId, timelineId, timelineProperty, portfolioFilter, addressKeys, byTaxLots, subscriptionType, startEffectiveAt, endEffectiveAt, effectiveForwardDays, instrumentIdentifiers, reportCurrency);
+    return Objects.hash(scope, code, displayName, description, portfolioId, timelineId, timelineProperty, portfolioFilter, addressKeys, byTaxLots, subscriptionType, startEffectiveAt, endEffectiveAt, effectiveForwardDays, instrumentIdentifiers, reportCurrency, transactionProperties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -539,6 +573,7 @@ public class SubscriptionDefinition {
     sb.append("    effectiveForwardDays: ").append(toIndentedString(effectiveForwardDays)).append("\n");
     sb.append("    instrumentIdentifiers: ").append(toIndentedString(instrumentIdentifiers)).append("\n");
     sb.append("    reportCurrency: ").append(toIndentedString(reportCurrency)).append("\n");
+    sb.append("    transactionProperties: ").append(toIndentedString(transactionProperties)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -577,6 +612,7 @@ public class SubscriptionDefinition {
     openapiFields.add("effectiveForwardDays");
     openapiFields.add("instrumentIdentifiers");
     openapiFields.add("reportCurrency");
+    openapiFields.add("transactionProperties");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -643,6 +679,10 @@ public class SubscriptionDefinition {
       }
       if ((jsonObj.get("reportCurrency") != null && !jsonObj.get("reportCurrency").isJsonNull()) && !jsonObj.get("reportCurrency").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `reportCurrency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reportCurrency").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("transactionProperties") != null && !jsonObj.get("transactionProperties").isJsonNull() && !jsonObj.get("transactionProperties").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `transactionProperties` to be an array in the JSON string but got `%s`", jsonObj.get("transactionProperties").toString()));
       }
   }
 

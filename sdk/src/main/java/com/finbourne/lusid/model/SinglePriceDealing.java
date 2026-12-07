@@ -74,6 +74,10 @@ public class SinglePriceDealing {
   @SerializedName(SERIALIZED_NAME_SPREAD_BPS)
   private java.math.BigDecimal spreadBps;
 
+  public static final String SERIALIZED_NAME_PER_VALUATION_INCLUDES_NDC = "perValuationIncludesNdc";
+  @SerializedName(SERIALIZED_NAME_PER_VALUATION_INCLUDES_NDC)
+  private Boolean perValuationIncludesNdc;
+
   public SinglePriceDealing() {
   }
 
@@ -203,6 +207,27 @@ public class SinglePriceDealing {
   }
 
 
+  public SinglePriceDealing perValuationIncludesNdc(Boolean perValuationIncludesNdc) {
+    
+    this.perValuationIncludesNdc = perValuationIncludesNdc;
+    return this;
+  }
+
+   /**
+   * Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.
+   * @return perValuationIncludesNdc
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getPerValuationIncludesNdc() {
+    return perValuationIncludesNdc;
+  }
+
+
+  public void setPerValuationIncludesNdc(Boolean perValuationIncludesNdc) {
+    this.perValuationIncludesNdc = perValuationIncludesNdc;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -218,7 +243,8 @@ public class SinglePriceDealing {
         Objects.equals(this.swingDirection, singlePriceDealing.swingDirection) &&
         Objects.equals(this.swingFrom, singlePriceDealing.swingFrom) &&
         Objects.equals(this.perValuationSource, singlePriceDealing.perValuationSource) &&
-        (this.spreadBps.compareTo(singlePriceDealing.getSpreadBps()) == 0);
+        (this.spreadBps.compareTo(singlePriceDealing.getSpreadBps()) == 0) &&
+        Objects.equals(this.perValuationIncludesNdc, singlePriceDealing.perValuationIncludesNdc);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -227,7 +253,7 @@ public class SinglePriceDealing {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dealingPrice, swung, swingDirection, swingFrom, perValuationSource, spreadBps);
+    return Objects.hash(dealingPrice, swung, swingDirection, swingFrom, perValuationSource, spreadBps, perValuationIncludesNdc);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -247,6 +273,7 @@ public class SinglePriceDealing {
     sb.append("    swingFrom: ").append(toIndentedString(swingFrom)).append("\n");
     sb.append("    perValuationSource: ").append(toIndentedString(perValuationSource)).append("\n");
     sb.append("    spreadBps: ").append(toIndentedString(spreadBps)).append("\n");
+    sb.append("    perValuationIncludesNdc: ").append(toIndentedString(perValuationIncludesNdc)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -275,6 +302,7 @@ public class SinglePriceDealing {
     openapiFields.add("swingFrom");
     openapiFields.add("perValuationSource");
     openapiFields.add("spreadBps");
+    openapiFields.add("perValuationIncludesNdc");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

@@ -106,7 +106,7 @@ public class CreateTransferResponse {
   }
 
    /**
-   * The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time.
+   * The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, custodian accounts or counterparties, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time.
    * @return transferType
   **/
   @jakarta.annotation.Nullable

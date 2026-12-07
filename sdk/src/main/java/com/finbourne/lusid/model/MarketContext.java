@@ -85,6 +85,34 @@ public class MarketContext {
   @SerializedName(SERIALIZED_NAME_OFFER_MARKET_RULES)
   private List<MarketDataKeyRule> offerMarketRules;
 
+  public static final String SERIALIZED_NAME_BID_MISSING_PRICE_POLICY = "bidMissingPricePolicy";
+  @SerializedName(SERIALIZED_NAME_BID_MISSING_PRICE_POLICY)
+  private String bidMissingPricePolicy;
+
+  public static final String SERIALIZED_NAME_OFFER_MISSING_PRICE_POLICY = "offerMissingPricePolicy";
+  @SerializedName(SERIALIZED_NAME_OFFER_MISSING_PRICE_POLICY)
+  private String offerMissingPricePolicy;
+
+  public static final String SERIALIZED_NAME_SHORT_POSITION_SIDE_POLICY = "shortPositionSidePolicy";
+  @SerializedName(SERIALIZED_NAME_SHORT_POSITION_SIDE_POLICY)
+  private String shortPositionSidePolicy;
+
+  public static final String SERIALIZED_NAME_BID_GROUPED_MARKET_RULES = "bidGroupedMarketRules";
+  @SerializedName(SERIALIZED_NAME_BID_GROUPED_MARKET_RULES)
+  private List<GroupOfMarketDataKeyRules> bidGroupedMarketRules;
+
+  public static final String SERIALIZED_NAME_OFFER_GROUPED_MARKET_RULES = "offerGroupedMarketRules";
+  @SerializedName(SERIALIZED_NAME_OFFER_GROUPED_MARKET_RULES)
+  private List<GroupOfMarketDataKeyRules> offerGroupedMarketRules;
+
+  public static final String SERIALIZED_NAME_BID_SPECIFIC_RULES = "bidSpecificRules";
+  @SerializedName(SERIALIZED_NAME_BID_SPECIFIC_RULES)
+  private List<MarketDataSpecificRule> bidSpecificRules;
+
+  public static final String SERIALIZED_NAME_OFFER_SPECIFIC_RULES = "offerSpecificRules";
+  @SerializedName(SERIALIZED_NAME_OFFER_SPECIFIC_RULES)
+  private List<MarketDataSpecificRule> offerSpecificRules;
+
   public MarketContext() {
   }
 
@@ -232,7 +260,7 @@ public class MarketContext {
   }
 
    /**
-   * An optional, separate set of market data key rules for the bid side of a valuation, used when a bid  result is requested (a Valuation/PV address key with the PricingBasis option set to Bid) or the recipe&#39;s  pricing basis (MarketOptions.PricingBasis) is Bid. When supplied,  instrument prices (Price, DirtyPrice and ForwardPrice quotes) are resolved from these rules only, and are  reported as missing if none of them finds the price; rates curves and volatility surfaces are taken from  these rules where one of them matches, and from the market rules otherwise; FX rates, fixings and resets  always come from the market rules. Each rule reads the quote field it is written with. When omitted, the  bid side re-targets the instrument price rules in MarketRules onto the bid field, as before.
+   * An optional, separate set of market data key rules for the bid side of a valuation, used when a bid  result is requested (a Valuation/PV address key with the PricingBasis option set to Bid) or the recipe&#39;s  pricing basis (MarketOptions.PricingBasis) is Bid. When supplied,  instrument prices (Price, DirtyPrice and ForwardPrice quotes) are resolved from these rules only, and are  reported as missing if none of them finds the price; rates curves and volatility surfaces are taken from  these rules where one of them matches, and from the market rules otherwise; FX rates, fixings and resets  always come from the market rules. Each rule reads the quote field it is written with. When omitted, the  bid side re-targets the instrument price rules in MarketRules onto the bid field, as before.  A rule whose quote type is Spread derives the price instead of reading it: where such a rule finds a quote for the instrument, the bid price is the mid price less that quote&#39;s value, taken as a fraction of the mid price (0.005 is 0.5%), and the offer price is the mid price plus it. The quote is the half spread, the distance from mid to one side, and not the whole spread from bid to offer. It is found through the rule&#39;s quote interval as any other quote is, so a spread loaded once is used on later days for as long as the interval reaches back to it.
    * @return bidMarketRules
   **/
   @jakarta.annotation.Nullable
@@ -275,6 +303,185 @@ public class MarketContext {
   }
 
 
+  public MarketContext bidMissingPricePolicy(String bidMissingPricePolicy) {
+    
+    this.bidMissingPricePolicy = bidMissingPricePolicy;
+    return this;
+  }
+
+   /**
+   * What the bid side does with an instrument price that none of the BidMarketRules finds. Fail (the default): the bid side has no price for that instrument, and so no bid value for the holding. UseMid: the bid side takes the instrument&#39;s mid price from the same valuation; a fund&#39;s valuation point then lists each holding priced this way on its pricing methodology audit. A mid rule written in BidMarketRules itself still applies first. Only instrument prices are affected: curves and volatility surfaces already fall back to the market rules. Available values: Fail, UseMid.
+   * @return bidMissingPricePolicy
+  **/
+  @jakarta.annotation.Nullable
+  public String getBidMissingPricePolicy() {
+    return bidMissingPricePolicy;
+  }
+
+
+  public void setBidMissingPricePolicy(String bidMissingPricePolicy) {
+    this.bidMissingPricePolicy = bidMissingPricePolicy;
+  }
+
+
+  public MarketContext offerMissingPricePolicy(String offerMissingPricePolicy) {
+    
+    this.offerMissingPricePolicy = offerMissingPricePolicy;
+    return this;
+  }
+
+   /**
+   * What the offer (ask) side does with an instrument price that none of the OfferMarketRules finds. Fail (the default) or UseMid, as for BidMissingPricePolicy. Available values: Fail, UseMid.
+   * @return offerMissingPricePolicy
+  **/
+  @jakarta.annotation.Nullable
+  public String getOfferMissingPricePolicy() {
+    return offerMissingPricePolicy;
+  }
+
+
+  public void setOfferMissingPricePolicy(String offerMissingPricePolicy) {
+    this.offerMissingPricePolicy = offerMissingPricePolicy;
+  }
+
+
+  public MarketContext shortPositionSidePolicy(String shortPositionSidePolicy) {
+    
+    this.shortPositionSidePolicy = shortPositionSidePolicy;
+    return this;
+  }
+
+   /**
+   * How a fund&#39;s bid and offer prices treat a short instrument position. SuppressSides (the default): no bid or offer price is published while the fund holds a short instrument position. OppositeSide: each short takes the side of the trade that would close or grow it, so the bid (exit) side values a short at its ask value and charges it the buy notional dealing cost, and the offer (entry) side values it at its bid value and charges it the sell notional dealing cost. Long positions, cash and pending settlements are unaffected, and so is the swing direction, which follows the net capital flow. The policy also applies to a valuation struck on one side of the quote (a recipe or fund NAV type whose pricing basis is Bid or Ask): under SuppressSides such a strike is refused while the fund holds a short instrument position, and under OppositeSide each short is priced at the other side, ask on a bid strike and bid on an ask strike. Only the price moves, so the short&#39;s market value and unrealised gain follow it, while its accrued interest and FX rates are unchanged. A bid or offer specific rule filtered to short positions can still be written by hand to change the field a short&#39;s side price is read from, but it does not replace this policy: under SuppressSides no bid or offer price is published while the fund holds a short, whatever the rules read. Available values: SuppressSides, OppositeSide.
+   * @return shortPositionSidePolicy
+  **/
+  @jakarta.annotation.Nullable
+  public String getShortPositionSidePolicy() {
+    return shortPositionSidePolicy;
+  }
+
+
+  public void setShortPositionSidePolicy(String shortPositionSidePolicy) {
+    this.shortPositionSidePolicy = shortPositionSidePolicy;
+  }
+
+
+  public MarketContext bidGroupedMarketRules(List<GroupOfMarketDataKeyRules> bidGroupedMarketRules) {
+    
+    this.bidGroupedMarketRules = bidGroupedMarketRules;
+    return this;
+  }
+
+  public MarketContext addBidGroupedMarketRulesItem(GroupOfMarketDataKeyRules bidGroupedMarketRulesItem) {
+    if (this.bidGroupedMarketRules == null) {
+      this.bidGroupedMarketRules = new ArrayList<>();
+    }
+    this.bidGroupedMarketRules.add(bidGroupedMarketRulesItem);
+    return this;
+  }
+
+   /**
+   * Groups of market data key rules for the bid side of a valuation, resolved after the BidMarketRules in the way GroupedMarketRules are resolved after MarketRules: every rule in a group is applied and the results combined by the group&#39;s operation, so FirstMaximum across two data scopes gives the best bid. Each rule reads the quote field it is written with. Like GroupedMarketRules, they can only resolve data from the quote store. The bid side has its own rules when either BidMarketRules or BidGroupedMarketRules is given.
+   * @return bidGroupedMarketRules
+  **/
+  @jakarta.annotation.Nullable
+  public List<GroupOfMarketDataKeyRules> getBidGroupedMarketRules() {
+    return bidGroupedMarketRules;
+  }
+
+
+  public void setBidGroupedMarketRules(List<GroupOfMarketDataKeyRules> bidGroupedMarketRules) {
+    this.bidGroupedMarketRules = bidGroupedMarketRules;
+  }
+
+
+  public MarketContext offerGroupedMarketRules(List<GroupOfMarketDataKeyRules> offerGroupedMarketRules) {
+    
+    this.offerGroupedMarketRules = offerGroupedMarketRules;
+    return this;
+  }
+
+  public MarketContext addOfferGroupedMarketRulesItem(GroupOfMarketDataKeyRules offerGroupedMarketRulesItem) {
+    if (this.offerGroupedMarketRules == null) {
+      this.offerGroupedMarketRules = new ArrayList<>();
+    }
+    this.offerGroupedMarketRules.add(offerGroupedMarketRulesItem);
+    return this;
+  }
+
+   /**
+   * Groups of market data key rules for the offer (ask) side of a valuation, resolved after the OfferMarketRules. As for BidGroupedMarketRules; FirstMinimum across two data scopes gives the best offer.
+   * @return offerGroupedMarketRules
+  **/
+  @jakarta.annotation.Nullable
+  public List<GroupOfMarketDataKeyRules> getOfferGroupedMarketRules() {
+    return offerGroupedMarketRules;
+  }
+
+
+  public void setOfferGroupedMarketRules(List<GroupOfMarketDataKeyRules> offerGroupedMarketRules) {
+    this.offerGroupedMarketRules = offerGroupedMarketRules;
+  }
+
+
+  public MarketContext bidSpecificRules(List<MarketDataSpecificRule> bidSpecificRules) {
+    
+    this.bidSpecificRules = bidSpecificRules;
+    return this;
+  }
+
+  public MarketContext addBidSpecificRulesItem(MarketDataSpecificRule bidSpecificRulesItem) {
+    if (this.bidSpecificRules == null) {
+      this.bidSpecificRules = new ArrayList<>();
+    }
+    this.bidSpecificRules.add(bidSpecificRulesItem);
+    return this;
+  }
+
+   /**
+   * Market data specific rules for the bid side of a valuation: rules of the bid side that apply only to dependencies requested by instruments matching the rule&#39;s filter, such as an instrument type. They are tried before the BidMarketRules for an instrument they are filtered to, as SpecificRules are tried before MarketRules, and each reads the quote field it is written with, so a rule filtered to one instrument type can read the mid field while every other holding stays on the bid. The use of specific rules impacts performance.
+   * @return bidSpecificRules
+  **/
+  @jakarta.annotation.Nullable
+  public List<MarketDataSpecificRule> getBidSpecificRules() {
+    return bidSpecificRules;
+  }
+
+
+  public void setBidSpecificRules(List<MarketDataSpecificRule> bidSpecificRules) {
+    this.bidSpecificRules = bidSpecificRules;
+  }
+
+
+  public MarketContext offerSpecificRules(List<MarketDataSpecificRule> offerSpecificRules) {
+    
+    this.offerSpecificRules = offerSpecificRules;
+    return this;
+  }
+
+  public MarketContext addOfferSpecificRulesItem(MarketDataSpecificRule offerSpecificRulesItem) {
+    if (this.offerSpecificRules == null) {
+      this.offerSpecificRules = new ArrayList<>();
+    }
+    this.offerSpecificRules.add(offerSpecificRulesItem);
+    return this;
+  }
+
+   /**
+   * Market data specific rules for the offer (ask) side of a valuation. As for BidSpecificRules.
+   * @return offerSpecificRules
+  **/
+  @jakarta.annotation.Nullable
+  public List<MarketDataSpecificRule> getOfferSpecificRules() {
+    return offerSpecificRules;
+  }
+
+
+  public void setOfferSpecificRules(List<MarketDataSpecificRule> offerSpecificRules) {
+    this.offerSpecificRules = offerSpecificRules;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -291,7 +498,14 @@ public class MarketContext {
         Objects.equals(this.specificRules, marketContext.specificRules) &&
         Objects.equals(this.groupedMarketRules, marketContext.groupedMarketRules) &&
         Objects.equals(this.bidMarketRules, marketContext.bidMarketRules) &&
-        Objects.equals(this.offerMarketRules, marketContext.offerMarketRules);
+        Objects.equals(this.offerMarketRules, marketContext.offerMarketRules) &&
+        Objects.equals(this.bidMissingPricePolicy, marketContext.bidMissingPricePolicy) &&
+        Objects.equals(this.offerMissingPricePolicy, marketContext.offerMissingPricePolicy) &&
+        Objects.equals(this.shortPositionSidePolicy, marketContext.shortPositionSidePolicy) &&
+        Objects.equals(this.bidGroupedMarketRules, marketContext.bidGroupedMarketRules) &&
+        Objects.equals(this.offerGroupedMarketRules, marketContext.offerGroupedMarketRules) &&
+        Objects.equals(this.bidSpecificRules, marketContext.bidSpecificRules) &&
+        Objects.equals(this.offerSpecificRules, marketContext.offerSpecificRules);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -300,7 +514,7 @@ public class MarketContext {
 
   @Override
   public int hashCode() {
-    return Objects.hash(marketRules, suppliers, options, specificRules, groupedMarketRules, bidMarketRules, offerMarketRules);
+    return Objects.hash(marketRules, suppliers, options, specificRules, groupedMarketRules, bidMarketRules, offerMarketRules, bidMissingPricePolicy, offerMissingPricePolicy, shortPositionSidePolicy, bidGroupedMarketRules, offerGroupedMarketRules, bidSpecificRules, offerSpecificRules);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -321,6 +535,13 @@ public class MarketContext {
     sb.append("    groupedMarketRules: ").append(toIndentedString(groupedMarketRules)).append("\n");
     sb.append("    bidMarketRules: ").append(toIndentedString(bidMarketRules)).append("\n");
     sb.append("    offerMarketRules: ").append(toIndentedString(offerMarketRules)).append("\n");
+    sb.append("    bidMissingPricePolicy: ").append(toIndentedString(bidMissingPricePolicy)).append("\n");
+    sb.append("    offerMissingPricePolicy: ").append(toIndentedString(offerMissingPricePolicy)).append("\n");
+    sb.append("    shortPositionSidePolicy: ").append(toIndentedString(shortPositionSidePolicy)).append("\n");
+    sb.append("    bidGroupedMarketRules: ").append(toIndentedString(bidGroupedMarketRules)).append("\n");
+    sb.append("    offerGroupedMarketRules: ").append(toIndentedString(offerGroupedMarketRules)).append("\n");
+    sb.append("    bidSpecificRules: ").append(toIndentedString(bidSpecificRules)).append("\n");
+    sb.append("    offerSpecificRules: ").append(toIndentedString(offerSpecificRules)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -350,6 +571,13 @@ public class MarketContext {
     openapiFields.add("groupedMarketRules");
     openapiFields.add("bidMarketRules");
     openapiFields.add("offerMarketRules");
+    openapiFields.add("bidMissingPricePolicy");
+    openapiFields.add("offerMissingPricePolicy");
+    openapiFields.add("shortPositionSidePolicy");
+    openapiFields.add("bidGroupedMarketRules");
+    openapiFields.add("offerGroupedMarketRules");
+    openapiFields.add("bidSpecificRules");
+    openapiFields.add("offerSpecificRules");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -443,6 +671,71 @@ public class MarketContext {
           // validate the optional field `offerMarketRules` (array)
           for (int i = 0; i < jsonArrayofferMarketRules.size(); i++) {
             MarketDataKeyRule.validateJsonElement(jsonArrayofferMarketRules.get(i));
+          };
+        }
+      }
+      if ((jsonObj.get("bidMissingPricePolicy") != null && !jsonObj.get("bidMissingPricePolicy").isJsonNull()) && !jsonObj.get("bidMissingPricePolicy").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `bidMissingPricePolicy` to be a primitive type in the JSON string but got `%s`", jsonObj.get("bidMissingPricePolicy").toString()));
+      }
+      if ((jsonObj.get("offerMissingPricePolicy") != null && !jsonObj.get("offerMissingPricePolicy").isJsonNull()) && !jsonObj.get("offerMissingPricePolicy").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `offerMissingPricePolicy` to be a primitive type in the JSON string but got `%s`", jsonObj.get("offerMissingPricePolicy").toString()));
+      }
+      if ((jsonObj.get("shortPositionSidePolicy") != null && !jsonObj.get("shortPositionSidePolicy").isJsonNull()) && !jsonObj.get("shortPositionSidePolicy").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `shortPositionSidePolicy` to be a primitive type in the JSON string but got `%s`", jsonObj.get("shortPositionSidePolicy").toString()));
+      }
+      if (jsonObj.get("bidGroupedMarketRules") != null && !jsonObj.get("bidGroupedMarketRules").isJsonNull()) {
+        JsonArray jsonArraybidGroupedMarketRules = jsonObj.getAsJsonArray("bidGroupedMarketRules");
+        if (jsonArraybidGroupedMarketRules != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("bidGroupedMarketRules").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `bidGroupedMarketRules` to be an array in the JSON string but got `%s`", jsonObj.get("bidGroupedMarketRules").toString()));
+          }
+
+          // validate the optional field `bidGroupedMarketRules` (array)
+          for (int i = 0; i < jsonArraybidGroupedMarketRules.size(); i++) {
+            GroupOfMarketDataKeyRules.validateJsonElement(jsonArraybidGroupedMarketRules.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("offerGroupedMarketRules") != null && !jsonObj.get("offerGroupedMarketRules").isJsonNull()) {
+        JsonArray jsonArrayofferGroupedMarketRules = jsonObj.getAsJsonArray("offerGroupedMarketRules");
+        if (jsonArrayofferGroupedMarketRules != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("offerGroupedMarketRules").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `offerGroupedMarketRules` to be an array in the JSON string but got `%s`", jsonObj.get("offerGroupedMarketRules").toString()));
+          }
+
+          // validate the optional field `offerGroupedMarketRules` (array)
+          for (int i = 0; i < jsonArrayofferGroupedMarketRules.size(); i++) {
+            GroupOfMarketDataKeyRules.validateJsonElement(jsonArrayofferGroupedMarketRules.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("bidSpecificRules") != null && !jsonObj.get("bidSpecificRules").isJsonNull()) {
+        JsonArray jsonArraybidSpecificRules = jsonObj.getAsJsonArray("bidSpecificRules");
+        if (jsonArraybidSpecificRules != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("bidSpecificRules").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `bidSpecificRules` to be an array in the JSON string but got `%s`", jsonObj.get("bidSpecificRules").toString()));
+          }
+
+          // validate the optional field `bidSpecificRules` (array)
+          for (int i = 0; i < jsonArraybidSpecificRules.size(); i++) {
+            MarketDataSpecificRule.validateJsonElement(jsonArraybidSpecificRules.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("offerSpecificRules") != null && !jsonObj.get("offerSpecificRules").isJsonNull()) {
+        JsonArray jsonArrayofferSpecificRules = jsonObj.getAsJsonArray("offerSpecificRules");
+        if (jsonArrayofferSpecificRules != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("offerSpecificRules").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `offerSpecificRules` to be an array in the JSON string but got `%s`", jsonObj.get("offerSpecificRules").toString()));
+          }
+
+          // validate the optional field `offerSpecificRules` (array)
+          for (int i = 0; i < jsonArrayofferSpecificRules.size(); i++) {
+            MarketDataSpecificRule.validateJsonElement(jsonArrayofferSpecificRules.get(i));
           };
         }
       }

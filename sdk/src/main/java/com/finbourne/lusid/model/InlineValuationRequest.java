@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.AdditionalRecipeReference;
 import com.finbourne.lusid.model.AggregateSpec;
 import com.finbourne.lusid.model.MarketDataOverrides;
 import com.finbourne.lusid.model.OrderBySpec;
@@ -116,6 +117,10 @@ public class InlineValuationRequest {
   public static final String SERIALIZED_NAME_SCENARIO = "scenario";
   @SerializedName(SERIALIZED_NAME_SCENARIO)
   private ScenarioReference scenario;
+
+  public static final String SERIALIZED_NAME_ADDITIONAL_RECIPES = "additionalRecipes";
+  @SerializedName(SERIALIZED_NAME_ADDITIONAL_RECIPES)
+  private List<AdditionalRecipeReference> additionalRecipes;
 
   public InlineValuationRequest() {
   }
@@ -454,6 +459,35 @@ public class InlineValuationRequest {
   }
 
 
+  public InlineValuationRequest additionalRecipes(List<AdditionalRecipeReference> additionalRecipes) {
+    
+    this.additionalRecipes = additionalRecipes;
+    return this;
+  }
+
+  public InlineValuationRequest addAdditionalRecipesItem(AdditionalRecipeReference additionalRecipesItem) {
+    if (this.additionalRecipes == null) {
+      this.additionalRecipes = new ArrayList<>();
+    }
+    this.additionalRecipes.add(additionalRecipesItem);
+    return this;
+  }
+
+   /**
+   * Not supported on inline valuations: a request that holds any additional recipe is rejected.
+   * @return additionalRecipes
+  **/
+  @jakarta.annotation.Nullable
+  public List<AdditionalRecipeReference> getAdditionalRecipes() {
+    return additionalRecipes;
+  }
+
+
+  public void setAdditionalRecipes(List<AdditionalRecipeReference> additionalRecipes) {
+    this.additionalRecipes = additionalRecipes;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -477,7 +511,8 @@ public class InlineValuationRequest {
         Objects.equals(this.instruments, inlineValuationRequest.instruments) &&
         Objects.equals(this.marketDataOverrides, inlineValuationRequest.marketDataOverrides) &&
         Objects.equals(this.corporateActionSourceId, inlineValuationRequest.corporateActionSourceId) &&
-        Objects.equals(this.scenario, inlineValuationRequest.scenario);
+        Objects.equals(this.scenario, inlineValuationRequest.scenario) &&
+        Objects.equals(this.additionalRecipes, inlineValuationRequest.additionalRecipes);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -486,7 +521,7 @@ public class InlineValuationRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(recipeId, asAt, metrics, groupBy, filters, sort, reportCurrency, equipWithSubtotals, returnResultAsExpandedTypes, valuationSchedule, instruments, marketDataOverrides, corporateActionSourceId, scenario);
+    return Objects.hash(recipeId, asAt, metrics, groupBy, filters, sort, reportCurrency, equipWithSubtotals, returnResultAsExpandedTypes, valuationSchedule, instruments, marketDataOverrides, corporateActionSourceId, scenario, additionalRecipes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -514,6 +549,7 @@ public class InlineValuationRequest {
     sb.append("    marketDataOverrides: ").append(toIndentedString(marketDataOverrides)).append("\n");
     sb.append("    corporateActionSourceId: ").append(toIndentedString(corporateActionSourceId)).append("\n");
     sb.append("    scenario: ").append(toIndentedString(scenario)).append("\n");
+    sb.append("    additionalRecipes: ").append(toIndentedString(additionalRecipes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -550,6 +586,7 @@ public class InlineValuationRequest {
     openapiFields.add("marketDataOverrides");
     openapiFields.add("corporateActionSourceId");
     openapiFields.add("scenario");
+    openapiFields.add("additionalRecipes");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -651,6 +688,20 @@ public class InlineValuationRequest {
       // validate the optional field `scenario`
       if (jsonObj.get("scenario") != null && !jsonObj.get("scenario").isJsonNull()) {
         ScenarioReference.validateJsonElement(jsonObj.get("scenario"));
+      }
+      if (jsonObj.get("additionalRecipes") != null && !jsonObj.get("additionalRecipes").isJsonNull()) {
+        JsonArray jsonArrayadditionalRecipes = jsonObj.getAsJsonArray("additionalRecipes");
+        if (jsonArrayadditionalRecipes != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("additionalRecipes").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `additionalRecipes` to be an array in the JSON string but got `%s`", jsonObj.get("additionalRecipes").toString()));
+          }
+
+          // validate the optional field `additionalRecipes` (array)
+          for (int i = 0; i < jsonArrayadditionalRecipes.size(); i++) {
+            AdditionalRecipeReference.validateJsonElement(jsonArrayadditionalRecipes.get(i));
+          };
+        }
       }
   }
 

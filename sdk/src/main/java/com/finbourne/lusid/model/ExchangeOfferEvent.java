@@ -147,6 +147,10 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   @SerializedName(SERIALIZED_NAME_PRORATION_RATE)
   private java.math.BigDecimal prorationRate = java.math.BigDecimal.valueOf(1d);
 
+  public static final String SERIALIZED_NAME_ACCEPTED_QUANTITY_ROUNDING = "acceptedQuantityRounding";
+  @SerializedName(SERIALIZED_NAME_ACCEPTED_QUANTITY_ROUNDING)
+  private String acceptedQuantityRounding;
+
   public ExchangeOfferEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
@@ -474,7 +478,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Get minPieceSize
+   * The smallest tradable amount, in face for a bond and in units otherwise. It lots the new units entitled, and  with AcceptedQuantityRounding RoundDown it also lots the units accepted.
    * @return minPieceSize
   **/
   @jakarta.annotation.Nullable
@@ -495,7 +499,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
    /**
-   * Get minIncrement
+   * The tradable step above MinPieceSize, in the same unit. Requires MinPieceSize.
    * @return minIncrement
   **/
   @jakarta.annotation.Nullable
@@ -656,6 +660,27 @@ public class ExchangeOfferEvent extends InstrumentEvent {
   }
 
 
+  public ExchangeOfferEvent acceptedQuantityRounding(String acceptedQuantityRounding) {
+    
+    this.acceptedQuantityRounding = acceptedQuantityRounding;
+    return this;
+  }
+
+   /**
+   * How the accepted quantity is placed on the tradable lot that MinPieceSize and MinIncrement set. RoundDown  rounds the accepted units down to the lot, or to a whole unit when no lot size is given, and below  MinPieceSize accepts nothing; the units not accepted stay on the old instrument at their own cost.  CashInLieu accepts the unrounded quantity, as when the field is omitted. Available values: RoundDown, CashInLieu.
+   * @return acceptedQuantityRounding
+  **/
+  @jakarta.annotation.Nullable
+  public String getAcceptedQuantityRounding() {
+    return acceptedQuantityRounding;
+  }
+
+
+  public void setAcceptedQuantityRounding(String acceptedQuantityRounding) {
+    this.acceptedQuantityRounding = acceptedQuantityRounding;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -687,6 +712,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
         Objects.equals(this.instructionReference, exchangeOfferEvent.instructionReference) &&
         (this.accruedInterestPerUnit.compareTo(exchangeOfferEvent.getAccruedInterestPerUnit()) == 0) &&
         (this.prorationRate.compareTo(exchangeOfferEvent.getProrationRate()) == 0) &&
+        Objects.equals(this.acceptedQuantityRounding, exchangeOfferEvent.acceptedQuantityRounding) &&
         super.equals(o);
   }
 
@@ -696,7 +722,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectiveDate, settlementDate, eventSource, newInstrument, cashOfferElections, securityOfferElections, mixedLotConstituentsElections, lapseElections, cashAndSecurityOfferElections, consentAndExchangeElections, abstainElections, unknownProceedsElections, minPieceSize, minIncrement, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, instructionReference, accruedInterestPerUnit, prorationRate, super.hashCode());
+    return Objects.hash(effectiveDate, settlementDate, eventSource, newInstrument, cashOfferElections, securityOfferElections, mixedLotConstituentsElections, lapseElections, cashAndSecurityOfferElections, consentAndExchangeElections, abstainElections, unknownProceedsElections, minPieceSize, minIncrement, fractionalUnitsCashPrice, fractionalUnitsCashCurrency, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, instructionReference, accruedInterestPerUnit, prorationRate, acceptedQuantityRounding, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -732,6 +758,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
     sb.append("    instructionReference: ").append(toIndentedString(instructionReference)).append("\n");
     sb.append("    accruedInterestPerUnit: ").append(toIndentedString(accruedInterestPerUnit)).append("\n");
     sb.append("    prorationRate: ").append(toIndentedString(prorationRate)).append("\n");
+    sb.append("    acceptedQuantityRounding: ").append(toIndentedString(acceptedQuantityRounding)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -776,6 +803,7 @@ public class ExchangeOfferEvent extends InstrumentEvent {
     openapiFields.add("instructionReference");
     openapiFields.add("accruedInterestPerUnit");
     openapiFields.add("prorationRate");
+    openapiFields.add("acceptedQuantityRounding");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

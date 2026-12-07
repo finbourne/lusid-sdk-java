@@ -77,6 +77,14 @@ public class SwingPolicy {
   @SerializedName(SERIALIZED_NAME_APPROVAL_MODE)
   private String approvalMode;
 
+  public static final String SERIALIZED_NAME_DECISION_BASIS = "decisionBasis";
+  @SerializedName(SERIALIZED_NAME_DECISION_BASIS)
+  private String decisionBasis;
+
+  public static final String SERIALIZED_NAME_MARKET_SWING_INCLUDE_NDC = "marketSwingIncludeNdc";
+  @SerializedName(SERIALIZED_NAME_MARKET_SWING_INCLUDE_NDC)
+  private Boolean marketSwingIncludeNdc;
+
   public SwingPolicy() {
   }
 
@@ -108,7 +116,7 @@ public class SwingPolicy {
   }
 
    /**
-   * Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer, including notional dealing costs, that the valuation recipe of each active NAV type publishes, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market.
+   * Where the swing comes from. Stored swings by the tiers in spreads. Market swings to the bid or offer that the valuation recipe of each active NAV type publishes, including notional dealing costs unless marketSwingIncludeNdc is false, when the net cashflow passes inflowTrigger or outflowTrigger. Omit it for a fund that never swings and always deals at its baseline. Available values: Stored, Market.
    * @return defaultSpreadSource
   **/
   @jakarta.annotation.Nullable
@@ -206,6 +214,48 @@ public class SwingPolicy {
   }
 
 
+  public SwingPolicy decisionBasis(String decisionBasis) {
+    
+    this.decisionBasis = decisionBasis;
+    return this;
+  }
+
+   /**
+   * How the swing is decided. Rules, the default, has the engine propose a swing from the net cashflow by the fund&#39;s triggers or tiers. Instructed has the engine propose nothing: the valuation point deals at its baseline until a manager&#39;s instruction is recorded as a pricingMethodologyOverride on it. An Instructed policy needs a defaultSpreadSource and takes no triggers; under Stored, each direction in spreads lists the factors an instruction to that side may swing by, each with basis Amount, lowerBoundExclusive 0 and no upperBoundInclusive; basis must be sent as Amount, and lowerBoundExclusive is 0 when left out. Its dealingEstimates are optional and never withhold the price. Under approvalMode Manual the valuation point cannot be finalised until an instruction is recorded; under Automatic it finalises at the baseline without one. Available values: Rules, Instructed.
+   * @return decisionBasis
+  **/
+  @jakarta.annotation.Nullable
+  public String getDecisionBasis() {
+    return decisionBasis;
+  }
+
+
+  public void setDecisionBasis(String decisionBasis) {
+    this.decisionBasis = decisionBasis;
+  }
+
+
+  public SwingPolicy marketSwingIncludeNdc(Boolean marketSwingIncludeNdc) {
+    
+    this.marketSwingIncludeNdc = marketSwingIncludeNdc;
+    return this;
+  }
+
+   /**
+   * Whether a Market swing to the bid or offer reads that side including notional dealing costs. Defaults to true when omitted. A fund with Market spreads always returns it, as true when it was omitted; other funds leave it out. Every Market swing reads it: one a trigger fires, and an override to Bid or Offer. False reads the side alone and needs no notional dealing cost table; true needs one on every active NAV type. It does not change a Bid or Offer baseline, stored spreads or how a DilutionOfNav trigger is measured, which is always to the side including notional dealing costs. Must be omitted unless defaultSpreadSource is Market.
+   * @return marketSwingIncludeNdc
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getMarketSwingIncludeNdc() {
+    return marketSwingIncludeNdc;
+  }
+
+
+  public void setMarketSwingIncludeNdc(Boolean marketSwingIncludeNdc) {
+    this.marketSwingIncludeNdc = marketSwingIncludeNdc;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -221,7 +271,9 @@ public class SwingPolicy {
         Objects.equals(this.spreads, swingPolicy.spreads) &&
         Objects.equals(this.inflowTrigger, swingPolicy.inflowTrigger) &&
         Objects.equals(this.outflowTrigger, swingPolicy.outflowTrigger) &&
-        Objects.equals(this.approvalMode, swingPolicy.approvalMode);
+        Objects.equals(this.approvalMode, swingPolicy.approvalMode) &&
+        Objects.equals(this.decisionBasis, swingPolicy.decisionBasis) &&
+        Objects.equals(this.marketSwingIncludeNdc, swingPolicy.marketSwingIncludeNdc);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -230,7 +282,7 @@ public class SwingPolicy {
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseline, defaultSpreadSource, spreads, inflowTrigger, outflowTrigger, approvalMode);
+    return Objects.hash(baseline, defaultSpreadSource, spreads, inflowTrigger, outflowTrigger, approvalMode, decisionBasis, marketSwingIncludeNdc);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -250,6 +302,8 @@ public class SwingPolicy {
     sb.append("    inflowTrigger: ").append(toIndentedString(inflowTrigger)).append("\n");
     sb.append("    outflowTrigger: ").append(toIndentedString(outflowTrigger)).append("\n");
     sb.append("    approvalMode: ").append(toIndentedString(approvalMode)).append("\n");
+    sb.append("    decisionBasis: ").append(toIndentedString(decisionBasis)).append("\n");
+    sb.append("    marketSwingIncludeNdc: ").append(toIndentedString(marketSwingIncludeNdc)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -278,6 +332,8 @@ public class SwingPolicy {
     openapiFields.add("inflowTrigger");
     openapiFields.add("outflowTrigger");
     openapiFields.add("approvalMode");
+    openapiFields.add("decisionBasis");
+    openapiFields.add("marketSwingIncludeNdc");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -323,6 +379,9 @@ public class SwingPolicy {
       }
       if ((jsonObj.get("approvalMode") != null && !jsonObj.get("approvalMode").isJsonNull()) && !jsonObj.get("approvalMode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `approvalMode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("approvalMode").toString()));
+      }
+      if ((jsonObj.get("decisionBasis") != null && !jsonObj.get("decisionBasis").isJsonNull()) && !jsonObj.get("decisionBasis").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `decisionBasis` to be a primitive type in the JSON string but got `%s`", jsonObj.get("decisionBasis").toString()));
       }
   }
 

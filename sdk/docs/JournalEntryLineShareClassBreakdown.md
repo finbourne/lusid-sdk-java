@@ -6,7 +6,7 @@ The apportionment from overall fund level journal entry Line to the share class.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **shortCode** | **String** | The share class identifier. | [optional] [default to String]
-**apportionmentFactor** | **java.math.BigDecimal** | The share class apportionment factor (capital ratio). | [optional] [default to java.math.BigDecimal]
+**apportionmentFactor** | **java.math.BigDecimal** | The share of the journal entry line attributed to the share class: its capital ratio on a fund level line, its allocation group factor on a group line, or 1 on a line of the share class&#39;s own. | [optional] [default to java.math.BigDecimal]
 **localValue** | **java.math.BigDecimal** | This journal entry line&#39;s local value amount after apportionment is applied. | [optional] [default to java.math.BigDecimal]
 **baseValue** | **java.math.BigDecimal** | This journal entry line&#39;s base value amount after apportionment is applied | [optional] [default to java.math.BigDecimal]
 

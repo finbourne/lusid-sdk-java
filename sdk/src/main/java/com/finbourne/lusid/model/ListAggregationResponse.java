@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.AdditionalRecipeResultOfListAggregationBlock;
 import com.finbourne.lusid.model.AggregationMeasureFailureDetail;
 import com.finbourne.lusid.model.Link;
 import com.finbourne.lusid.model.RecipeProvenance;
@@ -109,6 +110,10 @@ public class ListAggregationResponse {
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
   private List<Link> links;
+
+  public static final String SERIALIZED_NAME_ADDITIONAL_RESULTS = "additionalResults";
+  @SerializedName(SERIALIZED_NAME_ADDITIONAL_RESULTS)
+  private List<AdditionalRecipeResultOfListAggregationBlock> additionalResults;
 
   public ListAggregationResponse() {
   }
@@ -397,6 +402,35 @@ public class ListAggregationResponse {
   }
 
 
+  public ListAggregationResponse additionalResults(List<AdditionalRecipeResultOfListAggregationBlock> additionalResults) {
+    
+    this.additionalResults = additionalResults;
+    return this;
+  }
+
+  public ListAggregationResponse addAdditionalResultsItem(AdditionalRecipeResultOfListAggregationBlock additionalResultsItem) {
+    if (this.additionalResults == null) {
+      this.additionalResults = new ArrayList<>();
+    }
+    this.additionalResults.add(additionalResultsItem);
+    return this;
+  }
+
+   /**
+   * One entry per element of the request&#39;s additionalRecipes, in request order. Absent when none was requested.  Blocks are alternatives: join them by the groupBy key values and never by row position.
+   * @return additionalResults
+  **/
+  @jakarta.annotation.Nullable
+  public List<AdditionalRecipeResultOfListAggregationBlock> getAdditionalResults() {
+    return additionalResults;
+  }
+
+
+  public void setAdditionalResults(List<AdditionalRecipeResultOfListAggregationBlock> additionalResults) {
+    this.additionalResults = additionalResults;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -418,7 +452,8 @@ public class ListAggregationResponse {
         Objects.equals(this.scenarioDiagnostics, listAggregationResponse.scenarioDiagnostics) &&
         Objects.equals(this.recipeProvenance, listAggregationResponse.recipeProvenance) &&
         Objects.equals(this.warnings, listAggregationResponse.warnings) &&
-        Objects.equals(this.links, listAggregationResponse.links);
+        Objects.equals(this.links, listAggregationResponse.links) &&
+        Objects.equals(this.additionalResults, listAggregationResponse.additionalResults);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -427,7 +462,7 @@ public class ListAggregationResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(aggregationEffectiveAt, aggregationAsAt, href, data, aggregationCurrency, dataSchema, aggregationFailures, recipeId, scenarioDiagnostics, recipeProvenance, warnings, links);
+    return Objects.hash(aggregationEffectiveAt, aggregationAsAt, href, data, aggregationCurrency, dataSchema, aggregationFailures, recipeId, scenarioDiagnostics, recipeProvenance, warnings, links, additionalResults);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -453,6 +488,7 @@ public class ListAggregationResponse {
     sb.append("    recipeProvenance: ").append(toIndentedString(recipeProvenance)).append("\n");
     sb.append("    warnings: ").append(toIndentedString(warnings)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
+    sb.append("    additionalResults: ").append(toIndentedString(additionalResults)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -487,6 +523,7 @@ public class ListAggregationResponse {
     openapiFields.add("recipeProvenance");
     openapiFields.add("warnings");
     openapiFields.add("links");
+    openapiFields.add("additionalResults");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -570,6 +607,20 @@ public class ListAggregationResponse {
           // validate the optional field `links` (array)
           for (int i = 0; i < jsonArraylinks.size(); i++) {
             Link.validateJsonElement(jsonArraylinks.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("additionalResults") != null && !jsonObj.get("additionalResults").isJsonNull()) {
+        JsonArray jsonArrayadditionalResults = jsonObj.getAsJsonArray("additionalResults");
+        if (jsonArrayadditionalResults != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("additionalResults").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `additionalResults` to be an array in the JSON string but got `%s`", jsonObj.get("additionalResults").toString()));
+          }
+
+          // validate the optional field `additionalResults` (array)
+          for (int i = 0; i < jsonArrayadditionalResults.size(); i++) {
+            AdditionalRecipeResultOfListAggregationBlock.validateJsonElement(jsonArrayadditionalResults.get(i));
           };
         }
       }

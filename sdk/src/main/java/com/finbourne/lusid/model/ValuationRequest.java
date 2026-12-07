@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.AdditionalRecipeReference;
 import com.finbourne.lusid.model.AggregateSpec;
 import com.finbourne.lusid.model.MarketDataOverrides;
 import com.finbourne.lusid.model.OrderBySpec;
@@ -125,6 +126,10 @@ public class ValuationRequest {
   public static final String SERIALIZED_NAME_NOTIONAL_DEALING_COST_TABLE_ID = "notionalDealingCostTableId";
   @SerializedName(SERIALIZED_NAME_NOTIONAL_DEALING_COST_TABLE_ID)
   private ResourceId notionalDealingCostTableId;
+
+  public static final String SERIALIZED_NAME_ADDITIONAL_RECIPES = "additionalRecipes";
+  @SerializedName(SERIALIZED_NAME_ADDITIONAL_RECIPES)
+  private List<AdditionalRecipeReference> additionalRecipes;
 
   public ValuationRequest() {
   }
@@ -505,6 +510,35 @@ public class ValuationRequest {
   }
 
 
+  public ValuationRequest additionalRecipes(List<AdditionalRecipeReference> additionalRecipes) {
+    
+    this.additionalRecipes = additionalRecipes;
+    return this;
+  }
+
+  public ValuationRequest addAdditionalRecipesItem(AdditionalRecipeReference additionalRecipesItem) {
+    if (this.additionalRecipes == null) {
+      this.additionalRecipes = new ArrayList<>();
+    }
+    this.additionalRecipes.add(additionalRecipesItem);
+    return this;
+  }
+
+   /**
+   * Further recipes to value the same request under, one after another. Each is valued as if it were the recipe  of a separate request and returned as one block of additionalResults. Early access: off unless enabled for the client.
+   * @return additionalRecipes
+  **/
+  @jakarta.annotation.Nullable
+  public List<AdditionalRecipeReference> getAdditionalRecipes() {
+    return additionalRecipes;
+  }
+
+
+  public void setAdditionalRecipes(List<AdditionalRecipeReference> additionalRecipes) {
+    this.additionalRecipes = additionalRecipes;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -530,7 +564,8 @@ public class ValuationRequest {
         Objects.equals(this.marketDataOverrides, valuationRequest.marketDataOverrides) &&
         Objects.equals(this.corporateActionSourceId, valuationRequest.corporateActionSourceId) &&
         Objects.equals(this.scenario, valuationRequest.scenario) &&
-        Objects.equals(this.notionalDealingCostTableId, valuationRequest.notionalDealingCostTableId);
+        Objects.equals(this.notionalDealingCostTableId, valuationRequest.notionalDealingCostTableId) &&
+        Objects.equals(this.additionalRecipes, valuationRequest.additionalRecipes);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -539,7 +574,7 @@ public class ValuationRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(recipeId, asAt, metrics, groupBy, filters, sort, reportCurrency, equipWithSubtotals, returnResultAsExpandedTypes, includeOrderFlow, portfolioEntityIds, valuationSchedule, marketDataOverrides, corporateActionSourceId, scenario, notionalDealingCostTableId);
+    return Objects.hash(recipeId, asAt, metrics, groupBy, filters, sort, reportCurrency, equipWithSubtotals, returnResultAsExpandedTypes, includeOrderFlow, portfolioEntityIds, valuationSchedule, marketDataOverrides, corporateActionSourceId, scenario, notionalDealingCostTableId, additionalRecipes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -569,6 +604,7 @@ public class ValuationRequest {
     sb.append("    corporateActionSourceId: ").append(toIndentedString(corporateActionSourceId)).append("\n");
     sb.append("    scenario: ").append(toIndentedString(scenario)).append("\n");
     sb.append("    notionalDealingCostTableId: ").append(toIndentedString(notionalDealingCostTableId)).append("\n");
+    sb.append("    additionalRecipes: ").append(toIndentedString(additionalRecipes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -607,6 +643,7 @@ public class ValuationRequest {
     openapiFields.add("corporateActionSourceId");
     openapiFields.add("scenario");
     openapiFields.add("notionalDealingCostTableId");
+    openapiFields.add("additionalRecipes");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -714,6 +751,20 @@ public class ValuationRequest {
       // validate the optional field `notionalDealingCostTableId`
       if (jsonObj.get("notionalDealingCostTableId") != null && !jsonObj.get("notionalDealingCostTableId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("notionalDealingCostTableId"));
+      }
+      if (jsonObj.get("additionalRecipes") != null && !jsonObj.get("additionalRecipes").isJsonNull()) {
+        JsonArray jsonArrayadditionalRecipes = jsonObj.getAsJsonArray("additionalRecipes");
+        if (jsonArrayadditionalRecipes != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("additionalRecipes").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `additionalRecipes` to be an array in the JSON string but got `%s`", jsonObj.get("additionalRecipes").toString()));
+          }
+
+          // validate the optional field `additionalRecipes` (array)
+          for (int i = 0; i < jsonArrayadditionalRecipes.size(); i++) {
+            AdditionalRecipeReference.validateJsonElement(jsonArrayadditionalRecipes.get(i));
+          };
+        }
       }
   }
 

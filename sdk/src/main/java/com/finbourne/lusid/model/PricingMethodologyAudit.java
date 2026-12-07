@@ -18,6 +18,9 @@ import com.finbourne.lusid.model.DilutionOfNavMeasurement;
 import com.finbourne.lusid.model.EstimateValuation;
 import com.finbourne.lusid.model.PricingMethodologyEngineProposal;
 import com.finbourne.lusid.model.PricingMethodologyOverride;
+import com.finbourne.lusid.model.SideHoldingNotPriced;
+import com.finbourne.lusid.model.SideHoldingReadAtMid;
+import com.finbourne.lusid.model.SideMarketDataReadAtMid;
 import com.finbourne.lusid.model.SwingSpreadApplied;
 import com.finbourne.lusid.model.SwingTriggerEvaluation;
 import com.google.gson.TypeAdapter;
@@ -112,6 +115,22 @@ public class PricingMethodologyAudit {
   public static final String SERIALIZED_NAME_DILUTION_OF_NAV = "dilutionOfNav";
   @SerializedName(SERIALIZED_NAME_DILUTION_OF_NAV)
   private DilutionOfNavMeasurement dilutionOfNav;
+
+  public static final String SERIALIZED_NAME_DECISION_BASIS = "decisionBasis";
+  @SerializedName(SERIALIZED_NAME_DECISION_BASIS)
+  private String decisionBasis;
+
+  public static final String SERIALIZED_NAME_SIDE_HOLDINGS_NOT_PRICED = "sideHoldingsNotPriced";
+  @SerializedName(SERIALIZED_NAME_SIDE_HOLDINGS_NOT_PRICED)
+  private List<SideHoldingNotPriced> sideHoldingsNotPriced;
+
+  public static final String SERIALIZED_NAME_SIDE_HOLDINGS_READ_AT_MID = "sideHoldingsReadAtMid";
+  @SerializedName(SERIALIZED_NAME_SIDE_HOLDINGS_READ_AT_MID)
+  private List<SideHoldingReadAtMid> sideHoldingsReadAtMid;
+
+  public static final String SERIALIZED_NAME_SIDE_MARKET_DATA_READ_AT_MID = "sideMarketDataReadAtMid";
+  @SerializedName(SERIALIZED_NAME_SIDE_MARKET_DATA_READ_AT_MID)
+  private List<SideMarketDataReadAtMid> sideMarketDataReadAtMid;
 
   public PricingMethodologyAudit() {
   }
@@ -312,7 +331,7 @@ public class PricingMethodologyAudit {
   }
 
    /**
-   * Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Absent when the swing policy approves automatically.
+   * Where a manually approved swing decision stands. Pending until a manager approves or overrides the engine&#39;s proposal, or when the proposal has changed since the decision was taken; Approved when the decision equals the proposal; Overridden when it differs. Under an Instructed swing policy, Pending until an instruction is recorded and Instructed once it is. Absent when the swing policy approves automatically.
    * @return approvalStatus
   **/
   @jakarta.annotation.Nullable
@@ -341,7 +360,7 @@ public class PricingMethodologyAudit {
   }
 
    /**
-   * The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Absent when every line was valued or the methodology does not swing.
+   * The dealing lines read for the swing decision that could not be valued into the share class currency: an amount in a currency that is neither the fund&#39;s nor any share class&#39;s, or a weight-only line. While any are present and no pricingMethodologyOverride has been submitted, no swing decision is taken, the dealing price is absent and the valuation point cannot be finalised; under an override the override&#39;s price stands and the lines remain listed here. Under an Instructed swing policy the lines are listed for information and withhold nothing, as no decision is taken from the net cashflow they are missing from. Absent when every line was valued or the methodology does not swing.
    * @return dealingLinesNotValued
   **/
   @jakarta.annotation.Nullable
@@ -397,6 +416,114 @@ public class PricingMethodologyAudit {
   }
 
 
+  public PricingMethodologyAudit decisionBasis(String decisionBasis) {
+    
+    this.decisionBasis = decisionBasis;
+    return this;
+  }
+
+   /**
+   * Instructed when the fund&#39;s swing policy is instructed, so the engine made no proposal and the dealing price moves only on a manager&#39;s instruction. Absent when the engine decides by the fund&#39;s rules.
+   * @return decisionBasis
+  **/
+  @jakarta.annotation.Nullable
+  public String getDecisionBasis() {
+    return decisionBasis;
+  }
+
+
+  public void setDecisionBasis(String decisionBasis) {
+    this.decisionBasis = decisionBasis;
+  }
+
+
+  public PricingMethodologyAudit sideHoldingsNotPriced(List<SideHoldingNotPriced> sideHoldingsNotPriced) {
+    
+    this.sideHoldingsNotPriced = sideHoldingsNotPriced;
+    return this;
+  }
+
+  public PricingMethodologyAudit addSideHoldingsNotPricedItem(SideHoldingNotPriced sideHoldingsNotPricedItem) {
+    if (this.sideHoldingsNotPriced == null) {
+      this.sideHoldingsNotPriced = new ArrayList<>();
+    }
+    this.sideHoldingsNotPriced.add(sideHoldingsNotPricedItem);
+    return this;
+  }
+
+   /**
+   * The holdings the bid or offer side could not price, for each side the NAV type&#39;s recipe has its own market rules for. One unpriced holding leaves that side&#39;s price absent for every share class, so each entry names the holding, its units, the side, the recipe rules it was looked for in and the market data that was missing. A short position, which leaves both sides unpublished, is listed too. Absent when every holding was priced on both sides.
+   * @return sideHoldingsNotPriced
+  **/
+  @jakarta.annotation.Nullable
+  public List<SideHoldingNotPriced> getSideHoldingsNotPriced() {
+    return sideHoldingsNotPriced;
+  }
+
+
+  public void setSideHoldingsNotPriced(List<SideHoldingNotPriced> sideHoldingsNotPriced) {
+    this.sideHoldingsNotPriced = sideHoldingsNotPriced;
+  }
+
+
+  public PricingMethodologyAudit sideHoldingsReadAtMid(List<SideHoldingReadAtMid> sideHoldingsReadAtMid) {
+    
+    this.sideHoldingsReadAtMid = sideHoldingsReadAtMid;
+    return this;
+  }
+
+  public PricingMethodologyAudit addSideHoldingsReadAtMidItem(SideHoldingReadAtMid sideHoldingsReadAtMidItem) {
+    if (this.sideHoldingsReadAtMid == null) {
+      this.sideHoldingsReadAtMid = new ArrayList<>();
+    }
+    this.sideHoldingsReadAtMid.add(sideHoldingsReadAtMidItem);
+    return this;
+  }
+
+   /**
+   * The holdings whose own price the bid or offer side read at mid or derived from mid, for each side the NAV type&#39;s recipe has its own market rules for: the side&#39;s missing price policy took the mid price, a rule in the side&#39;s market rules itself reads the mid field, or a Spread rule derived the price from mid. Curves, volatility surfaces and yield quotes read at mid are listed in sideMarketDataReadAtMid, not here. Absent when no holding&#39;s price on a side was the mid price or derived from it.
+   * @return sideHoldingsReadAtMid
+  **/
+  @jakarta.annotation.Nullable
+  public List<SideHoldingReadAtMid> getSideHoldingsReadAtMid() {
+    return sideHoldingsReadAtMid;
+  }
+
+
+  public void setSideHoldingsReadAtMid(List<SideHoldingReadAtMid> sideHoldingsReadAtMid) {
+    this.sideHoldingsReadAtMid = sideHoldingsReadAtMid;
+  }
+
+
+  public PricingMethodologyAudit sideMarketDataReadAtMid(List<SideMarketDataReadAtMid> sideMarketDataReadAtMid) {
+    
+    this.sideMarketDataReadAtMid = sideMarketDataReadAtMid;
+    return this;
+  }
+
+  public PricingMethodologyAudit addSideMarketDataReadAtMidItem(SideMarketDataReadAtMid sideMarketDataReadAtMidItem) {
+    if (this.sideMarketDataReadAtMid == null) {
+      this.sideMarketDataReadAtMid = new ArrayList<>();
+    }
+    this.sideMarketDataReadAtMid.add(sideMarketDataReadAtMidItem);
+    return this;
+  }
+
+   /**
+   * The curves, volatility surfaces and yield or rate quotes the bid or offer side read at their mid values, for each side the NAV type&#39;s recipe has its own market rules for. Each is listed once for the side, with how many holdings depend on it, however many those are. A holding that depends on one is valued on that side with mid market data behind its price, so its value there is not wholly a side value. Absent when neither side read any at mid.
+   * @return sideMarketDataReadAtMid
+  **/
+  @jakarta.annotation.Nullable
+  public List<SideMarketDataReadAtMid> getSideMarketDataReadAtMid() {
+    return sideMarketDataReadAtMid;
+  }
+
+
+  public void setSideMarketDataReadAtMid(List<SideMarketDataReadAtMid> sideMarketDataReadAtMid) {
+    this.sideMarketDataReadAtMid = sideMarketDataReadAtMid;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -419,7 +546,11 @@ public class PricingMethodologyAudit {
         Objects.equals(this.approvalStatus, pricingMethodologyAudit.approvalStatus) &&
         Objects.equals(this.dealingLinesNotValued, pricingMethodologyAudit.dealingLinesNotValued) &&
         Objects.equals(this.completeness, pricingMethodologyAudit.completeness) &&
-        Objects.equals(this.dilutionOfNav, pricingMethodologyAudit.dilutionOfNav);
+        Objects.equals(this.dilutionOfNav, pricingMethodologyAudit.dilutionOfNav) &&
+        Objects.equals(this.decisionBasis, pricingMethodologyAudit.decisionBasis) &&
+        Objects.equals(this.sideHoldingsNotPriced, pricingMethodologyAudit.sideHoldingsNotPriced) &&
+        Objects.equals(this.sideHoldingsReadAtMid, pricingMethodologyAudit.sideHoldingsReadAtMid) &&
+        Objects.equals(this.sideMarketDataReadAtMid, pricingMethodologyAudit.sideMarketDataReadAtMid);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -428,7 +559,7 @@ public class PricingMethodologyAudit {
 
   @Override
   public int hashCode() {
-    return Objects.hash(netCashflow, netCashflowPctOfNav, spreadsApplied, engineProposal, override, inflowTrigger, outflowTrigger, dealingFlows, estimateValuation, approvalStatus, dealingLinesNotValued, completeness, dilutionOfNav);
+    return Objects.hash(netCashflow, netCashflowPctOfNav, spreadsApplied, engineProposal, override, inflowTrigger, outflowTrigger, dealingFlows, estimateValuation, approvalStatus, dealingLinesNotValued, completeness, dilutionOfNav, decisionBasis, sideHoldingsNotPriced, sideHoldingsReadAtMid, sideMarketDataReadAtMid);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -455,6 +586,10 @@ public class PricingMethodologyAudit {
     sb.append("    dealingLinesNotValued: ").append(toIndentedString(dealingLinesNotValued)).append("\n");
     sb.append("    completeness: ").append(toIndentedString(completeness)).append("\n");
     sb.append("    dilutionOfNav: ").append(toIndentedString(dilutionOfNav)).append("\n");
+    sb.append("    decisionBasis: ").append(toIndentedString(decisionBasis)).append("\n");
+    sb.append("    sideHoldingsNotPriced: ").append(toIndentedString(sideHoldingsNotPriced)).append("\n");
+    sb.append("    sideHoldingsReadAtMid: ").append(toIndentedString(sideHoldingsReadAtMid)).append("\n");
+    sb.append("    sideMarketDataReadAtMid: ").append(toIndentedString(sideMarketDataReadAtMid)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -490,6 +625,10 @@ public class PricingMethodologyAudit {
     openapiFields.add("dealingLinesNotValued");
     openapiFields.add("completeness");
     openapiFields.add("dilutionOfNav");
+    openapiFields.add("decisionBasis");
+    openapiFields.add("sideHoldingsNotPriced");
+    openapiFields.add("sideHoldingsReadAtMid");
+    openapiFields.add("sideMarketDataReadAtMid");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -567,6 +706,51 @@ public class PricingMethodologyAudit {
       // validate the optional field `dilutionOfNav`
       if (jsonObj.get("dilutionOfNav") != null && !jsonObj.get("dilutionOfNav").isJsonNull()) {
         DilutionOfNavMeasurement.validateJsonElement(jsonObj.get("dilutionOfNav"));
+      }
+      if ((jsonObj.get("decisionBasis") != null && !jsonObj.get("decisionBasis").isJsonNull()) && !jsonObj.get("decisionBasis").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `decisionBasis` to be a primitive type in the JSON string but got `%s`", jsonObj.get("decisionBasis").toString()));
+      }
+      if (jsonObj.get("sideHoldingsNotPriced") != null && !jsonObj.get("sideHoldingsNotPriced").isJsonNull()) {
+        JsonArray jsonArraysideHoldingsNotPriced = jsonObj.getAsJsonArray("sideHoldingsNotPriced");
+        if (jsonArraysideHoldingsNotPriced != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("sideHoldingsNotPriced").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `sideHoldingsNotPriced` to be an array in the JSON string but got `%s`", jsonObj.get("sideHoldingsNotPriced").toString()));
+          }
+
+          // validate the optional field `sideHoldingsNotPriced` (array)
+          for (int i = 0; i < jsonArraysideHoldingsNotPriced.size(); i++) {
+            SideHoldingNotPriced.validateJsonElement(jsonArraysideHoldingsNotPriced.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("sideHoldingsReadAtMid") != null && !jsonObj.get("sideHoldingsReadAtMid").isJsonNull()) {
+        JsonArray jsonArraysideHoldingsReadAtMid = jsonObj.getAsJsonArray("sideHoldingsReadAtMid");
+        if (jsonArraysideHoldingsReadAtMid != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("sideHoldingsReadAtMid").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `sideHoldingsReadAtMid` to be an array in the JSON string but got `%s`", jsonObj.get("sideHoldingsReadAtMid").toString()));
+          }
+
+          // validate the optional field `sideHoldingsReadAtMid` (array)
+          for (int i = 0; i < jsonArraysideHoldingsReadAtMid.size(); i++) {
+            SideHoldingReadAtMid.validateJsonElement(jsonArraysideHoldingsReadAtMid.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("sideMarketDataReadAtMid") != null && !jsonObj.get("sideMarketDataReadAtMid").isJsonNull()) {
+        JsonArray jsonArraysideMarketDataReadAtMid = jsonObj.getAsJsonArray("sideMarketDataReadAtMid");
+        if (jsonArraysideMarketDataReadAtMid != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("sideMarketDataReadAtMid").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `sideMarketDataReadAtMid` to be an array in the JSON string but got `%s`", jsonObj.get("sideMarketDataReadAtMid").toString()));
+          }
+
+          // validate the optional field `sideMarketDataReadAtMid` (array)
+          for (int i = 0; i < jsonArraysideMarketDataReadAtMid.size(); i++) {
+            SideMarketDataReadAtMid.validateJsonElement(jsonArraysideMarketDataReadAtMid.get(i));
+          };
+        }
       }
   }
 

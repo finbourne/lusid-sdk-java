@@ -13,7 +13,6 @@ package com.finbourne.lusid.model;
 import java.util.Objects;
 import com.finbourne.lusid.model.RecReviewRequiredApproval;
 import com.finbourne.lusid.model.RecReviewRequirementRule;
-import com.finbourne.lusid.model.RecReviewSubmission;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -51,7 +50,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * How the results of a rec definition&#39;s runs are reviewed and approved: what needs reviewing, when the  reviewer may submit, and who has to approve the submission.
+ * How the results of a rec definition&#39;s runs are reviewed and approved: what needs reviewing, and who has  to approve the submission.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class RecReviewConfiguration {
@@ -66,10 +65,6 @@ public class RecReviewConfiguration {
   public static final String SERIALIZED_NAME_MATCHES = "matches";
   @SerializedName(SERIALIZED_NAME_MATCHES)
   private RecReviewRequirementRule matches;
-
-  public static final String SERIALIZED_NAME_REVIEW_SUBMISSION = "reviewSubmission";
-  @SerializedName(SERIALIZED_NAME_REVIEW_SUBMISSION)
-  private RecReviewSubmission reviewSubmission;
 
   public static final String SERIALIZED_NAME_REQUIRED_APPROVALS = "requiredApprovals";
   @SerializedName(SERIALIZED_NAME_REQUIRED_APPROVALS)
@@ -141,27 +136,6 @@ public class RecReviewConfiguration {
   }
 
 
-  public RecReviewConfiguration reviewSubmission(RecReviewSubmission reviewSubmission) {
-    
-    this.reviewSubmission = reviewSubmission;
-    return this;
-  }
-
-   /**
-   * Get reviewSubmission
-   * @return reviewSubmission
-  **/
-  @jakarta.annotation.Nullable
-  public RecReviewSubmission getReviewSubmission() {
-    return reviewSubmission;
-  }
-
-
-  public void setReviewSubmission(RecReviewSubmission reviewSubmission) {
-    this.reviewSubmission = reviewSubmission;
-  }
-
-
   public RecReviewConfiguration requiredApprovals(List<RecReviewRequiredApproval> requiredApprovals) {
     
     this.requiredApprovals = requiredApprovals;
@@ -204,7 +178,6 @@ public class RecReviewConfiguration {
     return Objects.equals(this.openExceptions, recReviewConfiguration.openExceptions) &&
         Objects.equals(this.closedExceptions, recReviewConfiguration.closedExceptions) &&
         Objects.equals(this.matches, recReviewConfiguration.matches) &&
-        Objects.equals(this.reviewSubmission, recReviewConfiguration.reviewSubmission) &&
         Objects.equals(this.requiredApprovals, recReviewConfiguration.requiredApprovals);
   }
 
@@ -214,7 +187,7 @@ public class RecReviewConfiguration {
 
   @Override
   public int hashCode() {
-    return Objects.hash(openExceptions, closedExceptions, matches, reviewSubmission, requiredApprovals);
+    return Objects.hash(openExceptions, closedExceptions, matches, requiredApprovals);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -231,7 +204,6 @@ public class RecReviewConfiguration {
     sb.append("    openExceptions: ").append(toIndentedString(openExceptions)).append("\n");
     sb.append("    closedExceptions: ").append(toIndentedString(closedExceptions)).append("\n");
     sb.append("    matches: ").append(toIndentedString(matches)).append("\n");
-    sb.append("    reviewSubmission: ").append(toIndentedString(reviewSubmission)).append("\n");
     sb.append("    requiredApprovals: ").append(toIndentedString(requiredApprovals)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -258,7 +230,6 @@ public class RecReviewConfiguration {
     openapiFields.add("openExceptions");
     openapiFields.add("closedExceptions");
     openapiFields.add("matches");
-    openapiFields.add("reviewSubmission");
     openapiFields.add("requiredApprovals");
 
     // a set of required properties/fields (JSON key names)
@@ -289,10 +260,6 @@ public class RecReviewConfiguration {
       // validate the optional field `matches`
       if (jsonObj.get("matches") != null && !jsonObj.get("matches").isJsonNull()) {
         RecReviewRequirementRule.validateJsonElement(jsonObj.get("matches"));
-      }
-      // validate the optional field `reviewSubmission`
-      if (jsonObj.get("reviewSubmission") != null && !jsonObj.get("reviewSubmission").isJsonNull()) {
-        RecReviewSubmission.validateJsonElement(jsonObj.get("reviewSubmission"));
       }
       if (jsonObj.get("requiredApprovals") != null && !jsonObj.get("requiredApprovals").isJsonNull()) {
         JsonArray jsonArrayrequiredApprovals = jsonObj.getAsJsonArray("requiredApprovals");

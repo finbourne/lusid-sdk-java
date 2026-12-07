@@ -6,7 +6,7 @@ A transfer and both of the transactions it booked.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **transferId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
-**transferType** | **String** | The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time. | [optional] [default to String]
+**transferType** | **String** | The derived type of the transfer: &#39;Transfer&#39; when the position moves between portfolios, custodian accounts or counterparties, &#39;Switch&#39; when one instrument is exchanged for another within a portfolio, and &#39;Twitch&#39; when the position moves between portfolios and changes instrument at the same time. | [optional] [default to String]
 **portfolioIdOut** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **portfolioIdIn** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **pricingMethod** | **String** | How the legs were priced: &#39;AtCost&#39; or &#39;AtPrice&#39;. | [optional] [default to String]
