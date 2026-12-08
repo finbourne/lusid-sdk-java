@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10888
+  version: 0.11.10889
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -252612,6 +252612,20 @@ components:
           format: int32
           nullable: true
           type: integer
+        resetGridAnchor:
+          description: "Where the grid of reset dates starts when the reset frequency\
+            \ is longer than one day.\r\nPaymentPeriodStart restarts the grid at each\
+            \ payment period. LegStart runs it on from the leg's start date\r\nby\
+            \ whole multiples of the reset frequency, so a payment period's first\
+            \ and last reset periods can be\r\nstubs of a grid period, each fixing\
+            \ on the grid date (for example weekly CNY FR007 resets).\r\nLegStart\
+            \ cannot be used with CompoundingMethod 'CompoundedIndex' or annualised\
+            \ direct rates.\r\n\r\nDefault value: PaymentPeriodStart. Available values:\
+            \ PaymentPeriodStart, LegStart."
+          maxLength: 32
+          minLength: 0
+          nullable: true
+          type: string
       required:
       - compoundingMethod
       - resetFrequency
