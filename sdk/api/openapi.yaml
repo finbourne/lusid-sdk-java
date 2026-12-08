@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10889
+  version: 0.11.10890
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -116148,7 +116148,10 @@ paths:
       - description: "A list of property keys from the \"Placement\" domain to decorate\
           \ onto each placement.\r\n These take the format {domain}/{scope}/{code}\
           \ e.g. \"Placement/system/Name\".\r\n All properties, except derived properties,\
-          \ are returned by default, without specifying here."
+          \ are returned by default, without specifying here.\r\n Property keys from\
+          \ the \"Block\" domain can also be decorated onto each placement, e.g. \"\
+          Block/system/Name\".\r\n These are read from the placement's block and are\
+          \ only decorated if requested."
         explode: true
         in: query
         name: propertyKeys
@@ -116621,8 +116624,9 @@ paths:
           \ onto the placement. If none are given, all applied properties are returned.\r\
           \n These take the format {domain}/{scope}/{code} e.g. \"Placement/system/Name\"\
           . Property keys from the instrument domain can also be decorated\r\n onto\
-          \ the placement, e.g. \"Instrument/default/Isin\". These are only decorated\
-          \ if requested."
+          \ the placement, e.g. \"Instrument/default/Isin\", as can property keys\
+          \ from the \"Block\" domain, e.g. \"Block/system/Name\", which are read\r\
+          \n from the placement's block. These are only decorated if requested."
         explode: true
         in: query
         name: propertyKeys
@@ -253208,6 +253212,7 @@ components:
               modelOptionsType: Invalid
         loanOptions:
           enhancedRounding: true
+          preciseInterestCalculation: true
       properties:
         scope:
           description: The scope used when updating or inserting the Configuration
@@ -258495,6 +258500,7 @@ components:
                 modelOptionsType: Invalid
           loanOptions:
             enhancedRounding: true
+            preciseInterestCalculation: true
         asAt: 2000-01-23T04:56:07.000+00:00
         effectiveAt: effectiveAt
         recipeCreationMarketDataScopes:
@@ -295481,6 +295487,7 @@ components:
                 modelOptionsType: Invalid
           loanOptions:
             enhancedRounding: true
+            preciseInterestCalculation: true
       properties:
         href:
           description: The specific Uniform Resource Identifier (URI) for this resource
@@ -315994,6 +316001,7 @@ components:
       description: Options for loan facilities and their contracts.
       example:
         enhancedRounding: true
+        preciseInterestCalculation: true
       properties:
         enhancedRounding:
           description: "If true, loan facility figures are kept at full precision.\
@@ -316005,6 +316013,16 @@ components:
             \ has its\r\nremaining units and limit booked out. A facility trade's\
             \ share of each contract is also computed without\r\nrounding dust. If\
             \ false, these figures are calculated as before. Defaults to false."
+          type: boolean
+        preciseInterestCalculation:
+          description: "If true, loan interest payments follow the principal that\
+            \ earned the interest. A principal repayment made\r\nwithout interest\
+            \ holds back the interest that principal has earned in the current interest\
+            \ period, and that\r\ninterest is paid on the next scheduled interest\
+            \ date. A later repayment with interest, or a partial rollover\r\nwith\
+            \ interest, in the same period then pays interest only on the principal\
+            \ it repays. If false, interest is\r\ncalculated as before. Defaults to\
+            \ false."
           type: boolean
       type: object
     LoanPeriod:
@@ -395866,6 +395884,7 @@ components:
                   modelOptionsType: Invalid
             loanOptions:
               enhancedRounding: true
+              preciseInterestCalculation: true
         - links:
           - method: method
             description: description
@@ -396447,6 +396466,7 @@ components:
                   modelOptionsType: Invalid
             loanOptions:
               enhancedRounding: true
+              preciseInterestCalculation: true
         links:
         - method: method
           description: description
@@ -459539,6 +459559,7 @@ components:
                 modelOptionsType: Invalid
           loanOptions:
             enhancedRounding: true
+            preciseInterestCalculation: true
       properties:
         configurationRecipe:
           $ref: '#/components/schemas/ConfigurationRecipe'

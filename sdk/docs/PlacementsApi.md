@@ -154,7 +154,7 @@ public class PlacementsApiExample {
         String scope = "scope_example"; // String | The scope to which the placement belongs.
         String code = "code_example"; // String | The placement's unique identifier.
         OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified.
-        List<String> propertyKeys = Arrays.asList(); // List<String> | A list of property keys from the \"Placement\" domain to decorate onto the placement. If none are given, all applied properties are returned.   These take the format {domain}/{scope}/{code} e.g. \"Placement/system/Name\". Property keys from the instrument domain can also be decorated   onto the placement, e.g. \"Instrument/default/Isin\". These are only decorated if requested.
+        List<String> propertyKeys = Arrays.asList(); // List<String> | A list of property keys from the \"Placement\" domain to decorate onto the placement. If none are given, all applied properties are returned.   These take the format {domain}/{scope}/{code} e.g. \"Placement/system/Name\". Property keys from the instrument domain can also be decorated   onto the placement, e.g. \"Instrument/default/Isin\", as can property keys from the \"Block\" domain, e.g. \"Block/system/Name\", which are read   from the placement's block. These are only decorated if requested.
         try {
             // uncomment the below to set overrides at the request level
             // Placement result = apiInstance.getPlacement(scope, code, asAt, propertyKeys).execute(opts);
@@ -179,7 +179,7 @@ public class PlacementsApiExample {
 | **scope** | **String**| The scope to which the placement belongs. | |
 | **code** | **String**| The placement&#39;s unique identifier. | |
 | **asAt** | **OffsetDateTime**| The asAt datetime at which to retrieve the placement. Defaults to return the latest version of the placement if not specified. | [optional] |
-| **propertyKeys** | [**List&lt;String&gt;**](String.md)| A list of property keys from the \&quot;Placement\&quot; domain to decorate onto the placement. If none are given, all applied properties are returned.   These take the format {domain}/{scope}/{code} e.g. \&quot;Placement/system/Name\&quot;. Property keys from the instrument domain can also be decorated   onto the placement, e.g. \&quot;Instrument/default/Isin\&quot;. These are only decorated if requested. | [optional] |
+| **propertyKeys** | [**List&lt;String&gt;**](String.md)| A list of property keys from the \&quot;Placement\&quot; domain to decorate onto the placement. If none are given, all applied properties are returned.   These take the format {domain}/{scope}/{code} e.g. \&quot;Placement/system/Name\&quot;. Property keys from the instrument domain can also be decorated   onto the placement, e.g. \&quot;Instrument/default/Isin\&quot;, as can property keys from the \&quot;Block\&quot; domain, e.g. \&quot;Block/system/Name\&quot;, which are read   from the placement&#39;s block. These are only decorated if requested. | [optional] |
 
 ### Return type
 
@@ -253,7 +253,7 @@ public class PlacementsApiExample {
         List<String> sortBy = Arrays.asList(); // List<String> | A list of field names or properties to sort by, each suffixed by \" ASC\" or \" DESC\".
         Integer limit = 56; // Integer | When paginating, limit the number of returned results to this many.
         String filter = "filter_example"; // String | Expression to filter the result set. Read more about filtering results from LUSID here:   https://support.lusid.com/filtering-results-from-lusid.
-        List<String> propertyKeys = Arrays.asList(); // List<String> | A list of property keys from the \"Placement\" domain to decorate onto each placement.   These take the format {domain}/{scope}/{code} e.g. \"Placement/system/Name\".   All properties, except derived properties, are returned by default, without specifying here.
+        List<String> propertyKeys = Arrays.asList(); // List<String> | A list of property keys from the \"Placement\" domain to decorate onto each placement.   These take the format {domain}/{scope}/{code} e.g. \"Placement/system/Name\".   All properties, except derived properties, are returned by default, without specifying here.   Property keys from the \"Block\" domain can also be decorated onto each placement, e.g. \"Block/system/Name\".   These are read from the placement's block and are only decorated if requested.
         try {
             // uncomment the below to set overrides at the request level
             // PagedResourceListOfPlacement result = apiInstance.listPlacements(asAt, page, sortBy, limit, filter, propertyKeys).execute(opts);
@@ -280,7 +280,7 @@ public class PlacementsApiExample {
 | **sortBy** | [**List&lt;String&gt;**](String.md)| A list of field names or properties to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. | [optional] |
 | **limit** | **Integer**| When paginating, limit the number of returned results to this many. | [optional] |
 | **filter** | **String**| Expression to filter the result set. Read more about filtering results from LUSID here:   https://support.lusid.com/filtering-results-from-lusid. | [optional] |
-| **propertyKeys** | [**List&lt;String&gt;**](String.md)| A list of property keys from the \&quot;Placement\&quot; domain to decorate onto each placement.   These take the format {domain}/{scope}/{code} e.g. \&quot;Placement/system/Name\&quot;.   All properties, except derived properties, are returned by default, without specifying here. | [optional] |
+| **propertyKeys** | [**List&lt;String&gt;**](String.md)| A list of property keys from the \&quot;Placement\&quot; domain to decorate onto each placement.   These take the format {domain}/{scope}/{code} e.g. \&quot;Placement/system/Name\&quot;.   All properties, except derived properties, are returned by default, without specifying here.   Property keys from the \&quot;Block\&quot; domain can also be decorated onto each placement, e.g. \&quot;Block/system/Name\&quot;.   These are read from the placement&#39;s block and are only decorated if requested. | [optional] |
 
 ### Return type
 

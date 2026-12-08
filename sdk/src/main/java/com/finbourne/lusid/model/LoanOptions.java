@@ -53,6 +53,10 @@ public class LoanOptions {
   @SerializedName(SERIALIZED_NAME_ENHANCED_ROUNDING)
   private Boolean enhancedRounding;
 
+  public static final String SERIALIZED_NAME_PRECISE_INTEREST_CALCULATION = "preciseInterestCalculation";
+  @SerializedName(SERIALIZED_NAME_PRECISE_INTEREST_CALCULATION)
+  private Boolean preciseInterestCalculation;
+
   public LoanOptions() {
   }
 
@@ -77,6 +81,27 @@ public class LoanOptions {
   }
 
 
+  public LoanOptions preciseInterestCalculation(Boolean preciseInterestCalculation) {
+    
+    this.preciseInterestCalculation = preciseInterestCalculation;
+    return this;
+  }
+
+   /**
+   * If true, loan interest payments follow the principal that earned the interest. A principal repayment made  without interest holds back the interest that principal has earned in the current interest period, and that  interest is paid on the next scheduled interest date. A later repayment with interest, or a partial rollover  with interest, in the same period then pays interest only on the principal it repays. If false, interest is  calculated as before. Defaults to false.
+   * @return preciseInterestCalculation
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getPreciseInterestCalculation() {
+    return preciseInterestCalculation;
+  }
+
+
+  public void setPreciseInterestCalculation(Boolean preciseInterestCalculation) {
+    this.preciseInterestCalculation = preciseInterestCalculation;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -87,12 +112,13 @@ public class LoanOptions {
       return false;
     }
     LoanOptions loanOptions = (LoanOptions) o;
-    return Objects.equals(this.enhancedRounding, loanOptions.enhancedRounding);
+    return Objects.equals(this.enhancedRounding, loanOptions.enhancedRounding) &&
+        Objects.equals(this.preciseInterestCalculation, loanOptions.preciseInterestCalculation);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enhancedRounding);
+    return Objects.hash(enhancedRounding, preciseInterestCalculation);
   }
 
   @Override
@@ -100,6 +126,7 @@ public class LoanOptions {
     StringBuilder sb = new StringBuilder();
     sb.append("class LoanOptions {\n");
     sb.append("    enhancedRounding: ").append(toIndentedString(enhancedRounding)).append("\n");
+    sb.append("    preciseInterestCalculation: ").append(toIndentedString(preciseInterestCalculation)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -123,6 +150,7 @@ public class LoanOptions {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("enhancedRounding");
+    openapiFields.add("preciseInterestCalculation");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

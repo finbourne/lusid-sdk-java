@@ -446,7 +446,7 @@ public class PlacementsApi {
 
         /**
          * Set propertyKeys
-         * @param propertyKeys A list of property keys from the \&quot;Placement\&quot; domain to decorate onto the placement. If none are given, all applied properties are returned.   These take the format {domain}/{scope}/{code} e.g. \&quot;Placement/system/Name\&quot;. Property keys from the instrument domain can also be decorated   onto the placement, e.g. \&quot;Instrument/default/Isin\&quot;. These are only decorated if requested. (optional)
+         * @param propertyKeys A list of property keys from the \&quot;Placement\&quot; domain to decorate onto the placement. If none are given, all applied properties are returned.   These take the format {domain}/{scope}/{code} e.g. \&quot;Placement/system/Name\&quot;. Property keys from the instrument domain can also be decorated   onto the placement, e.g. \&quot;Instrument/default/Isin\&quot;, as can property keys from the \&quot;Block\&quot; domain, e.g. \&quot;Block/system/Name\&quot;, which are read   from the placement&#39;s block. These are only decorated if requested. (optional)
          * @return APIgetPlacementRequest
          */
         public APIgetPlacementRequest propertyKeys(List<String> propertyKeys) {
@@ -761,7 +761,7 @@ public class PlacementsApi {
 
         /**
          * Set propertyKeys
-         * @param propertyKeys A list of property keys from the \&quot;Placement\&quot; domain to decorate onto each placement.   These take the format {domain}/{scope}/{code} e.g. \&quot;Placement/system/Name\&quot;.   All properties, except derived properties, are returned by default, without specifying here. (optional)
+         * @param propertyKeys A list of property keys from the \&quot;Placement\&quot; domain to decorate onto each placement.   These take the format {domain}/{scope}/{code} e.g. \&quot;Placement/system/Name\&quot;.   All properties, except derived properties, are returned by default, without specifying here.   Property keys from the \&quot;Block\&quot; domain can also be decorated onto each placement, e.g. \&quot;Block/system/Name\&quot;.   These are read from the placement&#39;s block and are only decorated if requested. (optional)
          * @return APIlistPlacementsRequest
          */
         public APIlistPlacementsRequest propertyKeys(List<String> propertyKeys) {
