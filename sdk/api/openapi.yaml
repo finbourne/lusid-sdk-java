@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10875
+  version: 0.11.10880
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -189722,6 +189722,7 @@ paths:
                 units: 10
                 subHoldingKeyOverrides: {}
                 properties: []
+                applyTolerance: false
               request-2:
                 settlementInstructionId: settlementInstructionId-2
                 transactionId: transactionId2
@@ -189753,6 +189754,7 @@ paths:
                 units: 10
                 subHoldingKeyOverrides: {}
                 properties: []
+                applyTolerance: false
               request-2:
                 settlementInstructionId: settlementInstructionId-2
                 transactionId: transactionId2
@@ -189784,6 +189786,7 @@ paths:
                 units: 10
                 subHoldingKeyOverrides: {}
                 properties: []
+                applyTolerance: false
               request-2:
                 settlementInstructionId: settlementInstructionId-2
                 transactionId: transactionId2
@@ -189815,6 +189818,7 @@ paths:
                 units: 10
                 subHoldingKeyOverrides: {}
                 properties: []
+                applyTolerance: false
               request-2:
                 settlementInstructionId: settlementInstructionId-2
                 transactionId: transactionId2
@@ -189997,6 +190001,7 @@ paths:
                     version:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
+                    applyTolerance: true
                   matchedTransaction:
                     transactionId: TXN-00001
                     type: Buy
@@ -190065,6 +190070,7 @@ paths:
                     version:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
+                    applyTolerance: true
                   matchedTransaction:
                     transactionId: TXN-00001
                     type: Buy
@@ -190142,6 +190148,7 @@ paths:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
                     problemCode: TransactionNotFound
+                    applyTolerance: true
                 href: http://example.com
                 postBody:
                   startDate: 2018-03-05T00:00:00.0000000+00:00
@@ -190196,6 +190203,7 @@ paths:
                     version:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
+                    applyTolerance: true
                   matchedTransaction:
                     transactionId: TXN-00001
                     type: Buy
@@ -190264,6 +190272,7 @@ paths:
                     version:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
+                    applyTolerance: true
                   matchedTransaction:
                     transactionId: TXN-00001
                     type: Buy
@@ -190341,6 +190350,7 @@ paths:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
                     problemCode: TransactionNotFound
+                    applyTolerance: true
                 href: http://example.com
                 postBody:
                   startDate: 2018-03-05T00:00:00.0000000+00:00
@@ -190395,6 +190405,7 @@ paths:
                     version:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
+                    applyTolerance: true
                   matchedTransaction:
                     transactionId: TXN-00001
                     type: Buy
@@ -190463,6 +190474,7 @@ paths:
                     version:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
+                    applyTolerance: true
                   matchedTransaction:
                     transactionId: TXN-00001
                     type: Buy
@@ -190540,6 +190552,7 @@ paths:
                       effectiveFrom: 2023-03-05T00:00:00.0000000+00:00
                       asAtDate: 2023-03-04T23:50:00.0000000+00:00
                     problemCode: TransactionNotFound
+                    applyTolerance: true
                 href: http://example.com
                 postBody:
                   startDate: 2018-03-05T00:00:00.0000000+00:00
@@ -193247,6 +193260,7 @@ paths:
                     actualSettlementDate: 2025-03-01T00:00:00.0000000+00:00
                     units: -101000
                     isActive: true
+                    applyTolerance: true
                   movements:
                   - name: GrossConsideration
                     type: CashCommitment
@@ -193295,6 +193309,7 @@ paths:
                     actualSettlementDate: 2025-03-01T00:00:00.0000000+00:00
                     units: -101000
                     isActive: true
+                    applyTolerance: true
                   movements:
                   - name: GrossConsideration
                     type: CashCommitment
@@ -193343,6 +193358,7 @@ paths:
                     actualSettlementDate: 2025-03-01T00:00:00.0000000+00:00
                     units: -101000
                     isActive: true
+                    applyTolerance: true
                   movements:
                   - name: GrossConsideration
                     type: CashCommitment
@@ -222687,6 +222703,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -226101,6 +226118,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -411133,6 +411151,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -411199,6 +411218,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -414048,6 +414068,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -415244,6 +415265,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -422690,6 +422712,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -424236,6 +424259,7 @@ components:
     SettlementInstructionAmendRequest:
       additionalProperties: false
       example:
+        applyTolerance: true
         settlementInstructionId: settlementInstructionId
         operation: operation
         properties:
@@ -424281,6 +424305,9 @@ components:
             $ref: '#/components/schemas/PerpetualProperty'
           nullable: true
           type: array
+        applyTolerance:
+          nullable: true
+          type: boolean
       required:
       - settlementInstructionId
       type: object
@@ -424379,6 +424406,7 @@ components:
         transactionId: transactionId
         actualSettlementDate: 2000-01-23T04:56:07.000+00:00
         instructionType: instructionType
+        applyTolerance: true
         settlementInstructionId: settlementInstructionId
         subHoldingKeyOverrides:
           key:
@@ -424478,6 +424506,9 @@ components:
             $ref: '#/components/schemas/PerpetualProperty'
           nullable: true
           type: array
+        applyTolerance:
+          nullable: true
+          type: boolean
       required:
       - actualSettlementDate
       - instrumentIdentifiers
@@ -424528,6 +424559,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -440876,6 +440908,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -440942,6 +440975,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -441103,6 +441137,7 @@ components:
         transactionId: transactionId
         problemCode: problemCode
         instructionType: instructionType
+        applyTolerance: true
         settlementInstructionId: settlementInstructionId
         subHoldingKeyOverrides:
           key:
@@ -441233,6 +441268,10 @@ components:
             \ the status is Invalid, Orphan or Rejected."
           nullable: true
           type: string
+        applyTolerance:
+          description: Whether the portfolio's settlement tolerance may be applied
+            to this instruction. Defaults to true.
+          type: boolean
       required:
       - actualSettlementDate
       - instructionType
@@ -441315,6 +441354,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -441381,6 +441421,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -441472,6 +441513,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -441538,6 +441580,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -441628,6 +441671,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -441694,6 +441738,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -477369,6 +477414,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -477435,6 +477481,7 @@ components:
           transactionId: transactionId
           problemCode: problemCode
           instructionType: instructionType
+          applyTolerance: true
           settlementInstructionId: settlementInstructionId
           subHoldingKeyOverrides:
             key:
@@ -477761,6 +477808,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:
@@ -478942,6 +478990,7 @@ components:
             transactionId: transactionId
             problemCode: problemCode
             instructionType: instructionType
+            applyTolerance: true
             settlementInstructionId: settlementInstructionId
             subHoldingKeyOverrides:
               key:

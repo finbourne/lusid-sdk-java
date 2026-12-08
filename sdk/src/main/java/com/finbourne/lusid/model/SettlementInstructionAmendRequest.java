@@ -65,6 +65,10 @@ public class SettlementInstructionAmendRequest {
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
   private List<PerpetualProperty> properties;
 
+  public static final String SERIALIZED_NAME_APPLY_TOLERANCE = "applyTolerance";
+  @SerializedName(SERIALIZED_NAME_APPLY_TOLERANCE)
+  private Boolean applyTolerance;
+
   public SettlementInstructionAmendRequest() {
   }
 
@@ -139,6 +143,27 @@ public class SettlementInstructionAmendRequest {
   }
 
 
+  public SettlementInstructionAmendRequest applyTolerance(Boolean applyTolerance) {
+    
+    this.applyTolerance = applyTolerance;
+    return this;
+  }
+
+   /**
+   * Get applyTolerance
+   * @return applyTolerance
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getApplyTolerance() {
+    return applyTolerance;
+  }
+
+
+  public void setApplyTolerance(Boolean applyTolerance) {
+    this.applyTolerance = applyTolerance;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -151,7 +176,8 @@ public class SettlementInstructionAmendRequest {
     SettlementInstructionAmendRequest settlementInstructionAmendRequest = (SettlementInstructionAmendRequest) o;
     return Objects.equals(this.settlementInstructionId, settlementInstructionAmendRequest.settlementInstructionId) &&
         Objects.equals(this.operation, settlementInstructionAmendRequest.operation) &&
-        Objects.equals(this.properties, settlementInstructionAmendRequest.properties);
+        Objects.equals(this.properties, settlementInstructionAmendRequest.properties) &&
+        Objects.equals(this.applyTolerance, settlementInstructionAmendRequest.applyTolerance);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -160,7 +186,7 @@ public class SettlementInstructionAmendRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(settlementInstructionId, operation, properties);
+    return Objects.hash(settlementInstructionId, operation, properties, applyTolerance);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -177,6 +203,7 @@ public class SettlementInstructionAmendRequest {
     sb.append("    settlementInstructionId: ").append(toIndentedString(settlementInstructionId)).append("\n");
     sb.append("    operation: ").append(toIndentedString(operation)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    applyTolerance: ").append(toIndentedString(applyTolerance)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -202,6 +229,7 @@ public class SettlementInstructionAmendRequest {
     openapiFields.add("settlementInstructionId");
     openapiFields.add("operation");
     openapiFields.add("properties");
+    openapiFields.add("applyTolerance");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

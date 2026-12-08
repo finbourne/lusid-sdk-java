@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **instructionToPortfolioRate** | **java.math.BigDecimal** |  | [optional] [default to java.math.BigDecimal]
 **settlementInLieu** | [**SettlementInLieu**](SettlementInLieu.md) |  | [optional] [default to SettlementInLieu]
 **properties** | [**List&lt;PerpetualProperty&gt;**](PerpetualProperty.md) |  | [optional] [default to List<PerpetualProperty>]
+**applyTolerance** | **Boolean** |  | [optional] [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.SettlementInstructionRequest;
@@ -37,6 +38,7 @@ ResourceId CustodianAccountOverride = new ResourceId();
 @jakarta.annotation.Nullable java.math.BigDecimal InstructionToPortfolioRate = new java.math.BigDecimal("100.00");
 SettlementInLieu SettlementInLieu = new SettlementInLieu();
 @jakarta.annotation.Nullable List<PerpetualProperty> Properties = new List<PerpetualProperty>();
+@jakarta.annotation.Nullable Boolean ApplyTolerance = true;
 
 
 SettlementInstructionRequest settlementInstructionRequestInstance = new SettlementInstructionRequest()
@@ -52,7 +54,8 @@ SettlementInstructionRequest settlementInstructionRequestInstance = new Settleme
     .CustodianAccountOverride(CustodianAccountOverride)
     .InstructionToPortfolioRate(InstructionToPortfolioRate)
     .SettlementInLieu(SettlementInLieu)
-    .Properties(Properties);
+    .Properties(Properties)
+    .ApplyTolerance(ApplyTolerance);
 ```
 
 
