@@ -36,6 +36,7 @@ Name | Type | Description | Notes
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
 **valuationTemplateId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **partnershipAccountingPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -75,6 +76,7 @@ Version Version = new Version();
 WhtParameters WhtParameters = new WhtParameters();
 ResourceId ValuationTemplateId = new ResourceId();
 ResourceId PartnershipAccountingPortfolioId = new ResourceId();
+TimeZoneConventions TimeZoneConventions = new TimeZoneConventions();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -110,6 +112,7 @@ Fund fundInstance = new Fund()
     .WhtParameters(WhtParameters)
     .ValuationTemplateId(ValuationTemplateId)
     .PartnershipAccountingPortfolioId(PartnershipAccountingPortfolioId)
+    .TimeZoneConventions(TimeZoneConventions)
     .Links(Links);
 ```
 

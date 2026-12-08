@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
 **valuationTemplateId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **partnershipAccountingPortfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
 
 ```java
 import com.finbourne.lusid.model.FundDefinitionRequest;
@@ -64,6 +65,7 @@ DealingEstimates DealingEstimates = new DealingEstimates();
 WhtParameters WhtParameters = new WhtParameters();
 ResourceId ValuationTemplateId = new ResourceId();
 ResourceId PartnershipAccountingPortfolioId = new ResourceId();
+TimeZoneConventions TimeZoneConventions = new TimeZoneConventions();
 
 
 FundDefinitionRequest fundDefinitionRequestInstance = new FundDefinitionRequest()
@@ -92,7 +94,8 @@ FundDefinitionRequest fundDefinitionRequestInstance = new FundDefinitionRequest(
     .DealingEstimates(DealingEstimates)
     .WhtParameters(WhtParameters)
     .ValuationTemplateId(ValuationTemplateId)
-    .PartnershipAccountingPortfolioId(PartnershipAccountingPortfolioId);
+    .PartnershipAccountingPortfolioId(PartnershipAccountingPortfolioId)
+    .TimeZoneConventions(TimeZoneConventions);
 ```
 
 

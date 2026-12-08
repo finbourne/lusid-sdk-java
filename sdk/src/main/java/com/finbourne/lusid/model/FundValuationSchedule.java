@@ -307,7 +307,7 @@ public class FundValuationSchedule {
   }
 
    /**
-   * The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC.
+   * The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, the fund&#39;s primary time zone is used,  or UTC if the fund has none.
    * @return timeZone
   **/
   @jakarta.annotation.Nullable

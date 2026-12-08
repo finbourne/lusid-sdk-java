@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **holidayCalendars** | **List&lt;String&gt;** | The holiday calendar(s) that should be used in determining the date schedule.  Holiday calendar(s) are supplied by their names, for example, \&quot;CoppClark\&quot;.  Note that when the calendars are not available (e.g. when the user has insufficient permissions),  a recipe setting will be used to determine whether the whole batch should then fail or whether the calendar not being available should simply be ignored. | [optional] [default to List<String>]
 **valuationDateTimes** | **List&lt;String&gt;** | If given, this is the exact set of dates on which to perform a valuation. This will replace/override all other specified values if given. | [optional] [default to List<String>]
 **businessDayConvention** | **String** | When Tenor is given and is not equal to \&quot;1D\&quot;, there may be cases where \&quot;date + tenor\&quot; land on non-business days around month end.  In that case, the BusinessDayConvention, e.g. modified following \&quot;MF\&quot; would be applied to determine the next GBD. | [optional] [default to String]
-**timeZone** | **String** | The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, day-boundary flooring uses UTC. | [optional] [default to String]
+**timeZone** | **String** | The IANA timezone identifier (e.g. \&quot;America/New_York\&quot;, \&quot;Asia/Hong_Kong\&quot;) to use when flooring  day-based lookback windows to local midnight. When not set, the fund&#39;s primary time zone is used,  or UTC if the fund has none. | [optional] [default to String]
 
 ```java
 import com.finbourne.lusid.model.FundValuationSchedule;

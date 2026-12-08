@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10880
+  version: 0.11.10881
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -54051,6 +54051,8 @@ paths:
                   effectiveFrom: 2024-01-01T00:00:00.0000000+00:00
               createInstrument: false
               shareClasses: []
+              timeZoneConventions:
+                primaryTimeZone: Europe/London
             schema:
               $ref: '#/components/schemas/FundDefinitionRequest'
           application/json:
@@ -54146,6 +54148,8 @@ paths:
                   effectiveFrom: 2024-01-01T00:00:00.0000000+00:00
               createInstrument: false
               shareClasses: []
+              timeZoneConventions:
+                primaryTimeZone: Europe/London
             schema:
               $ref: '#/components/schemas/FundDefinitionRequest'
           text/json:
@@ -54241,6 +54245,8 @@ paths:
                   effectiveFrom: 2024-01-01T00:00:00.0000000+00:00
               createInstrument: false
               shareClasses: []
+              timeZoneConventions:
+                primaryTimeZone: Europe/London
             schema:
               $ref: '#/components/schemas/FundDefinitionRequest'
           application/*+json:
@@ -54336,6 +54342,8 @@ paths:
                   effectiveFrom: 2024-01-01T00:00:00.0000000+00:00
               createInstrument: false
               shareClasses: []
+              timeZoneConventions:
+                primaryTimeZone: Europe/London
             schema:
               $ref: '#/components/schemas/FundDefinitionRequest'
         description: The definition of the Fund.
@@ -54454,6 +54462,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -54567,6 +54577,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -54680,6 +54692,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The newly created Fund.
@@ -54971,6 +54985,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -55084,6 +55100,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -55197,6 +55215,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The newly created Fund.
@@ -55476,6 +55496,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -55589,6 +55611,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -55702,6 +55726,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The requested Fund definition.
@@ -55736,7 +55762,7 @@ paths:
         \ Description, BaseCurrency, PortfolioIds, FundConfigurationId, ShareClassInstruments,\
         \ Type, TaxTransparency, InceptionDate, DecimalPlaces, PrimaryNavType, AdditionalNavTypes,\
         \ ShareClasses, PricingMethodology, ReportingPrices, DealingEstimates, WhtParameters,\
-        \ ValuationTemplateId, PartnershipAccountingPortfolioId."
+        \ ValuationTemplateId, PartnershipAccountingPortfolioId, TimeZoneConventions."
       operationId: PatchFund
       parameters:
       - description: The scope of the Fund.
@@ -55812,6 +55838,10 @@ paths:
             - value: 2
               path: /decimalPlaces
               op: add
+            - value:
+                primaryTimeZone: Europe/London
+              path: /timeZoneConventions
+              op: add
             schema:
               items:
                 $ref: '#/components/schemas/Operation'
@@ -55843,6 +55873,10 @@ paths:
               op: add
             - value: 2
               path: /decimalPlaces
+              op: add
+            - value:
+                primaryTimeZone: Europe/London
+              path: /timeZoneConventions
               op: add
             schema:
               items:
@@ -55876,6 +55910,10 @@ paths:
             - value: 2
               path: /decimalPlaces
               op: add
+            - value:
+                primaryTimeZone: Europe/London
+              path: /timeZoneConventions
+              op: add
             schema:
               items:
                 $ref: '#/components/schemas/Operation'
@@ -55907,6 +55945,10 @@ paths:
               op: add
             - value: 2
               path: /decimalPlaces
+              op: add
+            - value:
+                primaryTimeZone: Europe/London
+              path: /timeZoneConventions
               op: add
             schema:
               items:
@@ -56028,6 +56070,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -56141,6 +56185,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -56254,6 +56300,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The updated Fund.
@@ -56967,6 +57015,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -57080,6 +57130,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -57193,6 +57245,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The updated Fund with the added Allocation Groups.
@@ -58363,6 +58417,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -58476,6 +58532,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -58589,6 +58647,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The updated Fund with the specified NAV types deactivated.
@@ -62908,6 +62968,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -63021,6 +63083,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -63134,6 +63198,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The updated Fund.
@@ -65334,6 +65400,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -65447,6 +65515,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -65560,6 +65630,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The updated Fund with the added Series.
@@ -65800,6 +65872,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -65913,6 +65987,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -66026,6 +66102,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The updated Fund with the added ShareClasses.
@@ -66242,6 +66320,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             application/json:
@@ -66355,6 +66435,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
             text/json:
@@ -66468,6 +66550,8 @@ paths:
                   domCcy: USD
                   distributionPaymentType: Gross
                   hedging: None
+                timeZoneConventions:
+                  primaryTimeZone: Europe/London
               schema:
                 $ref: '#/components/schemas/Fund'
           description: The updated Fund definition.
@@ -78787,6 +78871,8 @@ paths:
                       domCcy: USD
                       distributionPaymentType: Gross
                       hedging: None
+                    timeZoneConventions:
+                      primaryTimeZone: Europe/London
                   allocationGroups:
                   - classes:
                     - shareClassShortCode: A
@@ -78944,6 +79030,8 @@ paths:
                       domCcy: USD
                       distributionPaymentType: Gross
                       hedging: None
+                    timeZoneConventions:
+                      primaryTimeZone: Europe/London
                   allocationGroups:
                   - classes:
                     - shareClassShortCode: A
@@ -79101,6 +79189,8 @@ paths:
                       domCcy: USD
                       distributionPaymentType: Gross
                       hedging: None
+                    timeZoneConventions:
+                      primaryTimeZone: Europe/London
                   allocationGroups:
                   - classes:
                     - shareClassShortCode: A
@@ -79603,6 +79693,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -79776,6 +79868,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -79949,6 +80043,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -80301,6 +80397,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -80474,6 +80572,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -80647,6 +80747,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -81181,6 +81283,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -81354,6 +81458,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -81527,6 +81633,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -81956,6 +82064,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -82129,6 +82239,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -82302,6 +82414,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -82560,6 +82674,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -82733,6 +82849,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -82906,6 +83024,8 @@ paths:
                     domCcy: USD
                     distributionPaymentType: Gross
                     hedging: None
+                  timeZoneConventions:
+                    primaryTimeZone: Europe/London
                 allocationGroups:
                 - classes:
                   - shareClassShortCode: A
@@ -282710,6 +282830,10 @@ components:
             realSide: realSide
           priceLabels: priceLabels
           outputShape: outputShape
+        timeZoneConventions:
+          startOfDay: startOfDay
+          primaryTimeZone: primaryTimeZone
+          primaryMarketOpen: primaryMarketOpen
         links:
         - method: method
           description: description
@@ -283339,6 +283463,8 @@ components:
           $ref: '#/components/schemas/ResourceId'
         partnershipAccountingPortfolioId:
           $ref: '#/components/schemas/ResourceId'
+        timeZoneConventions:
+          $ref: '#/components/schemas/TimeZoneConventions'
         links:
           items:
             $ref: '#/components/schemas/Link'
@@ -285462,6 +285588,10 @@ components:
             realSide: realSide
           priceLabels: priceLabels
           outputShape: outputShape
+        timeZoneConventions:
+          startOfDay: startOfDay
+          primaryTimeZone: primaryTimeZone
+          primaryMarketOpen: primaryMarketOpen
         shortCode: shortCode
         dealingEstimates:
           requireComplete: true
@@ -285934,6 +286064,8 @@ components:
           $ref: '#/components/schemas/ResourceId'
         partnershipAccountingPortfolioId:
           $ref: '#/components/schemas/ResourceId'
+        timeZoneConventions:
+          $ref: '#/components/schemas/TimeZoneConventions'
       required:
       - baseCurrency
       - code
@@ -288017,6 +288149,10 @@ components:
               realSide: realSide
             priceLabels: priceLabels
             outputShape: outputShape
+          timeZoneConventions:
+            startOfDay: startOfDay
+            primaryTimeZone: primaryTimeZone
+            primaryMarketOpen: primaryMarketOpen
           links:
           - method: method
             description: description
@@ -288596,6 +288732,10 @@ components:
               realSide: realSide
             priceLabels: priceLabels
             outputShape: outputShape
+          timeZoneConventions:
+            startOfDay: startOfDay
+            primaryTimeZone: primaryTimeZone
+            primaryMarketOpen: primaryMarketOpen
           links:
           - method: method
             description: description
@@ -290518,7 +290658,8 @@ components:
         timeZone:
           description: "The IANA timezone identifier (e.g. \"America/New_York\", \"\
             Asia/Hong_Kong\") to use when flooring\r\nday-based lookback windows to\
-            \ local midnight. When not set, day-boundary flooring uses UTC."
+            \ local midnight. When not set, the fund's primary time zone is used,\r\
+            \nor UTC if the fund has none."
           maxLength: 50
           minLength: 0
           nullable: true
@@ -337469,6 +337610,10 @@ components:
               realSide: realSide
             priceLabels: priceLabels
             outputShape: outputShape
+          timeZoneConventions:
+            startOfDay: startOfDay
+            primaryTimeZone: primaryTimeZone
+            primaryMarketOpen: primaryMarketOpen
           links:
           - method: method
             description: description
@@ -338048,6 +338193,10 @@ components:
               realSide: realSide
             priceLabels: priceLabels
             outputShape: outputShape
+          timeZoneConventions:
+            startOfDay: startOfDay
+            primaryTimeZone: primaryTimeZone
+            primaryMarketOpen: primaryMarketOpen
           links:
           - method: method
             description: description
@@ -339672,6 +339821,10 @@ components:
                 realSide: realSide
               priceLabels: priceLabels
               outputShape: outputShape
+            timeZoneConventions:
+              startOfDay: startOfDay
+              primaryTimeZone: primaryTimeZone
+              primaryMarketOpen: primaryMarketOpen
             links:
             - method: method
               description: description
@@ -340251,6 +340404,10 @@ components:
                 realSide: realSide
               priceLabels: priceLabels
               outputShape: outputShape
+            timeZoneConventions:
+              startOfDay: startOfDay
+              primaryTimeZone: primaryTimeZone
+              primaryMarketOpen: primaryMarketOpen
             links:
             - method: method
               description: description
@@ -340967,6 +341124,10 @@ components:
                 realSide: realSide
               priceLabels: priceLabels
               outputShape: outputShape
+            timeZoneConventions:
+              startOfDay: startOfDay
+              primaryTimeZone: primaryTimeZone
+              primaryMarketOpen: primaryMarketOpen
             links:
             - method: method
               description: description
@@ -341546,6 +341707,10 @@ components:
                 realSide: realSide
               priceLabels: priceLabels
               outputShape: outputShape
+            timeZoneConventions:
+              startOfDay: startOfDay
+              primaryTimeZone: primaryTimeZone
+              primaryMarketOpen: primaryMarketOpen
             links:
             - method: method
               description: description
@@ -376030,6 +376195,10 @@ components:
               realSide: realSide
             priceLabels: priceLabels
             outputShape: outputShape
+          timeZoneConventions:
+            startOfDay: startOfDay
+            primaryTimeZone: primaryTimeZone
+            primaryMarketOpen: primaryMarketOpen
           links:
           - method: method
             description: description

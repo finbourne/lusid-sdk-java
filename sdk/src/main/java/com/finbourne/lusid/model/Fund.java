@@ -24,6 +24,7 @@ import com.finbourne.lusid.model.Property;
 import com.finbourne.lusid.model.ReportingPrice;
 import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.ShareClass;
+import com.finbourne.lusid.model.TimeZoneConventions;
 import com.finbourne.lusid.model.Version;
 import com.finbourne.lusid.model.WhtParameters;
 import com.google.gson.TypeAdapter;
@@ -194,6 +195,10 @@ public class Fund {
   public static final String SERIALIZED_NAME_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID = "partnershipAccountingPortfolioId";
   @SerializedName(SERIALIZED_NAME_PARTNERSHIP_ACCOUNTING_PORTFOLIO_ID)
   private ResourceId partnershipAccountingPortfolioId;
+
+  public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
+  @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
+  private TimeZoneConventions timeZoneConventions;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -911,6 +916,27 @@ public class Fund {
   }
 
 
+  public Fund timeZoneConventions(TimeZoneConventions timeZoneConventions) {
+    
+    this.timeZoneConventions = timeZoneConventions;
+    return this;
+  }
+
+   /**
+   * Get timeZoneConventions
+   * @return timeZoneConventions
+  **/
+  @jakarta.annotation.Nullable
+  public TimeZoneConventions getTimeZoneConventions() {
+    return timeZoneConventions;
+  }
+
+
+  public void setTimeZoneConventions(TimeZoneConventions timeZoneConventions) {
+    this.timeZoneConventions = timeZoneConventions;
+  }
+
+
   public Fund links(List<Link> links) {
     
     this.links = links;
@@ -981,6 +1007,7 @@ public class Fund {
         Objects.equals(this.whtParameters, fund.whtParameters) &&
         Objects.equals(this.valuationTemplateId, fund.valuationTemplateId) &&
         Objects.equals(this.partnershipAccountingPortfolioId, fund.partnershipAccountingPortfolioId) &&
+        Objects.equals(this.timeZoneConventions, fund.timeZoneConventions) &&
         Objects.equals(this.links, fund.links);
   }
 
@@ -990,7 +1017,7 @@ public class Fund {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, links);
+    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, timeZoneConventions, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1035,6 +1062,7 @@ public class Fund {
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    valuationTemplateId: ").append(toIndentedString(valuationTemplateId)).append("\n");
     sb.append("    partnershipAccountingPortfolioId: ").append(toIndentedString(partnershipAccountingPortfolioId)).append("\n");
+    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1089,6 +1117,7 @@ public class Fund {
     openapiFields.add("whtParameters");
     openapiFields.add("valuationTemplateId");
     openapiFields.add("partnershipAccountingPortfolioId");
+    openapiFields.add("timeZoneConventions");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -1274,6 +1303,10 @@ public class Fund {
       // validate the optional field `partnershipAccountingPortfolioId`
       if (jsonObj.get("partnershipAccountingPortfolioId") != null && !jsonObj.get("partnershipAccountingPortfolioId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("partnershipAccountingPortfolioId"));
+      }
+      // validate the optional field `timeZoneConventions`
+      if (jsonObj.get("timeZoneConventions") != null && !jsonObj.get("timeZoneConventions").isJsonNull()) {
+        TimeZoneConventions.validateJsonElement(jsonObj.get("timeZoneConventions"));
       }
       if (jsonObj.get("links") != null && !jsonObj.get("links").isJsonNull()) {
         JsonArray jsonArraylinks = jsonObj.getAsJsonArray("links");
