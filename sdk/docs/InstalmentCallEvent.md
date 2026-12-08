@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **lapseElections** | [**List&lt;LapseElection&gt;**](LapseElection.md) | The election to decline the call, leaving the partly-paid line unchanged. Exactly one is required  under MandatoryWithChoices participation; none may be supplied under Mandatory participation. | [optional] [default to List<LapseElection>]
 **fractionalUnitsRoundingConvention** | **String** | The convention used to round the fractional units entitlement. Defaults to Floor.  Supported values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, BankerRounding. Available values: Floor, Ceiling, RoundHalfUp, RoundHalfDown, RoundToDecimalPlaces, BuyUp, BankerRounding. | [optional] [default to String]
 **fractionalUnitsDecimalPlaces** | **Integer** | The number of decimal places to round to. Not used by any of the supported rounding conventions. | [optional] [default to Integer]
+**prorationRate** | **java.math.BigDecimal** | The fraction of the instructed units that the issuer allocates. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The call acts on the instructed units multiplied by  this rate, rounded down to a whole unit when the rate is less than 1. The units removed, the cash paid,  the new units and the cost follow the accepted units. The units not accepted stay on the partly-paid  line at their own cost. Send the units that the holder instructed, not the units that the issuer allocated. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.lusid.model.InstalmentCallEvent;
@@ -36,6 +37,7 @@ String CallCurrency = "example CallCurrency";
 @jakarta.annotation.Nullable List<LapseElection> LapseElections = new List<LapseElection>();
 @jakarta.annotation.Nullable String FractionalUnitsRoundingConvention = "example FractionalUnitsRoundingConvention";
 @jakarta.annotation.Nullable Integer FractionalUnitsDecimalPlaces = new Integer("100.00");
+java.math.BigDecimal ProrationRate = new java.math.BigDecimal("100.00");
 
 
 InstalmentCallEvent instalmentCallEventInstance = new InstalmentCallEvent()
@@ -50,7 +52,8 @@ InstalmentCallEvent instalmentCallEventInstance = new InstalmentCallEvent()
     .OptionExerciseElections(OptionExerciseElections)
     .LapseElections(LapseElections)
     .FractionalUnitsRoundingConvention(FractionalUnitsRoundingConvention)
-    .FractionalUnitsDecimalPlaces(FractionalUnitsDecimalPlaces);
+    .FractionalUnitsDecimalPlaces(FractionalUnitsDecimalPlaces)
+    .ProrationRate(ProrationRate);
 ```
 
 

@@ -111,7 +111,7 @@ public class SweepBlocksResponse {
   }
 
    /**
-   * The identifiers of blocks that could not be swept, along with a reason for their failure.
+   * The identifiers of blocks that could not be swept, along with the reasons. The errorDetails of each block has one entry for each reason, giving the type, scope and code of the entity the reason is about, the reason, and the value it refers to.
    * @return failed
   **/
   @jakarta.annotation.Nullable

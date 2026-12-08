@@ -302,7 +302,7 @@ public class EditTransferRequest {
   }
 
    /**
-   * How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required. Available values: AtCost, AtPrice.
+   * How the legs are priced. &#39;AtCost&#39; uses the cost per unit of the outgoing holding; &#39;AtPrice&#39; uses the supplied TransactionPriceOut, which is then required for anything but a transfer of cash. Available values: AtCost, AtPrice.
    * @return pricingMethod
   **/
   @jakarta.annotation.Nonnull
@@ -323,7 +323,7 @@ public class EditTransferRequest {
   }
 
    /**
-   * What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, or across share classes in different currencies. Available values: Consolidate, Preserve.
+   * What happens to the tax lots of the outgoing position. Defaults to &#39;Consolidate&#39;. &#39;Preserve&#39; carries each outgoing lot onto the incoming position; it is not supported when the incoming portfolio uses the AverageCost or Default accounting method, across share classes in different currencies, or for a transfer of cash. Available values: Consolidate, Preserve.
    * @return taxLotStructure
   **/
   @jakarta.annotation.Nullable
@@ -344,7 +344,7 @@ public class EditTransferRequest {
   }
 
    /**
-   * The number of units to move out. Must be greater than zero.
+   * The number of units to move out. Must be greater than zero. A transfer of cash may move more than the outgoing portfolio holds and take it overdrawn; any other instrument may not.
    * @return unitsOut
   **/
   @jakarta.annotation.Nonnull
@@ -554,7 +554,7 @@ public class EditTransferRequest {
   }
 
    /**
-   * The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;.
+   * The unit price of the outgoing leg. Required when PricingMethod is &#39;AtPrice&#39;, and ignored when it is &#39;AtCost&#39;. A transfer of cash is always priced at 1: it needs no price, and any other price is refused.
    * @return transactionPriceOut
   **/
   @jakarta.annotation.Nullable
@@ -809,7 +809,7 @@ public class EditTransferRequest {
   }
 
    /**
-   * The rate from the outgoing leg&#39;s trade currency to the outgoing portfolio&#39;s base currency, applied whenever supplied.
+   * The rate from the outgoing leg&#39;s trade currency to the outgoing portfolio&#39;s base currency, applied whenever supplied. For a transfer of cash in another currency, a rate not supplied is looked up through the outgoing portfolio&#39;s recipe on the outgoing trade date.
    * @return transactionToPortfolioRateOut
   **/
   @jakarta.annotation.Nullable
@@ -830,7 +830,7 @@ public class EditTransferRequest {
   }
 
    /**
-   * The rate from the incoming leg&#39;s trade currency to the incoming portfolio&#39;s base currency. Required when the two portfolios have different base currencies, and applied whenever supplied.
+   * The rate from the incoming leg&#39;s trade currency to the incoming portfolio&#39;s base currency. Required when the two portfolios have different base currencies, and applied whenever supplied. For a transfer of cash in another currency, a rate not supplied is looked up through the incoming portfolio&#39;s recipe on the incoming trade date.
    * @return transactionToPortfolioRateIn
   **/
   @jakarta.annotation.Nullable

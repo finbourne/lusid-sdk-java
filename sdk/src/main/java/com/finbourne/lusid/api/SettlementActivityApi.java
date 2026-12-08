@@ -293,7 +293,7 @@ public class SettlementActivityApi {
     }
 
     /**
-     * [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+     * QuerySettlementActivity: Query Settlement Activity
      * Queries settlement activity (Expected and Settled) for the specified portfolios and/or portfolio groups.
      * @param settlementActivityQuery The query parameters controlling which settlement activity is returned. (required)
      * @return APIquerySettlementActivityRequest

@@ -12,6 +12,7 @@ package com.finbourne.lusid.model;
 
 import java.util.Objects;
 import com.finbourne.lusid.model.RecAgedResult;
+import com.finbourne.lusid.model.RecResultStreakComment;
 import com.finbourne.lusid.model.RecResultStreakPredecessor;
 import com.finbourne.lusid.model.RecResultSubStreak;
 import com.google.gson.TypeAdapter;
@@ -75,6 +76,14 @@ public class RecResultStreak {
   public static final String SERIALIZED_NAME_OPEN_STREAK = "openStreak";
   @SerializedName(SERIALIZED_NAME_OPEN_STREAK)
   private RecResultSubStreak openStreak;
+
+  public static final String SERIALIZED_NAME_COUNT_COMMENTS = "countComments";
+  @SerializedName(SERIALIZED_NAME_COUNT_COMMENTS)
+  private Integer countComments;
+
+  public static final String SERIALIZED_NAME_LATEST_COMMENT = "latestComment";
+  @SerializedName(SERIALIZED_NAME_LATEST_COMMENT)
+  private RecResultStreakComment latestComment;
 
   public RecResultStreak() {
   }
@@ -205,6 +214,48 @@ public class RecResultStreak {
   }
 
 
+  public RecResultStreak countComments(Integer countComments) {
+    
+    this.countComments = countComments;
+    return this;
+  }
+
+   /**
+   * The number of comments on all earlier members of the streak, open or closed, as they stood at this result&#39;s latest run. Comments on a member whose result has since been cleared are not counted. Read from the members&#39; current comments at the run, so a comment added, edited or deleted later shows when this instance is re-run.
+   * @return countComments
+  **/
+  @jakarta.annotation.Nonnull
+  public Integer getCountComments() {
+    return countComments;
+  }
+
+
+  public void setCountComments(Integer countComments) {
+    this.countComments = countComments;
+  }
+
+
+  public RecResultStreak latestComment(RecResultStreakComment latestComment) {
+    
+    this.latestComment = latestComment;
+    return this;
+  }
+
+   /**
+   * Get latestComment
+   * @return latestComment
+  **/
+  @jakarta.annotation.Nullable
+  public RecResultStreakComment getLatestComment() {
+    return latestComment;
+  }
+
+
+  public void setLatestComment(RecResultStreakComment latestComment) {
+    this.latestComment = latestComment;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -220,12 +271,14 @@ public class RecResultStreak {
         Objects.equals(this.countInstances, recResultStreak.countInstances) &&
         Objects.equals(this.startResult, recResultStreak.startResult) &&
         Objects.equals(this.differenceStreak, recResultStreak.differenceStreak) &&
-        Objects.equals(this.openStreak, recResultStreak.openStreak);
+        Objects.equals(this.openStreak, recResultStreak.openStreak) &&
+        Objects.equals(this.countComments, recResultStreak.countComments) &&
+        Objects.equals(this.latestComment, recResultStreak.latestComment);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(predecessor, age, countInstances, startResult, differenceStreak, openStreak);
+    return Objects.hash(predecessor, age, countInstances, startResult, differenceStreak, openStreak, countComments, latestComment);
   }
 
   @Override
@@ -238,6 +291,8 @@ public class RecResultStreak {
     sb.append("    startResult: ").append(toIndentedString(startResult)).append("\n");
     sb.append("    differenceStreak: ").append(toIndentedString(differenceStreak)).append("\n");
     sb.append("    openStreak: ").append(toIndentedString(openStreak)).append("\n");
+    sb.append("    countComments: ").append(toIndentedString(countComments)).append("\n");
+    sb.append("    latestComment: ").append(toIndentedString(latestComment)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -266,6 +321,8 @@ public class RecResultStreak {
     openapiFields.add("startResult");
     openapiFields.add("differenceStreak");
     openapiFields.add("openStreak");
+    openapiFields.add("countComments");
+    openapiFields.add("latestComment");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -275,6 +332,7 @@ public class RecResultStreak {
     openapiRequiredFields.add("startResult");
     openapiRequiredFields.add("differenceStreak");
     openapiRequiredFields.add("openStreak");
+    openapiRequiredFields.add("countComments");
   }
 
  /**
@@ -308,6 +366,10 @@ public class RecResultStreak {
       RecResultSubStreak.validateJsonElement(jsonObj.get("differenceStreak"));
       // validate the required field `openStreak`
       RecResultSubStreak.validateJsonElement(jsonObj.get("openStreak"));
+      // validate the optional field `latestComment`
+      if (jsonObj.get("latestComment") != null && !jsonObj.get("latestComment").isJsonNull()) {
+        RecResultStreakComment.validateJsonElement(jsonObj.get("latestComment"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

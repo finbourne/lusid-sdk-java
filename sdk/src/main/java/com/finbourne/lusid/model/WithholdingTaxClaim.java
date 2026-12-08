@@ -157,6 +157,10 @@ public class WithholdingTaxClaim {
   @SerializedName(SERIALIZED_NAME_NO_DEADLINE_REASON)
   private String noDeadlineReason;
 
+  public static final String SERIALIZED_NAME_FLAGS = "flags";
+  @SerializedName(SERIALIZED_NAME_FLAGS)
+  private List<String> flags;
+
   public WithholdingTaxClaim() {
   }
 
@@ -701,6 +705,35 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim flags(List<String> flags) {
+    
+    this.flags = flags;
+    return this;
+  }
+
+  public WithholdingTaxClaim addFlagsItem(String flagsItem) {
+    if (this.flags == null) {
+      this.flags = new ArrayList<>();
+    }
+    this.flags.add(flagsItem);
+    return this;
+  }
+
+   /**
+   * The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
+   * @return flags
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getFlags() {
+    return flags;
+  }
+
+
+  public void setFlags(List<String> flags) {
+    this.flags = flags;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -735,7 +768,8 @@ public class WithholdingTaxClaim {
         (this.windfall.compareTo(withholdingTaxClaim.getWindfall()) == 0) &&
         Objects.equals(this.taxMarket, withholdingTaxClaim.taxMarket) &&
         Objects.equals(this.deadline, withholdingTaxClaim.deadline) &&
-        Objects.equals(this.noDeadlineReason, withholdingTaxClaim.noDeadlineReason);
+        Objects.equals(this.noDeadlineReason, withholdingTaxClaim.noDeadlineReason) &&
+        Objects.equals(this.flags, withholdingTaxClaim.flags);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -744,7 +778,7 @@ public class WithholdingTaxClaim {
 
   @Override
   public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall, taxMarket, deadline, noDeadlineReason);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall, taxMarket, deadline, noDeadlineReason, flags);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -783,6 +817,7 @@ public class WithholdingTaxClaim {
     sb.append("    taxMarket: ").append(toIndentedString(taxMarket)).append("\n");
     sb.append("    deadline: ").append(toIndentedString(deadline)).append("\n");
     sb.append("    noDeadlineReason: ").append(toIndentedString(noDeadlineReason)).append("\n");
+    sb.append("    flags: ").append(toIndentedString(flags)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -830,6 +865,7 @@ public class WithholdingTaxClaim {
     openapiFields.add("taxMarket");
     openapiFields.add("deadline");
     openapiFields.add("noDeadlineReason");
+    openapiFields.add("flags");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -901,6 +937,10 @@ public class WithholdingTaxClaim {
       }
       if ((jsonObj.get("noDeadlineReason") != null && !jsonObj.get("noDeadlineReason").isJsonNull()) && !jsonObj.get("noDeadlineReason").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `noDeadlineReason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("noDeadlineReason").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("flags") != null && !jsonObj.get("flags").isJsonNull() && !jsonObj.get("flags").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `flags` to be an array in the JSON string but got `%s`", jsonObj.get("flags").toString()));
       }
   }
 

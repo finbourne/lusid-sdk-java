@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10881
+  version: 0.11.10888
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -162151,10 +162151,10 @@ paths:
           description: Error response
       security:
       - oauth2: []
-      summary: "[EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity"
+      summary: "QuerySettlementActivity: Query Settlement Activity"
       tags:
       - Settlement Activity
-      x-fbn-apistatus: EarlyAccess
+      x-fbn-apistatus: Stable
       x-content-type: application/json-patch+json
       x-accepts: application/json
   /api/simpleposition/{scope}:
@@ -200215,6 +200215,7 @@ paths:
                   - RECLAIM-RECEIPT-1
                   held: 0
                   windfall: 0
+                  flags: []
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -200244,6 +200245,7 @@ paths:
                   - RECLAIM-RECEIPT-1
                   held: 0
                   windfall: 0
+                  flags: []
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -200273,6 +200275,7 @@ paths:
                   - RECLAIM-RECEIPT-1
                   held: 0
                   windfall: 0
+                  flags: []
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -223195,7 +223198,9 @@ components:
                     rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                   firstRunSeen: 9
                   closureType: closureType
+                countComments: 4
                 age: age
+              countComments: 7
               predecessor:
                 result:
                   instanceId:
@@ -223218,6 +223223,34 @@ components:
                 streakTypes:
                 - streakTypes
                 - streakTypes
+              latestComment:
+                result:
+                  instanceId:
+                    instanceIdType: instanceIdType
+                    instanceIdValue: instanceIdValue
+                  exceptionStatus: exceptionStatus
+                  runNumber: 7
+                  runAsAt: 2000-01-23T04:56:07.000+00:00
+                  id: id
+                  asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                  datesReconciled:
+                    rightAsAt: 2000-01-23T04:56:07.000+00:00
+                    leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftAsAt: 2000-01-23T04:56:07.000+00:00
+                    rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  firstRunSeen: 9
+                  closureType: closureType
+                streakTypes:
+                - streakTypes
+                - streakTypes
+                comment:
+                  asAtModified: 2000-01-23T04:56:07.000+00:00
+                  asAtCreated: 2000-01-23T04:56:07.000+00:00
+                  commentId: commentId
+                  commentText: commentText
+                  userId: userId
               age: age
               openStreak:
                 countInstances: 2
@@ -223239,6 +223272,7 @@ components:
                     rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                   firstRunSeen: 9
                   closureType: closureType
+                countComments: 4
                 age: age
             resultNumber: 0
             asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -223538,7 +223572,9 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
+            countComments: 7
             predecessor:
               result:
                 instanceId:
@@ -223561,6 +223597,34 @@ components:
               streakTypes:
               - streakTypes
               - streakTypes
+            latestComment:
+              result:
+                instanceId:
+                  instanceIdType: instanceIdType
+                  instanceIdValue: instanceIdValue
+                exceptionStatus: exceptionStatus
+                runNumber: 7
+                runAsAt: 2000-01-23T04:56:07.000+00:00
+                id: id
+                asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                datesReconciled:
+                  rightAsAt: 2000-01-23T04:56:07.000+00:00
+                  leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftAsAt: 2000-01-23T04:56:07.000+00:00
+                  rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                firstRunSeen: 9
+                closureType: closureType
+              streakTypes:
+              - streakTypes
+              - streakTypes
+              comment:
+                asAtModified: 2000-01-23T04:56:07.000+00:00
+                asAtCreated: 2000-01-23T04:56:07.000+00:00
+                commentId: commentId
+                commentText: commentText
+                userId: userId
             age: age
             openStreak:
               countInstances: 2
@@ -223582,6 +223646,7 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
           resultNumber: 0
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -223818,7 +223883,9 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
+            countComments: 7
             predecessor:
               result:
                 instanceId:
@@ -223841,6 +223908,34 @@ components:
               streakTypes:
               - streakTypes
               - streakTypes
+            latestComment:
+              result:
+                instanceId:
+                  instanceIdType: instanceIdType
+                  instanceIdValue: instanceIdValue
+                exceptionStatus: exceptionStatus
+                runNumber: 7
+                runAsAt: 2000-01-23T04:56:07.000+00:00
+                id: id
+                asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                datesReconciled:
+                  rightAsAt: 2000-01-23T04:56:07.000+00:00
+                  leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftAsAt: 2000-01-23T04:56:07.000+00:00
+                  rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                firstRunSeen: 9
+                closureType: closureType
+              streakTypes:
+              - streakTypes
+              - streakTypes
+              comment:
+                asAtModified: 2000-01-23T04:56:07.000+00:00
+                asAtCreated: 2000-01-23T04:56:07.000+00:00
+                commentId: commentId
+                commentText: commentText
+                userId: userId
             age: age
             openStreak:
               countInstances: 2
@@ -223862,6 +223957,7 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
           resultNumber: 0
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -224228,7 +224324,9 @@ components:
                       rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                     firstRunSeen: 9
                     closureType: closureType
+                  countComments: 4
                   age: age
+                countComments: 7
                 predecessor:
                   result:
                     instanceId:
@@ -224251,6 +224349,34 @@ components:
                   streakTypes:
                   - streakTypes
                   - streakTypes
+                latestComment:
+                  result:
+                    instanceId:
+                      instanceIdType: instanceIdType
+                      instanceIdValue: instanceIdValue
+                    exceptionStatus: exceptionStatus
+                    runNumber: 7
+                    runAsAt: 2000-01-23T04:56:07.000+00:00
+                    id: id
+                    asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                    datesReconciled:
+                      rightAsAt: 2000-01-23T04:56:07.000+00:00
+                      leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                      leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                      leftAsAt: 2000-01-23T04:56:07.000+00:00
+                      rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                      rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    firstRunSeen: 9
+                    closureType: closureType
+                  streakTypes:
+                  - streakTypes
+                  - streakTypes
+                  comment:
+                    asAtModified: 2000-01-23T04:56:07.000+00:00
+                    asAtCreated: 2000-01-23T04:56:07.000+00:00
+                    commentId: commentId
+                    commentText: commentText
+                    userId: userId
                 age: age
                 openStreak:
                   countInstances: 2
@@ -224272,6 +224398,7 @@ components:
                       rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                     firstRunSeen: 9
                     closureType: closureType
+                  countComments: 4
                   age: age
               resultNumber: 0
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -224508,7 +224635,9 @@ components:
                       rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                     firstRunSeen: 9
                     closureType: closureType
+                  countComments: 4
                   age: age
+                countComments: 7
                 predecessor:
                   result:
                     instanceId:
@@ -224531,6 +224660,34 @@ components:
                   streakTypes:
                   - streakTypes
                   - streakTypes
+                latestComment:
+                  result:
+                    instanceId:
+                      instanceIdType: instanceIdType
+                      instanceIdValue: instanceIdValue
+                    exceptionStatus: exceptionStatus
+                    runNumber: 7
+                    runAsAt: 2000-01-23T04:56:07.000+00:00
+                    id: id
+                    asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                    datesReconciled:
+                      rightAsAt: 2000-01-23T04:56:07.000+00:00
+                      leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                      leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                      leftAsAt: 2000-01-23T04:56:07.000+00:00
+                      rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                      rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    firstRunSeen: 9
+                    closureType: closureType
+                  streakTypes:
+                  - streakTypes
+                  - streakTypes
+                  comment:
+                    asAtModified: 2000-01-23T04:56:07.000+00:00
+                    asAtCreated: 2000-01-23T04:56:07.000+00:00
+                    commentId: commentId
+                    commentText: commentText
+                    userId: userId
                 age: age
                 openStreak:
                   countInstances: 2
@@ -224552,6 +224709,7 @@ components:
                       rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                     firstRunSeen: 9
                     closureType: closureType
+                  countComments: 4
                   age: age
               resultNumber: 0
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -260026,19 +260184,22 @@ components:
         pricingMethod:
           description: "How the legs are priced. 'AtCost' uses the cost per unit of\
             \ the outgoing holding; 'AtPrice' uses the supplied TransactionPriceOut,\
-            \ which is then required. Available values: AtCost, AtPrice."
+            \ which is then required for anything but a transfer of cash. Available\
+            \ values: AtCost, AtPrice."
           minLength: 1
           type: string
         taxLotStructure:
           description: "What happens to the tax lots of the outgoing position. Defaults\
             \ to 'Consolidate'. 'Preserve' carries each outgoing lot onto the incoming\
             \ position; it is not supported when the incoming portfolio uses the AverageCost\
-            \ or Default accounting method, or across share classes in different currencies.\
-            \ Available values: Consolidate, Preserve."
+            \ or Default accounting method, across share classes in different currencies,\
+            \ or for a transfer of cash. Available values: Consolidate, Preserve."
           nullable: true
           type: string
         unitsOut:
           description: The number of units to move out. Must be greater than zero.
+            A transfer of cash may move more than the outgoing portfolio holds and
+            take it overdrawn; any other instrument may not.
           format: double
           type: number
         unitsIn:
@@ -260088,7 +260249,8 @@ components:
           type: number
         transactionPriceOut:
           description: "The unit price of the outgoing leg. Required when PricingMethod\
-            \ is 'AtPrice', and ignored when it is 'AtCost'."
+            \ is 'AtPrice', and ignored when it is 'AtCost'. A transfer of cash is\
+            \ always priced at 1: it needs no price, and any other price is refused."
           format: double
           nullable: true
           type: number
@@ -260160,14 +260322,18 @@ components:
           type: object
         transactionToPortfolioRateOut:
           description: "The rate from the outgoing leg's trade currency to the outgoing\
-            \ portfolio's base currency, applied whenever supplied."
+            \ portfolio's base currency, applied whenever supplied. For a transfer\
+            \ of cash in another currency, a rate not supplied is looked up through\
+            \ the outgoing portfolio's recipe on the outgoing trade date."
           format: double
           nullable: true
           type: number
         transactionToPortfolioRateIn:
           description: "The rate from the incoming leg's trade currency to the incoming\
             \ portfolio's base currency. Required when the two portfolios have different\
-            \ base currencies, and applied whenever supplied."
+            \ base currencies, and applied whenever supplied. For a transfer of cash\
+            \ in another currency, a rate not supplied is looked up through the incoming\
+            \ portfolio's recipe on the incoming trade date."
           format: double
           nullable: true
           type: number
@@ -271564,19 +271730,22 @@ components:
         pricingMethod:
           description: "How the legs are priced. 'AtCost' uses the cost per unit of\
             \ the outgoing holding; 'AtPrice' uses the supplied TransactionPriceOut,\
-            \ which is then required. Available values: AtCost, AtPrice."
+            \ which is then required for anything but a transfer of cash. Available\
+            \ values: AtCost, AtPrice."
           minLength: 1
           type: string
         taxLotStructure:
           description: "What happens to the tax lots of the outgoing position. Defaults\
             \ to 'Consolidate'. 'Preserve' carries each outgoing lot onto the incoming\
             \ position; it is not supported when the incoming portfolio uses the AverageCost\
-            \ or Default accounting method, or across share classes in different currencies.\
-            \ Available values: Consolidate, Preserve."
+            \ or Default accounting method, across share classes in different currencies,\
+            \ or for a transfer of cash. Available values: Consolidate, Preserve."
           nullable: true
           type: string
         unitsOut:
           description: The number of units to move out. Must be greater than zero.
+            A transfer of cash may move more than the outgoing portfolio holds and
+            take it overdrawn; any other instrument may not.
           format: double
           type: number
         unitsIn:
@@ -271626,7 +271795,8 @@ components:
           type: number
         transactionPriceOut:
           description: "The unit price of the outgoing leg. Required when PricingMethod\
-            \ is 'AtPrice', and ignored when it is 'AtCost'."
+            \ is 'AtPrice', and ignored when it is 'AtCost'. A transfer of cash is\
+            \ always priced at 1: it needs no price, and any other price is refused."
           format: double
           nullable: true
           type: number
@@ -271698,14 +271868,18 @@ components:
           type: object
         transactionToPortfolioRateOut:
           description: "The rate from the outgoing leg's trade currency to the outgoing\
-            \ portfolio's base currency, applied whenever supplied."
+            \ portfolio's base currency, applied whenever supplied. For a transfer\
+            \ of cash in another currency, a rate not supplied is looked up through\
+            \ the outgoing portfolio's recipe on the outgoing trade date."
           format: double
           nullable: true
           type: number
         transactionToPortfolioRateIn:
           description: "The rate from the incoming leg's trade currency to the incoming\
             \ portfolio's base currency. Required when the two portfolios have different\
-            \ base currencies, and applied whenever supplied."
+            \ base currencies, and applied whenever supplied. For a transfer of cash\
+            \ in another currency, a rate not supplied is looked up through the incoming\
+            \ portfolio's recipe on the incoming trade date."
           format: double
           nullable: true
           type: number
@@ -303558,6 +303732,18 @@ components:
             format: int32
             nullable: true
             type: integer
+          prorationRate:
+            default: 1
+            description: "The fraction of the instructed units that the issuer allocates.\
+              \ Defaults to 1, the whole instruction.\r\nMust be greater than 0 and\
+              \ less than or equal to 1. The call acts on the instructed units multiplied\
+              \ by\r\nthis rate, rounded down to a whole unit when the rate is less\
+              \ than 1. The units removed, the cash paid,\r\nthe new units and the\
+              \ cost follow the accepted units. The units not accepted stay on the\
+              \ partly-paid\r\nline at their own cost. Send the units that the holder\
+              \ instructed, not the units that the issuer allocated."
+            format: double
+            type: number
           instrumentEventType:
             description: "The Type of Event. Available values: TransitionEvent, InformationalEvent,\
               \ OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent,\
@@ -350658,7 +350844,9 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
+            countComments: 7
             predecessor:
               result:
                 instanceId:
@@ -350681,6 +350869,34 @@ components:
               streakTypes:
               - streakTypes
               - streakTypes
+            latestComment:
+              result:
+                instanceId:
+                  instanceIdType: instanceIdType
+                  instanceIdValue: instanceIdValue
+                exceptionStatus: exceptionStatus
+                runNumber: 7
+                runAsAt: 2000-01-23T04:56:07.000+00:00
+                id: id
+                asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                datesReconciled:
+                  rightAsAt: 2000-01-23T04:56:07.000+00:00
+                  leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftAsAt: 2000-01-23T04:56:07.000+00:00
+                  rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                firstRunSeen: 9
+                closureType: closureType
+              streakTypes:
+              - streakTypes
+              - streakTypes
+              comment:
+                asAtModified: 2000-01-23T04:56:07.000+00:00
+                asAtCreated: 2000-01-23T04:56:07.000+00:00
+                commentId: commentId
+                commentText: commentText
+                userId: userId
             age: age
             openStreak:
               countInstances: 2
@@ -350702,6 +350918,7 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
           resultNumber: 0
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -350938,7 +351155,9 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
+            countComments: 7
             predecessor:
               result:
                 instanceId:
@@ -350961,6 +351180,34 @@ components:
               streakTypes:
               - streakTypes
               - streakTypes
+            latestComment:
+              result:
+                instanceId:
+                  instanceIdType: instanceIdType
+                  instanceIdValue: instanceIdValue
+                exceptionStatus: exceptionStatus
+                runNumber: 7
+                runAsAt: 2000-01-23T04:56:07.000+00:00
+                id: id
+                asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                datesReconciled:
+                  rightAsAt: 2000-01-23T04:56:07.000+00:00
+                  leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftAsAt: 2000-01-23T04:56:07.000+00:00
+                  rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                firstRunSeen: 9
+                closureType: closureType
+              streakTypes:
+              - streakTypes
+              - streakTypes
+              comment:
+                asAtModified: 2000-01-23T04:56:07.000+00:00
+                asAtCreated: 2000-01-23T04:56:07.000+00:00
+                commentId: commentId
+                commentText: commentText
+                userId: userId
             age: age
             openStreak:
               countInstances: 2
@@ -350982,6 +351229,7 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
           resultNumber: 0
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -351847,7 +352095,9 @@ components:
                     rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                   firstRunSeen: 9
                   closureType: closureType
+                countComments: 4
                 age: age
+              countComments: 7
               predecessor:
                 result:
                   instanceId:
@@ -351870,6 +352120,34 @@ components:
                 streakTypes:
                 - streakTypes
                 - streakTypes
+              latestComment:
+                result:
+                  instanceId:
+                    instanceIdType: instanceIdType
+                    instanceIdValue: instanceIdValue
+                  exceptionStatus: exceptionStatus
+                  runNumber: 7
+                  runAsAt: 2000-01-23T04:56:07.000+00:00
+                  id: id
+                  asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                  datesReconciled:
+                    rightAsAt: 2000-01-23T04:56:07.000+00:00
+                    leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftAsAt: 2000-01-23T04:56:07.000+00:00
+                    rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  firstRunSeen: 9
+                  closureType: closureType
+                streakTypes:
+                - streakTypes
+                - streakTypes
+                comment:
+                  asAtModified: 2000-01-23T04:56:07.000+00:00
+                  asAtCreated: 2000-01-23T04:56:07.000+00:00
+                  commentId: commentId
+                  commentText: commentText
+                  userId: userId
               age: age
               openStreak:
                 countInstances: 2
@@ -351891,6 +352169,7 @@ components:
                     rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                   firstRunSeen: 9
                   closureType: closureType
+                countComments: 4
                 age: age
             resultNumber: 0
             asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -352132,7 +352411,9 @@ components:
                     rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                   firstRunSeen: 9
                   closureType: closureType
+                countComments: 4
                 age: age
+              countComments: 7
               predecessor:
                 result:
                   instanceId:
@@ -352155,6 +352436,34 @@ components:
                 streakTypes:
                 - streakTypes
                 - streakTypes
+              latestComment:
+                result:
+                  instanceId:
+                    instanceIdType: instanceIdType
+                    instanceIdValue: instanceIdValue
+                  exceptionStatus: exceptionStatus
+                  runNumber: 7
+                  runAsAt: 2000-01-23T04:56:07.000+00:00
+                  id: id
+                  asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                  datesReconciled:
+                    rightAsAt: 2000-01-23T04:56:07.000+00:00
+                    leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftAsAt: 2000-01-23T04:56:07.000+00:00
+                    rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  firstRunSeen: 9
+                  closureType: closureType
+                streakTypes:
+                - streakTypes
+                - streakTypes
+                comment:
+                  asAtModified: 2000-01-23T04:56:07.000+00:00
+                  asAtCreated: 2000-01-23T04:56:07.000+00:00
+                  commentId: commentId
+                  commentText: commentText
+                  userId: userId
               age: age
               openStreak:
                 countInstances: 2
@@ -352176,6 +352485,7 @@ components:
                     rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                   firstRunSeen: 9
                   closureType: closureType
+                countComments: 4
                 age: age
             resultNumber: 0
             asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -362207,22 +362517,24 @@ components:
             \ exception.status, exception.closureType, exception.asAtClosed, exception.asAtClosureInvalidated,\
             \ review.status, review.decision, review.decisionGroup.groupNumber, review.asAtDecided,\
             \ review.propagateUntil and review.propagated. It can read the streak:\
-            \ streak.age and streak.countInstances, age and countInstances on streak.differenceStreak\
-            \ and streak.openStreak, streak.predecessor.streakTypes, and the fields\
-            \ of a RecAgedResult on streak.startResult, streak.predecessor.result\
+            \ streak.age, streak.countInstances and streak.countComments, age, countInstances\
+            \ and countComments on streak.differenceStreak and streak.openStreak,\
+            \ streak.predecessor.streakTypes, streak.latestComment.streakTypes, the\
+            \ fields of streak.latestComment.comment, and the fields of a RecAgedResult\
+            \ on streak.startResult, streak.predecessor.result, streak.latestComment.result\
             \ and each sub-streak's startResult. An age is a period, which you compare\
             \ with an ISO 8601 duration such as P5D. On a sub-streak that the predecessor\
             \ does not extend, the age is zero and the count and startResult are null.\
             \ A cleared result keeps the streak of its last run, so its ages stop\
             \ growing. On a result without a streak, every streak field is null. In\
-            \ a comparison, a formula reads a null countInstances, runNumber or firstRunSeen\
-            \ as zero, also on a sub-streak that the predecessor does not extend.\
-            \ For example, streak.countInstances lt 2 is true on a result without\
-            \ a streak. Every other comparison on a null field is false, also inside\
-            \ not (...). The exception is eq when both sides are null. Use exists\
-            \ or not exists to check for the streak first, for example: if(streak\
-            \ not exists) then 'First' else if(streak.age lt P2D) then 'New' else\
-            \ 'Watch'. It reads rules by name as CoreRules[name] and AggregateRules[name].\
+            \ a comparison, a formula reads a null countInstances, countComments,\
+            \ runNumber or firstRunSeen as zero, also on a sub-streak that the predecessor\
+            \ does not extend. For example, streak.countInstances lt 2 is true on\
+            \ a result without a streak. Every other comparison on a null field is\
+            \ false, also inside not (...). The exception is eq when both sides are\
+            \ null. Use exists or not exists to check for the streak first, for example:\
+            \ if(streak not exists) then 'First' else if(streak.age lt P2D) then 'New'\
+            \ else 'Watch'. It reads rules by name as CoreRules[name] and AggregateRules[name].\
             \ Each rule has .leftValue, .rightValue and .appliedTolerance.toleranceType.\
             \ Each aggregate rule also has .difference. You can compare CoreRules[name]\
             \ with no side by eq, in or startswith. The comparison is true if either\
@@ -377020,8 +377332,7 @@ components:
       type: object
     RecAgedResult:
       additionalProperties: false
-      description: "A summary of a rec result in another instance, as at the stamp,\
-        \ or as last recorded if the result can no longer be read."
+      description: "A summary of a rec result in another instance, as at the stamp."
       example:
         instanceId:
           instanceIdType: instanceIdType
@@ -377049,13 +377360,11 @@ components:
         instanceId:
           $ref: '#/components/schemas/RecInstanceId'
         runNumber:
-          description: "The result's latest run as at the stamp, or as last recorded\
-            \ if the result can no longer be read."
+          description: The result's latest run as at the stamp.
           format: int32
           type: integer
         runAsAt:
-          description: "The asAt datetime of the result's latest run as at the stamp,\
-            \ or as last recorded if the result can no longer be read."
+          description: The asAt datetime of the result's latest run as at the stamp.
           format: date-time
           type: string
         firstRunSeen:
@@ -377071,15 +377380,13 @@ components:
         datesReconciled:
           $ref: '#/components/schemas/RecDatesReconciled'
         exceptionStatus:
-          description: "The result's exception status as at the stamp, or as last\
-            \ recorded if the result can no longer be read: Open or Closed. Available\
-            \ values: Open, Closed."
+          description: "The result's exception status as at the stamp: Open or Closed.\
+            \ Available values: Open, Closed."
           minLength: 1
           type: string
         closureType:
-          description: "The result's exception closure type as at the stamp, or as\
-            \ last recorded if the result can no longer be read. Null while the exception\
-            \ is open. Available values: Cleared, Accepted, ForceMatched."
+          description: "The result's exception closure type as at the stamp. Null\
+            \ while the exception is open. Available values: Cleared, Accepted, ForceMatched."
           nullable: true
           type: string
       required:
@@ -380651,7 +380958,9 @@ components:
                 rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
               firstRunSeen: 9
               closureType: closureType
+            countComments: 4
             age: age
+          countComments: 7
           predecessor:
             result:
               instanceId:
@@ -380674,6 +380983,34 @@ components:
             streakTypes:
             - streakTypes
             - streakTypes
+          latestComment:
+            result:
+              instanceId:
+                instanceIdType: instanceIdType
+                instanceIdValue: instanceIdValue
+              exceptionStatus: exceptionStatus
+              runNumber: 7
+              runAsAt: 2000-01-23T04:56:07.000+00:00
+              id: id
+              asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+              datesReconciled:
+                rightAsAt: 2000-01-23T04:56:07.000+00:00
+                leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftAsAt: 2000-01-23T04:56:07.000+00:00
+                rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              firstRunSeen: 9
+              closureType: closureType
+            streakTypes:
+            - streakTypes
+            - streakTypes
+            comment:
+              asAtModified: 2000-01-23T04:56:07.000+00:00
+              asAtCreated: 2000-01-23T04:56:07.000+00:00
+              commentId: commentId
+              commentText: commentText
+              userId: userId
           age: age
           openStreak:
             countInstances: 2
@@ -380695,6 +381032,7 @@ components:
                 rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
               firstRunSeen: 9
               closureType: closureType
+            countComments: 4
             age: age
         resultNumber: 0
         asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -382328,7 +382666,9 @@ components:
               rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
             firstRunSeen: 9
             closureType: closureType
+          countComments: 4
           age: age
+        countComments: 7
         predecessor:
           result:
             instanceId:
@@ -382351,6 +382691,34 @@ components:
           streakTypes:
           - streakTypes
           - streakTypes
+        latestComment:
+          result:
+            instanceId:
+              instanceIdType: instanceIdType
+              instanceIdValue: instanceIdValue
+            exceptionStatus: exceptionStatus
+            runNumber: 7
+            runAsAt: 2000-01-23T04:56:07.000+00:00
+            id: id
+            asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+            datesReconciled:
+              rightAsAt: 2000-01-23T04:56:07.000+00:00
+              leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              leftAsAt: 2000-01-23T04:56:07.000+00:00
+              rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+            firstRunSeen: 9
+            closureType: closureType
+          streakTypes:
+          - streakTypes
+          - streakTypes
+          comment:
+            asAtModified: 2000-01-23T04:56:07.000+00:00
+            asAtCreated: 2000-01-23T04:56:07.000+00:00
+            commentId: commentId
+            commentText: commentText
+            userId: userId
         age: age
         openStreak:
           countInstances: 2
@@ -382372,6 +382740,7 @@ components:
               rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
             firstRunSeen: 9
             closureType: closureType
+          countComments: 4
           age: age
       properties:
         predecessor:
@@ -382394,13 +382763,75 @@ components:
           $ref: '#/components/schemas/RecResultSubStreak'
         openStreak:
           $ref: '#/components/schemas/RecResultSubStreak'
+        countComments:
+          description: "The number of comments on all earlier members of the streak,\
+            \ open or closed, as they stood at this result's latest run. Comments\
+            \ on a member whose result has since been cleared are not counted. Read\
+            \ from the members' current comments at the run, so a comment added, edited\
+            \ or deleted later shows when this instance is re-run."
+          format: int32
+          type: integer
+        latestComment:
+          $ref: '#/components/schemas/RecResultStreakComment'
       required:
       - age
+      - countComments
       - countInstances
       - differenceStreak
       - openStreak
       - predecessor
       - startResult
+      type: object
+    RecResultStreakComment:
+      additionalProperties: false
+      description: "The latest comment on an earlier member of a streak, with the\
+        \ member it was written on."
+      example:
+        result:
+          instanceId:
+            instanceIdType: instanceIdType
+            instanceIdValue: instanceIdValue
+          exceptionStatus: exceptionStatus
+          runNumber: 7
+          runAsAt: 2000-01-23T04:56:07.000+00:00
+          id: id
+          asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+          datesReconciled:
+            rightAsAt: 2000-01-23T04:56:07.000+00:00
+            leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+            leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+            leftAsAt: 2000-01-23T04:56:07.000+00:00
+            rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+            rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+          firstRunSeen: 9
+          closureType: closureType
+        streakTypes:
+        - streakTypes
+        - streakTypes
+        comment:
+          asAtModified: 2000-01-23T04:56:07.000+00:00
+          asAtCreated: 2000-01-23T04:56:07.000+00:00
+          commentId: commentId
+          commentText: commentText
+          userId: userId
+      properties:
+        result:
+          $ref: '#/components/schemas/RecAgedResult'
+        streakTypes:
+          description: "That member's streaks relative to this result: always Core,\
+            \ Difference if every link from that member to this result is Difference,\
+            \ and Open if that member is in the open sub-streak. Available values:\
+            \ Core, Difference, Open."
+          items:
+            type: string
+          minItems: 1
+          type: array
+        comment:
+          $ref: '#/components/schemas/RecUserComment'
+      required:
+      - comment
+      - result
+      - streakTypes
       type: object
     RecResultStreakMember:
       additionalProperties: false
@@ -382526,7 +382957,9 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
+            countComments: 7
             predecessor:
               result:
                 instanceId:
@@ -382549,6 +382982,34 @@ components:
               streakTypes:
               - streakTypes
               - streakTypes
+            latestComment:
+              result:
+                instanceId:
+                  instanceIdType: instanceIdType
+                  instanceIdValue: instanceIdValue
+                exceptionStatus: exceptionStatus
+                runNumber: 7
+                runAsAt: 2000-01-23T04:56:07.000+00:00
+                id: id
+                asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                datesReconciled:
+                  rightAsAt: 2000-01-23T04:56:07.000+00:00
+                  leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftAsAt: 2000-01-23T04:56:07.000+00:00
+                  rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                firstRunSeen: 9
+                closureType: closureType
+              streakTypes:
+              - streakTypes
+              - streakTypes
+              comment:
+                asAtModified: 2000-01-23T04:56:07.000+00:00
+                asAtCreated: 2000-01-23T04:56:07.000+00:00
+                commentId: commentId
+                commentText: commentText
+                userId: userId
             age: age
             openStreak:
               countInstances: 2
@@ -382570,6 +383031,7 @@ components:
                   rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
                 firstRunSeen: 9
                 closureType: closureType
+              countComments: 4
               age: age
           resultNumber: 0
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -382746,9 +383208,10 @@ components:
         result:
           $ref: '#/components/schemas/RecAgedResult'
         streakTypes:
-          description: "Which streaks the predecessor extends: always Core, and Difference\
-            \ if the aggregate rule differences are unchanged. Open is not set yet.\
-            \ Available values: Core, Difference, Open."
+          description: "Which streaks the predecessor extends: always Core, Difference\
+            \ if the aggregate rule differences are unchanged, and Open if the exceptions\
+            \ of the predecessor and of this result are open. Available values: Core,\
+            \ Difference, Open."
           items:
             type: string
           minItems: 1
@@ -382781,6 +383244,7 @@ components:
             rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
           firstRunSeen: 9
           closureType: closureType
+        countComments: 4
         age: age
       properties:
         age:
@@ -382800,8 +383264,15 @@ components:
           type: integer
         startResult:
           $ref: '#/components/schemas/RecAgedResult'
+        countComments:
+          description: "The number of comments on the earlier members of the sub-streak,\
+            \ as they stood at this result's latest run. 0 when the predecessor does\
+            \ not extend the sub-streak."
+          format: int32
+          type: integer
       required:
       - age
+      - countComments
       type: object
     RecResultTransactionItem:
       additionalProperties: false
@@ -414026,6 +414497,9 @@ components:
           noDeadlineReason: noDeadlineReason
           windfall: 4.145608029883936
           held: 3.616076749251911
+          flags:
+          - flags
+          - flags
           baseCurrency: baseCurrency
           baseOutstandingAtCreation: 1.4658129805029452
           correctedUpBy: 9.301444243932576
@@ -414072,6 +414546,9 @@ components:
           noDeadlineReason: noDeadlineReason
           windfall: 4.145608029883936
           held: 3.616076749251911
+          flags:
+          - flags
+          - flags
           baseCurrency: baseCurrency
           baseOutstandingAtCreation: 1.4658129805029452
           correctedUpBy: 9.301444243932576
@@ -431537,7 +432014,9 @@ components:
           additionalProperties:
             $ref: '#/components/schemas/ErrorDetail'
           description: "The identifiers of blocks that could not be swept, along with\
-            \ a reason for their failure."
+            \ the reasons. The errorDetails of each block has one entry for each reason,\
+            \ giving the type, scope and code of the entity the reason is about, the\
+            \ reason, and the value it refers to."
           nullable: true
           type: object
       type: object
@@ -469781,9 +470260,11 @@ components:
           $ref: '#/components/schemas/ResourceId'
         additionalRecipes:
           description: "Further recipes to value the same request under, one after\
-            \ another. Each is valued as if it were the recipe\r\nof a separate request\
-            \ and returned as one block of additionalResults. Early access: off unless\
-            \ enabled for the client."
+            \ another, each returned as one block of additionalResults as if it were\
+            \ the recipe of a separate request. Early access: off unless enabled for\
+            \ the client.\r\nEach must match the recipe on every setting that changes\
+            \ which rows exist, and groupBy, sort and filters may only use keys whose\
+            \ value is the same under every recipe."
           items:
             $ref: '#/components/schemas/AdditionalRecipeReference'
           nullable: true
@@ -483587,6 +484068,9 @@ components:
         noDeadlineReason: noDeadlineReason
         windfall: 4.145608029883936
         held: 3.616076749251911
+        flags:
+        - flags
+        - flags
         baseCurrency: baseCurrency
         baseOutstandingAtCreation: 1.4658129805029452
         correctedUpBy: 9.301444243932576
@@ -483750,6 +484234,21 @@ components:
             \ NoTaxMarket."
           nullable: true
           type: string
+        flags:
+          description: "The reasons to look at the claim at the effective datetime\
+            \ of the list, in a fixed order: Expired when the claim still owes money\
+            \ after its deadline, NoDeadline when the claim still owes money and no\
+            \ claim deadline applies to it, CashHeld when a part of the claim holds\
+            \ cash beyond its amount, also when another part still owes money, Overreceived\
+            \ when a correction caused held cash, and CorrectedUp when a correction\
+            \ raised the claim after a write-off. A flag is for the whole claim, so\
+            \ every part of one dividend's claim shows the same flags. Empty when\
+            \ the claim has none. Available values: Expired, NoDeadline, CashHeld,\
+            \ Overreceived, CorrectedUp."
+          items:
+            type: string
+          nullable: true
+          type: array
       required:
       - ageInDays
       - baseCurrency
@@ -484558,7 +485057,12 @@ components:
             \ in the property Transaction/system/WhtTaxMarket, so give that dimension\
             \ a source that reads the instrument's country. The name is case-sensitive:\
             \ a dimension with any other name gives no tax market, and a name that\
-            \ differs from it only in case is rejected."
+            \ differs from it only in case is rejected. The value read for the dimension\
+            \ named instrumentType is also stamped on the transaction as its instrument\
+            \ type, in the property Transaction/system/WhtInstrumentType, so give\
+            \ that dimension a source that reads your own class of the instrument.\
+            \ The name is case-sensitive: a dimension with any other name gives no\
+            \ instrument type, and a name that differs from it only in case is rejected."
           maxLength: 512
           minLength: 1
           type: string

@@ -838,7 +838,7 @@ Class | Method | HTTP request | Description
 *SequencesApi* | [**getSequence**](docs/SequencesApi.md#getsequence) | **GET** /api/sequences/{scope}/{code} | [EARLY ACCESS] GetSequence: Get a specified sequence
 *SequencesApi* | [**listSequences**](docs/SequencesApi.md#listsequences) | **GET** /api/sequences | [EARLY ACCESS] ListSequences: List Sequences
 *SequencesApi* | [**next**](docs/SequencesApi.md#next) | **GET** /api/sequences/{scope}/{code}/next | [EARLY ACCESS] Next: Get next values from sequence
-*SettlementActivityApi* | [**querySettlementActivity**](docs/SettlementActivityApi.md#querysettlementactivity) | **POST** /api/settlementactivities/$query | [EARLY ACCESS] QuerySettlementActivity: Query Settlement Activity
+*SettlementActivityApi* | [**querySettlementActivity**](docs/SettlementActivityApi.md#querysettlementactivity) | **POST** /api/settlementactivities/$query | QuerySettlementActivity: Query Settlement Activity
 *SimplePositionPortfoliosApi* | [**createSimplePositionPortfolio**](docs/SimplePositionPortfoliosApi.md#createsimplepositionportfolio) | **POST** /api/simpleposition/{scope} | [EARLY ACCESS] CreateSimplePositionPortfolio: Create simple position portfolio
 *StagedModificationsApi* | [**addDecision**](docs/StagedModificationsApi.md#adddecision) | **POST** /api/stagedmodifications/{id}/decision | AddDecision: AddDecision
 *StagedModificationsApi* | [**getStagedModification**](docs/StagedModificationsApi.md#getstagedmodification) | **GET** /api/stagedmodifications/{id} | GetStagedModification: GetStagedModification
@@ -2609,6 +2609,7 @@ Class | Method | HTTP request | Description
  - [RecResultSetApprovalDecisionRequest](docs/RecResultSetApprovalDecisionRequest.md)
  - [RecResultSettlementActivityItem](docs/RecResultSettlementActivityItem.md)
  - [RecResultStreak](docs/RecResultStreak.md)
+ - [RecResultStreakComment](docs/RecResultStreakComment.md)
  - [RecResultStreakMember](docs/RecResultStreakMember.md)
  - [RecResultStreakPredecessor](docs/RecResultStreakPredecessor.md)
  - [RecResultSubStreak](docs/RecResultSubStreak.md)

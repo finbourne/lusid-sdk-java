@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **taxMarket** | **String** | The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none. | [optional] [default to String]
 **deadline** | [**OffsetDateTime**](OffsetDateTime.md) | The last day on which the claim is in time, at midnight UTC: the claim is in time for the whole of that UTC day. It comes from the claim deadline dataset of the withholding tax configuration of the portfolio, or of its fund when the portfolio has no withholding tax parameters of its own. Null when that configuration names no claim deadline dataset, or when no deadline applies to the claim. | [optional] [default to OffsetDateTime]
 **noDeadlineReason** | **String** | Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket. | [optional] [default to String]
+**flags** | **List&lt;String&gt;** | The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp. | [optional] [default to List<String>]
 
 ```java
 import com.finbourne.lusid.model.WithholdingTaxClaim;
@@ -61,6 +62,7 @@ java.math.BigDecimal Windfall = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable String TaxMarket = "example TaxMarket";
 @jakarta.annotation.Nullable OffsetDateTime Deadline = OffsetDateTime.now();
 @jakarta.annotation.Nullable String NoDeadlineReason = "example NoDeadlineReason";
+@jakarta.annotation.Nullable List<String> Flags = new List<String>();
 
 
 WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim()
@@ -88,7 +90,8 @@ WithholdingTaxClaim withholdingTaxClaimInstance = new WithholdingTaxClaim()
     .Windfall(Windfall)
     .TaxMarket(TaxMarket)
     .Deadline(Deadline)
-    .NoDeadlineReason(NoDeadlineReason);
+    .NoDeadlineReason(NoDeadlineReason)
+    .Flags(Flags);
 ```
 
 

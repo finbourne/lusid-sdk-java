@@ -63,6 +63,10 @@ public class RecResultSubStreak {
   @SerializedName(SERIALIZED_NAME_START_RESULT)
   private RecAgedResult startResult;
 
+  public static final String SERIALIZED_NAME_COUNT_COMMENTS = "countComments";
+  @SerializedName(SERIALIZED_NAME_COUNT_COMMENTS)
+  private Integer countComments;
+
   public RecResultSubStreak() {
   }
 
@@ -129,6 +133,27 @@ public class RecResultSubStreak {
   }
 
 
+  public RecResultSubStreak countComments(Integer countComments) {
+    
+    this.countComments = countComments;
+    return this;
+  }
+
+   /**
+   * The number of comments on the earlier members of the sub-streak, as they stood at this result&#39;s latest run. 0 when the predecessor does not extend the sub-streak.
+   * @return countComments
+  **/
+  @jakarta.annotation.Nonnull
+  public Integer getCountComments() {
+    return countComments;
+  }
+
+
+  public void setCountComments(Integer countComments) {
+    this.countComments = countComments;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -141,7 +166,8 @@ public class RecResultSubStreak {
     RecResultSubStreak recResultSubStreak = (RecResultSubStreak) o;
     return Objects.equals(this.age, recResultSubStreak.age) &&
         Objects.equals(this.countInstances, recResultSubStreak.countInstances) &&
-        Objects.equals(this.startResult, recResultSubStreak.startResult);
+        Objects.equals(this.startResult, recResultSubStreak.startResult) &&
+        Objects.equals(this.countComments, recResultSubStreak.countComments);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -150,7 +176,7 @@ public class RecResultSubStreak {
 
   @Override
   public int hashCode() {
-    return Objects.hash(age, countInstances, startResult);
+    return Objects.hash(age, countInstances, startResult, countComments);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -167,6 +193,7 @@ public class RecResultSubStreak {
     sb.append("    age: ").append(toIndentedString(age)).append("\n");
     sb.append("    countInstances: ").append(toIndentedString(countInstances)).append("\n");
     sb.append("    startResult: ").append(toIndentedString(startResult)).append("\n");
+    sb.append("    countComments: ").append(toIndentedString(countComments)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -192,10 +219,12 @@ public class RecResultSubStreak {
     openapiFields.add("age");
     openapiFields.add("countInstances");
     openapiFields.add("startResult");
+    openapiFields.add("countComments");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("age");
+    openapiRequiredFields.add("countComments");
   }
 
  /**

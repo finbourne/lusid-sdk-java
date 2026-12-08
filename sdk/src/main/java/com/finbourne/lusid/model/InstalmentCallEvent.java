@@ -106,6 +106,10 @@ public class InstalmentCallEvent extends InstrumentEvent {
   @SerializedName(SERIALIZED_NAME_FRACTIONAL_UNITS_DECIMAL_PLACES)
   private Integer fractionalUnitsDecimalPlaces;
 
+  public static final String SERIALIZED_NAME_PRORATION_RATE = "prorationRate";
+  @SerializedName(SERIALIZED_NAME_PRORATION_RATE)
+  private java.math.BigDecimal prorationRate = java.math.BigDecimal.valueOf(1d);
+
   public InstalmentCallEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
@@ -378,6 +382,27 @@ public class InstalmentCallEvent extends InstrumentEvent {
   }
 
 
+  public InstalmentCallEvent prorationRate(java.math.BigDecimal prorationRate) {
+    
+    this.prorationRate = prorationRate;
+    return this;
+  }
+
+   /**
+   * The fraction of the instructed units that the issuer allocates. Defaults to 1, the whole instruction.  Must be greater than 0 and less than or equal to 1. The call acts on the instructed units multiplied by  this rate, rounded down to a whole unit when the rate is less than 1. The units removed, the cash paid,  the new units and the cost follow the accepted units. The units not accepted stay on the partly-paid  line at their own cost. Send the units that the holder instructed, not the units that the issuer allocated.
+   * @return prorationRate
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getProrationRate() {
+    return prorationRate;
+  }
+
+
+  public void setProrationRate(java.math.BigDecimal prorationRate) {
+    this.prorationRate = prorationRate;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -400,6 +425,7 @@ public class InstalmentCallEvent extends InstrumentEvent {
         Objects.equals(this.lapseElections, instalmentCallEvent.lapseElections) &&
         Objects.equals(this.fractionalUnitsRoundingConvention, instalmentCallEvent.fractionalUnitsRoundingConvention) &&
         Objects.equals(this.fractionalUnitsDecimalPlaces, instalmentCallEvent.fractionalUnitsDecimalPlaces) &&
+        (this.prorationRate.compareTo(instalmentCallEvent.getProrationRate()) == 0) &&
         super.equals(o);
   }
 
@@ -409,7 +435,7 @@ public class InstalmentCallEvent extends InstrumentEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentDate, recordDate, responseDeadlineDate, marketDeadlineDate, newInstrument, unitsRatio, callPricePerUnit, callCurrency, optionExerciseElections, lapseElections, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, super.hashCode());
+    return Objects.hash(paymentDate, recordDate, responseDeadlineDate, marketDeadlineDate, newInstrument, unitsRatio, callPricePerUnit, callCurrency, optionExerciseElections, lapseElections, fractionalUnitsRoundingConvention, fractionalUnitsDecimalPlaces, prorationRate, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -436,6 +462,7 @@ public class InstalmentCallEvent extends InstrumentEvent {
     sb.append("    lapseElections: ").append(toIndentedString(lapseElections)).append("\n");
     sb.append("    fractionalUnitsRoundingConvention: ").append(toIndentedString(fractionalUnitsRoundingConvention)).append("\n");
     sb.append("    fractionalUnitsDecimalPlaces: ").append(toIndentedString(fractionalUnitsDecimalPlaces)).append("\n");
+    sb.append("    prorationRate: ").append(toIndentedString(prorationRate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -471,6 +498,7 @@ public class InstalmentCallEvent extends InstrumentEvent {
     openapiFields.add("lapseElections");
     openapiFields.add("fractionalUnitsRoundingConvention");
     openapiFields.add("fractionalUnitsDecimalPlaces");
+    openapiFields.add("prorationRate");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
