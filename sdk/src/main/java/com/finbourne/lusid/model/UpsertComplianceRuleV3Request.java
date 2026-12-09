@@ -22,6 +22,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -100,6 +101,14 @@ public class UpsertComplianceRuleV3Request {
   public static final String SERIALIZED_NAME_SCHEDULE = "schedule";
   @SerializedName(SERIALIZED_NAME_SCHEDULE)
   private String schedule;
+
+  public static final String SERIALIZED_NAME_EFFECTIVE_FROM = "effectiveFrom";
+  @SerializedName(SERIALIZED_NAME_EFFECTIVE_FROM)
+  private OffsetDateTime effectiveFrom;
+
+  public static final String SERIALIZED_NAME_EFFECTIVE_UNTIL = "effectiveUntil";
+  @SerializedName(SERIALIZED_NAME_EFFECTIVE_UNTIL)
+  private OffsetDateTime effectiveUntil;
 
   public UpsertComplianceRuleV3Request() {
   }
@@ -343,6 +352,48 @@ public class UpsertComplianceRuleV3Request {
   }
 
 
+  public UpsertComplianceRuleV3Request effectiveFrom(OffsetDateTime effectiveFrom) {
+    
+    this.effectiveFrom = effectiveFrom;
+    return this;
+  }
+
+   /**
+   * Get effectiveFrom
+   * @return effectiveFrom
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getEffectiveFrom() {
+    return effectiveFrom;
+  }
+
+
+  public void setEffectiveFrom(OffsetDateTime effectiveFrom) {
+    this.effectiveFrom = effectiveFrom;
+  }
+
+
+  public UpsertComplianceRuleV3Request effectiveUntil(OffsetDateTime effectiveUntil) {
+    
+    this.effectiveUntil = effectiveUntil;
+    return this;
+  }
+
+   /**
+   * Get effectiveUntil
+   * @return effectiveUntil
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getEffectiveUntil() {
+    return effectiveUntil;
+  }
+
+
+  public void setEffectiveUntil(OffsetDateTime effectiveUntil) {
+    this.effectiveUntil = effectiveUntil;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -363,7 +414,9 @@ public class UpsertComplianceRuleV3Request {
         Objects.equals(this.measure, upsertComplianceRuleV3Request.measure) &&
         Objects.equals(this.check, upsertComplianceRuleV3Request.check) &&
         Objects.equals(this.computedFilter, upsertComplianceRuleV3Request.computedFilter) &&
-        Objects.equals(this.schedule, upsertComplianceRuleV3Request.schedule);
+        Objects.equals(this.schedule, upsertComplianceRuleV3Request.schedule) &&
+        Objects.equals(this.effectiveFrom, upsertComplianceRuleV3Request.effectiveFrom) &&
+        Objects.equals(this.effectiveUntil, upsertComplianceRuleV3Request.effectiveUntil);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -372,7 +425,7 @@ public class UpsertComplianceRuleV3Request {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, schedule);
+    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, schedule, effectiveFrom, effectiveUntil);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -397,6 +450,8 @@ public class UpsertComplianceRuleV3Request {
     sb.append("    check: ").append(toIndentedString(check)).append("\n");
     sb.append("    computedFilter: ").append(toIndentedString(computedFilter)).append("\n");
     sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
+    sb.append("    effectiveFrom: ").append(toIndentedString(effectiveFrom)).append("\n");
+    sb.append("    effectiveUntil: ").append(toIndentedString(effectiveUntil)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -430,6 +485,8 @@ public class UpsertComplianceRuleV3Request {
     openapiFields.add("check");
     openapiFields.add("computedFilter");
     openapiFields.add("schedule");
+    openapiFields.add("effectiveFrom");
+    openapiFields.add("effectiveUntil");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

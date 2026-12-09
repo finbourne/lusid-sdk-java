@@ -15413,7 +15413,7 @@ public class FundsApi {
 
         /**
          * Set auditMode
-         * @param auditMode When true, returns the stored valuation address keys instead of running the full aggregation engine, and returns no data if none are stored for the valuation point. Defaults to false. (optional, default to false)
+         * @param auditMode When true, builds the valuation from the values stored for the valuation point and does not run the valuation engine. The stored values are aggregated as the request specifies. Returns no data if none are stored, and fails if a requested metric is not among the stored values. Defaults to false. (optional, default to false)
          * @return APIgetValuationForFundRequest
          */
         public APIgetValuationForFundRequest auditMode(Boolean auditMode) {

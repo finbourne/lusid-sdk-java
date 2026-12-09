@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **deliveryDays** | **Integer** | Number of business days between exercise date and settlement of the option payoff or underlying.  Defaults to 0 if not set. | [optional] [default to Integer]
 **businessDayConvention** | **String** | The adjustment type to apply to dates that fall upon a non-business day, e.g. modified following or following.  Default value: F. Available values: NoAdjustment, None, Previous, P, Following, F, ModifiedPrevious, MP, ModifiedFollowing, MF, HalfMonthModifiedFollowing, Nearest, Invalid. | [optional] [default to String]
 **settlementCalendars** | **List&lt;String&gt;** | An array of strings denoting calendars used in calculating the option settlement date. | [optional] [default to List<String>]
+**underlyingFuturePointValue** | **java.math.BigDecimal** | The value of one point of the underlying future&#39;s quoted price, per contract of the future, in the option&#39;s currency. Optional.  The option&#39;s contract size counts futures, so a point of the option&#39;s price is only an amount of money once it is multiplied by this.  If set, PV, gross trade amount and exposure are scaled by it as well as by the contract size.  If omitted, the option&#39;s own contract size alone scales its price. Set it only on an option whose underlying is a future. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.lusid.model.ExchangeTradedOptionContractDetails;
@@ -44,6 +45,7 @@ String UnderlyingCode = "example UnderlyingCode";
 Integer DeliveryDays = new Integer("100.00");
 @jakarta.annotation.Nullable String BusinessDayConvention = "example BusinessDayConvention";
 @jakarta.annotation.Nullable List<String> SettlementCalendars = new List<String>();
+@jakarta.annotation.Nullable java.math.BigDecimal UnderlyingFuturePointValue = new java.math.BigDecimal("100.00");
 
 
 ExchangeTradedOptionContractDetails exchangeTradedOptionContractDetailsInstance = new ExchangeTradedOptionContractDetails()
@@ -62,7 +64,8 @@ ExchangeTradedOptionContractDetails exchangeTradedOptionContractDetailsInstance 
     .UnderlyingCode(UnderlyingCode)
     .DeliveryDays(DeliveryDays)
     .BusinessDayConvention(BusinessDayConvention)
-    .SettlementCalendars(SettlementCalendars);
+    .SettlementCalendars(SettlementCalendars)
+    .UnderlyingFuturePointValue(UnderlyingFuturePointValue);
 ```
 
 

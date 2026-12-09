@@ -5,6 +5,7 @@ A liquidation payment event (LIQU).
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**accruedInterestPerUnit** | **java.math.BigDecimal** | Optional per-unit interest paid within the distribution, on the same basis as the cash offer price, which  then carries the principal part only. Taken from the distribution notice and never calculated. If supplied  and above zero, one additional cash transaction per holding of eligible units multiplied by this value is  booked as income, for both partial and final distributions. Bond and complex bond instrument types only.  Must be 0 or more. If left empty or 0, no interest is booked. | [optional] [default to java.math.BigDecimal]
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | The announcement date. Optional; informational only. | [optional] [default to OffsetDateTime]
 **cashOfferElections** | [**List&lt;CashOfferElection&gt;**](CashOfferElection.md) | The cash offer elections for this event. | [default to List<CashOfferElection>]
 **exDate** | [**OffsetDateTime**](OffsetDateTime.md) | The ex-date. Optional; informational only — entitlement uses RecordDate. | [optional] [default to OffsetDateTime]
@@ -18,6 +19,7 @@ import java.util.*;
 import java.lang.System;
 import java.net.URI;
 
+@jakarta.annotation.Nullable java.math.BigDecimal AccruedInterestPerUnit = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable OffsetDateTime AnnouncementDate = OffsetDateTime.now();
 List<CashOfferElection> CashOfferElections = new List<CashOfferElection>();
 @jakarta.annotation.Nullable OffsetDateTime ExDate = OffsetDateTime.now();
@@ -27,6 +29,7 @@ OffsetDateTime RecordDate = OffsetDateTime.now();
 
 
 LiquidationPaymentEvent liquidationPaymentEventInstance = new LiquidationPaymentEvent()
+    .AccruedInterestPerUnit(AccruedInterestPerUnit)
     .AnnouncementDate(AnnouncementDate)
     .CashOfferElections(CashOfferElections)
     .ExDate(ExDate)

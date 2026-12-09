@@ -24,6 +24,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -102,6 +103,14 @@ public class ComplianceRuleV3Response {
   public static final String SERIALIZED_NAME_SCHEDULE = "schedule";
   @SerializedName(SERIALIZED_NAME_SCHEDULE)
   private String schedule;
+
+  public static final String SERIALIZED_NAME_EFFECTIVE_FROM = "effectiveFrom";
+  @SerializedName(SERIALIZED_NAME_EFFECTIVE_FROM)
+  private OffsetDateTime effectiveFrom;
+
+  public static final String SERIALIZED_NAME_EFFECTIVE_UNTIL = "effectiveUntil";
+  @SerializedName(SERIALIZED_NAME_EFFECTIVE_UNTIL)
+  private OffsetDateTime effectiveUntil;
 
   public static final String SERIALIZED_NAME_VERSION = "version";
   @SerializedName(SERIALIZED_NAME_VERSION)
@@ -357,6 +366,48 @@ public class ComplianceRuleV3Response {
   }
 
 
+  public ComplianceRuleV3Response effectiveFrom(OffsetDateTime effectiveFrom) {
+    
+    this.effectiveFrom = effectiveFrom;
+    return this;
+  }
+
+   /**
+   * Get effectiveFrom
+   * @return effectiveFrom
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getEffectiveFrom() {
+    return effectiveFrom;
+  }
+
+
+  public void setEffectiveFrom(OffsetDateTime effectiveFrom) {
+    this.effectiveFrom = effectiveFrom;
+  }
+
+
+  public ComplianceRuleV3Response effectiveUntil(OffsetDateTime effectiveUntil) {
+    
+    this.effectiveUntil = effectiveUntil;
+    return this;
+  }
+
+   /**
+   * Get effectiveUntil
+   * @return effectiveUntil
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getEffectiveUntil() {
+    return effectiveUntil;
+  }
+
+
+  public void setEffectiveUntil(OffsetDateTime effectiveUntil) {
+    this.effectiveUntil = effectiveUntil;
+  }
+
+
   public ComplianceRuleV3Response version(Version version) {
     
     this.version = version;
@@ -449,6 +500,8 @@ public class ComplianceRuleV3Response {
         Objects.equals(this.check, complianceRuleV3Response.check) &&
         Objects.equals(this.computedFilter, complianceRuleV3Response.computedFilter) &&
         Objects.equals(this.schedule, complianceRuleV3Response.schedule) &&
+        Objects.equals(this.effectiveFrom, complianceRuleV3Response.effectiveFrom) &&
+        Objects.equals(this.effectiveUntil, complianceRuleV3Response.effectiveUntil) &&
         Objects.equals(this.version, complianceRuleV3Response.version) &&
         Objects.equals(this.plainEnglish, complianceRuleV3Response.plainEnglish) &&
         Objects.equals(this.links, complianceRuleV3Response.links);
@@ -460,7 +513,7 @@ public class ComplianceRuleV3Response {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, schedule, version, plainEnglish, links);
+    return Objects.hash(id, name, description, active, subject, filter, groupBy, measure, check, computedFilter, schedule, effectiveFrom, effectiveUntil, version, plainEnglish, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -485,6 +538,8 @@ public class ComplianceRuleV3Response {
     sb.append("    check: ").append(toIndentedString(check)).append("\n");
     sb.append("    computedFilter: ").append(toIndentedString(computedFilter)).append("\n");
     sb.append("    schedule: ").append(toIndentedString(schedule)).append("\n");
+    sb.append("    effectiveFrom: ").append(toIndentedString(effectiveFrom)).append("\n");
+    sb.append("    effectiveUntil: ").append(toIndentedString(effectiveUntil)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    plainEnglish: ").append(toIndentedString(plainEnglish)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
@@ -521,6 +576,8 @@ public class ComplianceRuleV3Response {
     openapiFields.add("check");
     openapiFields.add("computedFilter");
     openapiFields.add("schedule");
+    openapiFields.add("effectiveFrom");
+    openapiFields.add("effectiveUntil");
     openapiFields.add("version");
     openapiFields.add("plainEnglish");
     openapiFields.add("links");

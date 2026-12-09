@@ -56,7 +56,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio, from the instant it was first raised, with every run that has seen it, oldest first.
+ * A post-trade compliance breach as returned by the API: one episode of a V3 compliance rule breaching for one  portfolio and one group of the rule&#39;s grouping, from the instant it was first raised, with every run that has seen it, oldest first.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ComplianceBreachV3Response {
@@ -71,6 +71,10 @@ public class ComplianceBreachV3Response {
   public static final String SERIALIZED_NAME_PORTFOLIO_ID = "portfolioId";
   @SerializedName(SERIALIZED_NAME_PORTFOLIO_ID)
   private ResourceId portfolioId;
+
+  public static final String SERIALIZED_NAME_GROUP = "group";
+  @SerializedName(SERIALIZED_NAME_GROUP)
+  private String group;
 
   public static final String SERIALIZED_NAME_TYPE = "type";
   @SerializedName(SERIALIZED_NAME_TYPE)
@@ -187,6 +191,27 @@ public class ComplianceBreachV3Response {
 
   public void setPortfolioId(ResourceId portfolioId) {
     this.portfolioId = portfolioId;
+  }
+
+
+  public ComplianceBreachV3Response group(String group) {
+    
+    this.group = group;
+    return this;
+  }
+
+   /**
+   * Get group
+   * @return group
+  **/
+  @jakarta.annotation.Nullable
+  public String getGroup() {
+    return group;
+  }
+
+
+  public void setGroup(String group) {
+    this.group = group;
   }
 
 
@@ -500,6 +525,7 @@ public class ComplianceBreachV3Response {
     return Objects.equals(this.id, complianceBreachV3Response.id) &&
         Objects.equals(this.ruleId, complianceBreachV3Response.ruleId) &&
         Objects.equals(this.portfolioId, complianceBreachV3Response.portfolioId) &&
+        Objects.equals(this.group, complianceBreachV3Response.group) &&
         Objects.equals(this.type, complianceBreachV3Response.type) &&
         Objects.equals(this.status, complianceBreachV3Response.status) &&
         Objects.equals(this.effectiveAt, complianceBreachV3Response.effectiveAt) &&
@@ -521,7 +547,7 @@ public class ComplianceBreachV3Response {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, ruleId, portfolioId, type, status, effectiveAt, asAt, runs, closedAt, closeReason, description, workflowTaskDefinitionId, workflowTaskId, properties, version, links);
+    return Objects.hash(id, ruleId, portfolioId, group, type, status, effectiveAt, asAt, runs, closedAt, closeReason, description, workflowTaskDefinitionId, workflowTaskId, properties, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -538,6 +564,7 @@ public class ComplianceBreachV3Response {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    ruleId: ").append(toIndentedString(ruleId)).append("\n");
     sb.append("    portfolioId: ").append(toIndentedString(portfolioId)).append("\n");
+    sb.append("    group: ").append(toIndentedString(group)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
@@ -576,6 +603,7 @@ public class ComplianceBreachV3Response {
     openapiFields.add("id");
     openapiFields.add("ruleId");
     openapiFields.add("portfolioId");
+    openapiFields.add("group");
     openapiFields.add("type");
     openapiFields.add("status");
     openapiFields.add("effectiveAt");
@@ -618,6 +646,9 @@ public class ComplianceBreachV3Response {
       // validate the optional field `portfolioId`
       if (jsonObj.get("portfolioId") != null && !jsonObj.get("portfolioId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("portfolioId"));
+      }
+      if ((jsonObj.get("group") != null && !jsonObj.get("group").isJsonNull()) && !jsonObj.get("group").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `group` to be a primitive type in the JSON string but got `%s`", jsonObj.get("group").toString()));
       }
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));

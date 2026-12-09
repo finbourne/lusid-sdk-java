@@ -46,7 +46,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * One holding, and where known the tax lot within it, that a transaction or settlement activity item impacted.  Also holds the display names of the holding&#39;s instrument.
+ * One holding, and where known the tax lot within it, that a transaction or settlement activity item impacted.  Also holds the holding type of the impacted holding and the display names of the holding&#39;s instrument.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class RecResultHoldingImpact {
@@ -57,6 +57,10 @@ public class RecResultHoldingImpact {
   public static final String SERIALIZED_NAME_TAX_LOT_ID = "taxLotId";
   @SerializedName(SERIALIZED_NAME_TAX_LOT_ID)
   private String taxLotId;
+
+  public static final String SERIALIZED_NAME_HOLDING_TYPE = "holdingType";
+  @SerializedName(SERIALIZED_NAME_HOLDING_TYPE)
+  private String holdingType;
 
   public static final String SERIALIZED_NAME_HOLDING_INSTRUMENT_SCOPE = "holdingInstrumentScope";
   @SerializedName(SERIALIZED_NAME_HOLDING_INSTRUMENT_SCOPE)
@@ -112,6 +116,27 @@ public class RecResultHoldingImpact {
 
   public void setTaxLotId(String taxLotId) {
     this.taxLotId = taxLotId;
+  }
+
+
+  public RecResultHoldingImpact holdingType(String holdingType) {
+    
+    this.holdingType = holdingType;
+    return this;
+  }
+
+   /**
+   * The holding type code of the impacted holding, for example B for a cash balance and C for a cash commitment. Null on a settlement activity item, and where the impact is known at holding level only.
+   * @return holdingType
+  **/
+  @jakarta.annotation.Nullable
+  public String getHoldingType() {
+    return holdingType;
+  }
+
+
+  public void setHoldingType(String holdingType) {
+    this.holdingType = holdingType;
   }
 
 
@@ -190,6 +215,7 @@ public class RecResultHoldingImpact {
     RecResultHoldingImpact recResultHoldingImpact = (RecResultHoldingImpact) o;
     return Objects.equals(this.holdingId, recResultHoldingImpact.holdingId) &&
         Objects.equals(this.taxLotId, recResultHoldingImpact.taxLotId) &&
+        Objects.equals(this.holdingType, recResultHoldingImpact.holdingType) &&
         Objects.equals(this.holdingInstrumentScope, recResultHoldingImpact.holdingInstrumentScope) &&
         Objects.equals(this.holdingLusidInstrumentId, recResultHoldingImpact.holdingLusidInstrumentId) &&
         Objects.equals(this.holdingInstrumentName, recResultHoldingImpact.holdingInstrumentName);
@@ -201,7 +227,7 @@ public class RecResultHoldingImpact {
 
   @Override
   public int hashCode() {
-    return Objects.hash(holdingId, taxLotId, holdingInstrumentScope, holdingLusidInstrumentId, holdingInstrumentName);
+    return Objects.hash(holdingId, taxLotId, holdingType, holdingInstrumentScope, holdingLusidInstrumentId, holdingInstrumentName);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -217,6 +243,7 @@ public class RecResultHoldingImpact {
     sb.append("class RecResultHoldingImpact {\n");
     sb.append("    holdingId: ").append(toIndentedString(holdingId)).append("\n");
     sb.append("    taxLotId: ").append(toIndentedString(taxLotId)).append("\n");
+    sb.append("    holdingType: ").append(toIndentedString(holdingType)).append("\n");
     sb.append("    holdingInstrumentScope: ").append(toIndentedString(holdingInstrumentScope)).append("\n");
     sb.append("    holdingLusidInstrumentId: ").append(toIndentedString(holdingLusidInstrumentId)).append("\n");
     sb.append("    holdingInstrumentName: ").append(toIndentedString(holdingInstrumentName)).append("\n");
@@ -244,6 +271,7 @@ public class RecResultHoldingImpact {
     openapiFields = new HashSet<String>();
     openapiFields.add("holdingId");
     openapiFields.add("taxLotId");
+    openapiFields.add("holdingType");
     openapiFields.add("holdingInstrumentScope");
     openapiFields.add("holdingLusidInstrumentId");
     openapiFields.add("holdingInstrumentName");
@@ -278,6 +306,9 @@ public class RecResultHoldingImpact {
       }
       if ((jsonObj.get("taxLotId") != null && !jsonObj.get("taxLotId").isJsonNull()) && !jsonObj.get("taxLotId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `taxLotId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("taxLotId").toString()));
+      }
+      if ((jsonObj.get("holdingType") != null && !jsonObj.get("holdingType").isJsonNull()) && !jsonObj.get("holdingType").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `holdingType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("holdingType").toString()));
       }
       if ((jsonObj.get("holdingInstrumentScope") != null && !jsonObj.get("holdingInstrumentScope").isJsonNull()) && !jsonObj.get("holdingInstrumentScope").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `holdingInstrumentScope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("holdingInstrumentScope").toString()));

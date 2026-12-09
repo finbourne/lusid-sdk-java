@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **portfolioDisplayName** | **String** | The display name of the item&#39;s portfolio, as it stood at the asAt the run read its data. Null where the run did not read it. | [optional] [default to String]
 **holdingId** | **String** | The holding identifier, at holding level: the same id whichever granularity the holding was read at, so that items of different rec types over one holding name it alike. | [optional] [default to String]
 **taxLotId** | **String** | The tax lot the item is, where the source row was a single lot: a lot of a position read by tax lot, or a cash commitment. Null for an aggregated position and for a cash balance. Opaque: compare it whole, do not parse it. | [optional] [default to String]
+**holdingType** | **String** | The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one. | [optional] [default to String]
 **holdingInstrumentScope** | **String** | The scope of the holding&#39;s instrument. Null where the source does not state one. | [optional] [default to String]
 **holdingLusidInstrumentId** | **String** | The LUID of the holding&#39;s instrument. Null where the source does not state it. | [optional] [default to String]
 **holdingInstrumentName** | **String** | The name of the holding&#39;s instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it. | [optional] [default to String]
@@ -33,7 +34,7 @@ Name | Type | Description | Notes
 **transactionLusidInstrumentId** | **String** | The LUID of the transaction&#39;s resolved instrument. Null where the source does not state it. | [optional] [default to String]
 **transactionInstrumentName** | **String** | The name of the transaction&#39;s resolved instrument, as it stood at the asAt the run read its data. Null where the run did not resolve it. | [optional] [default to String]
 **settlementInstructionId** | **String** | The settlement instruction identifier. | [optional] [default to String]
-**holdingImpacts** | [**List&lt;RecResultHoldingImpact&gt;**](RecResultHoldingImpact.md) | The holdings, and where the source states them the tax lots, the item impacted. A distinct set ordered by holdingId then taxLotId; may be empty. An input transaction has not run the movements engine and impacts nothing yet. | [default to List<RecResultHoldingImpact>]
+**holdingImpacts** | [**List&lt;RecResultHoldingImpact&gt;**](RecResultHoldingImpact.md) | The holdings, and where the source states them the tax lots, the item impacted. A distinct set ordered by holdingId, then taxLotId, then holdingType; may be empty. An input transaction has not run the movements engine and impacts nothing yet. | [default to List<RecResultHoldingImpact>]
 
 ```java
 import com.finbourne.lusid.model.RecResultItem;

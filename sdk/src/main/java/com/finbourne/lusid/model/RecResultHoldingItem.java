@@ -72,6 +72,10 @@ public class RecResultHoldingItem {
   @SerializedName(SERIALIZED_NAME_TAX_LOT_ID)
   private String taxLotId;
 
+  public static final String SERIALIZED_NAME_HOLDING_TYPE = "holdingType";
+  @SerializedName(SERIALIZED_NAME_HOLDING_TYPE)
+  private String holdingType;
+
   public static final String SERIALIZED_NAME_HOLDING_INSTRUMENT_SCOPE = "holdingInstrumentScope";
   @SerializedName(SERIALIZED_NAME_HOLDING_INSTRUMENT_SCOPE)
   private String holdingInstrumentScope;
@@ -188,6 +192,27 @@ public class RecResultHoldingItem {
 
   public void setTaxLotId(String taxLotId) {
     this.taxLotId = taxLotId;
+  }
+
+
+  public RecResultHoldingItem holdingType(String holdingType) {
+    
+    this.holdingType = holdingType;
+    return this;
+  }
+
+   /**
+   * The holding type code of the source row, for example P for a position, B for a cash balance and C for a cash commitment. Null where the source row does not state one.
+   * @return holdingType
+  **/
+  @jakarta.annotation.Nullable
+  public String getHoldingType() {
+    return holdingType;
+  }
+
+
+  public void setHoldingType(String holdingType) {
+    this.holdingType = holdingType;
   }
 
 
@@ -330,6 +355,7 @@ public class RecResultHoldingItem {
         Objects.equals(this.portfolioDisplayName, recResultHoldingItem.portfolioDisplayName) &&
         Objects.equals(this.holdingId, recResultHoldingItem.holdingId) &&
         Objects.equals(this.taxLotId, recResultHoldingItem.taxLotId) &&
+        Objects.equals(this.holdingType, recResultHoldingItem.holdingType) &&
         Objects.equals(this.holdingInstrumentScope, recResultHoldingItem.holdingInstrumentScope) &&
         Objects.equals(this.holdingLusidInstrumentId, recResultHoldingItem.holdingLusidInstrumentId) &&
         Objects.equals(this.holdingInstrumentName, recResultHoldingItem.holdingInstrumentName) &&
@@ -344,7 +370,7 @@ public class RecResultHoldingItem {
 
   @Override
   public int hashCode() {
-    return Objects.hash(portfolioId, portfolioDisplayName, holdingId, taxLotId, holdingInstrumentScope, holdingLusidInstrumentId, holdingInstrumentName, itemType, ruleAndAttributeValues, writebackSuggestions);
+    return Objects.hash(portfolioId, portfolioDisplayName, holdingId, taxLotId, holdingType, holdingInstrumentScope, holdingLusidInstrumentId, holdingInstrumentName, itemType, ruleAndAttributeValues, writebackSuggestions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -362,6 +388,7 @@ public class RecResultHoldingItem {
     sb.append("    portfolioDisplayName: ").append(toIndentedString(portfolioDisplayName)).append("\n");
     sb.append("    holdingId: ").append(toIndentedString(holdingId)).append("\n");
     sb.append("    taxLotId: ").append(toIndentedString(taxLotId)).append("\n");
+    sb.append("    holdingType: ").append(toIndentedString(holdingType)).append("\n");
     sb.append("    holdingInstrumentScope: ").append(toIndentedString(holdingInstrumentScope)).append("\n");
     sb.append("    holdingLusidInstrumentId: ").append(toIndentedString(holdingLusidInstrumentId)).append("\n");
     sb.append("    holdingInstrumentName: ").append(toIndentedString(holdingInstrumentName)).append("\n");
@@ -394,6 +421,7 @@ public class RecResultHoldingItem {
     openapiFields.add("portfolioDisplayName");
     openapiFields.add("holdingId");
     openapiFields.add("taxLotId");
+    openapiFields.add("holdingType");
     openapiFields.add("holdingInstrumentScope");
     openapiFields.add("holdingLusidInstrumentId");
     openapiFields.add("holdingInstrumentName");
@@ -438,6 +466,9 @@ public class RecResultHoldingItem {
       }
       if ((jsonObj.get("taxLotId") != null && !jsonObj.get("taxLotId").isJsonNull()) && !jsonObj.get("taxLotId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `taxLotId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("taxLotId").toString()));
+      }
+      if ((jsonObj.get("holdingType") != null && !jsonObj.get("holdingType").isJsonNull()) && !jsonObj.get("holdingType").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `holdingType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("holdingType").toString()));
       }
       if ((jsonObj.get("holdingInstrumentScope") != null && !jsonObj.get("holdingInstrumentScope").isJsonNull()) && !jsonObj.get("holdingInstrumentScope").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `holdingInstrumentScope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("holdingInstrumentScope").toString()));

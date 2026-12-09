@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecInstanceNextAbsent;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -66,6 +67,10 @@ public class RecResultException {
   public static final String SERIALIZED_NAME_AS_AT_CLOSURE_INVALIDATED = "asAtClosureInvalidated";
   @SerializedName(SERIALIZED_NAME_AS_AT_CLOSURE_INVALIDATED)
   private OffsetDateTime asAtClosureInvalidated;
+
+  public static final String SERIALIZED_NAME_INSTANCE_NEXT_ABSENT = "instanceNextAbsent";
+  @SerializedName(SERIALIZED_NAME_INSTANCE_NEXT_ABSENT)
+  private RecInstanceNextAbsent instanceNextAbsent;
 
   public RecResultException() {
   }
@@ -154,6 +159,27 @@ public class RecResultException {
   }
 
 
+  public RecResultException instanceNextAbsent(RecInstanceNextAbsent instanceNextAbsent) {
+    
+    this.instanceNextAbsent = instanceNextAbsent;
+    return this;
+  }
+
+   /**
+   * Get instanceNextAbsent
+   * @return instanceNextAbsent
+  **/
+  @jakarta.annotation.Nullable
+  public RecInstanceNextAbsent getInstanceNextAbsent() {
+    return instanceNextAbsent;
+  }
+
+
+  public void setInstanceNextAbsent(RecInstanceNextAbsent instanceNextAbsent) {
+    this.instanceNextAbsent = instanceNextAbsent;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -167,7 +193,8 @@ public class RecResultException {
     return Objects.equals(this.status, recResultException.status) &&
         Objects.equals(this.closureType, recResultException.closureType) &&
         Objects.equals(this.asAtClosed, recResultException.asAtClosed) &&
-        Objects.equals(this.asAtClosureInvalidated, recResultException.asAtClosureInvalidated);
+        Objects.equals(this.asAtClosureInvalidated, recResultException.asAtClosureInvalidated) &&
+        Objects.equals(this.instanceNextAbsent, recResultException.instanceNextAbsent);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -176,7 +203,7 @@ public class RecResultException {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, closureType, asAtClosed, asAtClosureInvalidated);
+    return Objects.hash(status, closureType, asAtClosed, asAtClosureInvalidated, instanceNextAbsent);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -194,6 +221,7 @@ public class RecResultException {
     sb.append("    closureType: ").append(toIndentedString(closureType)).append("\n");
     sb.append("    asAtClosed: ").append(toIndentedString(asAtClosed)).append("\n");
     sb.append("    asAtClosureInvalidated: ").append(toIndentedString(asAtClosureInvalidated)).append("\n");
+    sb.append("    instanceNextAbsent: ").append(toIndentedString(instanceNextAbsent)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -220,6 +248,7 @@ public class RecResultException {
     openapiFields.add("closureType");
     openapiFields.add("asAtClosed");
     openapiFields.add("asAtClosureInvalidated");
+    openapiFields.add("instanceNextAbsent");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -251,6 +280,10 @@ public class RecResultException {
       }
       if ((jsonObj.get("closureType") != null && !jsonObj.get("closureType").isJsonNull()) && !jsonObj.get("closureType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `closureType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("closureType").toString()));
+      }
+      // validate the optional field `instanceNextAbsent`
+      if (jsonObj.get("instanceNextAbsent") != null && !jsonObj.get("instanceNextAbsent").isJsonNull()) {
+        RecInstanceNextAbsent.validateJsonElement(jsonObj.get("instanceNextAbsent"));
       }
   }
 

@@ -55,6 +55,10 @@ import com.finbourne.lusid.JSON;
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class LiquidationPaymentEvent extends InstrumentEvent {
+  public static final String SERIALIZED_NAME_ACCRUED_INTEREST_PER_UNIT = "accruedInterestPerUnit";
+  @SerializedName(SERIALIZED_NAME_ACCRUED_INTEREST_PER_UNIT)
+  private java.math.BigDecimal accruedInterestPerUnit;
+
   public static final String SERIALIZED_NAME_ANNOUNCEMENT_DATE = "announcementDate";
   @SerializedName(SERIALIZED_NAME_ANNOUNCEMENT_DATE)
   private OffsetDateTime announcementDate;
@@ -82,6 +86,27 @@ public class LiquidationPaymentEvent extends InstrumentEvent {
   public LiquidationPaymentEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
+
+  public LiquidationPaymentEvent accruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+    return this;
+  }
+
+   /**
+   * Optional per-unit interest paid within the distribution, on the same basis as the cash offer price, which  then carries the principal part only. Taken from the distribution notice and never calculated. If supplied  and above zero, one additional cash transaction per holding of eligible units multiplied by this value is  booked as income, for both partial and final distributions. Bond and complex bond instrument types only.  Must be 0 or more. If left empty or 0, no interest is booked.
+   * @return accruedInterestPerUnit
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAccruedInterestPerUnit() {
+    return accruedInterestPerUnit;
+  }
+
+
+  public void setAccruedInterestPerUnit(java.math.BigDecimal accruedInterestPerUnit) {
+    this.accruedInterestPerUnit = accruedInterestPerUnit;
+  }
+
 
   public LiquidationPaymentEvent announcementDate(OffsetDateTime announcementDate) {
     
@@ -227,7 +252,8 @@ public class LiquidationPaymentEvent extends InstrumentEvent {
       return false;
     }
     LiquidationPaymentEvent liquidationPaymentEvent = (LiquidationPaymentEvent) o;
-    return Objects.equals(this.announcementDate, liquidationPaymentEvent.announcementDate) &&
+    return (this.accruedInterestPerUnit.compareTo(liquidationPaymentEvent.getAccruedInterestPerUnit()) == 0) &&
+        Objects.equals(this.announcementDate, liquidationPaymentEvent.announcementDate) &&
         Objects.equals(this.cashOfferElections, liquidationPaymentEvent.cashOfferElections) &&
         Objects.equals(this.exDate, liquidationPaymentEvent.exDate) &&
         Objects.equals(this.isFinal, liquidationPaymentEvent.isFinal) &&
@@ -242,7 +268,7 @@ public class LiquidationPaymentEvent extends InstrumentEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(announcementDate, cashOfferElections, exDate, isFinal, paymentDate, recordDate, super.hashCode());
+    return Objects.hash(accruedInterestPerUnit, announcementDate, cashOfferElections, exDate, isFinal, paymentDate, recordDate, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -257,6 +283,7 @@ public class LiquidationPaymentEvent extends InstrumentEvent {
     StringBuilder sb = new StringBuilder();
     sb.append("class LiquidationPaymentEvent {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
+    sb.append("    accruedInterestPerUnit: ").append(toIndentedString(accruedInterestPerUnit)).append("\n");
     sb.append("    announcementDate: ").append(toIndentedString(announcementDate)).append("\n");
     sb.append("    cashOfferElections: ").append(toIndentedString(cashOfferElections)).append("\n");
     sb.append("    exDate: ").append(toIndentedString(exDate)).append("\n");
@@ -286,6 +313,7 @@ public class LiquidationPaymentEvent extends InstrumentEvent {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("instrumentEventType");
+    openapiFields.add("accruedInterestPerUnit");
     openapiFields.add("announcementDate");
     openapiFields.add("cashOfferElections");
     openapiFields.add("exDate");
