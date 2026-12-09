@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10892
+  version: 0.11.10894
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -211878,14 +211878,17 @@ components:
                 - values
             key: key
         taxLots:
-        - amortisedCost: 7.061401241503109
-          variationMarginPortfolioCcy: 2.3021358869347655
+        - variationMarginPortfolioCcy: 2.3021358869347655
           purchaseDate: 2000-01-23T04:56:07.000+00:00
-          notionalCost: 5.962133916683182
           variationMargin: 5.637376656633329
           cost:
             amount: 0.8008281904610115
             currency: currency
+          units: 0.8008281904610115
+          settlementDate: 2000-01-23T04:56:07.000+00:00
+          variationMarginAccrued: 1.4894159098541704
+          amortisedCost: 7.061401241503109
+          notionalCost: 5.962133916683182
           chargeableGainsTakeOn:
             role: role
             rebasingElection: true
@@ -211902,19 +211905,21 @@ components:
             indexedTo: 2000-01-23T04:56:07.000+00:00
             originalCost: 2.027123023002322
             marketValue1982: 4.145608029883936
+          variationMarginAccruedPortfolioCcy: 6.84685269835264
           price: 1.4658129805029452
           currentFace: 9.301444243932576
-          units: 0.8008281904610115
-          settlementDate: 2000-01-23T04:56:07.000+00:00
           portfolioCost: 6.027456183070403
-        - amortisedCost: 7.061401241503109
-          variationMarginPortfolioCcy: 2.3021358869347655
+        - variationMarginPortfolioCcy: 2.3021358869347655
           purchaseDate: 2000-01-23T04:56:07.000+00:00
-          notionalCost: 5.962133916683182
           variationMargin: 5.637376656633329
           cost:
             amount: 0.8008281904610115
             currency: currency
+          units: 0.8008281904610115
+          settlementDate: 2000-01-23T04:56:07.000+00:00
+          variationMarginAccrued: 1.4894159098541704
+          amortisedCost: 7.061401241503109
+          notionalCost: 5.962133916683182
           chargeableGainsTakeOn:
             role: role
             rebasingElection: true
@@ -211931,10 +211936,9 @@ components:
             indexedTo: 2000-01-23T04:56:07.000+00:00
             originalCost: 2.027123023002322
             marketValue1982: 4.145608029883936
+          variationMarginAccruedPortfolioCcy: 6.84685269835264
           price: 1.4658129805029452
           currentFace: 9.301444243932576
-          units: 0.8008281904610115
-          settlementDate: 2000-01-23T04:56:07.000+00:00
           portfolioCost: 6.027456183070403
         effectiveAt: effectiveAt
         instrumentIdentifiers:
@@ -212028,14 +212032,17 @@ components:
                 - values
             key: key
         taxLots:
-        - amortisedCost: 7.061401241503109
-          variationMarginPortfolioCcy: 2.3021358869347655
+        - variationMarginPortfolioCcy: 2.3021358869347655
           purchaseDate: 2000-01-23T04:56:07.000+00:00
-          notionalCost: 5.962133916683182
           variationMargin: 5.637376656633329
           cost:
             amount: 0.8008281904610115
             currency: currency
+          units: 0.8008281904610115
+          settlementDate: 2000-01-23T04:56:07.000+00:00
+          variationMarginAccrued: 1.4894159098541704
+          amortisedCost: 7.061401241503109
+          notionalCost: 5.962133916683182
           chargeableGainsTakeOn:
             role: role
             rebasingElection: true
@@ -212052,19 +212059,21 @@ components:
             indexedTo: 2000-01-23T04:56:07.000+00:00
             originalCost: 2.027123023002322
             marketValue1982: 4.145608029883936
+          variationMarginAccruedPortfolioCcy: 6.84685269835264
           price: 1.4658129805029452
           currentFace: 9.301444243932576
-          units: 0.8008281904610115
-          settlementDate: 2000-01-23T04:56:07.000+00:00
           portfolioCost: 6.027456183070403
-        - amortisedCost: 7.061401241503109
-          variationMarginPortfolioCcy: 2.3021358869347655
+        - variationMarginPortfolioCcy: 2.3021358869347655
           purchaseDate: 2000-01-23T04:56:07.000+00:00
-          notionalCost: 5.962133916683182
           variationMargin: 5.637376656633329
           cost:
             amount: 0.8008281904610115
             currency: currency
+          units: 0.8008281904610115
+          settlementDate: 2000-01-23T04:56:07.000+00:00
+          variationMarginAccrued: 1.4894159098541704
+          amortisedCost: 7.061401241503109
+          notionalCost: 5.962133916683182
           chargeableGainsTakeOn:
             role: role
             rebasingElection: true
@@ -212081,10 +212090,9 @@ components:
             indexedTo: 2000-01-23T04:56:07.000+00:00
             originalCost: 2.027123023002322
             marketValue1982: 4.145608029883936
+          variationMarginAccruedPortfolioCcy: 6.84685269835264
           price: 1.4658129805029452
           currentFace: 9.301444243932576
-          units: 0.8008281904610115
-          settlementDate: 2000-01-23T04:56:07.000+00:00
           portfolioCost: 6.027456183070403
         instrumentIdentifiers:
           key: instrumentIdentifiers
@@ -222529,14 +222537,17 @@ components:
                 key: key
             instrumentScope: instrumentScope
             taxLots:
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 3.616076749251911
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -222553,19 +222564,21 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 2.027123023002322
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 3.616076749251911
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -222582,10 +222595,9 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 2.027123023002322
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
             instrumentUid: instrumentUid
             effectiveAt: 2000-01-23T04:56:07.000+00:00
@@ -298050,14 +298062,17 @@ components:
             key: key
         instrumentScope: instrumentScope
         taxLots:
-        - amortisedCost: 7.061401241503109
-          variationMarginPortfolioCcy: 2.3021358869347655
+        - variationMarginPortfolioCcy: 2.3021358869347655
           purchaseDate: 2000-01-23T04:56:07.000+00:00
-          notionalCost: 5.962133916683182
           variationMargin: 5.637376656633329
           cost:
             amount: 0.8008281904610115
             currency: currency
+          units: 0.8008281904610115
+          settlementDate: 2000-01-23T04:56:07.000+00:00
+          variationMarginAccrued: 3.616076749251911
+          amortisedCost: 7.061401241503109
+          notionalCost: 5.962133916683182
           chargeableGainsTakeOn:
             role: role
             rebasingElection: true
@@ -298074,19 +298089,21 @@ components:
             indexedTo: 2000-01-23T04:56:07.000+00:00
             originalCost: 2.027123023002322
             marketValue1982: 4.145608029883936
+          variationMarginAccruedPortfolioCcy: 2.027123023002322
           price: 1.4658129805029452
           currentFace: 9.301444243932576
-          units: 0.8008281904610115
-          settlementDate: 2000-01-23T04:56:07.000+00:00
           portfolioCost: 6.027456183070403
-        - amortisedCost: 7.061401241503109
-          variationMarginPortfolioCcy: 2.3021358869347655
+        - variationMarginPortfolioCcy: 2.3021358869347655
           purchaseDate: 2000-01-23T04:56:07.000+00:00
-          notionalCost: 5.962133916683182
           variationMargin: 5.637376656633329
           cost:
             amount: 0.8008281904610115
             currency: currency
+          units: 0.8008281904610115
+          settlementDate: 2000-01-23T04:56:07.000+00:00
+          variationMarginAccrued: 3.616076749251911
+          amortisedCost: 7.061401241503109
+          notionalCost: 5.962133916683182
           chargeableGainsTakeOn:
             role: role
             rebasingElection: true
@@ -298103,10 +298120,9 @@ components:
             indexedTo: 2000-01-23T04:56:07.000+00:00
             originalCost: 2.027123023002322
             marketValue1982: 4.145608029883936
+          variationMarginAccruedPortfolioCcy: 2.027123023002322
           price: 1.4658129805029452
           currentFace: 9.301444243932576
-          units: 0.8008281904610115
-          settlementDate: 2000-01-23T04:56:07.000+00:00
           portfolioCost: 6.027456183070403
         instrumentUid: instrumentUid
         instrumentIdentifiers:
@@ -298202,14 +298218,17 @@ components:
             key: key
         instrumentScope: instrumentScope
         taxLots:
-        - amortisedCost: 7.061401241503109
-          variationMarginPortfolioCcy: 2.3021358869347655
+        - variationMarginPortfolioCcy: 2.3021358869347655
           purchaseDate: 2000-01-23T04:56:07.000+00:00
-          notionalCost: 5.962133916683182
           variationMargin: 5.637376656633329
           cost:
             amount: 0.8008281904610115
             currency: currency
+          units: 0.8008281904610115
+          settlementDate: 2000-01-23T04:56:07.000+00:00
+          variationMarginAccrued: 3.616076749251911
+          amortisedCost: 7.061401241503109
+          notionalCost: 5.962133916683182
           chargeableGainsTakeOn:
             role: role
             rebasingElection: true
@@ -298226,19 +298245,21 @@ components:
             indexedTo: 2000-01-23T04:56:07.000+00:00
             originalCost: 2.027123023002322
             marketValue1982: 4.145608029883936
+          variationMarginAccruedPortfolioCcy: 2.027123023002322
           price: 1.4658129805029452
           currentFace: 9.301444243932576
-          units: 0.8008281904610115
-          settlementDate: 2000-01-23T04:56:07.000+00:00
           portfolioCost: 6.027456183070403
-        - amortisedCost: 7.061401241503109
-          variationMarginPortfolioCcy: 2.3021358869347655
+        - variationMarginPortfolioCcy: 2.3021358869347655
           purchaseDate: 2000-01-23T04:56:07.000+00:00
-          notionalCost: 5.962133916683182
           variationMargin: 5.637376656633329
           cost:
             amount: 0.8008281904610115
             currency: currency
+          units: 0.8008281904610115
+          settlementDate: 2000-01-23T04:56:07.000+00:00
+          variationMarginAccrued: 3.616076749251911
+          amortisedCost: 7.061401241503109
+          notionalCost: 5.962133916683182
           chargeableGainsTakeOn:
             role: role
             rebasingElection: true
@@ -298255,10 +298276,9 @@ components:
             indexedTo: 2000-01-23T04:56:07.000+00:00
             originalCost: 2.027123023002322
             marketValue1982: 4.145608029883936
+          variationMarginAccruedPortfolioCcy: 2.027123023002322
           price: 1.4658129805029452
           currentFace: 9.301444243932576
-          units: 0.8008281904610115
-          settlementDate: 2000-01-23T04:56:07.000+00:00
           portfolioCost: 6.027456183070403
         instrumentUid: instrumentUid
         effectiveAt: 2000-01-23T04:56:07.000+00:00
@@ -299887,14 +299907,17 @@ components:
               key: key
           instrumentScope: instrumentScope
           taxLots:
-          - amortisedCost: 7.061401241503109
-            variationMarginPortfolioCcy: 2.3021358869347655
+          - variationMarginPortfolioCcy: 2.3021358869347655
             purchaseDate: 2000-01-23T04:56:07.000+00:00
-            notionalCost: 5.962133916683182
             variationMargin: 5.637376656633329
             cost:
               amount: 0.8008281904610115
               currency: currency
+            units: 0.8008281904610115
+            settlementDate: 2000-01-23T04:56:07.000+00:00
+            variationMarginAccrued: 3.616076749251911
+            amortisedCost: 7.061401241503109
+            notionalCost: 5.962133916683182
             chargeableGainsTakeOn:
               role: role
               rebasingElection: true
@@ -299911,19 +299934,21 @@ components:
               indexedTo: 2000-01-23T04:56:07.000+00:00
               originalCost: 2.027123023002322
               marketValue1982: 4.145608029883936
+            variationMarginAccruedPortfolioCcy: 2.027123023002322
             price: 1.4658129805029452
             currentFace: 9.301444243932576
-            units: 0.8008281904610115
-            settlementDate: 2000-01-23T04:56:07.000+00:00
             portfolioCost: 6.027456183070403
-          - amortisedCost: 7.061401241503109
-            variationMarginPortfolioCcy: 2.3021358869347655
+          - variationMarginPortfolioCcy: 2.3021358869347655
             purchaseDate: 2000-01-23T04:56:07.000+00:00
-            notionalCost: 5.962133916683182
             variationMargin: 5.637376656633329
             cost:
               amount: 0.8008281904610115
               currency: currency
+            units: 0.8008281904610115
+            settlementDate: 2000-01-23T04:56:07.000+00:00
+            variationMarginAccrued: 3.616076749251911
+            amortisedCost: 7.061401241503109
+            notionalCost: 5.962133916683182
             chargeableGainsTakeOn:
               role: role
               rebasingElection: true
@@ -299940,10 +299965,9 @@ components:
               indexedTo: 2000-01-23T04:56:07.000+00:00
               originalCost: 2.027123023002322
               marketValue1982: 4.145608029883936
+            variationMarginAccruedPortfolioCcy: 2.027123023002322
             price: 1.4658129805029452
             currentFace: 9.301444243932576
-            units: 0.8008281904610115
-            settlementDate: 2000-01-23T04:56:07.000+00:00
             portfolioCost: 6.027456183070403
           instrumentUid: instrumentUid
           instrumentIdentifiers:
@@ -299986,14 +300010,17 @@ components:
               key: key
           instrumentScope: instrumentScope
           taxLots:
-          - amortisedCost: 7.061401241503109
-            variationMarginPortfolioCcy: 2.3021358869347655
+          - variationMarginPortfolioCcy: 2.3021358869347655
             purchaseDate: 2000-01-23T04:56:07.000+00:00
-            notionalCost: 5.962133916683182
             variationMargin: 5.637376656633329
             cost:
               amount: 0.8008281904610115
               currency: currency
+            units: 0.8008281904610115
+            settlementDate: 2000-01-23T04:56:07.000+00:00
+            variationMarginAccrued: 3.616076749251911
+            amortisedCost: 7.061401241503109
+            notionalCost: 5.962133916683182
             chargeableGainsTakeOn:
               role: role
               rebasingElection: true
@@ -300010,19 +300037,21 @@ components:
               indexedTo: 2000-01-23T04:56:07.000+00:00
               originalCost: 2.027123023002322
               marketValue1982: 4.145608029883936
+            variationMarginAccruedPortfolioCcy: 2.027123023002322
             price: 1.4658129805029452
             currentFace: 9.301444243932576
-            units: 0.8008281904610115
-            settlementDate: 2000-01-23T04:56:07.000+00:00
             portfolioCost: 6.027456183070403
-          - amortisedCost: 7.061401241503109
-            variationMarginPortfolioCcy: 2.3021358869347655
+          - variationMarginPortfolioCcy: 2.3021358869347655
             purchaseDate: 2000-01-23T04:56:07.000+00:00
-            notionalCost: 5.962133916683182
             variationMargin: 5.637376656633329
             cost:
               amount: 0.8008281904610115
               currency: currency
+            units: 0.8008281904610115
+            settlementDate: 2000-01-23T04:56:07.000+00:00
+            variationMarginAccrued: 3.616076749251911
+            amortisedCost: 7.061401241503109
+            notionalCost: 5.962133916683182
             chargeableGainsTakeOn:
               role: role
               rebasingElection: true
@@ -300039,10 +300068,9 @@ components:
               indexedTo: 2000-01-23T04:56:07.000+00:00
               originalCost: 2.027123023002322
               marketValue1982: 4.145608029883936
+            variationMarginAccruedPortfolioCcy: 2.027123023002322
             price: 1.4658129805029452
             currentFace: 9.301444243932576
-            units: 0.8008281904610115
-            settlementDate: 2000-01-23T04:56:07.000+00:00
             portfolioCost: 6.027456183070403
           instrumentUid: instrumentUid
           instrumentIdentifiers:
@@ -323016,6 +323044,7 @@ components:
       - BalanceAdjustment
       - Deferred
       - CashDeferred
+      - VariationMarginAccrued
       type: string
     MoveOrdersToDifferentBlocksRequest:
       additionalProperties: false
@@ -323955,14 +323984,17 @@ components:
                   - values
               key: key
           taxLots:
-          - amortisedCost: 7.061401241503109
-            variationMarginPortfolioCcy: 2.3021358869347655
+          - variationMarginPortfolioCcy: 2.3021358869347655
             purchaseDate: 2000-01-23T04:56:07.000+00:00
-            notionalCost: 5.962133916683182
             variationMargin: 5.637376656633329
             cost:
               amount: 0.8008281904610115
               currency: currency
+            units: 0.8008281904610115
+            settlementDate: 2000-01-23T04:56:07.000+00:00
+            variationMarginAccrued: 1.4894159098541704
+            amortisedCost: 7.061401241503109
+            notionalCost: 5.962133916683182
             chargeableGainsTakeOn:
               role: role
               rebasingElection: true
@@ -323979,19 +324011,21 @@ components:
               indexedTo: 2000-01-23T04:56:07.000+00:00
               originalCost: 2.027123023002322
               marketValue1982: 4.145608029883936
+            variationMarginAccruedPortfolioCcy: 6.84685269835264
             price: 1.4658129805029452
             currentFace: 9.301444243932576
-            units: 0.8008281904610115
-            settlementDate: 2000-01-23T04:56:07.000+00:00
             portfolioCost: 6.027456183070403
-          - amortisedCost: 7.061401241503109
-            variationMarginPortfolioCcy: 2.3021358869347655
+          - variationMarginPortfolioCcy: 2.3021358869347655
             purchaseDate: 2000-01-23T04:56:07.000+00:00
-            notionalCost: 5.962133916683182
             variationMargin: 5.637376656633329
             cost:
               amount: 0.8008281904610115
               currency: currency
+            units: 0.8008281904610115
+            settlementDate: 2000-01-23T04:56:07.000+00:00
+            variationMarginAccrued: 1.4894159098541704
+            amortisedCost: 7.061401241503109
+            notionalCost: 5.962133916683182
             chargeableGainsTakeOn:
               role: role
               rebasingElection: true
@@ -324008,10 +324042,9 @@ components:
               indexedTo: 2000-01-23T04:56:07.000+00:00
               originalCost: 2.027123023002322
               marketValue1982: 4.145608029883936
+            variationMarginAccruedPortfolioCcy: 6.84685269835264
             price: 1.4658129805029452
             currentFace: 9.301444243932576
-            units: 0.8008281904610115
-            settlementDate: 2000-01-23T04:56:07.000+00:00
             portfolioCost: 6.027456183070403
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -324052,14 +324085,17 @@ components:
                   - values
               key: key
           taxLots:
-          - amortisedCost: 7.061401241503109
-            variationMarginPortfolioCcy: 2.3021358869347655
+          - variationMarginPortfolioCcy: 2.3021358869347655
             purchaseDate: 2000-01-23T04:56:07.000+00:00
-            notionalCost: 5.962133916683182
             variationMargin: 5.637376656633329
             cost:
               amount: 0.8008281904610115
               currency: currency
+            units: 0.8008281904610115
+            settlementDate: 2000-01-23T04:56:07.000+00:00
+            variationMarginAccrued: 1.4894159098541704
+            amortisedCost: 7.061401241503109
+            notionalCost: 5.962133916683182
             chargeableGainsTakeOn:
               role: role
               rebasingElection: true
@@ -324076,19 +324112,21 @@ components:
               indexedTo: 2000-01-23T04:56:07.000+00:00
               originalCost: 2.027123023002322
               marketValue1982: 4.145608029883936
+            variationMarginAccruedPortfolioCcy: 6.84685269835264
             price: 1.4658129805029452
             currentFace: 9.301444243932576
-            units: 0.8008281904610115
-            settlementDate: 2000-01-23T04:56:07.000+00:00
             portfolioCost: 6.027456183070403
-          - amortisedCost: 7.061401241503109
-            variationMarginPortfolioCcy: 2.3021358869347655
+          - variationMarginPortfolioCcy: 2.3021358869347655
             purchaseDate: 2000-01-23T04:56:07.000+00:00
-            notionalCost: 5.962133916683182
             variationMargin: 5.637376656633329
             cost:
               amount: 0.8008281904610115
               currency: currency
+            units: 0.8008281904610115
+            settlementDate: 2000-01-23T04:56:07.000+00:00
+            variationMarginAccrued: 1.4894159098541704
+            amortisedCost: 7.061401241503109
+            notionalCost: 5.962133916683182
             chargeableGainsTakeOn:
               role: role
               rebasingElection: true
@@ -324105,10 +324143,9 @@ components:
               indexedTo: 2000-01-23T04:56:07.000+00:00
               originalCost: 2.027123023002322
               marketValue1982: 4.145608029883936
+            variationMarginAccruedPortfolioCcy: 6.84685269835264
             price: 1.4658129805029452
             currentFace: 9.301444243932576
-            units: 0.8008281904610115
-            settlementDate: 2000-01-23T04:56:07.000+00:00
             portfolioCost: 6.027456183070403
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -365426,10 +365463,32 @@ components:
                 - values
                 - values
             key: key
-        variationMarginPortfolioCcy:
+        variationMargin:
           amount: 0.8008281904610115
           currency: currency
-        variationMargin:
+        instrumentScope: instrumentScope
+        units: 0.8008281904610115
+        holdingId: 1
+        variationMarginAccrued:
+          amount: 0.8008281904610115
+          currency: currency
+        amortisedCost:
+          amount: 0.8008281904610115
+          currency: currency
+        notionalCost:
+          amount: 0.8008281904610115
+          currency: currency
+        variationMarginAccruedPortfolioCcy:
+          amount: 0.8008281904610115
+          currency: currency
+        holdingType: holdingType
+        currency: currency
+        unsettledUnits: 3.616076749251911
+        costPortfolioCcy:
+          amount: 0.8008281904610115
+          currency: currency
+        settledUnits: 6.027456183070403
+        variationMarginPortfolioCcy:
           amount: 0.8008281904610115
           currency: currency
         overdueUnits: 2.027123023002322
@@ -365456,20 +365515,10 @@ components:
           settlementDate: 2000-01-23T04:56:07.000+00:00
           units: 5.962133916683182
           tradeId: tradeId
-        instrumentScope: instrumentScope
-        units: 0.8008281904610115
         holdingTypeName: holdingTypeName
         custodianAccountId:
           code: code
           scope: scope
-        holdingId: 1
-        amortisedCost:
-          amount: 0.8008281904610115
-          currency: currency
-        notionalCost:
-          amount: 0.8008281904610115
-          currency: currency
-        holdingType: holdingType
         instrumentUid: instrumentUid
         custodianAccount:
           custodian:
@@ -365691,12 +365740,6 @@ components:
               key: key
           status: status
         currentFace: 9.301444243932576
-        currency: currency
-        unsettledUnits: 3.616076749251911
-        costPortfolioCcy:
-          amount: 0.8008281904610115
-          currency: currency
-        settledUnits: 6.027456183070403
         properties:
           key:
             referenceData:
@@ -366209,6 +366252,10 @@ components:
           type: number
         custodianAccount:
           $ref: '#/components/schemas/CustodianAccount'
+        variationMarginAccrued:
+          $ref: '#/components/schemas/CurrencyAndAmount'
+        variationMarginAccruedPortfolioCcy:
+          $ref: '#/components/schemas/CurrencyAndAmount'
       required:
       - cost
       - costPortfolioCcy
@@ -422630,14 +422677,17 @@ components:
                     - values
                 key: key
             taxLots:
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 1.4894159098541704
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -422654,19 +422704,21 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 6.84685269835264
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 1.4894159098541704
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -422683,10 +422735,9 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 6.84685269835264
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -422727,14 +422778,17 @@ components:
                     - values
                 key: key
             taxLots:
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 1.4894159098541704
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -422751,19 +422805,21 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 6.84685269835264
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 1.4894159098541704
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -422780,10 +422836,9 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 6.84685269835264
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -422831,14 +422886,17 @@ components:
                     - values
                 key: key
             taxLots:
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 1.4894159098541704
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -422855,19 +422913,21 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 6.84685269835264
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 1.4894159098541704
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -422884,10 +422944,9 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 6.84685269835264
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -422928,14 +422987,17 @@ components:
                     - values
                 key: key
             taxLots:
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 1.4894159098541704
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -422952,19 +423014,21 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 6.84685269835264
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
-            - amortisedCost: 7.061401241503109
-              variationMarginPortfolioCcy: 2.3021358869347655
+            - variationMarginPortfolioCcy: 2.3021358869347655
               purchaseDate: 2000-01-23T04:56:07.000+00:00
-              notionalCost: 5.962133916683182
               variationMargin: 5.637376656633329
               cost:
                 amount: 0.8008281904610115
                 currency: currency
+              units: 0.8008281904610115
+              settlementDate: 2000-01-23T04:56:07.000+00:00
+              variationMarginAccrued: 1.4894159098541704
+              amortisedCost: 7.061401241503109
+              notionalCost: 5.962133916683182
               chargeableGainsTakeOn:
                 role: role
                 rebasingElection: true
@@ -422981,10 +423045,9 @@ components:
                 indexedTo: 2000-01-23T04:56:07.000+00:00
                 originalCost: 2.027123023002322
                 marketValue1982: 4.145608029883936
+              variationMarginAccruedPortfolioCcy: 6.84685269835264
               price: 1.4658129805029452
               currentFace: 9.301444243932576
-              units: 0.8008281904610115
-              settlementDate: 2000-01-23T04:56:07.000+00:00
               portfolioCost: 6.027456183070403
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -432431,14 +432494,17 @@ components:
       additionalProperties: false
       description: Used to specify holdings target amounts at the tax-lot level
       example:
-        amortisedCost: 7.061401241503109
         variationMarginPortfolioCcy: 2.3021358869347655
         purchaseDate: 2000-01-23T04:56:07.000+00:00
-        notionalCost: 5.962133916683182
         variationMargin: 5.637376656633329
         cost:
           amount: 0.8008281904610115
           currency: currency
+        units: 0.8008281904610115
+        settlementDate: 2000-01-23T04:56:07.000+00:00
+        variationMarginAccrued: 3.616076749251911
+        amortisedCost: 7.061401241503109
+        notionalCost: 5.962133916683182
         chargeableGainsTakeOn:
           role: role
           rebasingElection: true
@@ -432455,10 +432521,9 @@ components:
           indexedTo: 2000-01-23T04:56:07.000+00:00
           originalCost: 2.027123023002322
           marketValue1982: 4.145608029883936
+        variationMarginAccruedPortfolioCcy: 2.027123023002322
         price: 1.4658129805029452
         currentFace: 9.301444243932576
-        units: 0.8008281904610115
-        settlementDate: 2000-01-23T04:56:07.000+00:00
         portfolioCost: 6.027456183070403
       properties:
         units:
@@ -432527,20 +432592,35 @@ components:
           type: number
         chargeableGainsTakeOn:
           $ref: '#/components/schemas/ChargeableGainsTakeOn'
+        variationMarginAccrued:
+          description: "The accrued interest already settled through variation margin\
+            \ on the tax-lot, in the settlement currency."
+          format: double
+          nullable: true
+          type: number
+        variationMarginAccruedPortfolioCcy:
+          description: "The accrued interest already settled through variation margin\
+            \ on the tax-lot, in the portfolio currency."
+          format: double
+          nullable: true
+          type: number
       required:
       - units
       type: object
     TargetTaxLotRequest:
       additionalProperties: false
       example:
-        amortisedCost: 7.061401241503109
         variationMarginPortfolioCcy: 2.3021358869347655
         purchaseDate: 2000-01-23T04:56:07.000+00:00
-        notionalCost: 5.962133916683182
         variationMargin: 5.637376656633329
         cost:
           amount: 0.8008281904610115
           currency: currency
+        units: 0.8008281904610115
+        settlementDate: 2000-01-23T04:56:07.000+00:00
+        variationMarginAccrued: 1.4894159098541704
+        amortisedCost: 7.061401241503109
+        notionalCost: 5.962133916683182
         chargeableGainsTakeOn:
           role: role
           rebasingElection: true
@@ -432557,10 +432637,9 @@ components:
           indexedTo: 2000-01-23T04:56:07.000+00:00
           originalCost: 2.027123023002322
           marketValue1982: 4.145608029883936
+        variationMarginAccruedPortfolioCcy: 6.84685269835264
         price: 1.4658129805029452
         currentFace: 9.301444243932576
-        units: 0.8008281904610115
-        settlementDate: 2000-01-23T04:56:07.000+00:00
         portfolioCost: 6.027456183070403
       properties:
         units:
@@ -432629,6 +432708,18 @@ components:
           type: number
         chargeableGainsTakeOn:
           $ref: '#/components/schemas/ChargeableGainsTakeOn'
+        variationMarginAccrued:
+          description: "The accrued interest already settled through variation margin\
+            \ on the tax-lot, in the settlement currency."
+          format: double
+          nullable: true
+          type: number
+        variationMarginAccruedPortfolioCcy:
+          description: "The accrued interest already settled through variation margin\
+            \ on the tax-lot, in the portfolio currency."
+          format: double
+          nullable: true
+          type: number
       required:
       - units
       type: object
@@ -437794,7 +437885,7 @@ components:
             \ Commitment, Receivable, CashSettlement, CashForward, CashCommitment,\
             \ CashReceivable, Accrual, CashAccrual, ForwardFx, CashFxForward, Carry,\
             \ CarryAsPnl, VariationMargin, Capital, Fee, LimitAdjustment, BalanceAdjustment,\
-            \ Deferred, CashDeferred."
+            \ Deferred, CashDeferred, VariationMarginAccrued."
           enum:
           - Settlement
           - Traded
@@ -437819,6 +437910,7 @@ components:
           - BalanceAdjustment
           - Deferred
           - CashDeferred
+          - VariationMarginAccrued
           type: string
         side:
           description: "The Side determines which of the fields from our transaction\
@@ -437938,7 +438030,7 @@ components:
             \ StockMovement, FutureCash, Commitment, Receivable, CashSettlement, CashForward,\
             \ CashCommitment, CashReceivable, Accrual, CashAccrual, ForwardFx, CashFxForward,\
             \ Carry, CarryAsPnl, VariationMargin, Capital, Fee, LimitAdjustment, BalanceAdjustment,\
-            \ Deferred, CashDeferred."
+            \ Deferred, CashDeferred, VariationMarginAccrued."
           enum:
           - Settlement
           - Traded
@@ -437963,6 +438055,7 @@ components:
           - BalanceAdjustment
           - Deferred
           - CashDeferred
+          - VariationMarginAccrued
           type: string
         side:
           description: The movement side
@@ -444986,7 +445079,7 @@ components:
             \ Commitment, Receivable, CashSettlement, CashForward, CashCommitment,\
             \ CashReceivable, Accrual, CashAccrual, ForwardFx, CashFxForward, Carry,\
             \ CarryAsPnl, VariationMargin, Capital, Fee, LimitAdjustment, BalanceAdjustment,\
-            \ Deferred, CashDeferred."
+            \ Deferred, CashDeferred, VariationMarginAccrued."
           minLength: 1
           type: string
         side:
@@ -475767,10 +475860,32 @@ components:
                   - values
                   - values
               key: key
-          variationMarginPortfolioCcy:
+          variationMargin:
             amount: 0.8008281904610115
             currency: currency
-          variationMargin:
+          instrumentScope: instrumentScope
+          units: 0.8008281904610115
+          holdingId: 1
+          variationMarginAccrued:
+            amount: 0.8008281904610115
+            currency: currency
+          amortisedCost:
+            amount: 0.8008281904610115
+            currency: currency
+          notionalCost:
+            amount: 0.8008281904610115
+            currency: currency
+          variationMarginAccruedPortfolioCcy:
+            amount: 0.8008281904610115
+            currency: currency
+          holdingType: holdingType
+          currency: currency
+          unsettledUnits: 3.616076749251911
+          costPortfolioCcy:
+            amount: 0.8008281904610115
+            currency: currency
+          settledUnits: 6.027456183070403
+          variationMarginPortfolioCcy:
             amount: 0.8008281904610115
             currency: currency
           overdueUnits: 2.027123023002322
@@ -475797,20 +475912,10 @@ components:
             settlementDate: 2000-01-23T04:56:07.000+00:00
             units: 5.962133916683182
             tradeId: tradeId
-          instrumentScope: instrumentScope
-          units: 0.8008281904610115
           holdingTypeName: holdingTypeName
           custodianAccountId:
             code: code
             scope: scope
-          holdingId: 1
-          amortisedCost:
-            amount: 0.8008281904610115
-            currency: currency
-          notionalCost:
-            amount: 0.8008281904610115
-            currency: currency
-          holdingType: holdingType
           instrumentUid: instrumentUid
           custodianAccount:
             custodian:
@@ -476032,12 +476137,6 @@ components:
                 key: key
             status: status
           currentFace: 9.301444243932576
-          currency: currency
-          unsettledUnits: 3.616076749251911
-          costPortfolioCcy:
-            amount: 0.8008281904610115
-            currency: currency
-          settledUnits: 6.027456183070403
           properties:
             key:
               referenceData:
@@ -476472,10 +476571,32 @@ components:
                   - values
                   - values
               key: key
-          variationMarginPortfolioCcy:
+          variationMargin:
             amount: 0.8008281904610115
             currency: currency
-          variationMargin:
+          instrumentScope: instrumentScope
+          units: 0.8008281904610115
+          holdingId: 1
+          variationMarginAccrued:
+            amount: 0.8008281904610115
+            currency: currency
+          amortisedCost:
+            amount: 0.8008281904610115
+            currency: currency
+          notionalCost:
+            amount: 0.8008281904610115
+            currency: currency
+          variationMarginAccruedPortfolioCcy:
+            amount: 0.8008281904610115
+            currency: currency
+          holdingType: holdingType
+          currency: currency
+          unsettledUnits: 3.616076749251911
+          costPortfolioCcy:
+            amount: 0.8008281904610115
+            currency: currency
+          settledUnits: 6.027456183070403
+          variationMarginPortfolioCcy:
             amount: 0.8008281904610115
             currency: currency
           overdueUnits: 2.027123023002322
@@ -476502,20 +476623,10 @@ components:
             settlementDate: 2000-01-23T04:56:07.000+00:00
             units: 5.962133916683182
             tradeId: tradeId
-          instrumentScope: instrumentScope
-          units: 0.8008281904610115
           holdingTypeName: holdingTypeName
           custodianAccountId:
             code: code
             scope: scope
-          holdingId: 1
-          amortisedCost:
-            amount: 0.8008281904610115
-            currency: currency
-          notionalCost:
-            amount: 0.8008281904610115
-            currency: currency
-          holdingType: holdingType
           instrumentUid: instrumentUid
           custodianAccount:
             custodian:
@@ -476737,12 +476848,6 @@ components:
                 key: key
             status: status
           currentFace: 9.301444243932576
-          currency: currency
-          unsettledUnits: 3.616076749251911
-          costPortfolioCcy:
-            amount: 0.8008281904610115
-            currency: currency
-          settledUnits: 6.027456183070403
           properties:
             key:
               referenceData:
@@ -480893,10 +480998,32 @@ components:
                   - values
                   - values
               key: key
-          variationMarginPortfolioCcy:
+          variationMargin:
             amount: 0.8008281904610115
             currency: currency
-          variationMargin:
+          instrumentScope: instrumentScope
+          units: 0.8008281904610115
+          holdingId: 1
+          variationMarginAccrued:
+            amount: 0.8008281904610115
+            currency: currency
+          amortisedCost:
+            amount: 0.8008281904610115
+            currency: currency
+          notionalCost:
+            amount: 0.8008281904610115
+            currency: currency
+          variationMarginAccruedPortfolioCcy:
+            amount: 0.8008281904610115
+            currency: currency
+          holdingType: holdingType
+          currency: currency
+          unsettledUnits: 3.616076749251911
+          costPortfolioCcy:
+            amount: 0.8008281904610115
+            currency: currency
+          settledUnits: 6.027456183070403
+          variationMarginPortfolioCcy:
             amount: 0.8008281904610115
             currency: currency
           overdueUnits: 2.027123023002322
@@ -480923,20 +481050,10 @@ components:
             settlementDate: 2000-01-23T04:56:07.000+00:00
             units: 5.962133916683182
             tradeId: tradeId
-          instrumentScope: instrumentScope
-          units: 0.8008281904610115
           holdingTypeName: holdingTypeName
           custodianAccountId:
             code: code
             scope: scope
-          holdingId: 1
-          amortisedCost:
-            amount: 0.8008281904610115
-            currency: currency
-          notionalCost:
-            amount: 0.8008281904610115
-            currency: currency
-          holdingType: holdingType
           instrumentUid: instrumentUid
           custodianAccount:
             custodian:
@@ -481158,12 +481275,6 @@ components:
                 key: key
             status: status
           currentFace: 9.301444243932576
-          currency: currency
-          unsettledUnits: 3.616076749251911
-          costPortfolioCcy:
-            amount: 0.8008281904610115
-            currency: currency
-          settledUnits: 6.027456183070403
           properties:
             key:
               referenceData:
@@ -481598,10 +481709,32 @@ components:
                   - values
                   - values
               key: key
-          variationMarginPortfolioCcy:
+          variationMargin:
             amount: 0.8008281904610115
             currency: currency
-          variationMargin:
+          instrumentScope: instrumentScope
+          units: 0.8008281904610115
+          holdingId: 1
+          variationMarginAccrued:
+            amount: 0.8008281904610115
+            currency: currency
+          amortisedCost:
+            amount: 0.8008281904610115
+            currency: currency
+          notionalCost:
+            amount: 0.8008281904610115
+            currency: currency
+          variationMarginAccruedPortfolioCcy:
+            amount: 0.8008281904610115
+            currency: currency
+          holdingType: holdingType
+          currency: currency
+          unsettledUnits: 3.616076749251911
+          costPortfolioCcy:
+            amount: 0.8008281904610115
+            currency: currency
+          settledUnits: 6.027456183070403
+          variationMarginPortfolioCcy:
             amount: 0.8008281904610115
             currency: currency
           overdueUnits: 2.027123023002322
@@ -481628,20 +481761,10 @@ components:
             settlementDate: 2000-01-23T04:56:07.000+00:00
             units: 5.962133916683182
             tradeId: tradeId
-          instrumentScope: instrumentScope
-          units: 0.8008281904610115
           holdingTypeName: holdingTypeName
           custodianAccountId:
             code: code
             scope: scope
-          holdingId: 1
-          amortisedCost:
-            amount: 0.8008281904610115
-            currency: currency
-          notionalCost:
-            amount: 0.8008281904610115
-            currency: currency
-          holdingType: holdingType
           instrumentUid: instrumentUid
           custodianAccount:
             custodian:
@@ -481863,12 +481986,6 @@ components:
                 key: key
             status: status
           currentFace: 9.301444243932576
-          currency: currency
-          unsettledUnits: 3.616076749251911
-          costPortfolioCcy:
-            amount: 0.8008281904610115
-            currency: currency
-          settledUnits: 6.027456183070403
           properties:
             key:
               referenceData:

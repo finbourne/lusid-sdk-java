@@ -157,6 +157,14 @@ public class PortfolioHolding {
   @SerializedName(SERIALIZED_NAME_CUSTODIAN_ACCOUNT)
   private CustodianAccount custodianAccount;
 
+  public static final String SERIALIZED_NAME_VARIATION_MARGIN_ACCRUED = "variationMarginAccrued";
+  @SerializedName(SERIALIZED_NAME_VARIATION_MARGIN_ACCRUED)
+  private CurrencyAndAmount variationMarginAccrued;
+
+  public static final String SERIALIZED_NAME_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY = "variationMarginAccruedPortfolioCcy";
+  @SerializedName(SERIALIZED_NAME_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY)
+  private CurrencyAndAmount variationMarginAccruedPortfolioCcy;
+
   public PortfolioHolding() {
   }
 
@@ -688,6 +696,48 @@ public class PortfolioHolding {
   }
 
 
+  public PortfolioHolding variationMarginAccrued(CurrencyAndAmount variationMarginAccrued) {
+    
+    this.variationMarginAccrued = variationMarginAccrued;
+    return this;
+  }
+
+   /**
+   * Get variationMarginAccrued
+   * @return variationMarginAccrued
+  **/
+  @jakarta.annotation.Nullable
+  public CurrencyAndAmount getVariationMarginAccrued() {
+    return variationMarginAccrued;
+  }
+
+
+  public void setVariationMarginAccrued(CurrencyAndAmount variationMarginAccrued) {
+    this.variationMarginAccrued = variationMarginAccrued;
+  }
+
+
+  public PortfolioHolding variationMarginAccruedPortfolioCcy(CurrencyAndAmount variationMarginAccruedPortfolioCcy) {
+    
+    this.variationMarginAccruedPortfolioCcy = variationMarginAccruedPortfolioCcy;
+    return this;
+  }
+
+   /**
+   * Get variationMarginAccruedPortfolioCcy
+   * @return variationMarginAccruedPortfolioCcy
+  **/
+  @jakarta.annotation.Nullable
+  public CurrencyAndAmount getVariationMarginAccruedPortfolioCcy() {
+    return variationMarginAccruedPortfolioCcy;
+  }
+
+
+  public void setVariationMarginAccruedPortfolioCcy(CurrencyAndAmount variationMarginAccruedPortfolioCcy) {
+    this.variationMarginAccruedPortfolioCcy = variationMarginAccruedPortfolioCcy;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -721,7 +771,9 @@ public class PortfolioHolding {
         Objects.equals(this.custodianAccountId, portfolioHolding.custodianAccountId) &&
         (this.unsettledUnits.compareTo(portfolioHolding.getUnsettledUnits()) == 0) &&
         (this.overdueUnits.compareTo(portfolioHolding.getOverdueUnits()) == 0) &&
-        Objects.equals(this.custodianAccount, portfolioHolding.custodianAccount);
+        Objects.equals(this.custodianAccount, portfolioHolding.custodianAccount) &&
+        Objects.equals(this.variationMarginAccrued, portfolioHolding.variationMarginAccrued) &&
+        Objects.equals(this.variationMarginAccruedPortfolioCcy, portfolioHolding.variationMarginAccruedPortfolioCcy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -730,7 +782,7 @@ public class PortfolioHolding {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instrumentScope, instrumentUid, subHoldingKeys, properties, holdingType, units, settledUnits, cost, costPortfolioCcy, transaction, currency, holdingTypeName, holdingId, notionalCost, amortisedCost, amortisedCostPortfolioCcy, variationMargin, variationMarginPortfolioCcy, settlementSchedule, currentFace, custodianAccountId, unsettledUnits, overdueUnits, custodianAccount);
+    return Objects.hash(instrumentScope, instrumentUid, subHoldingKeys, properties, holdingType, units, settledUnits, cost, costPortfolioCcy, transaction, currency, holdingTypeName, holdingId, notionalCost, amortisedCost, amortisedCostPortfolioCcy, variationMargin, variationMarginPortfolioCcy, settlementSchedule, currentFace, custodianAccountId, unsettledUnits, overdueUnits, custodianAccount, variationMarginAccrued, variationMarginAccruedPortfolioCcy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -768,6 +820,8 @@ public class PortfolioHolding {
     sb.append("    unsettledUnits: ").append(toIndentedString(unsettledUnits)).append("\n");
     sb.append("    overdueUnits: ").append(toIndentedString(overdueUnits)).append("\n");
     sb.append("    custodianAccount: ").append(toIndentedString(custodianAccount)).append("\n");
+    sb.append("    variationMarginAccrued: ").append(toIndentedString(variationMarginAccrued)).append("\n");
+    sb.append("    variationMarginAccruedPortfolioCcy: ").append(toIndentedString(variationMarginAccruedPortfolioCcy)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -814,6 +868,8 @@ public class PortfolioHolding {
     openapiFields.add("unsettledUnits");
     openapiFields.add("overdueUnits");
     openapiFields.add("custodianAccount");
+    openapiFields.add("variationMarginAccrued");
+    openapiFields.add("variationMarginAccruedPortfolioCcy");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -909,6 +965,14 @@ public class PortfolioHolding {
       // validate the optional field `custodianAccount`
       if (jsonObj.get("custodianAccount") != null && !jsonObj.get("custodianAccount").isJsonNull()) {
         CustodianAccount.validateJsonElement(jsonObj.get("custodianAccount"));
+      }
+      // validate the optional field `variationMarginAccrued`
+      if (jsonObj.get("variationMarginAccrued") != null && !jsonObj.get("variationMarginAccrued").isJsonNull()) {
+        CurrencyAndAmount.validateJsonElement(jsonObj.get("variationMarginAccrued"));
+      }
+      // validate the optional field `variationMarginAccruedPortfolioCcy`
+      if (jsonObj.get("variationMarginAccruedPortfolioCcy") != null && !jsonObj.get("variationMarginAccruedPortfolioCcy").isJsonNull()) {
+        CurrencyAndAmount.validateJsonElement(jsonObj.get("variationMarginAccruedPortfolioCcy"));
       }
   }
 
