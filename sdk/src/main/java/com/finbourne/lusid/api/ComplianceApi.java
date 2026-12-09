@@ -40,6 +40,8 @@ import com.finbourne.lusid.model.ComplianceRunInfoV2;
 import com.finbourne.lusid.model.ComplianceRunV3Info;
 import com.finbourne.lusid.model.ComplianceRunV3PortfolioResultInfo;
 import com.finbourne.lusid.model.ComplianceTemplate;
+import com.finbourne.lusid.model.ComplianceV3PortfolioAssignmentResponse;
+import com.finbourne.lusid.model.ComplianceV3ResolvedPortfolioRulesResponse;
 import com.finbourne.lusid.model.CreateComplianceTemplateRequest;
 import com.finbourne.lusid.model.DecoratedComplianceRunSummary;
 import com.finbourne.lusid.model.DecoratedComplianceRunSummaryRequest;
@@ -57,6 +59,7 @@ import com.finbourne.lusid.model.PagedResourceListOfComplianceRunV3PortfolioResu
 import com.finbourne.lusid.model.PagedResourceListOfComplianceTemplate;
 import com.finbourne.lusid.model.PagedResourceListOfOrderBreachHistory;
 import com.finbourne.lusid.model.RunComplianceV3Request;
+import com.finbourne.lusid.model.SetComplianceV3PortfolioAssignmentRequest;
 import com.finbourne.lusid.model.UpdateComplianceTemplateRequest;
 import com.finbourne.lusid.model.UpsertComplianceRuleGroupV3Request;
 import com.finbourne.lusid.model.UpsertComplianceRuleRequest;
@@ -3890,6 +3893,262 @@ public class ComplianceApi {
     public APIgetComplianceTemplateRequest getComplianceTemplate(String scope, String code) {
         return new APIgetComplianceTemplateRequest(scope, code);
     }
+    private okhttp3.Call getComplianceV3PortfolioAssignmentCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call getComplianceV3PortfolioAssignmentCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}"
+            .replace("{" + "portfolioScope" + "}", localVarApiClient.escapeString(portfolioScope.toString()))
+            .replace("{" + "portfolioCode" + "}", localVarApiClient.escapeString(portfolioCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getComplianceV3PortfolioAssignmentValidateBeforeCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'portfolioScope' is set
+        if (portfolioScope == null) {
+            throw new ApiException("Missing the required parameter 'portfolioScope' when calling getComplianceV3PortfolioAssignment(Async)");
+        }
+
+        // verify the required parameter 'portfolioCode' is set
+        if (portfolioCode == null) {
+            throw new ApiException("Missing the required parameter 'portfolioCode' when calling getComplianceV3PortfolioAssignment(Async)");
+        }
+
+        return getComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ComplianceV3PortfolioAssignmentResponse> getComplianceV3PortfolioAssignmentWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = getComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ComplianceV3PortfolioAssignmentResponse> getComplianceV3PortfolioAssignmentWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getComplianceV3PortfolioAssignmentAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call getComplianceV3PortfolioAssignmentAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = getComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetComplianceV3PortfolioAssignmentRequest {
+        private final String portfolioScope;
+        private final String portfolioCode;
+        private OffsetDateTime asAt;
+
+        private APIgetComplianceV3PortfolioAssignmentRequest(String portfolioScope, String portfolioCode) {
+            this.portfolioScope = portfolioScope;
+            this.portfolioCode = portfolioCode;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to retrieve the attached rules. Default: latest. (optional)
+         * @return APIgetComplianceV3PortfolioAssignmentRequest
+         */
+        public APIgetComplianceV3PortfolioAssignmentRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getComplianceV3PortfolioAssignment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, asAt, _callback);
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request
+         * @return ComplianceV3PortfolioAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3PortfolioAssignmentResponse execute() throws ApiException {
+            ApiResponse<ComplianceV3PortfolioAssignmentResponse> localVarResp = getComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceV3PortfolioAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3PortfolioAssignmentResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceV3PortfolioAssignmentResponse> localVarResp = getComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3PortfolioAssignmentResponse> executeWithHttpInfo() throws ApiException {
+            return getComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt);
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3PortfolioAssignmentResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, asAt, opts);
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback) throws ApiException {
+            return getComplianceV3PortfolioAssignmentAsync(portfolioScope, portfolioCode, asAt, _callback);
+        }
+
+        /**
+         * Execute getComplianceV3PortfolioAssignment request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return getComplianceV3PortfolioAssignmentAsync(portfolioScope, portfolioCode, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
+     * Use this endpoint to retrieve the ids of the V3 compliance rules attached to a portfolio. The caller must be  entitled to read the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @return APIgetComplianceV3PortfolioAssignmentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetComplianceV3PortfolioAssignmentRequest getComplianceV3PortfolioAssignment(String portfolioScope, String portfolioCode) {
+        return new APIgetComplianceV3PortfolioAssignmentRequest(portfolioScope, portfolioCode);
+    }
     private okhttp3.Call getDecoratedComplianceRunSummaryCall(String scope, String code, List<String> propertyKeys, final ApiCallback _callback) throws ApiException {
         return getDecoratedComplianceRunSummaryCall(scope, code, propertyKeys,  _callback, new ConfigurationOptions());
     }
@@ -7382,6 +7641,262 @@ public class ComplianceApi {
     public APImarkComplianceRunV3IncompleteRequest markComplianceRunV3Incomplete(String scope, String code, MarkComplianceRunV3IncompleteRequest markComplianceRunV3IncompleteRequest) {
         return new APImarkComplianceRunV3IncompleteRequest(scope, code, markComplianceRunV3IncompleteRequest);
     }
+    private okhttp3.Call resolveComplianceV3PortfolioRulesCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return resolveComplianceV3PortfolioRulesCall(portfolioScope, portfolioCode, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call resolveComplianceV3PortfolioRulesCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve"
+            .replace("{" + "portfolioScope" + "}", localVarApiClient.escapeString(portfolioScope.toString()))
+            .replace("{" + "portfolioCode" + "}", localVarApiClient.escapeString(portfolioCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call resolveComplianceV3PortfolioRulesValidateBeforeCall(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'portfolioScope' is set
+        if (portfolioScope == null) {
+            throw new ApiException("Missing the required parameter 'portfolioScope' when calling resolveComplianceV3PortfolioRules(Async)");
+        }
+
+        // verify the required parameter 'portfolioCode' is set
+        if (portfolioCode == null) {
+            throw new ApiException("Missing the required parameter 'portfolioCode' when calling resolveComplianceV3PortfolioRules(Async)");
+        }
+
+        return resolveComplianceV3PortfolioRulesCall(portfolioScope, portfolioCode, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> resolveComplianceV3PortfolioRulesWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = resolveComplianceV3PortfolioRulesValidateBeforeCall(portfolioScope, portfolioCode, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceV3ResolvedPortfolioRulesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> resolveComplianceV3PortfolioRulesWithHttpInfo(String portfolioScope, String portfolioCode, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = resolveComplianceV3PortfolioRulesValidateBeforeCall(portfolioScope, portfolioCode, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<ComplianceV3ResolvedPortfolioRulesResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call resolveComplianceV3PortfolioRulesAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback<ComplianceV3ResolvedPortfolioRulesResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = resolveComplianceV3PortfolioRulesValidateBeforeCall(portfolioScope, portfolioCode, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceV3ResolvedPortfolioRulesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call resolveComplianceV3PortfolioRulesAsync(String portfolioScope, String portfolioCode, OffsetDateTime asAt, final ApiCallback<ComplianceV3ResolvedPortfolioRulesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = resolveComplianceV3PortfolioRulesValidateBeforeCall(portfolioScope, portfolioCode, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<ComplianceV3ResolvedPortfolioRulesResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIresolveComplianceV3PortfolioRulesRequest {
+        private final String portfolioScope;
+        private final String portfolioCode;
+        private OffsetDateTime asAt;
+
+        private APIresolveComplianceV3PortfolioRulesRequest(String portfolioScope, String portfolioCode) {
+            this.portfolioScope = portfolioScope;
+            this.portfolioCode = portfolioCode;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt Optional. The asAt datetime at which to resolve the rules. Default: latest. (optional)
+         * @return APIresolveComplianceV3PortfolioRulesRequest
+         */
+        public APIresolveComplianceV3PortfolioRulesRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for resolveComplianceV3PortfolioRules
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return resolveComplianceV3PortfolioRulesCall(portfolioScope, portfolioCode, asAt, _callback);
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request
+         * @return ComplianceV3ResolvedPortfolioRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3ResolvedPortfolioRulesResponse execute() throws ApiException {
+            ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> localVarResp = resolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceV3ResolvedPortfolioRulesResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3ResolvedPortfolioRulesResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> localVarResp = resolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceV3ResolvedPortfolioRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> executeWithHttpInfo() throws ApiException {
+            return resolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt);
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceV3ResolvedPortfolioRulesResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3ResolvedPortfolioRulesResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return resolveComplianceV3PortfolioRulesWithHttpInfo(portfolioScope, portfolioCode, asAt, opts);
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceV3ResolvedPortfolioRulesResponse> _callback) throws ApiException {
+            return resolveComplianceV3PortfolioRulesAsync(portfolioScope, portfolioCode, asAt, _callback);
+        }
+
+        /**
+         * Execute resolveComplianceV3PortfolioRules request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceV3ResolvedPortfolioRulesResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return resolveComplianceV3PortfolioRulesAsync(portfolioScope, portfolioCode, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve the V3 compliance rules that apply to a portfolio.
+     * Use this endpoint to retrieve each V3 compliance rule that applies to a portfolio, once, with its definition and  how it came to apply. A rule attached to the portfolio that no longer exists is left out. The caller must be  entitled to read the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @return APIresolveComplianceV3PortfolioRulesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules that apply to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIresolveComplianceV3PortfolioRulesRequest resolveComplianceV3PortfolioRules(String portfolioScope, String portfolioCode) {
+        return new APIresolveComplianceV3PortfolioRulesRequest(portfolioScope, portfolioCode);
+    }
     private okhttp3.Call runComplianceCall(String runScope, String ruleScope, Boolean isPreTrade, String recipeIdScope, String recipeIdCode, final ApiCallback _callback) throws ApiException {
         return runComplianceCall(runScope, ruleScope, isPreTrade, recipeIdScope, recipeIdCode,  _callback, new ConfigurationOptions());
     }
@@ -8185,6 +8700,259 @@ public class ComplianceApi {
      */
     public APIrunComplianceV3TestRequest runComplianceV3Test(RunComplianceV3Request runComplianceV3Request) {
         return new APIrunComplianceV3TestRequest(runComplianceV3Request);
+    }
+    private okhttp3.Call setComplianceV3PortfolioAssignmentCall(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback _callback) throws ApiException {
+        return setComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call setComplianceV3PortfolioAssignmentCall(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setComplianceV3PortfolioAssignmentRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}"
+            .replace("{" + "portfolioScope" + "}", localVarApiClient.escapeString(portfolioScope.toString()))
+            .replace("{" + "portfolioCode" + "}", localVarApiClient.escapeString(portfolioCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setComplianceV3PortfolioAssignmentValidateBeforeCall(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'portfolioScope' is set
+        if (portfolioScope == null) {
+            throw new ApiException("Missing the required parameter 'portfolioScope' when calling setComplianceV3PortfolioAssignment(Async)");
+        }
+
+        // verify the required parameter 'portfolioCode' is set
+        if (portfolioCode == null) {
+            throw new ApiException("Missing the required parameter 'portfolioCode' when calling setComplianceV3PortfolioAssignment(Async)");
+        }
+
+        // verify the required parameter 'setComplianceV3PortfolioAssignmentRequest' is set
+        if (setComplianceV3PortfolioAssignmentRequest == null) {
+            throw new ApiException("Missing the required parameter 'setComplianceV3PortfolioAssignmentRequest' when calling setComplianceV3PortfolioAssignment(Async)");
+        }
+
+        return setComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ComplianceV3PortfolioAssignmentResponse> setComplianceV3PortfolioAssignmentWithHttpInfo(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest) throws ApiException {
+        okhttp3.Call localVarCall = setComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ComplianceV3PortfolioAssignmentResponse> setComplianceV3PortfolioAssignmentWithHttpInfo(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = setComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, null, opts);
+        Type localVarReturnType = new TypeToken<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call setComplianceV3PortfolioAssignmentAsync(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call setComplianceV3PortfolioAssignmentAsync(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest, final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = setComplianceV3PortfolioAssignmentValidateBeforeCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<ComplianceV3PortfolioAssignmentResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsetComplianceV3PortfolioAssignmentRequest {
+        private final String portfolioScope;
+        private final String portfolioCode;
+        private final SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest;
+
+        private APIsetComplianceV3PortfolioAssignmentRequest(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest) {
+            this.portfolioScope = portfolioScope;
+            this.portfolioCode = portfolioCode;
+            this.setComplianceV3PortfolioAssignmentRequest = setComplianceV3PortfolioAssignmentRequest;
+        }
+
+        /**
+         * Build call for setComplianceV3PortfolioAssignment
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return setComplianceV3PortfolioAssignmentCall(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback);
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request
+         * @return ComplianceV3PortfolioAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3PortfolioAssignmentResponse execute() throws ApiException {
+            ApiResponse<ComplianceV3PortfolioAssignmentResponse> localVarResp = setComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceV3PortfolioAssignmentResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceV3PortfolioAssignmentResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceV3PortfolioAssignmentResponse> localVarResp = setComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3PortfolioAssignmentResponse> executeWithHttpInfo() throws ApiException {
+            return setComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest);
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceV3PortfolioAssignmentResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceV3PortfolioAssignmentResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return setComplianceV3PortfolioAssignmentWithHttpInfo(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, opts);
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback) throws ApiException {
+            return setComplianceV3PortfolioAssignmentAsync(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback);
+        }
+
+        /**
+         * Execute setComplianceV3PortfolioAssignment request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceV3PortfolioAssignmentResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return setComplianceV3PortfolioAssignmentAsync(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Set the V3 compliance rules attached to a portfolio.
+     * Use this endpoint to replace the V3 compliance rules attached to a portfolio with the rules given. An empty list  detaches them all. Every rule must exist. The caller must be entitled to update the portfolio.
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param setComplianceV3PortfolioAssignmentRequest The rules to attach to the portfolio. (required)
+     * @return APIsetComplianceV3PortfolioAssignmentRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The V3 compliance rules now attached to the portfolio. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignment(String portfolioScope, String portfolioCode, SetComplianceV3PortfolioAssignmentRequest setComplianceV3PortfolioAssignmentRequest) {
+        return new APIsetComplianceV3PortfolioAssignmentRequest(portfolioScope, portfolioCode, setComplianceV3PortfolioAssignmentRequest);
     }
     private okhttp3.Call updateComplianceTemplateCall(String scope, String code, UpdateComplianceTemplateRequest updateComplianceTemplateRequest, final ApiCallback _callback) throws ApiException {
         return updateComplianceTemplateCall(scope, code, updateComplianceTemplateRequest,  _callback, new ConfigurationOptions());

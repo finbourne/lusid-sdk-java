@@ -73,6 +73,10 @@ public class SecurityOfferConstituent {
   @SerializedName(SERIALIZED_NAME_MIN_INCREMENT)
   private java.math.BigDecimal minIncrement;
 
+  public static final String SERIALIZED_NAME_COST_ALLOCATION_FACTOR = "costAllocationFactor";
+  @SerializedName(SERIALIZED_NAME_COST_ALLOCATION_FACTOR)
+  private java.math.BigDecimal costAllocationFactor;
+
   public SecurityOfferConstituent() {
   }
 
@@ -181,6 +185,27 @@ public class SecurityOfferConstituent {
   }
 
 
+  public SecurityOfferConstituent costAllocationFactor(java.math.BigDecimal costAllocationFactor) {
+    
+    this.costAllocationFactor = costAllocationFactor;
+    return this;
+  }
+
+   /**
+   * Optional. The share of the cost of the old holding that is carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent. Supply it on every security constituent of the election or on none. Without a cash constituent the factors must add up to 1 (within 0.000001). With a cash constituent the cash share of the cost is 1 minus the sum of the factors. Without it the cost is split by the units each constituent delivers.
+   * @return costAllocationFactor
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getCostAllocationFactor() {
+    return costAllocationFactor;
+  }
+
+
+  public void setCostAllocationFactor(java.math.BigDecimal costAllocationFactor) {
+    this.costAllocationFactor = costAllocationFactor;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -195,7 +220,8 @@ public class SecurityOfferConstituent {
         Objects.equals(this.unitsRatio, securityOfferConstituent.unitsRatio) &&
         Objects.equals(this.settlementDate, securityOfferConstituent.settlementDate) &&
         (this.minPieceSize.compareTo(securityOfferConstituent.getMinPieceSize()) == 0) &&
-        (this.minIncrement.compareTo(securityOfferConstituent.getMinIncrement()) == 0);
+        (this.minIncrement.compareTo(securityOfferConstituent.getMinIncrement()) == 0) &&
+        (this.costAllocationFactor.compareTo(securityOfferConstituent.getCostAllocationFactor()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -204,7 +230,7 @@ public class SecurityOfferConstituent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(newInstrument, unitsRatio, settlementDate, minPieceSize, minIncrement);
+    return Objects.hash(newInstrument, unitsRatio, settlementDate, minPieceSize, minIncrement, costAllocationFactor);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -223,6 +249,7 @@ public class SecurityOfferConstituent {
     sb.append("    settlementDate: ").append(toIndentedString(settlementDate)).append("\n");
     sb.append("    minPieceSize: ").append(toIndentedString(minPieceSize)).append("\n");
     sb.append("    minIncrement: ").append(toIndentedString(minIncrement)).append("\n");
+    sb.append("    costAllocationFactor: ").append(toIndentedString(costAllocationFactor)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -250,6 +277,7 @@ public class SecurityOfferConstituent {
     openapiFields.add("settlementDate");
     openapiFields.add("minPieceSize");
     openapiFields.add("minIncrement");
+    openapiFields.add("costAllocationFactor");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10894
+  version: 0.11.10899
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -32491,6 +32491,423 @@ paths:
       - oauth2: []
       summary: "[EXPERIMENTAL] GetComplianceBreachV3: [EXPERIMENTAL] Get a V3 compliance\
         \ breach."
+      tags:
+      - Compliance
+      x-fbn-apistatus: Experimental
+      x-accepts: application/json
+  /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}:
+    get:
+      description: "Use this endpoint to retrieve the ids of the V3 compliance rules\
+        \ attached to a portfolio. The caller must be\r\nentitled to read the portfolio."
+      operationId: GetComplianceV3PortfolioAssignment
+      parameters:
+      - description: The portfolio's scope.
+        explode: false
+        in: path
+        name: portfolioScope
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: The portfolio's code.
+        explode: false
+        in: path
+        name: portfolioCode
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: "Optional. The asAt datetime at which to retrieve the attached\
+          \ rules. Default: latest."
+        explode: true
+        in: query
+        name: asAt
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+        x-nullable: true
+      responses:
+        "200":
+          content:
+            text/plain:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                ruleIds:
+                - scope: ComplianceV3
+                  code: EquityConcentration
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+              schema:
+                $ref: '#/components/schemas/ComplianceV3PortfolioAssignmentResponse'
+            application/json:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                ruleIds:
+                - scope: ComplianceV3
+                  code: EquityConcentration
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+              schema:
+                $ref: '#/components/schemas/ComplianceV3PortfolioAssignmentResponse'
+            text/json:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                ruleIds:
+                - scope: ComplianceV3
+                  code: EquityConcentration
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+              schema:
+                $ref: '#/components/schemas/ComplianceV3PortfolioAssignmentResponse'
+          description: The V3 compliance rules attached to the portfolio.
+        "400":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+          description: The details of the input related failure
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidProblemDetails'
+          description: Error response
+      security:
+      - oauth2: []
+      summary: "[EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL]\
+        \ Get the V3 compliance rules attached to a portfolio."
+      tags:
+      - Compliance
+      x-fbn-apistatus: Experimental
+      x-accepts: application/json
+    put:
+      description: "Use this endpoint to replace the V3 compliance rules attached\
+        \ to a portfolio with the rules given. An empty list\r\ndetaches them all.\
+        \ Every rule must exist. The caller must be entitled to update the portfolio."
+      operationId: SetComplianceV3PortfolioAssignment
+      parameters:
+      - description: The portfolio's scope.
+        explode: false
+        in: path
+        name: portfolioScope
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: The portfolio's code.
+        explode: false
+        in: path
+        name: portfolioCode
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json-patch+json:
+            example:
+              ruleIds:
+              - scope: ComplianceV3
+                code: EquityConcentration
+            schema:
+              $ref: '#/components/schemas/SetComplianceV3PortfolioAssignmentRequest'
+          application/json:
+            example:
+              ruleIds:
+              - scope: ComplianceV3
+                code: EquityConcentration
+            schema:
+              $ref: '#/components/schemas/SetComplianceV3PortfolioAssignmentRequest'
+          text/json:
+            example:
+              ruleIds:
+              - scope: ComplianceV3
+                code: EquityConcentration
+            schema:
+              $ref: '#/components/schemas/SetComplianceV3PortfolioAssignmentRequest'
+          application/*+json:
+            example:
+              ruleIds:
+              - scope: ComplianceV3
+                code: EquityConcentration
+            schema:
+              $ref: '#/components/schemas/SetComplianceV3PortfolioAssignmentRequest'
+        description: The rules to attach to the portfolio.
+        required: true
+      responses:
+        "200":
+          content:
+            text/plain:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                ruleIds:
+                - scope: ComplianceV3
+                  code: EquityConcentration
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+              schema:
+                $ref: '#/components/schemas/ComplianceV3PortfolioAssignmentResponse'
+            application/json:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                ruleIds:
+                - scope: ComplianceV3
+                  code: EquityConcentration
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+              schema:
+                $ref: '#/components/schemas/ComplianceV3PortfolioAssignmentResponse'
+            text/json:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                ruleIds:
+                - scope: ComplianceV3
+                  code: EquityConcentration
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+              schema:
+                $ref: '#/components/schemas/ComplianceV3PortfolioAssignmentResponse'
+          description: The V3 compliance rules now attached to the portfolio.
+        "400":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+          description: The details of the input related failure
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidProblemDetails'
+          description: Error response
+      security:
+      - oauth2: []
+      summary: "[EXPERIMENTAL] SetComplianceV3PortfolioAssignment: [EXPERIMENTAL]\
+        \ Set the V3 compliance rules attached to a portfolio."
+      tags:
+      - Compliance
+      x-fbn-apistatus: Experimental
+      x-content-type: application/json-patch+json
+      x-accepts: application/json
+  /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode}/$resolve:
+    get:
+      description: "Use this endpoint to retrieve each V3 compliance rule that applies\
+        \ to a portfolio, once, with its definition and\r\nhow it came to apply. A\
+        \ rule attached to the portfolio that no longer exists is left out. The caller\
+        \ must be\r\nentitled to read the portfolio."
+      operationId: ResolveComplianceV3PortfolioRules
+      parameters:
+      - description: The portfolio's scope.
+        explode: false
+        in: path
+        name: portfolioScope
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: The portfolio's code.
+        explode: false
+        in: path
+        name: portfolioCode
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: "Optional. The asAt datetime at which to resolve the rules. Default:\
+          \ latest."
+        explode: true
+        in: query
+        name: asAt
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+        x-nullable: true
+      responses:
+        "200":
+          content:
+            text/plain:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+                rules:
+                - rule:
+                    id:
+                      scope: ComplianceV3
+                      code: EquityConcentration
+                    name: Equity concentration limit
+                    description: No single equity position may exceed 10% of portfolio
+                      value.
+                    active: true
+                    subject: Holdings
+                    filter:
+                      field: Instrument/default/AssetClass
+                      operator: Equals
+                      value:
+                        valueType: String
+                        value: Equity
+                        filterValueType: ComplianceRuleV3LiteralFilterValue
+                      filterNodeType: ComplianceRuleV3FilterCondition
+                    groupBy:
+                    - Instrument/default/LusidInstrumentId
+                    measure:
+                      metric: Valuation/PvInReportCcy
+                      aggregate: Sum
+                      denominator: PortfolioValue
+                    check:
+                      unit: Percentage
+                      upper:
+                        hard:
+                          value: 10
+                          inclusive: true
+                    schedule: PreAndPostTrade
+                  source: Direct
+              schema:
+                $ref: '#/components/schemas/ComplianceV3ResolvedPortfolioRulesResponse'
+            application/json:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+                rules:
+                - rule:
+                    id:
+                      scope: ComplianceV3
+                      code: EquityConcentration
+                    name: Equity concentration limit
+                    description: No single equity position may exceed 10% of portfolio
+                      value.
+                    active: true
+                    subject: Holdings
+                    filter:
+                      field: Instrument/default/AssetClass
+                      operator: Equals
+                      value:
+                        valueType: String
+                        value: Equity
+                        filterValueType: ComplianceRuleV3LiteralFilterValue
+                      filterNodeType: ComplianceRuleV3FilterCondition
+                    groupBy:
+                    - Instrument/default/LusidInstrumentId
+                    measure:
+                      metric: Valuation/PvInReportCcy
+                      aggregate: Sum
+                      denominator: PortfolioValue
+                    check:
+                      unit: Percentage
+                      upper:
+                        hard:
+                          value: 10
+                          inclusive: true
+                    schedule: PreAndPostTrade
+                  source: Direct
+              schema:
+                $ref: '#/components/schemas/ComplianceV3ResolvedPortfolioRulesResponse'
+            text/json:
+              example:
+                portfolioId:
+                  scope: ComplianceV3
+                  code: GlobalEquity
+                asAt: 2026-12-01T07:15:00.0000000+00:00
+                rules:
+                - rule:
+                    id:
+                      scope: ComplianceV3
+                      code: EquityConcentration
+                    name: Equity concentration limit
+                    description: No single equity position may exceed 10% of portfolio
+                      value.
+                    active: true
+                    subject: Holdings
+                    filter:
+                      field: Instrument/default/AssetClass
+                      operator: Equals
+                      value:
+                        valueType: String
+                        value: Equity
+                        filterValueType: ComplianceRuleV3LiteralFilterValue
+                      filterNodeType: ComplianceRuleV3FilterCondition
+                    groupBy:
+                    - Instrument/default/LusidInstrumentId
+                    measure:
+                      metric: Valuation/PvInReportCcy
+                      aggregate: Sum
+                      denominator: PortfolioValue
+                    check:
+                      unit: Percentage
+                      upper:
+                        hard:
+                          value: 10
+                          inclusive: true
+                    schedule: PreAndPostTrade
+                  source: Direct
+              schema:
+                $ref: '#/components/schemas/ComplianceV3ResolvedPortfolioRulesResponse'
+          description: The V3 compliance rules that apply to the portfolio.
+        "400":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+          description: The details of the input related failure
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidProblemDetails'
+          description: Error response
+      security:
+      - oauth2: []
+      summary: "[EXPERIMENTAL] ResolveComplianceV3PortfolioRules: [EXPERIMENTAL] Resolve\
+        \ the V3 compliance rules that apply to a portfolio."
       tags:
       - Compliance
       x-fbn-apistatus: Experimental
@@ -252064,6 +252481,360 @@ components:
       - label
       - steps
       type: object
+    ComplianceV3PortfolioAssignmentResponse:
+      additionalProperties: false
+      description: The V3 compliance rules attached to a portfolio.
+      example:
+        ruleIds:
+        - code: code
+          scope: scope
+        - code: code
+          scope: scope
+        portfolioId:
+          code: code
+          scope: scope
+        asAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        portfolioId:
+          $ref: '#/components/schemas/ResourceId'
+        ruleIds:
+          items:
+            $ref: '#/components/schemas/ResourceId'
+          nullable: true
+          type: array
+        asAt:
+          format: date-time
+          type: string
+      type: object
+    ComplianceV3ResolvedPortfolioRule:
+      additionalProperties: false
+      description: "A V3 compliance rule that applies to a portfolio, and how it came\
+        \ to apply."
+      example:
+        rule:
+          subject: subject
+          description: description
+          active: true
+          computedFilter:
+            measure:
+              filter:
+                filterNodeType: filterNodeType
+              metric: metric
+              weightMetric: weightMetric
+              denominatorMetric: denominatorMetric
+              aggregate: aggregate
+              denominator: denominator
+              denominatorProperty: denominatorProperty
+            groupBy:
+            - groupBy
+            - groupBy
+            check:
+              unit: unit
+              upper:
+                hardProperty: hardProperty
+                hard:
+                  inclusive: true
+                  value: 0.8008281904610115
+                soft:
+                  inclusive: true
+                  value: 0.8008281904610115
+              lower:
+                hardProperty: hardProperty
+                hard:
+                  inclusive: true
+                  value: 0.8008281904610115
+                soft:
+                  inclusive: true
+                  value: 0.8008281904610115
+            selectOutsideBounds: true
+          groupBy:
+          - groupBy
+          - groupBy
+          check:
+            unit: unit
+            upper:
+              hardProperty: hardProperty
+              hard:
+                inclusive: true
+                value: 0.8008281904610115
+              soft:
+                inclusive: true
+                value: 0.8008281904610115
+            lower:
+              hardProperty: hardProperty
+              hard:
+                inclusive: true
+                value: 0.8008281904610115
+              soft:
+                inclusive: true
+                value: 0.8008281904610115
+          version:
+            stagedModificationIdModified: stagedModificationIdModified
+            reasonModified: reasonModified
+            entityUniqueId: entityUniqueId
+            requestIdModified: requestIdModified
+            reasonCreated: reasonCreated
+            asAtModified: 2000-01-23T04:56:07.000+00:00
+            userIdModified: userIdModified
+            asAtVersionNumber: 1
+            asAtCreated: 2000-01-23T04:56:07.000+00:00
+            requestIdCreated: requestIdCreated
+            userIdCreated: userIdCreated
+            effectiveFrom: 2000-01-23T04:56:07.000+00:00
+            asAtDate: 2000-01-23T04:56:07.000+00:00
+          filter:
+            filterNodeType: filterNodeType
+          schedule: schedule
+          measure:
+            filter:
+              filterNodeType: filterNodeType
+            metric: metric
+            weightMetric: weightMetric
+            denominatorMetric: denominatorMetric
+            aggregate: aggregate
+            denominator: denominator
+            denominatorProperty: denominatorProperty
+          name: name
+          links:
+          - method: method
+            description: description
+            href: https://openapi-generator.tech
+            relation: relation
+          - method: method
+            description: description
+            href: https://openapi-generator.tech
+            relation: relation
+          id:
+            code: code
+            scope: scope
+          plainEnglish: plainEnglish
+        source: source
+      properties:
+        rule:
+          $ref: '#/components/schemas/ComplianceRuleV3Response'
+        source:
+          description: "Available values: Direct."
+          nullable: true
+          type: string
+      type: object
+    ComplianceV3ResolvedPortfolioRulesResponse:
+      additionalProperties: false
+      description: "The V3 compliance rules that apply to a portfolio, each with its\
+        \ definition and how it came to apply."
+      example:
+        portfolioId:
+          code: code
+          scope: scope
+        asAt: 2000-01-23T04:56:07.000+00:00
+        rules:
+        - rule:
+            subject: subject
+            description: description
+            active: true
+            computedFilter:
+              measure:
+                filter:
+                  filterNodeType: filterNodeType
+                metric: metric
+                weightMetric: weightMetric
+                denominatorMetric: denominatorMetric
+                aggregate: aggregate
+                denominator: denominator
+                denominatorProperty: denominatorProperty
+              groupBy:
+              - groupBy
+              - groupBy
+              check:
+                unit: unit
+                upper:
+                  hardProperty: hardProperty
+                  hard:
+                    inclusive: true
+                    value: 0.8008281904610115
+                  soft:
+                    inclusive: true
+                    value: 0.8008281904610115
+                lower:
+                  hardProperty: hardProperty
+                  hard:
+                    inclusive: true
+                    value: 0.8008281904610115
+                  soft:
+                    inclusive: true
+                    value: 0.8008281904610115
+              selectOutsideBounds: true
+            groupBy:
+            - groupBy
+            - groupBy
+            check:
+              unit: unit
+              upper:
+                hardProperty: hardProperty
+                hard:
+                  inclusive: true
+                  value: 0.8008281904610115
+                soft:
+                  inclusive: true
+                  value: 0.8008281904610115
+              lower:
+                hardProperty: hardProperty
+                hard:
+                  inclusive: true
+                  value: 0.8008281904610115
+                soft:
+                  inclusive: true
+                  value: 0.8008281904610115
+            version:
+              stagedModificationIdModified: stagedModificationIdModified
+              reasonModified: reasonModified
+              entityUniqueId: entityUniqueId
+              requestIdModified: requestIdModified
+              reasonCreated: reasonCreated
+              asAtModified: 2000-01-23T04:56:07.000+00:00
+              userIdModified: userIdModified
+              asAtVersionNumber: 1
+              asAtCreated: 2000-01-23T04:56:07.000+00:00
+              requestIdCreated: requestIdCreated
+              userIdCreated: userIdCreated
+              effectiveFrom: 2000-01-23T04:56:07.000+00:00
+              asAtDate: 2000-01-23T04:56:07.000+00:00
+            filter:
+              filterNodeType: filterNodeType
+            schedule: schedule
+            measure:
+              filter:
+                filterNodeType: filterNodeType
+              metric: metric
+              weightMetric: weightMetric
+              denominatorMetric: denominatorMetric
+              aggregate: aggregate
+              denominator: denominator
+              denominatorProperty: denominatorProperty
+            name: name
+            links:
+            - method: method
+              description: description
+              href: https://openapi-generator.tech
+              relation: relation
+            - method: method
+              description: description
+              href: https://openapi-generator.tech
+              relation: relation
+            id:
+              code: code
+              scope: scope
+            plainEnglish: plainEnglish
+          source: source
+        - rule:
+            subject: subject
+            description: description
+            active: true
+            computedFilter:
+              measure:
+                filter:
+                  filterNodeType: filterNodeType
+                metric: metric
+                weightMetric: weightMetric
+                denominatorMetric: denominatorMetric
+                aggregate: aggregate
+                denominator: denominator
+                denominatorProperty: denominatorProperty
+              groupBy:
+              - groupBy
+              - groupBy
+              check:
+                unit: unit
+                upper:
+                  hardProperty: hardProperty
+                  hard:
+                    inclusive: true
+                    value: 0.8008281904610115
+                  soft:
+                    inclusive: true
+                    value: 0.8008281904610115
+                lower:
+                  hardProperty: hardProperty
+                  hard:
+                    inclusive: true
+                    value: 0.8008281904610115
+                  soft:
+                    inclusive: true
+                    value: 0.8008281904610115
+              selectOutsideBounds: true
+            groupBy:
+            - groupBy
+            - groupBy
+            check:
+              unit: unit
+              upper:
+                hardProperty: hardProperty
+                hard:
+                  inclusive: true
+                  value: 0.8008281904610115
+                soft:
+                  inclusive: true
+                  value: 0.8008281904610115
+              lower:
+                hardProperty: hardProperty
+                hard:
+                  inclusive: true
+                  value: 0.8008281904610115
+                soft:
+                  inclusive: true
+                  value: 0.8008281904610115
+            version:
+              stagedModificationIdModified: stagedModificationIdModified
+              reasonModified: reasonModified
+              entityUniqueId: entityUniqueId
+              requestIdModified: requestIdModified
+              reasonCreated: reasonCreated
+              asAtModified: 2000-01-23T04:56:07.000+00:00
+              userIdModified: userIdModified
+              asAtVersionNumber: 1
+              asAtCreated: 2000-01-23T04:56:07.000+00:00
+              requestIdCreated: requestIdCreated
+              userIdCreated: userIdCreated
+              effectiveFrom: 2000-01-23T04:56:07.000+00:00
+              asAtDate: 2000-01-23T04:56:07.000+00:00
+            filter:
+              filterNodeType: filterNodeType
+            schedule: schedule
+            measure:
+              filter:
+                filterNodeType: filterNodeType
+              metric: metric
+              weightMetric: weightMetric
+              denominatorMetric: denominatorMetric
+              aggregate: aggregate
+              denominator: denominator
+              denominatorProperty: denominatorProperty
+            name: name
+            links:
+            - method: method
+              description: description
+              href: https://openapi-generator.tech
+              relation: relation
+            - method: method
+              description: description
+              href: https://openapi-generator.tech
+              relation: relation
+            id:
+              code: code
+              scope: scope
+            plainEnglish: plainEnglish
+          source: source
+      properties:
+        portfolioId:
+          $ref: '#/components/schemas/ResourceId'
+        asAt:
+          format: date-time
+          type: string
+        rules:
+          items:
+            $ref: '#/components/schemas/ComplianceV3ResolvedPortfolioRule'
+          nullable: true
+          type: array
+      type: object
     ComponentFilter:
       additionalProperties: false
       example:
@@ -421766,6 +422537,17 @@ components:
           format: double
           nullable: true
           type: number
+        costAllocationFactor:
+          description: "Optional. The share of the cost of the old holding that is\
+            \ carried to this constituent, from 0 to 1. Only supported on a BankruptcyEvent.\
+            \ Supply it on every security constituent of the election or on none.\
+            \ Without a cash constituent the factors must add up to 1 (within 0.000001).\
+            \ With a cash constituent the cash share of the cost is 1 minus the sum\
+            \ of the factors. Without it the cost is split by the units each constituent\
+            \ delivers."
+          format: double
+          nullable: true
+          type: number
       required:
       - newInstrument
       - settlementDate
@@ -422565,6 +423347,24 @@ components:
           $ref: '#/components/schemas/RulesInterval'
       required:
       - rulesInterval
+      type: object
+    SetComplianceV3PortfolioAssignmentRequest:
+      additionalProperties: false
+      description: "The V3 compliance rules to attach to a portfolio, replacing those\
+        \ attached to it."
+      example:
+        ruleIds:
+        - code: code
+          scope: scope
+        - code: code
+          scope: scope
+      properties:
+        ruleIds:
+          items:
+            $ref: '#/components/schemas/ResourceId'
+          type: array
+      required:
+      - ruleIds
       type: object
     SetExternalDealingEstimatesCompletenessRequest:
       additionalProperties: false
