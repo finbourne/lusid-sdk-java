@@ -48,7 +48,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * One compliance run that saw a breach: the run, when it completed, and the result it had for the breach&#39;s rule and  portfolio.
+ * One compliance run that saw a breach: the run, the instant it evaluated at, and the result it had for the breach&#39;s  rule and portfolio.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ComplianceBreachV3RunResponse {
@@ -56,9 +56,9 @@ public class ComplianceBreachV3RunResponse {
   @SerializedName(SERIALIZED_NAME_RUN_ID)
   private ResourceId runId;
 
-  public static final String SERIALIZED_NAME_COMPLETED_AT = "completedAt";
-  @SerializedName(SERIALIZED_NAME_COMPLETED_AT)
-  private OffsetDateTime completedAt;
+  public static final String SERIALIZED_NAME_EVALUATED_AT = "evaluatedAt";
+  @SerializedName(SERIALIZED_NAME_EVALUATED_AT)
+  private OffsetDateTime evaluatedAt;
 
   public static final String SERIALIZED_NAME_RESULT = "result";
   @SerializedName(SERIALIZED_NAME_RESULT)
@@ -88,24 +88,24 @@ public class ComplianceBreachV3RunResponse {
   }
 
 
-  public ComplianceBreachV3RunResponse completedAt(OffsetDateTime completedAt) {
+  public ComplianceBreachV3RunResponse evaluatedAt(OffsetDateTime evaluatedAt) {
     
-    this.completedAt = completedAt;
+    this.evaluatedAt = evaluatedAt;
     return this;
   }
 
    /**
-   * Get completedAt
-   * @return completedAt
+   * Get evaluatedAt
+   * @return evaluatedAt
   **/
   @jakarta.annotation.Nullable
-  public OffsetDateTime getCompletedAt() {
-    return completedAt;
+  public OffsetDateTime getEvaluatedAt() {
+    return evaluatedAt;
   }
 
 
-  public void setCompletedAt(OffsetDateTime completedAt) {
-    this.completedAt = completedAt;
+  public void setEvaluatedAt(OffsetDateTime evaluatedAt) {
+    this.evaluatedAt = evaluatedAt;
   }
 
 
@@ -141,7 +141,7 @@ public class ComplianceBreachV3RunResponse {
     }
     ComplianceBreachV3RunResponse complianceBreachV3RunResponse = (ComplianceBreachV3RunResponse) o;
     return Objects.equals(this.runId, complianceBreachV3RunResponse.runId) &&
-        Objects.equals(this.completedAt, complianceBreachV3RunResponse.completedAt) &&
+        Objects.equals(this.evaluatedAt, complianceBreachV3RunResponse.evaluatedAt) &&
         Objects.equals(this.result, complianceBreachV3RunResponse.result);
   }
 
@@ -151,7 +151,7 @@ public class ComplianceBreachV3RunResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(runId, completedAt, result);
+    return Objects.hash(runId, evaluatedAt, result);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -166,7 +166,7 @@ public class ComplianceBreachV3RunResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class ComplianceBreachV3RunResponse {\n");
     sb.append("    runId: ").append(toIndentedString(runId)).append("\n");
-    sb.append("    completedAt: ").append(toIndentedString(completedAt)).append("\n");
+    sb.append("    evaluatedAt: ").append(toIndentedString(evaluatedAt)).append("\n");
     sb.append("    result: ").append(toIndentedString(result)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -191,7 +191,7 @@ public class ComplianceBreachV3RunResponse {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
     openapiFields.add("runId");
-    openapiFields.add("completedAt");
+    openapiFields.add("evaluatedAt");
     openapiFields.add("result");
 
     // a set of required properties/fields (JSON key names)

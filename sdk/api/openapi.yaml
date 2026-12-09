@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10890
+  version: 0.11.10892
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -32400,12 +32400,12 @@ paths:
                 - runId:
                     scope: ComplianceV3
                     code: PostTrade-2026-11-02
-                  completedAt: 2026-11-02T18:05:00.0000000+00:00
+                  evaluatedAt: 2026-11-02T18:00:00.0000000+00:00
                   result: Failure
                 - runId:
                     scope: ComplianceV3
                     code: PostTrade-2026-11-03
-                  completedAt: 2026-11-03T18:05:00.0000000+00:00
+                  evaluatedAt: 2026-11-03T18:00:00.0000000+00:00
                   result: Failure
                 properties: {}
               schema:
@@ -32429,12 +32429,12 @@ paths:
                 - runId:
                     scope: ComplianceV3
                     code: PostTrade-2026-11-02
-                  completedAt: 2026-11-02T18:05:00.0000000+00:00
+                  evaluatedAt: 2026-11-02T18:00:00.0000000+00:00
                   result: Failure
                 - runId:
                     scope: ComplianceV3
                     code: PostTrade-2026-11-03
-                  completedAt: 2026-11-03T18:05:00.0000000+00:00
+                  evaluatedAt: 2026-11-03T18:00:00.0000000+00:00
                   result: Failure
                 properties: {}
               schema:
@@ -32458,12 +32458,12 @@ paths:
                 - runId:
                     scope: ComplianceV3
                     code: PostTrade-2026-11-02
-                  completedAt: 2026-11-02T18:05:00.0000000+00:00
+                  evaluatedAt: 2026-11-02T18:00:00.0000000+00:00
                   result: Failure
                 - runId:
                     scope: ComplianceV3
                     code: PostTrade-2026-11-03
-                  completedAt: 2026-11-03T18:05:00.0000000+00:00
+                  evaluatedAt: 2026-11-03T18:00:00.0000000+00:00
                   result: Failure
                 properties: {}
               schema:
@@ -243482,15 +243482,15 @@ components:
           closeReason: closeReason
           runs:
           - result: result
-            completedAt: 2000-01-23T04:56:07.000+00:00
             runId:
               code: code
               scope: scope
+            evaluatedAt: 2000-01-23T04:56:07.000+00:00
           - result: result
-            completedAt: 2000-01-23T04:56:07.000+00:00
             runId:
               code: code
               scope: scope
+            evaluatedAt: 2000-01-23T04:56:07.000+00:00
           workflowTaskDefinitionId:
             code: code
             scope: scope
@@ -243552,15 +243552,15 @@ components:
           closeReason: closeReason
           runs:
           - result: result
-            completedAt: 2000-01-23T04:56:07.000+00:00
             runId:
               code: code
               scope: scope
+            evaluatedAt: 2000-01-23T04:56:07.000+00:00
           - result: result
-            completedAt: 2000-01-23T04:56:07.000+00:00
             runId:
               code: code
               scope: scope
+            evaluatedAt: 2000-01-23T04:56:07.000+00:00
           workflowTaskDefinitionId:
             code: code
             scope: scope
@@ -247589,15 +247589,15 @@ components:
         closeReason: closeReason
         runs:
         - result: result
-          completedAt: 2000-01-23T04:56:07.000+00:00
           runId:
             code: code
             scope: scope
+          evaluatedAt: 2000-01-23T04:56:07.000+00:00
         - result: result
-          completedAt: 2000-01-23T04:56:07.000+00:00
           runId:
             code: code
             scope: scope
+          evaluatedAt: 2000-01-23T04:56:07.000+00:00
         workflowTaskDefinitionId:
           code: code
           scope: scope
@@ -247674,18 +247674,18 @@ components:
       type: object
     ComplianceBreachV3RunResponse:
       additionalProperties: false
-      description: "One compliance run that saw a breach: the run, when it completed,\
-        \ and the result it had for the breach's rule and\r\nportfolio."
+      description: "One compliance run that saw a breach: the run, the instant it\
+        \ evaluated at, and the result it had for the breach's\r\nrule and portfolio."
       example:
         result: result
-        completedAt: 2000-01-23T04:56:07.000+00:00
         runId:
           code: code
           scope: scope
+        evaluatedAt: 2000-01-23T04:56:07.000+00:00
       properties:
         runId:
           $ref: '#/components/schemas/ResourceId'
-        completedAt:
+        evaluatedAt:
           format: date-time
           type: string
         result:
@@ -333837,15 +333837,15 @@ components:
           closeReason: closeReason
           runs:
           - result: result
-            completedAt: 2000-01-23T04:56:07.000+00:00
             runId:
               code: code
               scope: scope
+            evaluatedAt: 2000-01-23T04:56:07.000+00:00
           - result: result
-            completedAt: 2000-01-23T04:56:07.000+00:00
             runId:
               code: code
               scope: scope
+            evaluatedAt: 2000-01-23T04:56:07.000+00:00
           workflowTaskDefinitionId:
             code: code
             scope: scope
@@ -333907,15 +333907,15 @@ components:
           closeReason: closeReason
           runs:
           - result: result
-            completedAt: 2000-01-23T04:56:07.000+00:00
             runId:
               code: code
               scope: scope
+            evaluatedAt: 2000-01-23T04:56:07.000+00:00
           - result: result
-            completedAt: 2000-01-23T04:56:07.000+00:00
             runId:
               code: code
               scope: scope
+            evaluatedAt: 2000-01-23T04:56:07.000+00:00
           workflowTaskDefinitionId:
             code: code
             scope: scope
