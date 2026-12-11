@@ -78,6 +78,10 @@ public class CreateSequenceRequest {
   @SerializedName(SERIALIZED_NAME_PATTERN)
   private String pattern;
 
+  public static final String SERIALIZED_NAME_PURPOSE = "purpose";
+  @SerializedName(SERIALIZED_NAME_PURPOSE)
+  private String purpose;
+
   public CreateSequenceRequest() {
   }
 
@@ -228,6 +232,27 @@ public class CreateSequenceRequest {
   }
 
 
+  public CreateSequenceRequest purpose(String purpose) {
+    
+    this.purpose = purpose;
+    return this;
+  }
+
+   /**
+   * What the values of the sequence are intended to be used for. The purpose is descriptive and does not restrict where the sequence can be used. Defaults to null if not provided. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.
+   * @return purpose
+  **/
+  @jakarta.annotation.Nullable
+  public String getPurpose() {
+    return purpose;
+  }
+
+
+  public void setPurpose(String purpose) {
+    this.purpose = purpose;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -244,7 +269,8 @@ public class CreateSequenceRequest {
         Objects.equals(this.maxValue, createSequenceRequest.maxValue) &&
         Objects.equals(this.start, createSequenceRequest.start) &&
         Objects.equals(this.cycle, createSequenceRequest.cycle) &&
-        Objects.equals(this.pattern, createSequenceRequest.pattern);
+        Objects.equals(this.pattern, createSequenceRequest.pattern) &&
+        Objects.equals(this.purpose, createSequenceRequest.purpose);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -253,7 +279,7 @@ public class CreateSequenceRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, increment, minValue, maxValue, start, cycle, pattern);
+    return Objects.hash(code, increment, minValue, maxValue, start, cycle, pattern, purpose);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -274,6 +300,7 @@ public class CreateSequenceRequest {
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
     sb.append("    cycle: ").append(toIndentedString(cycle)).append("\n");
     sb.append("    pattern: ").append(toIndentedString(pattern)).append("\n");
+    sb.append("    purpose: ").append(toIndentedString(purpose)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -303,6 +330,7 @@ public class CreateSequenceRequest {
     openapiFields.add("start");
     openapiFields.add("cycle");
     openapiFields.add("pattern");
+    openapiFields.add("purpose");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -334,6 +362,9 @@ public class CreateSequenceRequest {
       }
       if ((jsonObj.get("pattern") != null && !jsonObj.get("pattern").isJsonNull()) && !jsonObj.get("pattern").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `pattern` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pattern").toString()));
+      }
+      if ((jsonObj.get("purpose") != null && !jsonObj.get("purpose").isJsonNull()) && !jsonObj.get("purpose").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `purpose` to be a primitive type in the JSON string but got `%s`", jsonObj.get("purpose").toString()));
       }
   }
 

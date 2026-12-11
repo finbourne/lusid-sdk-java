@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecAdoptedResultCounts;
 import com.finbourne.lusid.model.RecClosedExceptionCounts;
 import com.finbourne.lusid.model.RecMatchCounts;
 import com.finbourne.lusid.model.RecOpenExceptionCounts;
@@ -67,6 +68,10 @@ public class RecResultCounts {
   public static final String SERIALIZED_NAME_MATCHES = "matches";
   @SerializedName(SERIALIZED_NAME_MATCHES)
   private RecMatchCounts matches;
+
+  public static final String SERIALIZED_NAME_ADOPTED = "adopted";
+  @SerializedName(SERIALIZED_NAME_ADOPTED)
+  private RecAdoptedResultCounts adopted;
 
   public RecResultCounts() {
   }
@@ -155,6 +160,27 @@ public class RecResultCounts {
   }
 
 
+  public RecResultCounts adopted(RecAdoptedResultCounts adopted) {
+    
+    this.adopted = adopted;
+    return this;
+  }
+
+   /**
+   * Get adopted
+   * @return adopted
+  **/
+  @jakarta.annotation.Nonnull
+  public RecAdoptedResultCounts getAdopted() {
+    return adopted;
+  }
+
+
+  public void setAdopted(RecAdoptedResultCounts adopted) {
+    this.adopted = adopted;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -168,12 +194,13 @@ public class RecResultCounts {
     return Objects.equals(this.total, recResultCounts.total) &&
         Objects.equals(this.openExceptions, recResultCounts.openExceptions) &&
         Objects.equals(this.closedExceptions, recResultCounts.closedExceptions) &&
-        Objects.equals(this.matches, recResultCounts.matches);
+        Objects.equals(this.matches, recResultCounts.matches) &&
+        Objects.equals(this.adopted, recResultCounts.adopted);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(total, openExceptions, closedExceptions, matches);
+    return Objects.hash(total, openExceptions, closedExceptions, matches, adopted);
   }
 
   @Override
@@ -184,6 +211,7 @@ public class RecResultCounts {
     sb.append("    openExceptions: ").append(toIndentedString(openExceptions)).append("\n");
     sb.append("    closedExceptions: ").append(toIndentedString(closedExceptions)).append("\n");
     sb.append("    matches: ").append(toIndentedString(matches)).append("\n");
+    sb.append("    adopted: ").append(toIndentedString(adopted)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -210,6 +238,7 @@ public class RecResultCounts {
     openapiFields.add("openExceptions");
     openapiFields.add("closedExceptions");
     openapiFields.add("matches");
+    openapiFields.add("adopted");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -217,6 +246,7 @@ public class RecResultCounts {
     openapiRequiredFields.add("openExceptions");
     openapiRequiredFields.add("closedExceptions");
     openapiRequiredFields.add("matches");
+    openapiRequiredFields.add("adopted");
   }
 
  /**
@@ -245,6 +275,8 @@ public class RecResultCounts {
       RecClosedExceptionCounts.validateJsonElement(jsonObj.get("closedExceptions"));
       // validate the required field `matches`
       RecMatchCounts.validateJsonElement(jsonObj.get("matches"));
+      // validate the required field `adopted`
+      RecAdoptedResultCounts.validateJsonElement(jsonObj.get("adopted"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

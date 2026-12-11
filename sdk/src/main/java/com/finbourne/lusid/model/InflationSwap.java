@@ -16,6 +16,7 @@ import com.finbourne.lusid.model.FixedLeg;
 import com.finbourne.lusid.model.InflationLeg;
 import com.finbourne.lusid.model.LusidInstrument;
 import com.finbourne.lusid.model.TimeZoneConventions;
+import com.finbourne.lusid.model.TradingConventions;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -81,6 +82,10 @@ public class InflationSwap extends LusidInstrument {
   public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
   @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
   private TimeZoneConventions timeZoneConventions;
+
+  public static final String SERIALIZED_NAME_TRADING_CONVENTIONS = "tradingConventions";
+  @SerializedName(SERIALIZED_NAME_TRADING_CONVENTIONS)
+  private TradingConventions tradingConventions;
 
   public static final String SERIALIZED_NAME_LEGS = "legs";
   @SerializedName(SERIALIZED_NAME_LEGS)
@@ -224,6 +229,27 @@ public class InflationSwap extends LusidInstrument {
   }
 
 
+  public InflationSwap tradingConventions(TradingConventions tradingConventions) {
+    
+    this.tradingConventions = tradingConventions;
+    return this;
+  }
+
+   /**
+   * Get tradingConventions
+   * @return tradingConventions
+  **/
+  @jakarta.annotation.Nullable
+  public TradingConventions getTradingConventions() {
+    return tradingConventions;
+  }
+
+
+  public void setTradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+  }
+
+
   public InflationSwap legs(List<LusidInstrument> legs) {
     
     this.legs = legs;
@@ -269,6 +295,7 @@ public class InflationSwap extends LusidInstrument {
         Objects.equals(this.fixedLeg, inflationSwap.fixedLeg) &&
         Objects.equals(this.additionalPayments, inflationSwap.additionalPayments) &&
         Objects.equals(this.timeZoneConventions, inflationSwap.timeZoneConventions) &&
+        Objects.equals(this.tradingConventions, inflationSwap.tradingConventions) &&
         Objects.equals(this.legs, inflationSwap.legs) &&
         super.equals(o);
   }
@@ -279,7 +306,7 @@ public class InflationSwap extends LusidInstrument {
 
   @Override
   public int hashCode() {
-    return Objects.hash(startDate, maturityDate, inflationLeg, fixedLeg, additionalPayments, timeZoneConventions, legs, super.hashCode());
+    return Objects.hash(startDate, maturityDate, inflationLeg, fixedLeg, additionalPayments, timeZoneConventions, tradingConventions, legs, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -300,6 +327,7 @@ public class InflationSwap extends LusidInstrument {
     sb.append("    fixedLeg: ").append(toIndentedString(fixedLeg)).append("\n");
     sb.append("    additionalPayments: ").append(toIndentedString(additionalPayments)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
+    sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -330,6 +358,7 @@ public class InflationSwap extends LusidInstrument {
     openapiFields.add("fixedLeg");
     openapiFields.add("additionalPayments");
     openapiFields.add("timeZoneConventions");
+    openapiFields.add("tradingConventions");
     openapiFields.add("legs");
 
     // a set of required properties/fields (JSON key names)

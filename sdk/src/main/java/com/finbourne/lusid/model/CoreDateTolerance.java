@@ -101,7 +101,7 @@ public class CoreDateTolerance {
   }
 
    /**
-   * The allowed tolerance for date time core rule values, defined as an ISO Period.
+   * The allowed tolerance for date time core rule values. An ISO 8601 period of years, months, days, hours, minutes and seconds (P[n]Y[n]M[n]DT[n]H[n]M[n]S), e.g. P1D, P7D, PT12H or PT0.5S. Only the seconds can carry a fraction, to six places. Weeks are not supported: write P7D for P1W. Must be greater than zero, with no negative component. Evaluated in UTC, so P1D is exactly 24 hours.
    * @return interval
   **/
   @jakarta.annotation.Nonnull

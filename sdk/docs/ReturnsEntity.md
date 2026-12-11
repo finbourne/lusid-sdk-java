@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **recipeId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **recipeEntity** | **String** | Entity a recipe is retrieved from for use in the aggregated returns calculation. Either RecipeId or RecipeEntity must be specified. Available values: Portfolio, PortfolioGroup, ABOR. | [optional] [default to String]
 **feeHandling** | **String** | Configures how fees are handled in the aggregated returns calculation. Available values: Net, Gross. | [optional] [default to String]
-**flowHandling** | **String** | Configures how flows are handled in the aggregated returns calculation. Available values: BeginningOfDay, EndOfDay. | [optional] [default to String]
+**flowHandling** | **String** | How a day&#39;s flows count in the base its calculated return is measured against. EndOfDay, which is the default when unset: the base is the net opening market value, so a flow booked during the day is not in it. BeginningOfDay: the base is the net opening market value plus the day&#39;s net flow. Available values: BeginningOfDay, EndOfDay. | [optional] [default to String]
 **businessCalendar** | **String** | Calendar used in the aggregated returns calculation. | [optional] [default to String]
 **handleFlowDiscrepancy** | **String** | Configures handling for the case where net flows do not match the sum of tagged flows. Available values: TreatAsFlow, TreatAsGainloss, Error. | [optional] [default to String]
 

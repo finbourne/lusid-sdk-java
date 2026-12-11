@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **value** | **Long** | The last used value of the sequence | [optional] [default to Long]
 **cycle** | **Boolean** | Indicates if the sequence would start from minimun value once it reaches maximum value. If set to false, a failure would return if the sequence reaches maximum value. | [default to Boolean]
 **pattern** | **String** | The pattern to be used to generate next values in the sequence. | [optional] [default to String]
+**purpose** | **String** | What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId. | [optional] [default to String]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -28,6 +29,7 @@ Long Start = new Long("100.00");
 @jakarta.annotation.Nullable Long Value = new Long("100.00");
 Boolean Cycle = true;
 @jakarta.annotation.Nullable String Pattern = "example Pattern";
+@jakarta.annotation.Nullable String Purpose = "example Purpose";
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -40,6 +42,7 @@ SequenceDefinition sequenceDefinitionInstance = new SequenceDefinition()
     .Value(Value)
     .Cycle(Cycle)
     .Pattern(Pattern)
+    .Purpose(Purpose)
     .Links(Links);
 ```
 

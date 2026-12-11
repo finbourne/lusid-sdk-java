@@ -16,6 +16,7 @@ import com.finbourne.lusid.model.CancelSchedule;
 import com.finbourne.lusid.model.InstrumentLeg;
 import com.finbourne.lusid.model.LusidInstrument;
 import com.finbourne.lusid.model.TimeZoneConventions;
+import com.finbourne.lusid.model.TradingConventions;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -89,6 +90,10 @@ public class InterestRateSwap extends LusidInstrument {
   public static final String SERIALIZED_NAME_CANCEL_SCHEDULE = "cancelSchedule";
   @SerializedName(SERIALIZED_NAME_CANCEL_SCHEDULE)
   private CancelSchedule cancelSchedule;
+
+  public static final String SERIALIZED_NAME_TRADING_CONVENTIONS = "tradingConventions";
+  @SerializedName(SERIALIZED_NAME_TRADING_CONVENTIONS)
+  private TradingConventions tradingConventions;
 
   public InterestRateSwap() {
     // this.instrumentType = this.getClass().getSimpleName();
@@ -278,6 +283,27 @@ public class InterestRateSwap extends LusidInstrument {
   }
 
 
+  public InterestRateSwap tradingConventions(TradingConventions tradingConventions) {
+    
+    this.tradingConventions = tradingConventions;
+    return this;
+  }
+
+   /**
+   * Get tradingConventions
+   * @return tradingConventions
+  **/
+  @jakarta.annotation.Nullable
+  public TradingConventions getTradingConventions() {
+    return tradingConventions;
+  }
+
+
+  public void setTradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -296,6 +322,7 @@ public class InterestRateSwap extends LusidInstrument {
         Objects.equals(this.additionalPayments, interestRateSwap.additionalPayments) &&
         Objects.equals(this.timeZoneConventions, interestRateSwap.timeZoneConventions) &&
         Objects.equals(this.cancelSchedule, interestRateSwap.cancelSchedule) &&
+        Objects.equals(this.tradingConventions, interestRateSwap.tradingConventions) &&
         super.equals(o);
   }
 
@@ -305,7 +332,7 @@ public class InterestRateSwap extends LusidInstrument {
 
   @Override
   public int hashCode() {
-    return Objects.hash(startDate, maturityDate, isNonDeliverable, legs, settlementCcy, additionalPayments, timeZoneConventions, cancelSchedule, super.hashCode());
+    return Objects.hash(startDate, maturityDate, isNonDeliverable, legs, settlementCcy, additionalPayments, timeZoneConventions, cancelSchedule, tradingConventions, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -328,6 +355,7 @@ public class InterestRateSwap extends LusidInstrument {
     sb.append("    additionalPayments: ").append(toIndentedString(additionalPayments)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("    cancelSchedule: ").append(toIndentedString(cancelSchedule)).append("\n");
+    sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -359,6 +387,7 @@ public class InterestRateSwap extends LusidInstrument {
     openapiFields.add("additionalPayments");
     openapiFields.add("timeZoneConventions");
     openapiFields.add("cancelSchedule");
+    openapiFields.add("tradingConventions");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

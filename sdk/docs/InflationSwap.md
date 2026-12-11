@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **fixedLeg** | [**FixedLeg**](FixedLeg.md) |  | [optional] [default to FixedLeg]
 **additionalPayments** | [**List&lt;AdditionalPayment&gt;**](AdditionalPayment.md) | Optional additional payments at a given date e.g. to level off an uneven inflation swap.  The dates must be distinct and either all payments are Pay or all payments are Receive. | [optional] [default to List<AdditionalPayment>]
 **timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
+**tradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] [default to TradingConventions]
 **legs** | [**List&lt;LusidInstrument&gt;**](LusidInstrument.md) | The legs of the swap: exactly two, exactly one of them an InflationLeg and the other a FixedLeg or a  FloatingLeg, one paid and one received, each starting on or after the swap and maturing on or before it.  The legs may be in different currencies; the first leg&#39;s currency is the swap&#39;s domestic currency.  Not set together with InflationLeg and FixedLeg. In this shape capRate and floorRate are accepted only on  a YearOnYear inflation leg. | [optional] [default to List<LusidInstrument>]
 
 ```java
@@ -25,6 +26,7 @@ InflationLeg InflationLeg = new InflationLeg();
 FixedLeg FixedLeg = new FixedLeg();
 @jakarta.annotation.Nullable List<AdditionalPayment> AdditionalPayments = new List<AdditionalPayment>();
 TimeZoneConventions TimeZoneConventions = new TimeZoneConventions();
+TradingConventions TradingConventions = new TradingConventions();
 @jakarta.annotation.Nullable List<LusidInstrument> Legs = new List<LusidInstrument>();
 
 
@@ -35,6 +37,7 @@ InflationSwap inflationSwapInstance = new InflationSwap()
     .FixedLeg(FixedLeg)
     .AdditionalPayments(AdditionalPayments)
     .TimeZoneConventions(TimeZoneConventions)
+    .TradingConventions(TradingConventions)
     .Legs(Legs);
 ```
 

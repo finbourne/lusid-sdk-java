@@ -17,6 +17,8 @@ Name | Type | Description | Notes
 **marketDataOverrides** | [**MarketDataOverrides**](MarketDataOverrides.md) |  | [optional] [default to MarketDataOverrides]
 **corporateActionSourceId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **recipeId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**additionalRecipes** | [**List&lt;AdditionalRecipeReference&gt;**](AdditionalRecipeReference.md) | Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode. | [optional] [default to List<AdditionalRecipeReference>]
+**useNavTypeAdditionalRecipes** | **Boolean** | Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today. | [optional] [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.FundValuationRequest;
@@ -36,6 +38,8 @@ FundValuationSchedule FundValuationSchedule = new FundValuationSchedule();
 MarketDataOverrides MarketDataOverrides = new MarketDataOverrides();
 ResourceId CorporateActionSourceId = new ResourceId();
 ResourceId RecipeId = new ResourceId();
+@jakarta.annotation.Nullable List<AdditionalRecipeReference> AdditionalRecipes = new List<AdditionalRecipeReference>();
+Boolean UseNavTypeAdditionalRecipes = true;
 
 
 FundValuationRequest fundValuationRequestInstance = new FundValuationRequest()
@@ -50,7 +54,9 @@ FundValuationRequest fundValuationRequestInstance = new FundValuationRequest()
     .FundValuationSchedule(FundValuationSchedule)
     .MarketDataOverrides(MarketDataOverrides)
     .CorporateActionSourceId(CorporateActionSourceId)
-    .RecipeId(RecipeId);
+    .RecipeId(RecipeId)
+    .AdditionalRecipes(AdditionalRecipes)
+    .UseNavTypeAdditionalRecipes(UseNavTypeAdditionalRecipes);
 ```
 
 

@@ -1758,7 +1758,7 @@ public class InstrumentsApiExample {
 
 ## queryInstrumentCapabilities
 
-> InstrumentCapabilities queryInstrumentCapabilities(lusidInstrument, model)
+> InstrumentCapabilities queryInstrumentCapabilities(lusidInstrument, model, instrumentScope)
 
 QueryInstrumentCapabilities: Query capabilities of a particular instrument in advance of creating it. These include instrument features, and if model is provided it also includes supported address keys and economic dependencies.
 
@@ -1805,11 +1805,12 @@ public class InstrumentsApiExample {
         InstrumentsApi apiInstance = ApiFactoryBuilder.build(fileName).build(InstrumentsApi.class);
         LusidInstrument lusidInstrument = new LusidInstrument(); // LusidInstrument | The definition of the instrument.
         String model = "model_example"; // String | A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided.
+        String instrumentScope = "default"; // String | The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is 'default'.
         try {
             // uncomment the below to set overrides at the request level
-            // InstrumentCapabilities result = apiInstance.queryInstrumentCapabilities(lusidInstrument, model).execute(opts);
+            // InstrumentCapabilities result = apiInstance.queryInstrumentCapabilities(lusidInstrument, model, instrumentScope).execute(opts);
 
-            InstrumentCapabilities result = apiInstance.queryInstrumentCapabilities(lusidInstrument, model).execute();
+            InstrumentCapabilities result = apiInstance.queryInstrumentCapabilities(lusidInstrument, model, instrumentScope).execute();
             System.out.println(result.toJson());
         } catch (ApiException e) {
             System.err.println("Exception when calling InstrumentsApi#queryInstrumentCapabilities");
@@ -1828,6 +1829,7 @@ public class InstrumentsApiExample {
 |------------- | ------------- | ------------- | -------------|
 | **lusidInstrument** | [**LusidInstrument**](LusidInstrument.md)| The definition of the instrument. | |
 | **model** | **String**| A pricing model for the instrument. Defaults to Unknown if not specified. If not specified the SupportedAddresses and EconomicDependencies are not provided. | [optional] |
+| **instrumentScope** | **String**| The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. | [optional] [default to default] |
 
 ### Return type
 

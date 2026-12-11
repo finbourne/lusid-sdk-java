@@ -114,7 +114,7 @@ public class RecRequiredApproval {
   }
 
    /**
-   * Whether the calling user may decide this approval slot, pre-evaluated at request time.
+   * Whether the calling user can decide this approval slot, evaluated at request time. It is true if the user meets the decidingUser of the slot, nobody holds a standing decision on the slot, and the user holds no standing decision on another slot. It does not include the approval status, the instance status or the entitlement. The provideApprovalDecision capability of the result set reports those. Always false within previousRuns.
    * @return currentUserCanDecide
   **/
   @jakarta.annotation.Nullable

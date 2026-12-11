@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecResultAdoptedBy;
 import com.finbourne.lusid.model.RecResultDecisionGroup;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -75,6 +76,10 @@ public class RecResultReview {
   public static final String SERIALIZED_NAME_PROPAGATED = "propagated";
   @SerializedName(SERIALIZED_NAME_PROPAGATED)
   private Boolean propagated;
+
+  public static final String SERIALIZED_NAME_ADOPTED_BY = "adoptedBy";
+  @SerializedName(SERIALIZED_NAME_ADOPTED_BY)
+  private RecResultAdoptedBy adoptedBy;
 
   public RecResultReview() {
   }
@@ -205,6 +210,27 @@ public class RecResultReview {
   }
 
 
+  public RecResultReview adoptedBy(RecResultAdoptedBy adoptedBy) {
+    
+    this.adoptedBy = adoptedBy;
+    return this;
+  }
+
+   /**
+   * Get adoptedBy
+   * @return adoptedBy
+  **/
+  @jakarta.annotation.Nullable
+  public RecResultAdoptedBy getAdoptedBy() {
+    return adoptedBy;
+  }
+
+
+  public void setAdoptedBy(RecResultAdoptedBy adoptedBy) {
+    this.adoptedBy = adoptedBy;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -220,7 +246,8 @@ public class RecResultReview {
         Objects.equals(this.decisionGroup, recResultReview.decisionGroup) &&
         Objects.equals(this.asAtDecided, recResultReview.asAtDecided) &&
         Objects.equals(this.propagateUntil, recResultReview.propagateUntil) &&
-        Objects.equals(this.propagated, recResultReview.propagated);
+        Objects.equals(this.propagated, recResultReview.propagated) &&
+        Objects.equals(this.adoptedBy, recResultReview.adoptedBy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -229,7 +256,7 @@ public class RecResultReview {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated);
+    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated, adoptedBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -249,6 +276,7 @@ public class RecResultReview {
     sb.append("    asAtDecided: ").append(toIndentedString(asAtDecided)).append("\n");
     sb.append("    propagateUntil: ").append(toIndentedString(propagateUntil)).append("\n");
     sb.append("    propagated: ").append(toIndentedString(propagated)).append("\n");
+    sb.append("    adoptedBy: ").append(toIndentedString(adoptedBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -277,6 +305,7 @@ public class RecResultReview {
     openapiFields.add("asAtDecided");
     openapiFields.add("propagateUntil");
     openapiFields.add("propagated");
+    openapiFields.add("adoptedBy");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -313,6 +342,10 @@ public class RecResultReview {
       // validate the optional field `decisionGroup`
       if (jsonObj.get("decisionGroup") != null && !jsonObj.get("decisionGroup").isJsonNull()) {
         RecResultDecisionGroup.validateJsonElement(jsonObj.get("decisionGroup"));
+      }
+      // validate the optional field `adoptedBy`
+      if (jsonObj.get("adoptedBy") != null && !jsonObj.get("adoptedBy").isJsonNull()) {
+        RecResultAdoptedBy.validateJsonElement(jsonObj.get("adoptedBy"));
       }
   }
 

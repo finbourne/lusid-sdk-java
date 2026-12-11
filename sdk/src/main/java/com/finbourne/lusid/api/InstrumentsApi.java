@@ -5362,11 +5362,11 @@ public class InstrumentsApi {
     public APIlistInstrumentsRequest listInstruments() {
         return new APIlistInstrumentsRequest();
     }
-    private okhttp3.Call queryInstrumentCapabilitiesCall(LusidInstrument lusidInstrument, String model, final ApiCallback _callback) throws ApiException {
-        return queryInstrumentCapabilitiesCall(lusidInstrument, model,  _callback, new ConfigurationOptions());
+    private okhttp3.Call queryInstrumentCapabilitiesCall(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback _callback) throws ApiException {
+        return queryInstrumentCapabilitiesCall(lusidInstrument, model, instrumentScope,  _callback, new ConfigurationOptions());
     }
 
-    private okhttp3.Call queryInstrumentCapabilitiesCall(LusidInstrument lusidInstrument, String model, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call queryInstrumentCapabilitiesCall(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -5395,6 +5395,10 @@ public class InstrumentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("model", model));
         }
 
+        if (instrumentScope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("instrumentScope", instrumentScope));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -5421,40 +5425,40 @@ public class InstrumentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call queryInstrumentCapabilitiesValidateBeforeCall(LusidInstrument lusidInstrument, String model, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call queryInstrumentCapabilitiesValidateBeforeCall(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'lusidInstrument' is set
         if (lusidInstrument == null) {
             throw new ApiException("Missing the required parameter 'lusidInstrument' when calling queryInstrumentCapabilities(Async)");
         }
 
-        return queryInstrumentCapabilitiesCall(lusidInstrument, model, _callback, opts);
+        return queryInstrumentCapabilitiesCall(lusidInstrument, model, instrumentScope, _callback, opts);
 
     }
 
 
-    private ApiResponse<InstrumentCapabilities> queryInstrumentCapabilitiesWithHttpInfo(LusidInstrument lusidInstrument, String model) throws ApiException {
-        okhttp3.Call localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, null, new ConfigurationOptions());
+    private ApiResponse<InstrumentCapabilities> queryInstrumentCapabilitiesWithHttpInfo(LusidInstrument lusidInstrument, String model, String instrumentScope) throws ApiException {
+        okhttp3.Call localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, instrumentScope, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<InstrumentCapabilities>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private ApiResponse<InstrumentCapabilities> queryInstrumentCapabilitiesWithHttpInfo(LusidInstrument lusidInstrument, String model, ConfigurationOptions opts) throws ApiException {
-        okhttp3.Call localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, null, opts);
+    private ApiResponse<InstrumentCapabilities> queryInstrumentCapabilitiesWithHttpInfo(LusidInstrument lusidInstrument, String model, String instrumentScope, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, instrumentScope, null, opts);
         Type localVarReturnType = new TypeToken<InstrumentCapabilities>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call queryInstrumentCapabilitiesAsync(LusidInstrument lusidInstrument, String model, final ApiCallback<InstrumentCapabilities> _callback) throws ApiException {
+    private okhttp3.Call queryInstrumentCapabilitiesAsync(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback<InstrumentCapabilities> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, _callback, new ConfigurationOptions());
+        okhttp3.Call localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, instrumentScope, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<InstrumentCapabilities>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 
-    private okhttp3.Call queryInstrumentCapabilitiesAsync(LusidInstrument lusidInstrument, String model, final ApiCallback<InstrumentCapabilities> _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call queryInstrumentCapabilitiesAsync(LusidInstrument lusidInstrument, String model, String instrumentScope, final ApiCallback<InstrumentCapabilities> _callback, ConfigurationOptions opts) throws ApiException {
 
-        okhttp3.Call localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, _callback, opts);
+        okhttp3.Call localVarCall = queryInstrumentCapabilitiesValidateBeforeCall(lusidInstrument, model, instrumentScope, _callback, opts);
         Type localVarReturnType = new TypeToken<InstrumentCapabilities>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -5463,6 +5467,7 @@ public class InstrumentsApi {
     public class APIqueryInstrumentCapabilitiesRequest {
         private final LusidInstrument lusidInstrument;
         private String model;
+        private String instrumentScope;
 
         private APIqueryInstrumentCapabilitiesRequest(LusidInstrument lusidInstrument) {
             this.lusidInstrument = lusidInstrument;
@@ -5475,6 +5480,16 @@ public class InstrumentsApi {
          */
         public APIqueryInstrumentCapabilitiesRequest model(String model) {
             this.model = model;
+            return this;
+        }
+
+        /**
+         * Set instrumentScope
+         * @param instrumentScope The scope in which to resolve an instrument that the definition identifies, such as the MasteredInstrument asset of a TotalReturnSwap. When not supplied the scope is &#39;default&#39;. (optional, default to default)
+         * @return APIqueryInstrumentCapabilitiesRequest
+         */
+        public APIqueryInstrumentCapabilitiesRequest instrumentScope(String instrumentScope) {
+            this.instrumentScope = instrumentScope;
             return this;
         }
 
@@ -5492,7 +5507,7 @@ public class InstrumentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return queryInstrumentCapabilitiesCall(lusidInstrument, model, _callback);
+            return queryInstrumentCapabilitiesCall(lusidInstrument, model, instrumentScope, _callback);
         }
 
         /**
@@ -5508,7 +5523,7 @@ public class InstrumentsApi {
          </table>
          */
         public InstrumentCapabilities execute() throws ApiException {
-            ApiResponse<InstrumentCapabilities> localVarResp = queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model);
+            ApiResponse<InstrumentCapabilities> localVarResp = queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope);
             return localVarResp.getData();
         }
 
@@ -5525,7 +5540,7 @@ public class InstrumentsApi {
          </table>
          */
         public InstrumentCapabilities execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<InstrumentCapabilities> localVarResp = queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, opts);
+            ApiResponse<InstrumentCapabilities> localVarResp = queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope, opts);
             return localVarResp.getData();
         }
 
@@ -5542,7 +5557,7 @@ public class InstrumentsApi {
          </table>
          */
         public ApiResponse<InstrumentCapabilities> executeWithHttpInfo() throws ApiException {
-            return queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model);
+            return queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope);
         }
 
         /**
@@ -5558,7 +5573,7 @@ public class InstrumentsApi {
          </table>
          */
         public ApiResponse<InstrumentCapabilities> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, opts);
+            return queryInstrumentCapabilitiesWithHttpInfo(lusidInstrument, model, instrumentScope, opts);
         }
 
         /**
@@ -5575,7 +5590,7 @@ public class InstrumentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<InstrumentCapabilities> _callback) throws ApiException {
-            return queryInstrumentCapabilitiesAsync(lusidInstrument, model, _callback);
+            return queryInstrumentCapabilitiesAsync(lusidInstrument, model, instrumentScope, _callback);
         }
 
         /**
@@ -5592,7 +5607,7 @@ public class InstrumentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<InstrumentCapabilities> _callback, ConfigurationOptions opts) throws ApiException {
-            return queryInstrumentCapabilitiesAsync(lusidInstrument, model, _callback, opts);
+            return queryInstrumentCapabilitiesAsync(lusidInstrument, model, instrumentScope, _callback, opts);
         }
     }
 

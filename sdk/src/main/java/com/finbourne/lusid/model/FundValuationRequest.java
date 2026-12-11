@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.AdditionalRecipeReference;
 import com.finbourne.lusid.model.AggregateSpec;
 import com.finbourne.lusid.model.FundValuationSchedule;
 import com.finbourne.lusid.model.MarketDataOverrides;
@@ -107,6 +108,14 @@ public class FundValuationRequest {
   public static final String SERIALIZED_NAME_RECIPE_ID = "recipeId";
   @SerializedName(SERIALIZED_NAME_RECIPE_ID)
   private ResourceId recipeId;
+
+  public static final String SERIALIZED_NAME_ADDITIONAL_RECIPES = "additionalRecipes";
+  @SerializedName(SERIALIZED_NAME_ADDITIONAL_RECIPES)
+  private List<AdditionalRecipeReference> additionalRecipes;
+
+  public static final String SERIALIZED_NAME_USE_NAV_TYPE_ADDITIONAL_RECIPES = "useNavTypeAdditionalRecipes";
+  @SerializedName(SERIALIZED_NAME_USE_NAV_TYPE_ADDITIONAL_RECIPES)
+  private Boolean useNavTypeAdditionalRecipes;
 
   public FundValuationRequest() {
   }
@@ -395,6 +404,56 @@ public class FundValuationRequest {
   }
 
 
+  public FundValuationRequest additionalRecipes(List<AdditionalRecipeReference> additionalRecipes) {
+    
+    this.additionalRecipes = additionalRecipes;
+    return this;
+  }
+
+  public FundValuationRequest addAdditionalRecipesItem(AdditionalRecipeReference additionalRecipesItem) {
+    if (this.additionalRecipes == null) {
+      this.additionalRecipes = new ArrayList<>();
+    }
+    this.additionalRecipes.add(additionalRecipesItem);
+    return this;
+  }
+
+   /**
+   * Further recipes to value the same request under, each returned as one block of additionalResults as if it were the NAV type&#39;s recipe. Early access: off unless enabled for the client.  Each block keeps the NAV type&#39;s portfolios, timeline, closed period, pricing basis and notional dealing cost table. Not supported in audit mode.
+   * @return additionalRecipes
+  **/
+  @jakarta.annotation.Nullable
+  public List<AdditionalRecipeReference> getAdditionalRecipes() {
+    return additionalRecipes;
+  }
+
+
+  public void setAdditionalRecipes(List<AdditionalRecipeReference> additionalRecipes) {
+    this.additionalRecipes = additionalRecipes;
+  }
+
+
+  public FundValuationRequest useNavTypeAdditionalRecipes(Boolean useNavTypeAdditionalRecipes) {
+    
+    this.useNavTypeAdditionalRecipes = useNavTypeAdditionalRecipes;
+    return this;
+  }
+
+   /**
+   * Also value under the additional recipes stored on the NAV type. A NAV type cannot store them yet, so this has no effect today.
+   * @return useNavTypeAdditionalRecipes
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getUseNavTypeAdditionalRecipes() {
+    return useNavTypeAdditionalRecipes;
+  }
+
+
+  public void setUseNavTypeAdditionalRecipes(Boolean useNavTypeAdditionalRecipes) {
+    this.useNavTypeAdditionalRecipes = useNavTypeAdditionalRecipes;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -416,7 +475,9 @@ public class FundValuationRequest {
         Objects.equals(this.fundValuationSchedule, fundValuationRequest.fundValuationSchedule) &&
         Objects.equals(this.marketDataOverrides, fundValuationRequest.marketDataOverrides) &&
         Objects.equals(this.corporateActionSourceId, fundValuationRequest.corporateActionSourceId) &&
-        Objects.equals(this.recipeId, fundValuationRequest.recipeId);
+        Objects.equals(this.recipeId, fundValuationRequest.recipeId) &&
+        Objects.equals(this.additionalRecipes, fundValuationRequest.additionalRecipes) &&
+        Objects.equals(this.useNavTypeAdditionalRecipes, fundValuationRequest.useNavTypeAdditionalRecipes);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -425,7 +486,7 @@ public class FundValuationRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(asAt, metrics, groupBy, filters, sort, equipWithSubtotals, returnResultAsExpandedTypes, includeOrderFlow, fundValuationSchedule, marketDataOverrides, corporateActionSourceId, recipeId);
+    return Objects.hash(asAt, metrics, groupBy, filters, sort, equipWithSubtotals, returnResultAsExpandedTypes, includeOrderFlow, fundValuationSchedule, marketDataOverrides, corporateActionSourceId, recipeId, additionalRecipes, useNavTypeAdditionalRecipes);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -451,6 +512,8 @@ public class FundValuationRequest {
     sb.append("    marketDataOverrides: ").append(toIndentedString(marketDataOverrides)).append("\n");
     sb.append("    corporateActionSourceId: ").append(toIndentedString(corporateActionSourceId)).append("\n");
     sb.append("    recipeId: ").append(toIndentedString(recipeId)).append("\n");
+    sb.append("    additionalRecipes: ").append(toIndentedString(additionalRecipes)).append("\n");
+    sb.append("    useNavTypeAdditionalRecipes: ").append(toIndentedString(useNavTypeAdditionalRecipes)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -485,6 +548,8 @@ public class FundValuationRequest {
     openapiFields.add("marketDataOverrides");
     openapiFields.add("corporateActionSourceId");
     openapiFields.add("recipeId");
+    openapiFields.add("additionalRecipes");
+    openapiFields.add("useNavTypeAdditionalRecipes");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -571,6 +636,20 @@ public class FundValuationRequest {
       // validate the optional field `recipeId`
       if (jsonObj.get("recipeId") != null && !jsonObj.get("recipeId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("recipeId"));
+      }
+      if (jsonObj.get("additionalRecipes") != null && !jsonObj.get("additionalRecipes").isJsonNull()) {
+        JsonArray jsonArrayadditionalRecipes = jsonObj.getAsJsonArray("additionalRecipes");
+        if (jsonArrayadditionalRecipes != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("additionalRecipes").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `additionalRecipes` to be an array in the JSON string but got `%s`", jsonObj.get("additionalRecipes").toString()));
+          }
+
+          // validate the optional field `additionalRecipes` (array)
+          for (int i = 0; i < jsonArrayadditionalRecipes.size(); i++) {
+            AdditionalRecipeReference.validateJsonElement(jsonArrayadditionalRecipes.get(i));
+          };
+        }
       }
   }
 

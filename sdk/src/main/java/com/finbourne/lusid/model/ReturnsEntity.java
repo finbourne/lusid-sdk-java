@@ -173,7 +173,7 @@ public class ReturnsEntity {
   }
 
    /**
-   * Configures how flows are handled in the aggregated returns calculation. Available values: BeginningOfDay, EndOfDay.
+   * How a day&#39;s flows count in the base its calculated return is measured against. EndOfDay, which is the default when unset: the base is the net opening market value, so a flow booked during the day is not in it. BeginningOfDay: the base is the net opening market value plus the day&#39;s net flow. Available values: BeginningOfDay, EndOfDay.
    * @return flowHandling
   **/
   @jakarta.annotation.Nullable

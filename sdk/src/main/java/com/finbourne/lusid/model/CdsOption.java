@@ -14,6 +14,7 @@ import java.util.Objects;
 import com.finbourne.lusid.model.LusidInstrument;
 import com.finbourne.lusid.model.MasteredInstrument;
 import com.finbourne.lusid.model.Premium;
+import com.finbourne.lusid.model.TradingConventions;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -107,6 +108,10 @@ public class CdsOption extends LusidInstrument {
   public static final String SERIALIZED_NAME_SETTLEMENT_CALENDARS = "settlementCalendars";
   @SerializedName(SERIALIZED_NAME_SETTLEMENT_CALENDARS)
   private List<String> settlementCalendars;
+
+  public static final String SERIALIZED_NAME_TRADING_CONVENTIONS = "tradingConventions";
+  @SerializedName(SERIALIZED_NAME_TRADING_CONVENTIONS)
+  private TradingConventions tradingConventions;
 
   public static final String SERIALIZED_NAME_UNDERLYING = "underlying";
   @SerializedName(SERIALIZED_NAME_UNDERLYING)
@@ -401,6 +406,27 @@ public class CdsOption extends LusidInstrument {
   }
 
 
+  public CdsOption tradingConventions(TradingConventions tradingConventions) {
+    
+    this.tradingConventions = tradingConventions;
+    return this;
+  }
+
+   /**
+   * Get tradingConventions
+   * @return tradingConventions
+  **/
+  @jakarta.annotation.Nullable
+  public TradingConventions getTradingConventions() {
+    return tradingConventions;
+  }
+
+
+  public void setTradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+  }
+
+
   public CdsOption underlying(MasteredInstrument underlying) {
     
     this.underlying = underlying;
@@ -466,6 +492,7 @@ public class CdsOption extends LusidInstrument {
         Objects.equals(this.optionType, cdsOption.optionType) &&
         Objects.equals(this.premium, cdsOption.premium) &&
         Objects.equals(this.settlementCalendars, cdsOption.settlementCalendars) &&
+        Objects.equals(this.tradingConventions, cdsOption.tradingConventions) &&
         Objects.equals(this.underlying, cdsOption.underlying) &&
         Objects.equals(this.underlyingVersion, cdsOption.underlyingVersion) &&
         super.equals(o);
@@ -477,7 +504,7 @@ public class CdsOption extends LusidInstrument {
 
   @Override
   public int hashCode() {
-    return Objects.hash(startDate, domCcy, strike, businessDayConvention, deliveryDays, deliveryType, exerciseType, notional, optionMaturityDate, optionSettlementDate, optionType, premium, settlementCalendars, underlying, underlyingVersion, super.hashCode());
+    return Objects.hash(startDate, domCcy, strike, businessDayConvention, deliveryDays, deliveryType, exerciseType, notional, optionMaturityDate, optionSettlementDate, optionType, premium, settlementCalendars, tradingConventions, underlying, underlyingVersion, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -505,6 +532,7 @@ public class CdsOption extends LusidInstrument {
     sb.append("    optionType: ").append(toIndentedString(optionType)).append("\n");
     sb.append("    premium: ").append(toIndentedString(premium)).append("\n");
     sb.append("    settlementCalendars: ").append(toIndentedString(settlementCalendars)).append("\n");
+    sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("    underlying: ").append(toIndentedString(underlying)).append("\n");
     sb.append("    underlyingVersion: ").append(toIndentedString(underlyingVersion)).append("\n");
     sb.append("}");
@@ -543,6 +571,7 @@ public class CdsOption extends LusidInstrument {
     openapiFields.add("optionType");
     openapiFields.add("premium");
     openapiFields.add("settlementCalendars");
+    openapiFields.add("tradingConventions");
     openapiFields.add("underlying");
     openapiFields.add("underlyingVersion");
 

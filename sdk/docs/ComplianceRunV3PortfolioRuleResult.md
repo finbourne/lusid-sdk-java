@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **successfulGroupCount** | **Integer** |  | [optional] [default to Integer]
 **description** | **String** |  | [optional] [default to String]
 **groupResults** | [**List&lt;ComplianceRunV3PortfolioGroupResult&gt;**](ComplianceRunV3PortfolioGroupResult.md) |  | [optional] [default to List<ComplianceRunV3PortfolioGroupResult>]
+**attachedDirectly** | **Boolean** |  | [optional] [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.ComplianceRunV3PortfolioRuleResult;
@@ -22,6 +23,7 @@ ResourceId RuleId = new ResourceId();
 Integer SuccessfulGroupCount = new Integer("100.00");
 @jakarta.annotation.Nullable String Description = "example Description";
 @jakarta.annotation.Nullable List<ComplianceRunV3PortfolioGroupResult> GroupResults = new List<ComplianceRunV3PortfolioGroupResult>();
+Boolean AttachedDirectly = true;
 
 
 ComplianceRunV3PortfolioRuleResult complianceRunV3PortfolioRuleResultInstance = new ComplianceRunV3PortfolioRuleResult()
@@ -29,7 +31,8 @@ ComplianceRunV3PortfolioRuleResult complianceRunV3PortfolioRuleResultInstance = 
     .ErrorReason(ErrorReason)
     .SuccessfulGroupCount(SuccessfulGroupCount)
     .Description(Description)
-    .GroupResults(GroupResults);
+    .GroupResults(GroupResults)
+    .AttachedDirectly(AttachedDirectly);
 ```
 
 

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **notional** | **java.math.BigDecimal** | The amount for which the FRA is traded. | [default to java.math.BigDecimal]
 **indexConvention** | [**IndexConvention**](IndexConvention.md) |  | [optional] [default to IndexConvention]
 **timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
+**tradingConventions** | [**TradingConventions**](TradingConventions.md) |  | [optional] [default to TradingConventions]
 
 ```java
 import com.finbourne.lusid.model.ForwardRateAgreement;
@@ -28,6 +29,7 @@ java.math.BigDecimal FraRate = new java.math.BigDecimal("100.00");
 java.math.BigDecimal Notional = new java.math.BigDecimal("100.00");
 IndexConvention IndexConvention = new IndexConvention();
 TimeZoneConventions TimeZoneConventions = new TimeZoneConventions();
+TradingConventions TradingConventions = new TradingConventions();
 
 
 ForwardRateAgreement forwardRateAgreementInstance = new ForwardRateAgreement()
@@ -38,7 +40,8 @@ ForwardRateAgreement forwardRateAgreementInstance = new ForwardRateAgreement()
     .FraRate(FraRate)
     .Notional(Notional)
     .IndexConvention(IndexConvention)
-    .TimeZoneConventions(TimeZoneConventions);
+    .TimeZoneConventions(TimeZoneConventions)
+    .TradingConventions(TradingConventions);
 ```
 
 

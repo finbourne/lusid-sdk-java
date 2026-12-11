@@ -74,6 +74,10 @@ public class ComplianceRunV3PortfolioRuleResult {
   @SerializedName(SERIALIZED_NAME_GROUP_RESULTS)
   private List<ComplianceRunV3PortfolioGroupResult> groupResults;
 
+  public static final String SERIALIZED_NAME_ATTACHED_DIRECTLY = "attachedDirectly";
+  @SerializedName(SERIALIZED_NAME_ATTACHED_DIRECTLY)
+  private Boolean attachedDirectly;
+
   public ComplianceRunV3PortfolioRuleResult() {
   }
 
@@ -190,6 +194,27 @@ public class ComplianceRunV3PortfolioRuleResult {
   }
 
 
+  public ComplianceRunV3PortfolioRuleResult attachedDirectly(Boolean attachedDirectly) {
+    
+    this.attachedDirectly = attachedDirectly;
+    return this;
+  }
+
+   /**
+   * Get attachedDirectly
+   * @return attachedDirectly
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getAttachedDirectly() {
+    return attachedDirectly;
+  }
+
+
+  public void setAttachedDirectly(Boolean attachedDirectly) {
+    this.attachedDirectly = attachedDirectly;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -204,7 +229,8 @@ public class ComplianceRunV3PortfolioRuleResult {
         Objects.equals(this.errorReason, complianceRunV3PortfolioRuleResult.errorReason) &&
         Objects.equals(this.successfulGroupCount, complianceRunV3PortfolioRuleResult.successfulGroupCount) &&
         Objects.equals(this.description, complianceRunV3PortfolioRuleResult.description) &&
-        Objects.equals(this.groupResults, complianceRunV3PortfolioRuleResult.groupResults);
+        Objects.equals(this.groupResults, complianceRunV3PortfolioRuleResult.groupResults) &&
+        Objects.equals(this.attachedDirectly, complianceRunV3PortfolioRuleResult.attachedDirectly);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -213,7 +239,7 @@ public class ComplianceRunV3PortfolioRuleResult {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ruleId, errorReason, successfulGroupCount, description, groupResults);
+    return Objects.hash(ruleId, errorReason, successfulGroupCount, description, groupResults, attachedDirectly);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -232,6 +258,7 @@ public class ComplianceRunV3PortfolioRuleResult {
     sb.append("    successfulGroupCount: ").append(toIndentedString(successfulGroupCount)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
     sb.append("    groupResults: ").append(toIndentedString(groupResults)).append("\n");
+    sb.append("    attachedDirectly: ").append(toIndentedString(attachedDirectly)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -259,6 +286,7 @@ public class ComplianceRunV3PortfolioRuleResult {
     openapiFields.add("successfulGroupCount");
     openapiFields.add("description");
     openapiFields.add("groupResults");
+    openapiFields.add("attachedDirectly");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

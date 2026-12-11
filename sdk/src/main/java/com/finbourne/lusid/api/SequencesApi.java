@@ -32,6 +32,7 @@ import com.finbourne.lusid.model.LusidValidationProblemDetails;
 import com.finbourne.lusid.model.NextValueInSequenceResponse;
 import com.finbourne.lusid.model.PagedResourceListOfSequenceDefinition;
 import com.finbourne.lusid.model.SequenceDefinition;
+import com.finbourne.lusid.model.SetSequencePurposeRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -1325,5 +1326,258 @@ public class SequencesApi {
      */
     public APInextRequest next(String scope, String code) {
         return new APInextRequest(scope, code);
+    }
+    private okhttp3.Call setSequencePurposeCall(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest, final ApiCallback _callback) throws ApiException {
+        return setSequencePurposeCall(scope, code, setSequencePurposeRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call setSequencePurposeCall(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = setSequencePurposeRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/sequences/{scope}/{code}/purpose"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "PUT", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setSequencePurposeValidateBeforeCall(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling setSequencePurpose(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling setSequencePurpose(Async)");
+        }
+
+        // verify the required parameter 'setSequencePurposeRequest' is set
+        if (setSequencePurposeRequest == null) {
+            throw new ApiException("Missing the required parameter 'setSequencePurposeRequest' when calling setSequencePurpose(Async)");
+        }
+
+        return setSequencePurposeCall(scope, code, setSequencePurposeRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<SequenceDefinition> setSequencePurposeWithHttpInfo(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest) throws ApiException {
+        okhttp3.Call localVarCall = setSequencePurposeValidateBeforeCall(scope, code, setSequencePurposeRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<SequenceDefinition>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<SequenceDefinition> setSequencePurposeWithHttpInfo(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = setSequencePurposeValidateBeforeCall(scope, code, setSequencePurposeRequest, null, opts);
+        Type localVarReturnType = new TypeToken<SequenceDefinition>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call setSequencePurposeAsync(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest, final ApiCallback<SequenceDefinition> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setSequencePurposeValidateBeforeCall(scope, code, setSequencePurposeRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<SequenceDefinition>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call setSequencePurposeAsync(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest, final ApiCallback<SequenceDefinition> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = setSequencePurposeValidateBeforeCall(scope, code, setSequencePurposeRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<SequenceDefinition>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsetSequencePurposeRequest {
+        private final String scope;
+        private final String code;
+        private final SetSequencePurposeRequest setSequencePurposeRequest;
+
+        private APIsetSequencePurposeRequest(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.setSequencePurposeRequest = setSequencePurposeRequest;
+        }
+
+        /**
+         * Build call for setSequencePurpose
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The sequence with its new purpose </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return setSequencePurposeCall(scope, code, setSequencePurposeRequest, _callback);
+        }
+
+        /**
+         * Execute setSequencePurpose request
+         * @return SequenceDefinition
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The sequence with its new purpose </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SequenceDefinition execute() throws ApiException {
+            ApiResponse<SequenceDefinition> localVarResp = setSequencePurposeWithHttpInfo(scope, code, setSequencePurposeRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setSequencePurpose request. Use any specified configuration options to override any other configuration for this request only.
+         * @return SequenceDefinition
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The sequence with its new purpose </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public SequenceDefinition execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<SequenceDefinition> localVarResp = setSequencePurposeWithHttpInfo(scope, code, setSequencePurposeRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute setSequencePurpose request with HTTP info returned
+         * @return ApiResponse&lt;SequenceDefinition&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The sequence with its new purpose </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SequenceDefinition> executeWithHttpInfo() throws ApiException {
+            return setSequencePurposeWithHttpInfo(scope, code, setSequencePurposeRequest);
+        }
+
+        /**
+         * Execute setSequencePurpose request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;SequenceDefinition&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The sequence with its new purpose </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<SequenceDefinition> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return setSequencePurposeWithHttpInfo(scope, code, setSequencePurposeRequest, opts);
+        }
+
+        /**
+         * Execute setSequencePurpose request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The sequence with its new purpose </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SequenceDefinition> _callback) throws ApiException {
+            return setSequencePurposeAsync(scope, code, setSequencePurposeRequest, _callback);
+        }
+
+        /**
+         * Execute setSequencePurpose request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The sequence with its new purpose </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<SequenceDefinition> _callback, ConfigurationOptions opts) throws ApiException {
+            return setSequencePurposeAsync(scope, code, setSequencePurposeRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] SetSequencePurpose: Set the purpose of a sequence
+     * Set, change or clear what an existing sequence is intended to be used for. Nothing else about the sequence changes: it keeps its scope, code, pattern and bounds, and carries on from its last used value.
+     * @param scope Scope of the sequence. (required)
+     * @param code Code of the sequence. This together with stated scope uniquely identifies the sequence. (required)
+     * @param setSequencePurposeRequest The purpose to give the sequence (required)
+     * @return APIsetSequencePurposeRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sequence with its new purpose </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsetSequencePurposeRequest setSequencePurpose(String scope, String code, SetSequencePurposeRequest setSequencePurposeRequest) {
+        return new APIsetSequencePurposeRequest(scope, code, setSequencePurposeRequest);
     }
 }

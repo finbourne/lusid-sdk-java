@@ -130,7 +130,7 @@ public class SinglePriceDealing {
   }
 
    /**
-   * Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing.
+   * Offer when a net inflow swung the price up, Bid when a net outflow swung it down. Absent when the price did not swing, and when it moved from a Bid or Offer baseline to the mid.
    * @return swingDirection
   **/
   @jakarta.annotation.Nullable
@@ -172,7 +172,7 @@ public class SinglePriceDealing {
   }
 
    /**
-   * Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Absent when the price is the mid or a stored spread was applied to it.
+   * Bid or Offer when the dealing price is that side&#39;s share class price read as published, from a Bid or Offer baseline or a Market swing. Mid when the price moved from a Bid or Offer baseline to the struck mid. Absent when the price is the mid of a Mid baseline or a stored spread was applied to it.
    * @return perValuationSource
   **/
   @jakarta.annotation.Nullable
@@ -214,7 +214,7 @@ public class SinglePriceDealing {
   }
 
    /**
-   * Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is.
+   * Whether the Bid or Offer price in perValuationSource was read including notional dealing costs. Absent when perValuationSource is absent or Mid.
    * @return perValuationIncludesNdc
   **/
   @jakarta.annotation.Nullable

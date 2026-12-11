@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecReviewPreviousInstances;
 import com.finbourne.lusid.model.RecReviewRequiredApproval;
 import com.finbourne.lusid.model.RecReviewRequirementRule;
 import com.google.gson.TypeAdapter;
@@ -65,6 +66,10 @@ public class RecReviewConfiguration {
   public static final String SERIALIZED_NAME_MATCHES = "matches";
   @SerializedName(SERIALIZED_NAME_MATCHES)
   private RecReviewRequirementRule matches;
+
+  public static final String SERIALIZED_NAME_PREVIOUS_INSTANCES = "previousInstances";
+  @SerializedName(SERIALIZED_NAME_PREVIOUS_INSTANCES)
+  private RecReviewPreviousInstances previousInstances;
 
   public static final String SERIALIZED_NAME_REQUIRED_APPROVALS = "requiredApprovals";
   @SerializedName(SERIALIZED_NAME_REQUIRED_APPROVALS)
@@ -136,6 +141,27 @@ public class RecReviewConfiguration {
   }
 
 
+  public RecReviewConfiguration previousInstances(RecReviewPreviousInstances previousInstances) {
+    
+    this.previousInstances = previousInstances;
+    return this;
+  }
+
+   /**
+   * Get previousInstances
+   * @return previousInstances
+  **/
+  @jakarta.annotation.Nullable
+  public RecReviewPreviousInstances getPreviousInstances() {
+    return previousInstances;
+  }
+
+
+  public void setPreviousInstances(RecReviewPreviousInstances previousInstances) {
+    this.previousInstances = previousInstances;
+  }
+
+
   public RecReviewConfiguration requiredApprovals(List<RecReviewRequiredApproval> requiredApprovals) {
     
     this.requiredApprovals = requiredApprovals;
@@ -178,6 +204,7 @@ public class RecReviewConfiguration {
     return Objects.equals(this.openExceptions, recReviewConfiguration.openExceptions) &&
         Objects.equals(this.closedExceptions, recReviewConfiguration.closedExceptions) &&
         Objects.equals(this.matches, recReviewConfiguration.matches) &&
+        Objects.equals(this.previousInstances, recReviewConfiguration.previousInstances) &&
         Objects.equals(this.requiredApprovals, recReviewConfiguration.requiredApprovals);
   }
 
@@ -187,7 +214,7 @@ public class RecReviewConfiguration {
 
   @Override
   public int hashCode() {
-    return Objects.hash(openExceptions, closedExceptions, matches, requiredApprovals);
+    return Objects.hash(openExceptions, closedExceptions, matches, previousInstances, requiredApprovals);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -204,6 +231,7 @@ public class RecReviewConfiguration {
     sb.append("    openExceptions: ").append(toIndentedString(openExceptions)).append("\n");
     sb.append("    closedExceptions: ").append(toIndentedString(closedExceptions)).append("\n");
     sb.append("    matches: ").append(toIndentedString(matches)).append("\n");
+    sb.append("    previousInstances: ").append(toIndentedString(previousInstances)).append("\n");
     sb.append("    requiredApprovals: ").append(toIndentedString(requiredApprovals)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -230,6 +258,7 @@ public class RecReviewConfiguration {
     openapiFields.add("openExceptions");
     openapiFields.add("closedExceptions");
     openapiFields.add("matches");
+    openapiFields.add("previousInstances");
     openapiFields.add("requiredApprovals");
 
     // a set of required properties/fields (JSON key names)
@@ -260,6 +289,10 @@ public class RecReviewConfiguration {
       // validate the optional field `matches`
       if (jsonObj.get("matches") != null && !jsonObj.get("matches").isJsonNull()) {
         RecReviewRequirementRule.validateJsonElement(jsonObj.get("matches"));
+      }
+      // validate the optional field `previousInstances`
+      if (jsonObj.get("previousInstances") != null && !jsonObj.get("previousInstances").isJsonNull()) {
+        RecReviewPreviousInstances.validateJsonElement(jsonObj.get("previousInstances"));
       }
       if (jsonObj.get("requiredApprovals") != null && !jsonObj.get("requiredApprovals").isJsonNull()) {
         JsonArray jsonArrayrequiredApprovals = jsonObj.getAsJsonArray("requiredApprovals");

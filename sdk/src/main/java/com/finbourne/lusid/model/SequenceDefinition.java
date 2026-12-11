@@ -86,6 +86,10 @@ public class SequenceDefinition {
   @SerializedName(SERIALIZED_NAME_PATTERN)
   private String pattern;
 
+  public static final String SERIALIZED_NAME_PURPOSE = "purpose";
+  @SerializedName(SERIALIZED_NAME_PURPOSE)
+  private String purpose;
+
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
   private List<Link> links;
@@ -261,6 +265,27 @@ public class SequenceDefinition {
   }
 
 
+  public SequenceDefinition purpose(String purpose) {
+    
+    this.purpose = purpose;
+    return this;
+  }
+
+   /**
+   * What the values of the sequence are intended to be used for. Null if the sequence has no purpose. Available values: TransactionId, SettlementInstructionId, OrderId, BlockId, PlacementId, ExecutionId, AllocationId, PaymentInstructionId, PaymentRecordId.
+   * @return purpose
+  **/
+  @jakarta.annotation.Nullable
+  public String getPurpose() {
+    return purpose;
+  }
+
+
+  public void setPurpose(String purpose) {
+    this.purpose = purpose;
+  }
+
+
   public SequenceDefinition links(List<Link> links) {
     
     this.links = links;
@@ -308,6 +333,7 @@ public class SequenceDefinition {
         Objects.equals(this.value, sequenceDefinition.value) &&
         Objects.equals(this.cycle, sequenceDefinition.cycle) &&
         Objects.equals(this.pattern, sequenceDefinition.pattern) &&
+        Objects.equals(this.purpose, sequenceDefinition.purpose) &&
         Objects.equals(this.links, sequenceDefinition.links);
   }
 
@@ -317,7 +343,7 @@ public class SequenceDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, increment, minValue, maxValue, start, value, cycle, pattern, links);
+    return Objects.hash(id, increment, minValue, maxValue, start, value, cycle, pattern, purpose, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -339,6 +365,7 @@ public class SequenceDefinition {
     sb.append("    value: ").append(toIndentedString(value)).append("\n");
     sb.append("    cycle: ").append(toIndentedString(cycle)).append("\n");
     sb.append("    pattern: ").append(toIndentedString(pattern)).append("\n");
+    sb.append("    purpose: ").append(toIndentedString(purpose)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -370,6 +397,7 @@ public class SequenceDefinition {
     openapiFields.add("value");
     openapiFields.add("cycle");
     openapiFields.add("pattern");
+    openapiFields.add("purpose");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -406,6 +434,9 @@ public class SequenceDefinition {
       ResourceId.validateJsonElement(jsonObj.get("id"));
       if ((jsonObj.get("pattern") != null && !jsonObj.get("pattern").isJsonNull()) && !jsonObj.get("pattern").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `pattern` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pattern").toString()));
+      }
+      if ((jsonObj.get("purpose") != null && !jsonObj.get("purpose").isJsonNull()) && !jsonObj.get("purpose").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `purpose` to be a primitive type in the JSON string but got `%s`", jsonObj.get("purpose").toString()));
       }
       if (jsonObj.get("links") != null && !jsonObj.get("links").isJsonNull()) {
         JsonArray jsonArraylinks = jsonObj.getAsJsonArray("links");

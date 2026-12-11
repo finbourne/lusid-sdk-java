@@ -59,6 +59,7 @@ import com.finbourne.lusid.model.PagedResourceListOfComplianceRunV3PortfolioResu
 import com.finbourne.lusid.model.PagedResourceListOfComplianceTemplate;
 import com.finbourne.lusid.model.PagedResourceListOfOrderBreachHistory;
 import com.finbourne.lusid.model.RunComplianceV3Request;
+import com.finbourne.lusid.model.RunStandardComplianceV3Request;
 import com.finbourne.lusid.model.SetComplianceV3PortfolioAssignmentRequest;
 import com.finbourne.lusid.model.UpdateComplianceTemplateRequest;
 import com.finbourne.lusid.model.UpsertComplianceRuleGroupV3Request;
@@ -8465,6 +8466,241 @@ public class ComplianceApi {
      */
     public APIrunCompliancePreviewRequest runCompliancePreview(String runScope, String ruleScope, String recipeIdScope, String recipeIdCode) {
         return new APIrunCompliancePreviewRequest(runScope, ruleScope, recipeIdScope, recipeIdCode);
+    }
+    private okhttp3.Call runComplianceV3StandardCall(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback _callback) throws ApiException {
+        return runComplianceV3StandardCall(runStandardComplianceV3Request,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call runComplianceV3StandardCall(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runStandardComplianceV3Request;
+
+        // create path and map variables
+        String localVarPath = "/api/compliance/v3/runs/$standard";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call runComplianceV3StandardValidateBeforeCall(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'runStandardComplianceV3Request' is set
+        if (runStandardComplianceV3Request == null) {
+            throw new ApiException("Missing the required parameter 'runStandardComplianceV3Request' when calling runComplianceV3Standard(Async)");
+        }
+
+        return runComplianceV3StandardCall(runStandardComplianceV3Request, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ComplianceRunV3Info> runComplianceV3StandardWithHttpInfo(RunStandardComplianceV3Request runStandardComplianceV3Request) throws ApiException {
+        okhttp3.Call localVarCall = runComplianceV3StandardValidateBeforeCall(runStandardComplianceV3Request, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ComplianceRunV3Info> runComplianceV3StandardWithHttpInfo(RunStandardComplianceV3Request runStandardComplianceV3Request, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = runComplianceV3StandardValidateBeforeCall(runStandardComplianceV3Request, null, opts);
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call runComplianceV3StandardAsync(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = runComplianceV3StandardValidateBeforeCall(runStandardComplianceV3Request, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call runComplianceV3StandardAsync(RunStandardComplianceV3Request runStandardComplianceV3Request, final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = runComplianceV3StandardValidateBeforeCall(runStandardComplianceV3Request, _callback, opts);
+        Type localVarReturnType = new TypeToken<ComplianceRunV3Info>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIrunComplianceV3StandardRequest {
+        private final RunStandardComplianceV3Request runStandardComplianceV3Request;
+
+        private APIrunComplianceV3StandardRequest(RunStandardComplianceV3Request runStandardComplianceV3Request) {
+            this.runStandardComplianceV3Request = runStandardComplianceV3Request;
+        }
+
+        /**
+         * Build call for runComplianceV3Standard
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return runComplianceV3StandardCall(runStandardComplianceV3Request, _callback);
+        }
+
+        /**
+         * Execute runComplianceV3Standard request
+         * @return ComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3Info execute() throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = runComplianceV3StandardWithHttpInfo(runStandardComplianceV3Request);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute runComplianceV3Standard request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRunV3Info
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3Info execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRunV3Info> localVarResp = runComplianceV3StandardWithHttpInfo(runStandardComplianceV3Request, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute runComplianceV3Standard request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo() throws ApiException {
+            return runComplianceV3StandardWithHttpInfo(runStandardComplianceV3Request);
+        }
+
+        /**
+         * Execute runComplianceV3Standard request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRunV3Info&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3Info> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return runComplianceV3StandardWithHttpInfo(runStandardComplianceV3Request, opts);
+        }
+
+        /**
+         * Execute runComplianceV3Standard request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Info> _callback) throws ApiException {
+            return runComplianceV3StandardAsync(runStandardComplianceV3Request, _callback);
+        }
+
+        /**
+         * Execute runComplianceV3Standard request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3Info> _callback, ConfigurationOptions opts) throws ApiException {
+            return runComplianceV3StandardAsync(runStandardComplianceV3Request, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] RunComplianceV3Standard: [EXPERIMENTAL] Start a Standard run of one or more individual portfolios against the V3 compliance rules  attached to each.
+     * Use this endpoint to evaluate each of one or more individual portfolios on its own against the V3 compliance  rules attached to it at the evaluation asAt, valuing holdings with the supplied recipe. The Schedule picks a  pre-trade run, which includes each portfolio&#39;s live order flow, or a post-trade run, and only the rules whose  schedule includes it are evaluated. An attached rule that is not active is skipped. A portfolio with no rules  attached gets a Success result with no rule results. The run is saved Pending and evaluated in the background:  poll GetComplianceRunV3 for its progress, and list each portfolio&#39;s result with  ListComplianceRunV3PortfolioResults as it is saved. A portfolio whose attached rules cannot be read gets an  Errored result and the others carry on. A post-trade run with neither EvaluationEffectiveAt nor EvaluationAsAt  given raises and updates the portfolios&#39; breaches; any other run leaves them as they are.
+     * @param runStandardComplianceV3Request The portfolios to run, the recipe, the schedule, and optionally the run&#39;s scope and the   datetimes to evaluate at. (required)
+     * @return APIrunComplianceV3StandardRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 202 </td><td> The run as created, Pending. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIrunComplianceV3StandardRequest runComplianceV3Standard(RunStandardComplianceV3Request runStandardComplianceV3Request) {
+        return new APIrunComplianceV3StandardRequest(runStandardComplianceV3Request);
     }
     private okhttp3.Call runComplianceV3TestCall(RunComplianceV3Request runComplianceV3Request, final ApiCallback _callback) throws ApiException {
         return runComplianceV3TestCall(runComplianceV3Request,  _callback, new ConfigurationOptions());

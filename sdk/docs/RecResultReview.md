@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **asAtDecided** | [**OffsetDateTime**](OffsetDateTime.md) | When the decision was last recorded or affirmed. Null while there is no decision, and on results decided before this field was introduced until they are next decided or affirmed. Filterable and sortable. A null sorts last in either direction. | [optional] [default to OffsetDateTime]
 **propagateUntil** | [**OffsetDateTime**](OffsetDateTime.md) | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] [default to OffsetDateTime]
 **propagated** | **Boolean** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | [default to Boolean]
+**adoptedBy** | [**RecResultAdoptedBy**](RecResultAdoptedBy.md) |  | [optional] [default to RecResultAdoptedBy]
 
 ```java
 import com.finbourne.lusid.model.RecResultReview;
@@ -24,6 +25,7 @@ RecResultDecisionGroup DecisionGroup = new RecResultDecisionGroup();
 @jakarta.annotation.Nullable OffsetDateTime AsAtDecided = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime PropagateUntil = OffsetDateTime.now();
 Boolean Propagated = true;
+RecResultAdoptedBy AdoptedBy = new RecResultAdoptedBy();
 
 
 RecResultReview recResultReviewInstance = new RecResultReview()
@@ -32,7 +34,8 @@ RecResultReview recResultReviewInstance = new RecResultReview()
     .DecisionGroup(DecisionGroup)
     .AsAtDecided(AsAtDecided)
     .PropagateUntil(PropagateUntil)
-    .Propagated(Propagated);
+    .Propagated(Propagated)
+    .AdoptedBy(AdoptedBy);
 ```
 
 
