@@ -11,8 +11,9 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
-import com.finbourne.lusid.model.PerpetualProperty;
 import com.finbourne.lusid.model.ResourceId;
+import com.finbourne.lusid.model.WithholdingTaxClaimFutureBooking;
+import com.finbourne.lusid.model.WithholdingTaxClaimPart;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -22,9 +23,7 @@ import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -73,9 +72,9 @@ public class WithholdingTaxClaim {
   @SerializedName(SERIALIZED_NAME_LUSID_INSTRUMENT_ID)
   private String lusidInstrumentId;
 
-  public static final String SERIALIZED_NAME_SUB_HOLDING_KEYS = "subHoldingKeys";
-  @SerializedName(SERIALIZED_NAME_SUB_HOLDING_KEYS)
-  private Map<String, PerpetualProperty> subHoldingKeys;
+  public static final String SERIALIZED_NAME_CUSTODIAN_ACCOUNT_ID = "custodianAccountId";
+  @SerializedName(SERIALIZED_NAME_CUSTODIAN_ACCOUNT_ID)
+  private ResourceId custodianAccountId;
 
   public static final String SERIALIZED_NAME_CURRENCY = "currency";
   @SerializedName(SERIALIZED_NAME_CURRENCY)
@@ -129,17 +128,9 @@ public class WithholdingTaxClaim {
   @SerializedName(SERIALIZED_NAME_INSTRUCTION_IDS)
   private List<String> instructionIds = new ArrayList<>();
 
-  public static final String SERIALIZED_NAME_CORRECTED_UP_BY = "correctedUpBy";
-  @SerializedName(SERIALIZED_NAME_CORRECTED_UP_BY)
-  private java.math.BigDecimal correctedUpBy;
-
   public static final String SERIALIZED_NAME_HELD = "held";
   @SerializedName(SERIALIZED_NAME_HELD)
   private java.math.BigDecimal held;
-
-  public static final String SERIALIZED_NAME_OVERRECEIVED_BY = "overreceivedBy";
-  @SerializedName(SERIALIZED_NAME_OVERRECEIVED_BY)
-  private java.math.BigDecimal overreceivedBy;
 
   public static final String SERIALIZED_NAME_WINDFALL = "windfall";
   @SerializedName(SERIALIZED_NAME_WINDFALL)
@@ -161,6 +152,14 @@ public class WithholdingTaxClaim {
   @SerializedName(SERIALIZED_NAME_FLAGS)
   private List<String> flags;
 
+  public static final String SERIALIZED_NAME_PARTS = "parts";
+  @SerializedName(SERIALIZED_NAME_PARTS)
+  private List<WithholdingTaxClaimPart> parts = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_FUTURE_BOOKINGS = "futureBookings";
+  @SerializedName(SERIALIZED_NAME_FUTURE_BOOKINGS)
+  private List<WithholdingTaxClaimFutureBooking> futureBookings = new ArrayList<>();
+
   public WithholdingTaxClaim() {
   }
 
@@ -171,7 +170,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The id of the claim: the id of the dividend transaction that created it. A dividend with more than one reclaim leg has one claim for each sub-holding key.
+   * The id of the claim: the id of the instrument event that booked its dividends, or the id of the dividend transaction when the dividend is not from an event. The claims of one event that differ in custodian account, currency, pay date or direction have the same id.
    * @return claimId
   **/
   @jakarta.annotation.Nonnull
@@ -248,32 +247,24 @@ public class WithholdingTaxClaim {
   }
 
 
-  public WithholdingTaxClaim subHoldingKeys(Map<String, PerpetualProperty> subHoldingKeys) {
+  public WithholdingTaxClaim custodianAccountId(ResourceId custodianAccountId) {
     
-    this.subHoldingKeys = subHoldingKeys;
-    return this;
-  }
-
-  public WithholdingTaxClaim putSubHoldingKeysItem(String key, PerpetualProperty subHoldingKeysItem) {
-    if (this.subHoldingKeys == null) {
-      this.subHoldingKeys = new HashMap<>();
-    }
-    this.subHoldingKeys.put(key, subHoldingKeysItem);
+    this.custodianAccountId = custodianAccountId;
     return this;
   }
 
    /**
-   * The sub-holding keys of the claim.
-   * @return subHoldingKeys
+   * Get custodianAccountId
+   * @return custodianAccountId
   **/
   @jakarta.annotation.Nullable
-  public Map<String, PerpetualProperty> getSubHoldingKeys() {
-    return subHoldingKeys;
+  public ResourceId getCustodianAccountId() {
+    return custodianAccountId;
   }
 
 
-  public void setSubHoldingKeys(Map<String, PerpetualProperty> subHoldingKeys) {
-    this.subHoldingKeys = subHoldingKeys;
+  public void setCustodianAccountId(ResourceId custodianAccountId) {
+    this.custodianAccountId = custodianAccountId;
   }
 
 
@@ -305,7 +296,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The amount of tax to reclaim, in the claim currency.
+   * The amount of tax to reclaim, in the claim currency: the total of the parts.
    * @return claimAmount
   **/
   @jakarta.annotation.Nonnull
@@ -347,7 +338,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The claim amount in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.
+   * The claim amount in the base currency, at the exchange rate of each dividend&#39;s trade date. Null when a dividend recorded no rate.
    * @return baseAmountAtCreation
   **/
   @jakarta.annotation.Nullable
@@ -368,7 +359,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The amount still owed in the base currency, at the exchange rate of the dividend&#39;s trade date. Null when the dividend recorded no rate.
+   * The amount still owed in the base currency, at the exchange rate of each dividend&#39;s trade date. Null when a dividend recorded no rate.
    * @return baseOutstandingAtCreation
   **/
   @jakarta.annotation.Nullable
@@ -389,7 +380,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The trade date of the dividend that created the claim.
+   * The trade date of the dividends that created the claim. The earliest one, if they differ.
    * @return tradeDate
   **/
   @jakarta.annotation.Nonnull
@@ -410,7 +401,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The datetime at which the claim falls due: the contractual settlement date of its reclaim leg.
+   * The datetime at which the claim falls due: the contractual settlement date of its reclaim legs.
    * @return payDate
   **/
   @jakarta.annotation.Nonnull
@@ -431,7 +422,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The status of the claim. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.
+   * The status of the claim, from the totals of its parts. Available values: Open, PartiallyReceived, FullyReceived, WrittenOff.
    * @return status
   **/
   @jakarta.annotation.Nonnull
@@ -452,7 +443,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The amount received in cash, in the claim currency.
+   * The amount received in cash, in the claim currency: the total of the parts.
    * @return received
   **/
   @jakarta.annotation.Nonnull
@@ -473,7 +464,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The amount written off, in the claim currency.
+   * The amount written off, in the claim currency: the total of the parts.
    * @return writtenOff
   **/
   @jakarta.annotation.Nonnull
@@ -494,7 +485,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The amount still owed, in the claim currency.
+   * The amount still owed, in the claim currency: the total of the parts.
    * @return outstanding
   **/
   @jakarta.annotation.Nonnull
@@ -544,7 +535,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The ids of the settlement instructions that settled or wrote off the claim, in settlement date order.
+   * The ids of the settlement instructions that settled or wrote off a part of the claim, once each, in settlement date order.
    * @return instructionIds
   **/
   @jakarta.annotation.Nonnull
@@ -558,27 +549,6 @@ public class WithholdingTaxClaim {
   }
 
 
-  public WithholdingTaxClaim correctedUpBy(java.math.BigDecimal correctedUpBy) {
-    
-    this.correctedUpBy = correctedUpBy;
-    return this;
-  }
-
-   /**
-   * The amount by which a correction raised the claim after a write-off that states the claim amount at booking, in the claim currency. Null when no such write-off shows a rise that the claim still owes.
-   * @return correctedUpBy
-  **/
-  @jakarta.annotation.Nullable
-  public java.math.BigDecimal getCorrectedUpBy() {
-    return correctedUpBy;
-  }
-
-
-  public void setCorrectedUpBy(java.math.BigDecimal correctedUpBy) {
-    this.correctedUpBy = correctedUpBy;
-  }
-
-
   public WithholdingTaxClaim held(java.math.BigDecimal held) {
     
     this.held = held;
@@ -586,7 +556,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The cash that the claim holds beyond its amount, in the claim currency, with the sign of the claim amount. Zero when it holds none.
+   * The cash that the parts of the claim hold beyond their amounts, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when they hold none.
    * @return held
   **/
   @jakarta.annotation.Nullable
@@ -600,27 +570,6 @@ public class WithholdingTaxClaim {
   }
 
 
-  public WithholdingTaxClaim overreceivedBy(java.math.BigDecimal overreceivedBy) {
-    
-    this.overreceivedBy = overreceivedBy;
-    return this;
-  }
-
-   /**
-   * The part of the held cash that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount at booking that a receipt states, up to the held cash. It has no value when no correction caused held cash.
-   * @return overreceivedBy
-  **/
-  @jakarta.annotation.Nullable
-  public java.math.BigDecimal getOverreceivedBy() {
-    return overreceivedBy;
-  }
-
-
-  public void setOverreceivedBy(java.math.BigDecimal overreceivedBy) {
-    this.overreceivedBy = overreceivedBy;
-  }
-
-
   public WithholdingTaxClaim windfall(java.math.BigDecimal windfall) {
     
     this.windfall = windfall;
@@ -628,7 +577,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount. Zero when none is confirmed.
+   * The held cash that confirmations took as windfall, in the claim currency, with the sign of the claim amount: the total of the parts. Zero when none is confirmed.
    * @return windfall
   **/
   @jakarta.annotation.Nullable
@@ -649,7 +598,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none.
+   * The tax market of the claim: the country of the instrument that paid the dividend, as the withholding tax calculation read it. Null when it read none, or when it read different ones for the dividends of the claim.
    * @return taxMarket
   **/
   @jakarta.annotation.Nullable
@@ -691,7 +640,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, or NoTaxMarket when the claim has no tax market. The rows of one claim id owe money together, so a row can show a reason when another row of its claim owes. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket.
+   * Why a claim that still owes money has no deadline although its portfolio has a claim deadline dataset: NoDeadlineRow when no claim deadline was in force on the pay date for the tax market of the claim, NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when its dividends read different tax markets. The parts of a claim owe money together. Null for any other claim. Available values: NoDeadlineRow, NoTaxMarket, TaxMarketsDiffer.
    * @return noDeadlineReason
   **/
   @jakarta.annotation.Nullable
@@ -720,7 +669,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, so every part of one dividend&#39;s claim shows the same flags. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
+   * The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
    * @return flags
   **/
   @jakarta.annotation.Nullable
@@ -731,6 +680,64 @@ public class WithholdingTaxClaim {
 
   public void setFlags(List<String> flags) {
     this.flags = flags;
+  }
+
+
+  public WithholdingTaxClaim parts(List<WithholdingTaxClaimPart> parts) {
+    
+    this.parts = parts;
+    return this;
+  }
+
+  public WithholdingTaxClaim addPartsItem(WithholdingTaxClaimPart partsItem) {
+    if (this.parts == null) {
+      this.parts = new ArrayList<>();
+    }
+    this.parts.add(partsItem);
+    return this;
+  }
+
+   /**
+   * The parts of the claim: one for each dividend of the claim and each sub-holding key that the dividend booked a reclaim leg under. A claim has at least one part.
+   * @return parts
+  **/
+  @jakarta.annotation.Nonnull
+  public List<WithholdingTaxClaimPart> getParts() {
+    return parts;
+  }
+
+
+  public void setParts(List<WithholdingTaxClaimPart> parts) {
+    this.parts = parts;
+  }
+
+
+  public WithholdingTaxClaim futureBookings(List<WithholdingTaxClaimFutureBooking> futureBookings) {
+    
+    this.futureBookings = futureBookings;
+    return this;
+  }
+
+  public WithholdingTaxClaim addFutureBookingsItem(WithholdingTaxClaimFutureBooking futureBookingsItem) {
+    if (this.futureBookings == null) {
+      this.futureBookings = new ArrayList<>();
+    }
+    this.futureBookings.add(futureBookingsItem);
+    return this;
+  }
+
+   /**
+   * The receipts, write-offs and confirmations of held cash that are booked on the claim for a datetime after the effective datetime of the list, in date order. The list shows what is booked: the amounts and the status of the claim do not count them, and a booking is not shared over the parts. A booking that names an event shows on each claim of the event that it can settle, with its whole amount, so one booking can show on more than one claim. Empty when the claim has none.
+   * @return futureBookings
+  **/
+  @jakarta.annotation.Nonnull
+  public List<WithholdingTaxClaimFutureBooking> getFutureBookings() {
+    return futureBookings;
+  }
+
+
+  public void setFutureBookings(List<WithholdingTaxClaimFutureBooking> futureBookings) {
+    this.futureBookings = futureBookings;
   }
 
 
@@ -748,7 +755,7 @@ public class WithholdingTaxClaim {
         Objects.equals(this.portfolioId, withholdingTaxClaim.portfolioId) &&
         Objects.equals(this.fundId, withholdingTaxClaim.fundId) &&
         Objects.equals(this.lusidInstrumentId, withholdingTaxClaim.lusidInstrumentId) &&
-        Objects.equals(this.subHoldingKeys, withholdingTaxClaim.subHoldingKeys) &&
+        Objects.equals(this.custodianAccountId, withholdingTaxClaim.custodianAccountId) &&
         Objects.equals(this.currency, withholdingTaxClaim.currency) &&
         (this.claimAmount.compareTo(withholdingTaxClaim.getClaimAmount()) == 0) &&
         Objects.equals(this.baseCurrency, withholdingTaxClaim.baseCurrency) &&
@@ -762,14 +769,14 @@ public class WithholdingTaxClaim {
         (this.outstanding.compareTo(withholdingTaxClaim.getOutstanding()) == 0) &&
         Objects.equals(this.ageInDays, withholdingTaxClaim.ageInDays) &&
         Objects.equals(this.instructionIds, withholdingTaxClaim.instructionIds) &&
-        (this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0) &&
         (this.held.compareTo(withholdingTaxClaim.getHeld()) == 0) &&
-        (this.overreceivedBy.compareTo(withholdingTaxClaim.getOverreceivedBy()) == 0) &&
         (this.windfall.compareTo(withholdingTaxClaim.getWindfall()) == 0) &&
         Objects.equals(this.taxMarket, withholdingTaxClaim.taxMarket) &&
         Objects.equals(this.deadline, withholdingTaxClaim.deadline) &&
         Objects.equals(this.noDeadlineReason, withholdingTaxClaim.noDeadlineReason) &&
-        Objects.equals(this.flags, withholdingTaxClaim.flags);
+        Objects.equals(this.flags, withholdingTaxClaim.flags) &&
+        Objects.equals(this.parts, withholdingTaxClaim.parts) &&
+        Objects.equals(this.futureBookings, withholdingTaxClaim.futureBookings);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -778,7 +785,7 @@ public class WithholdingTaxClaim {
 
   @Override
   public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, subHoldingKeys, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, correctedUpBy, held, overreceivedBy, windfall, taxMarket, deadline, noDeadlineReason, flags);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, custodianAccountId, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, held, windfall, taxMarket, deadline, noDeadlineReason, flags, parts, futureBookings);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -796,7 +803,7 @@ public class WithholdingTaxClaim {
     sb.append("    portfolioId: ").append(toIndentedString(portfolioId)).append("\n");
     sb.append("    fundId: ").append(toIndentedString(fundId)).append("\n");
     sb.append("    lusidInstrumentId: ").append(toIndentedString(lusidInstrumentId)).append("\n");
-    sb.append("    subHoldingKeys: ").append(toIndentedString(subHoldingKeys)).append("\n");
+    sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    claimAmount: ").append(toIndentedString(claimAmount)).append("\n");
     sb.append("    baseCurrency: ").append(toIndentedString(baseCurrency)).append("\n");
@@ -810,14 +817,14 @@ public class WithholdingTaxClaim {
     sb.append("    outstanding: ").append(toIndentedString(outstanding)).append("\n");
     sb.append("    ageInDays: ").append(toIndentedString(ageInDays)).append("\n");
     sb.append("    instructionIds: ").append(toIndentedString(instructionIds)).append("\n");
-    sb.append("    correctedUpBy: ").append(toIndentedString(correctedUpBy)).append("\n");
     sb.append("    held: ").append(toIndentedString(held)).append("\n");
-    sb.append("    overreceivedBy: ").append(toIndentedString(overreceivedBy)).append("\n");
     sb.append("    windfall: ").append(toIndentedString(windfall)).append("\n");
     sb.append("    taxMarket: ").append(toIndentedString(taxMarket)).append("\n");
     sb.append("    deadline: ").append(toIndentedString(deadline)).append("\n");
     sb.append("    noDeadlineReason: ").append(toIndentedString(noDeadlineReason)).append("\n");
     sb.append("    flags: ").append(toIndentedString(flags)).append("\n");
+    sb.append("    parts: ").append(toIndentedString(parts)).append("\n");
+    sb.append("    futureBookings: ").append(toIndentedString(futureBookings)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -844,7 +851,7 @@ public class WithholdingTaxClaim {
     openapiFields.add("portfolioId");
     openapiFields.add("fundId");
     openapiFields.add("lusidInstrumentId");
-    openapiFields.add("subHoldingKeys");
+    openapiFields.add("custodianAccountId");
     openapiFields.add("currency");
     openapiFields.add("claimAmount");
     openapiFields.add("baseCurrency");
@@ -858,14 +865,14 @@ public class WithholdingTaxClaim {
     openapiFields.add("outstanding");
     openapiFields.add("ageInDays");
     openapiFields.add("instructionIds");
-    openapiFields.add("correctedUpBy");
     openapiFields.add("held");
-    openapiFields.add("overreceivedBy");
     openapiFields.add("windfall");
     openapiFields.add("taxMarket");
     openapiFields.add("deadline");
     openapiFields.add("noDeadlineReason");
     openapiFields.add("flags");
+    openapiFields.add("parts");
+    openapiFields.add("futureBookings");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -883,6 +890,8 @@ public class WithholdingTaxClaim {
     openapiRequiredFields.add("outstanding");
     openapiRequiredFields.add("ageInDays");
     openapiRequiredFields.add("instructionIds");
+    openapiRequiredFields.add("parts");
+    openapiRequiredFields.add("futureBookings");
   }
 
  /**
@@ -917,6 +926,10 @@ public class WithholdingTaxClaim {
       if (!jsonObj.get("lusidInstrumentId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `lusidInstrumentId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lusidInstrumentId").toString()));
       }
+      // validate the optional field `custodianAccountId`
+      if (jsonObj.get("custodianAccountId") != null && !jsonObj.get("custodianAccountId").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("custodianAccountId"));
+      }
       if (!jsonObj.get("currency").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
       }
@@ -942,6 +955,26 @@ public class WithholdingTaxClaim {
       if (jsonObj.get("flags") != null && !jsonObj.get("flags").isJsonNull() && !jsonObj.get("flags").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `flags` to be an array in the JSON string but got `%s`", jsonObj.get("flags").toString()));
       }
+      // ensure the json data is an array
+      if (!jsonObj.get("parts").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `parts` to be an array in the JSON string but got `%s`", jsonObj.get("parts").toString()));
+      }
+
+      JsonArray jsonArrayparts = jsonObj.getAsJsonArray("parts");
+      // validate the required field `parts` (array)
+      for (int i = 0; i < jsonArrayparts.size(); i++) {
+        WithholdingTaxClaimPart.validateJsonElement(jsonArrayparts.get(i));
+      };
+      // ensure the json data is an array
+      if (!jsonObj.get("futureBookings").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `futureBookings` to be an array in the JSON string but got `%s`", jsonObj.get("futureBookings").toString()));
+      }
+
+      JsonArray jsonArrayfutureBookings = jsonObj.getAsJsonArray("futureBookings");
+      // validate the required field `futureBookings` (array)
+      for (int i = 0; i < jsonArrayfutureBookings.size(); i++) {
+        WithholdingTaxClaimFutureBooking.validateJsonElement(jsonArrayfutureBookings.get(i));
+      };
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10955
+  version: 0.11.10958
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -200984,15 +200984,22 @@ paths:
   /api/withholdingtax/claims/$query:
     post:
       description: "Lists the reclaim claims of the dividends that trade in the given\
-        \ portfolios and portfolio groups, one row per\r\nclaim: the amount to reclaim,\
-        \ what was received and written off, what is still owed, and the status and\
-        \ age of\r\nthe claim. Each claim also shows its tax market, its deadline,\
-        \ and why it has no deadline when it still owes\r\nmoney. Each claim is shown\
-        \ as it stands at the effective datetime. The claims are in the order of the\r\
-        \nportfolios in the request, then by trade date and claim id.\r\n \r\nThe\
-        \ request is refused if the caller may not read one of the portfolios, the\
-        \ withholding tax configuration of\r\na portfolio, or the claim deadline dataset\
-        \ that the configuration names. To read the next page, send the same\r\nrequest\
+        \ portfolios and portfolio groups. A claim is\r\nall the dividends of one\
+        \ instrument event in one portfolio at one custodian account, and a dividend\
+        \ that is\r\nnot from an event is a claim by itself. Each claim shows the\
+        \ amount to reclaim, what was received and written\r\noff, what is still owed,\
+        \ its status and age, and its parts: one for each dividend and sub-holding\
+        \ key. Each\r\nclaim also shows its tax market, its deadline, and why it has\
+        \ no deadline when it still owes money. Each claim\r\nis shown as it stands\
+        \ at the effective datetime, with the bookings that are dated after it. A\
+        \ claim that still\r\nowes money or holds cash is listed even when its trade\
+        \ date is before tradeDateFrom. The claims are in the\r\norder of the portfolios\
+        \ in the request, then by trade date and claim id.\r\n \r\nThe request is\
+        \ refused if the caller may not read one of the portfolios, the withholding\
+        \ tax configuration of\r\na portfolio, the claim deadline dataset that the\
+        \ configuration names, one of the withholding tax properties\r\nthat the list\
+        \ reads from a dividend or a settlement instruction, or the alternative matching\
+        \ property of a\r\nportfolio. To read the next page, send the same\r\nrequest\
         \ body with the page token of the previous response. The token keeps the effective\
         \ datetime and the asAt\r\ndatetime of the first page, so every page reads\
         \ the same claims."
@@ -201096,7 +201103,6 @@ paths:
                     scope: UKLife
                     code: GlobalEquity
                   lusidInstrumentId: LUID_00003D4X
-                  subHoldingKeys: {}
                   currency: GBP
                   claimAmount: 750
                   baseCurrency: GBP
@@ -201114,6 +201120,21 @@ paths:
                   held: 0
                   windfall: 0
                   flags: []
+                  parts:
+                  - dividendTransactionId: DIVIDEND-2026-03
+                    subHoldingKeys: {}
+                    claimAmount: 750
+                    baseAmountAtCreation: 750
+                    baseOutstandingAtCreation: 450
+                    status: PartiallyReceived
+                    received: 300
+                    writtenOff: 0
+                    outstanding: 450
+                    instructionIds:
+                    - RECLAIM-RECEIPT-1
+                    held: 0
+                    windfall: 0
+                  futureBookings: []
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -201126,7 +201147,6 @@ paths:
                     scope: UKLife
                     code: GlobalEquity
                   lusidInstrumentId: LUID_00003D4X
-                  subHoldingKeys: {}
                   currency: GBP
                   claimAmount: 750
                   baseCurrency: GBP
@@ -201144,6 +201164,21 @@ paths:
                   held: 0
                   windfall: 0
                   flags: []
+                  parts:
+                  - dividendTransactionId: DIVIDEND-2026-03
+                    subHoldingKeys: {}
+                    claimAmount: 750
+                    baseAmountAtCreation: 750
+                    baseOutstandingAtCreation: 450
+                    status: PartiallyReceived
+                    received: 300
+                    writtenOff: 0
+                    outstanding: 450
+                    instructionIds:
+                    - RECLAIM-RECEIPT-1
+                    held: 0
+                    windfall: 0
+                  futureBookings: []
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -201156,7 +201191,6 @@ paths:
                     scope: UKLife
                     code: GlobalEquity
                   lusidInstrumentId: LUID_00003D4X
-                  subHoldingKeys: {}
                   currency: GBP
                   claimAmount: 750
                   baseCurrency: GBP
@@ -201174,6 +201208,21 @@ paths:
                   held: 0
                   windfall: 0
                   flags: []
+                  parts:
+                  - dividendTransactionId: DIVIDEND-2026-03
+                    subHoldingKeys: {}
+                    claimAmount: 750
+                    baseAmountAtCreation: 750
+                    baseOutstandingAtCreation: 450
+                    status: PartiallyReceived
+                    received: 300
+                    writtenOff: 0
+                    outstanding: 450
+                    instructionIds:
+                    - RECLAIM-RECEIPT-1
+                    held: 0
+                    windfall: 0
+                  futureBookings: []
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -377888,9 +377937,10 @@ components:
             $ref: '#/components/schemas/PortfolioEntityId'
           type: array
         tradeDateFrom:
-          description: "The earliest dividend trade date to list claims for, as a\
-            \ datetime or cut label. Defaults to the claims of every dividend up to\
-            \ tradeDateTo."
+          description: "The earliest dividend trade date to list closed claims for,\
+            \ as a datetime or cut label. A claim that still owes money or holds cash\
+            \ at the effective datetime is listed even when its trade date is earlier.\
+            \ Defaults to the claims of every dividend up to tradeDateTo."
           format: dateorcutlabel
           nullable: true
           type: string
@@ -417513,34 +417563,25 @@ components:
         previousPage: previousPage
         nextPage: nextPage
         values:
-        - subHoldingKeys:
-            key:
-              referenceData:
-                key:
-                  stringValue: stringValue
-                  numericValue: 6.027456183070403
-              value:
-                metricValue:
-                  unit: unit
-                  value: 0.8008281904610115
-                labelValue: labelValue
-                labelValueSet:
-                  values:
-                  - values
-                  - values
-              key: key
-          noDeadlineReason: noDeadlineReason
-          windfall: 4.145608029883936
-          held: 3.616076749251911
+        - noDeadlineReason: noDeadlineReason
+          windfall: 3.616076749251911
+          futureBookings:
+          - date: 2000-01-23T04:56:07.000+00:00
+            amount: 5.025004791520295
+            kind: kind
+            instructionId: instructionId
+          - date: 2000-01-23T04:56:07.000+00:00
+            amount: 5.025004791520295
+            kind: kind
+            instructionId: instructionId
+          held: 9.301444243932576
           flags:
           - flags
           - flags
           baseCurrency: baseCurrency
           baseOutstandingAtCreation: 1.4658129805029452
-          correctedUpBy: 9.301444243932576
           baseAmountAtCreation: 6.027456183070403
           currency: currency
-          overreceivedBy: 2.027123023002322
           instructionIds:
           - instructionIds
           - instructionIds
@@ -417553,6 +417594,9 @@ components:
           received: 5.962133916683182
           claimId: claimId
           tradeDate: 2000-01-23T04:56:07.000+00:00
+          custodianAccountId:
+            code: code
+            scope: scope
           fundId:
             code: code
             scope: scope
@@ -417560,36 +417604,90 @@ components:
             code: code
             scope: scope
           taxMarket: taxMarket
+          parts:
+          - subHoldingKeys:
+              key:
+                referenceData:
+                  key:
+                    stringValue: stringValue
+                    numericValue: 6.027456183070403
+                value:
+                  metricValue:
+                    unit: unit
+                    value: 0.8008281904610115
+                  labelValue: labelValue
+                  labelValueSet:
+                    values:
+                    - values
+                    - values
+                key: key
+            dividendTransactionId: dividendTransactionId
+            outstanding: 1.4894159098541704
+            windfall: 4.965218492984954
+            held: 7.457744773683766
+            writtenOff: 1.0246457001441578
+            claimAmount: 2.027123023002322
+            received: 1.2315135367772556
+            baseOutstandingAtCreation: 7.386281948385884
+            correctedUpBy: 6.84685269835264
+            baseAmountAtCreation: 4.145608029883936
+            overreceivedBy: 1.1730742509559433
+            instructionIds:
+            - instructionIds
+            - instructionIds
+            status: status
+          - subHoldingKeys:
+              key:
+                referenceData:
+                  key:
+                    stringValue: stringValue
+                    numericValue: 6.027456183070403
+                value:
+                  metricValue:
+                    unit: unit
+                    value: 0.8008281904610115
+                  labelValue: labelValue
+                  labelValueSet:
+                    values:
+                    - values
+                    - values
+                key: key
+            dividendTransactionId: dividendTransactionId
+            outstanding: 1.4894159098541704
+            windfall: 4.965218492984954
+            held: 7.457744773683766
+            writtenOff: 1.0246457001441578
+            claimAmount: 2.027123023002322
+            received: 1.2315135367772556
+            baseOutstandingAtCreation: 7.386281948385884
+            correctedUpBy: 6.84685269835264
+            baseAmountAtCreation: 4.145608029883936
+            overreceivedBy: 1.1730742509559433
+            instructionIds:
+            - instructionIds
+            - instructionIds
+            status: status
           payDate: 2000-01-23T04:56:07.000+00:00
           status: status
-        - subHoldingKeys:
-            key:
-              referenceData:
-                key:
-                  stringValue: stringValue
-                  numericValue: 6.027456183070403
-              value:
-                metricValue:
-                  unit: unit
-                  value: 0.8008281904610115
-                labelValue: labelValue
-                labelValueSet:
-                  values:
-                  - values
-                  - values
-              key: key
-          noDeadlineReason: noDeadlineReason
-          windfall: 4.145608029883936
-          held: 3.616076749251911
+        - noDeadlineReason: noDeadlineReason
+          windfall: 3.616076749251911
+          futureBookings:
+          - date: 2000-01-23T04:56:07.000+00:00
+            amount: 5.025004791520295
+            kind: kind
+            instructionId: instructionId
+          - date: 2000-01-23T04:56:07.000+00:00
+            amount: 5.025004791520295
+            kind: kind
+            instructionId: instructionId
+          held: 9.301444243932576
           flags:
           - flags
           - flags
           baseCurrency: baseCurrency
           baseOutstandingAtCreation: 1.4658129805029452
-          correctedUpBy: 9.301444243932576
           baseAmountAtCreation: 6.027456183070403
           currency: currency
-          overreceivedBy: 2.027123023002322
           instructionIds:
           - instructionIds
           - instructionIds
@@ -417602,6 +417700,9 @@ components:
           received: 5.962133916683182
           claimId: claimId
           tradeDate: 2000-01-23T04:56:07.000+00:00
+          custodianAccountId:
+            code: code
+            scope: scope
           fundId:
             code: code
             scope: scope
@@ -417609,6 +417710,69 @@ components:
             code: code
             scope: scope
           taxMarket: taxMarket
+          parts:
+          - subHoldingKeys:
+              key:
+                referenceData:
+                  key:
+                    stringValue: stringValue
+                    numericValue: 6.027456183070403
+                value:
+                  metricValue:
+                    unit: unit
+                    value: 0.8008281904610115
+                  labelValue: labelValue
+                  labelValueSet:
+                    values:
+                    - values
+                    - values
+                key: key
+            dividendTransactionId: dividendTransactionId
+            outstanding: 1.4894159098541704
+            windfall: 4.965218492984954
+            held: 7.457744773683766
+            writtenOff: 1.0246457001441578
+            claimAmount: 2.027123023002322
+            received: 1.2315135367772556
+            baseOutstandingAtCreation: 7.386281948385884
+            correctedUpBy: 6.84685269835264
+            baseAmountAtCreation: 4.145608029883936
+            overreceivedBy: 1.1730742509559433
+            instructionIds:
+            - instructionIds
+            - instructionIds
+            status: status
+          - subHoldingKeys:
+              key:
+                referenceData:
+                  key:
+                    stringValue: stringValue
+                    numericValue: 6.027456183070403
+                value:
+                  metricValue:
+                    unit: unit
+                    value: 0.8008281904610115
+                  labelValue: labelValue
+                  labelValueSet:
+                    values:
+                    - values
+                    - values
+                key: key
+            dividendTransactionId: dividendTransactionId
+            outstanding: 1.4894159098541704
+            windfall: 4.965218492984954
+            held: 7.457744773683766
+            writtenOff: 1.0246457001441578
+            claimAmount: 2.027123023002322
+            received: 1.2315135367772556
+            baseOutstandingAtCreation: 7.386281948385884
+            correctedUpBy: 6.84685269835264
+            baseAmountAtCreation: 4.145608029883936
+            overreceivedBy: 1.1730742509559433
+            instructionIds:
+            - instructionIds
+            - instructionIds
+            status: status
           payDate: 2000-01-23T04:56:07.000+00:00
           status: status
         links:
@@ -487388,34 +487552,25 @@ components:
     WithholdingTaxClaim:
       additionalProperties: false
       example:
-        subHoldingKeys:
-          key:
-            referenceData:
-              key:
-                stringValue: stringValue
-                numericValue: 6.027456183070403
-            value:
-              metricValue:
-                unit: unit
-                value: 0.8008281904610115
-              labelValue: labelValue
-              labelValueSet:
-                values:
-                - values
-                - values
-            key: key
         noDeadlineReason: noDeadlineReason
-        windfall: 4.145608029883936
-        held: 3.616076749251911
+        windfall: 3.616076749251911
+        futureBookings:
+        - date: 2000-01-23T04:56:07.000+00:00
+          amount: 5.025004791520295
+          kind: kind
+          instructionId: instructionId
+        - date: 2000-01-23T04:56:07.000+00:00
+          amount: 5.025004791520295
+          kind: kind
+          instructionId: instructionId
+        held: 9.301444243932576
         flags:
         - flags
         - flags
         baseCurrency: baseCurrency
         baseOutstandingAtCreation: 1.4658129805029452
-        correctedUpBy: 9.301444243932576
         baseAmountAtCreation: 6.027456183070403
         currency: currency
-        overreceivedBy: 2.027123023002322
         instructionIds:
         - instructionIds
         - instructionIds
@@ -487428,6 +487583,9 @@ components:
         received: 5.962133916683182
         claimId: claimId
         tradeDate: 2000-01-23T04:56:07.000+00:00
+        custodianAccountId:
+          code: code
+          scope: scope
         fundId:
           code: code
           scope: scope
@@ -487435,13 +487593,77 @@ components:
           code: code
           scope: scope
         taxMarket: taxMarket
+        parts:
+        - subHoldingKeys:
+            key:
+              referenceData:
+                key:
+                  stringValue: stringValue
+                  numericValue: 6.027456183070403
+              value:
+                metricValue:
+                  unit: unit
+                  value: 0.8008281904610115
+                labelValue: labelValue
+                labelValueSet:
+                  values:
+                  - values
+                  - values
+              key: key
+          dividendTransactionId: dividendTransactionId
+          outstanding: 1.4894159098541704
+          windfall: 4.965218492984954
+          held: 7.457744773683766
+          writtenOff: 1.0246457001441578
+          claimAmount: 2.027123023002322
+          received: 1.2315135367772556
+          baseOutstandingAtCreation: 7.386281948385884
+          correctedUpBy: 6.84685269835264
+          baseAmountAtCreation: 4.145608029883936
+          overreceivedBy: 1.1730742509559433
+          instructionIds:
+          - instructionIds
+          - instructionIds
+          status: status
+        - subHoldingKeys:
+            key:
+              referenceData:
+                key:
+                  stringValue: stringValue
+                  numericValue: 6.027456183070403
+              value:
+                metricValue:
+                  unit: unit
+                  value: 0.8008281904610115
+                labelValue: labelValue
+                labelValueSet:
+                  values:
+                  - values
+                  - values
+              key: key
+          dividendTransactionId: dividendTransactionId
+          outstanding: 1.4894159098541704
+          windfall: 4.965218492984954
+          held: 7.457744773683766
+          writtenOff: 1.0246457001441578
+          claimAmount: 2.027123023002322
+          received: 1.2315135367772556
+          baseOutstandingAtCreation: 7.386281948385884
+          correctedUpBy: 6.84685269835264
+          baseAmountAtCreation: 4.145608029883936
+          overreceivedBy: 1.1730742509559433
+          instructionIds:
+          - instructionIds
+          - instructionIds
+          status: status
         payDate: 2000-01-23T04:56:07.000+00:00
         status: status
       properties:
         claimId:
-          description: "The id of the claim: the id of the dividend transaction that\
-            \ created it. A dividend with more than one reclaim leg has one claim\
-            \ for each sub-holding key."
+          description: "The id of the claim: the id of the instrument event that booked\
+            \ its dividends, or the id of the dividend transaction when the dividend\
+            \ is not from an event. The claims of one event that differ in custodian\
+            \ account, currency, pay date or direction have the same id."
           minLength: 1
           type: string
         portfolioId:
@@ -487452,18 +487674,15 @@ components:
           description: The LUSID instrument id of the instrument that paid the dividend.
           minLength: 1
           type: string
-        subHoldingKeys:
-          additionalProperties:
-            $ref: '#/components/schemas/PerpetualProperty'
-          description: The sub-holding keys of the claim.
-          nullable: true
-          type: object
+        custodianAccountId:
+          $ref: '#/components/schemas/ResourceId'
         currency:
           description: The currency of the claim.
           minLength: 1
           type: string
         claimAmount:
-          description: "The amount of tax to reclaim, in the claim currency."
+          description: "The amount of tax to reclaim, in the claim currency: the total\
+            \ of the parts."
           format: double
           type: number
         baseCurrency:
@@ -487472,41 +487691,45 @@ components:
           type: string
         baseAmountAtCreation:
           description: "The claim amount in the base currency, at the exchange rate\
-            \ of the dividend's trade date. Null when the dividend recorded no rate."
+            \ of each dividend's trade date. Null when a dividend recorded no rate."
           format: double
           nullable: true
           type: number
         baseOutstandingAtCreation:
           description: "The amount still owed in the base currency, at the exchange\
-            \ rate of the dividend's trade date. Null when the dividend recorded no\
+            \ rate of each dividend's trade date. Null when a dividend recorded no\
             \ rate."
           format: double
           nullable: true
           type: number
         tradeDate:
-          description: The trade date of the dividend that created the claim.
+          description: "The trade date of the dividends that created the claim. The\
+            \ earliest one, if they differ."
           format: date-time
           type: string
         payDate:
           description: "The datetime at which the claim falls due: the contractual\
-            \ settlement date of its reclaim leg."
+            \ settlement date of its reclaim legs."
           format: date-time
           type: string
         status:
-          description: "The status of the claim. Available values: Open, PartiallyReceived,\
-            \ FullyReceived, WrittenOff."
+          description: "The status of the claim, from the totals of its parts. Available\
+            \ values: Open, PartiallyReceived, FullyReceived, WrittenOff."
           minLength: 1
           type: string
         received:
-          description: "The amount received in cash, in the claim currency."
+          description: "The amount received in cash, in the claim currency: the total\
+            \ of the parts."
           format: double
           type: number
         writtenOff:
-          description: "The amount written off, in the claim currency."
+          description: "The amount written off, in the claim currency: the total of\
+            \ the parts."
           format: double
           type: number
         outstanding:
-          description: "The amount still owed, in the claim currency."
+          description: "The amount still owed, in the claim currency: the total of\
+            \ the parts."
           format: double
           type: number
         ageInDays:
@@ -487516,41 +487739,27 @@ components:
           type: integer
         instructionIds:
           description: "The ids of the settlement instructions that settled or wrote\
-            \ off the claim, in settlement date order."
+            \ off a part of the claim, once each, in settlement date order."
           items:
             type: string
           type: array
-        correctedUpBy:
-          description: "The amount by which a correction raised the claim after a\
-            \ write-off that states the claim amount at booking, in the claim currency.\
-            \ Null when no such write-off shows a rise that the claim still owes."
-          format: double
-          nullable: true
-          type: number
         held:
-          description: "The cash that the claim holds beyond its amount, in the claim\
-            \ currency, with the sign of the claim amount. Zero when it holds none."
+          description: "The cash that the parts of the claim hold beyond their amounts,\
+            \ in the claim currency, with the sign of the claim amount: the total\
+            \ of the parts. Zero when they hold none."
           format: double
-          type: number
-        overreceivedBy:
-          description: "The part of the held cash that a correction caused, in the\
-            \ claim currency, with the sign of the claim amount: the amount by which\
-            \ the claim is now below the claim amount at booking that a receipt states,\
-            \ up to the held cash. It has no value when no correction caused held\
-            \ cash."
-          format: double
-          nullable: true
           type: number
         windfall:
           description: "The held cash that confirmations took as windfall, in the\
-            \ claim currency, with the sign of the claim amount. Zero when none is\
-            \ confirmed."
+            \ claim currency, with the sign of the claim amount: the total of the\
+            \ parts. Zero when none is confirmed."
           format: double
           type: number
         taxMarket:
           description: "The tax market of the claim: the country of the instrument\
             \ that paid the dividend, as the withholding tax calculation read it.\
-            \ Null when it read none."
+            \ Null when it read none, or when it read different ones for the dividends\
+            \ of the claim."
           nullable: true
           type: string
         deadline:
@@ -487567,10 +487776,10 @@ components:
           description: "Why a claim that still owes money has no deadline although\
             \ its portfolio has a claim deadline dataset: NoDeadlineRow when no claim\
             \ deadline was in force on the pay date for the tax market of the claim,\
-            \ or NoTaxMarket when the claim has no tax market. The rows of one claim\
-            \ id owe money together, so a row can show a reason when another row of\
-            \ its claim owes. Null for any other claim. Available values: NoDeadlineRow,\
-            \ NoTaxMarket."
+            \ NoTaxMarket when the claim has no tax market, or TaxMarketsDiffer when\
+            \ its dividends read different tax markets. The parts of a claim owe money\
+            \ together. Null for any other claim. Available values: NoDeadlineRow,\
+            \ NoTaxMarket, TaxMarketsDiffer."
           nullable: true
           type: string
         flags:
@@ -487580,13 +487789,30 @@ components:
             \ claim deadline applies to it, CashHeld when a part of the claim holds\
             \ cash beyond its amount, also when another part still owes money, Overreceived\
             \ when a correction caused held cash, and CorrectedUp when a correction\
-            \ raised the claim after a write-off. A flag is for the whole claim, so\
-            \ every part of one dividend's claim shows the same flags. Empty when\
-            \ the claim has none. Available values: Expired, NoDeadline, CashHeld,\
-            \ Overreceived, CorrectedUp."
+            \ raised the claim after a write-off. A flag is for the whole claim, also\
+            \ when only one part raises it. Empty when the claim has none. Available\
+            \ values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp."
           items:
             type: string
           nullable: true
+          type: array
+        parts:
+          description: "The parts of the claim: one for each dividend of the claim\
+            \ and each sub-holding key that the dividend booked a reclaim leg under.\
+            \ A claim has at least one part."
+          items:
+            $ref: '#/components/schemas/WithholdingTaxClaimPart'
+          type: array
+        futureBookings:
+          description: "The receipts, write-offs and confirmations of held cash that\
+            \ are booked on the claim for a datetime after the effective datetime\
+            \ of the list, in date order. The list shows what is booked: the amounts\
+            \ and the status of the claim do not count them, and a booking is not\
+            \ shared over the parts. A booking that names an event shows on each claim\
+            \ of the event that it can settle, with its whole amount, so one booking\
+            \ can show on more than one claim. Empty when the claim has none."
+          items:
+            $ref: '#/components/schemas/WithholdingTaxClaimFutureBooking'
           type: array
       required:
       - ageInDays
@@ -487594,9 +487820,11 @@ components:
       - claimAmount
       - claimId
       - currency
+      - futureBookings
       - instructionIds
       - lusidInstrumentId
       - outstanding
+      - parts
       - payDate
       - portfolioId
       - received
@@ -487669,6 +487897,162 @@ components:
       - effectiveAtEntered
       - relationalDatasetDefinitionId
       - taxMarket
+      type: object
+    WithholdingTaxClaimFutureBooking:
+      additionalProperties: false
+      example:
+        date: 2000-01-23T04:56:07.000+00:00
+        amount: 5.025004791520295
+        kind: kind
+        instructionId: instructionId
+      properties:
+        instructionId:
+          description: The id of the settlement instruction that is the booking.
+          minLength: 1
+          type: string
+        kind:
+          description: "What the booking is: Receipt for cash, WriteOff for a write-off,\
+            \ or HeldConfirmation for a confirmation of held cash as windfall. Available\
+            \ values: Receipt, WriteOff, HeldConfirmation."
+          minLength: 1
+          type: string
+        amount:
+          description: "The booked amount in the claim currency, with the sign of\
+            \ the instruction. Null when a receipt in another currency states no amount\
+            \ in the claim currency."
+          format: double
+          nullable: true
+          type: number
+        date:
+          description: The actual settlement datetime of the booking.
+          format: date-time
+          type: string
+      required:
+      - date
+      - instructionId
+      - kind
+      type: object
+    WithholdingTaxClaimPart:
+      additionalProperties: false
+      example:
+        subHoldingKeys:
+          key:
+            referenceData:
+              key:
+                stringValue: stringValue
+                numericValue: 6.027456183070403
+            value:
+              metricValue:
+                unit: unit
+                value: 0.8008281904610115
+              labelValue: labelValue
+              labelValueSet:
+                values:
+                - values
+                - values
+            key: key
+        dividendTransactionId: dividendTransactionId
+        outstanding: 1.4894159098541704
+        windfall: 4.965218492984954
+        held: 7.457744773683766
+        writtenOff: 1.0246457001441578
+        claimAmount: 2.027123023002322
+        received: 1.2315135367772556
+        baseOutstandingAtCreation: 7.386281948385884
+        correctedUpBy: 6.84685269835264
+        baseAmountAtCreation: 4.145608029883936
+        overreceivedBy: 1.1730742509559433
+        instructionIds:
+        - instructionIds
+        - instructionIds
+        status: status
+      properties:
+        dividendTransactionId:
+          description: The id of the dividend transaction that booked the part.
+          minLength: 1
+          type: string
+        subHoldingKeys:
+          additionalProperties:
+            $ref: '#/components/schemas/PerpetualProperty'
+          description: The sub-holding keys of the part.
+          nullable: true
+          type: object
+        claimAmount:
+          description: "The amount of tax to reclaim on the part, in the claim currency."
+          format: double
+          type: number
+        baseAmountAtCreation:
+          description: "The amount of the part in the base currency, at the exchange\
+            \ rate of the dividend's trade date. Null when the dividend recorded no\
+            \ rate."
+          format: double
+          nullable: true
+          type: number
+        baseOutstandingAtCreation:
+          description: "The amount that the part still owes in the base currency,\
+            \ at the exchange rate of the dividend's trade date. Null when the dividend\
+            \ recorded no rate."
+          format: double
+          nullable: true
+          type: number
+        status:
+          description: "The status of the part. Available values: Open, PartiallyReceived,\
+            \ FullyReceived, WrittenOff."
+          minLength: 1
+          type: string
+        received:
+          description: "The amount received in cash on the part, in the claim currency."
+          format: double
+          type: number
+        writtenOff:
+          description: "The amount written off on the part, in the claim currency."
+          format: double
+          type: number
+        outstanding:
+          description: "The amount that the part still owes, in the claim currency."
+          format: double
+          type: number
+        instructionIds:
+          description: "The ids of the settlement instructions that settled or wrote\
+            \ off the part, in settlement date order."
+          items:
+            type: string
+          type: array
+        correctedUpBy:
+          description: "The amount by which a correction raised the part after a write-off\
+            \ that states the claim amount at booking, in the claim currency. Null\
+            \ when no such write-off shows a rise that the part still owes."
+          format: double
+          nullable: true
+          type: number
+        held:
+          description: "The cash that the part holds beyond its amount, in the claim\
+            \ currency, with the sign of the claim amount. Zero when it holds none."
+          format: double
+          type: number
+        overreceivedBy:
+          description: "The part of the held cash that a correction caused, in the\
+            \ claim currency, with the sign of the claim amount: the amount by which\
+            \ the part is now below the claim amount at booking that a receipt states,\
+            \ up to the held cash. It has no value when no correction caused held\
+            \ cash."
+          format: double
+          nullable: true
+          type: number
+        windfall:
+          description: "The held cash of the part that confirmations took as windfall,\
+            \ in the claim currency, with the sign of the claim amount. Zero when\
+            \ none is confirmed."
+          format: double
+          type: number
+      required:
+      - claimAmount
+      - dividendTransactionId
+      - instructionIds
+      - outstanding
+      - received
+      - status
+      - writtenOff
       type: object
     WithholdingTaxConfiguration:
       additionalProperties: false
