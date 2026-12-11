@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **transactionClass** | **String** | Relates types of a similar class. E.g. Buy/Sell, StockIn/StockOut | [default to String]
 **transactionRoles** | **String** | Transactions role within a class. E.g. Increase a long position. Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles. | [default to String]
 **isDefault** | **Boolean** | IsDefault is a flag that denotes the default alias for a source. There can only be, at most, one per source. | [optional] [default to Boolean]
+**name** | **String** | An optional readable name for the transaction type. | [optional] [default to String]
 
 ```java
 import com.finbourne.lusid.model.TransactionTypeAlias;
@@ -21,6 +22,7 @@ String Description = "example Description";
 String TransactionClass = "example TransactionClass";
 String TransactionRoles = "example TransactionRoles";
 Boolean IsDefault = true;
+@jakarta.annotation.Nullable String Name = "example Name";
 
 
 TransactionTypeAlias transactionTypeAliasInstance = new TransactionTypeAlias()
@@ -28,7 +30,8 @@ TransactionTypeAlias transactionTypeAliasInstance = new TransactionTypeAlias()
     .Description(Description)
     .TransactionClass(TransactionClass)
     .TransactionRoles(TransactionRoles)
-    .IsDefault(IsDefault);
+    .IsDefault(IsDefault)
+    .Name(Name);
 ```
 
 

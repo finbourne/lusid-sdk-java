@@ -152,6 +152,7 @@ InstrumentEventType method = InstrumentEventType.FULLCALLEVENT;
 InstrumentEventType method = InstrumentEventType.PARTIALCALLEVENT;
 InstrumentEventType method = InstrumentEventType.CASHONACCOUNTEVENT;
 InstrumentEventType method = InstrumentEventType.INFORMATIONNOTICEEVENT;
+InstrumentEventType method = InstrumentEventType.MBSMATURITYEVENT;
 ```
 
 

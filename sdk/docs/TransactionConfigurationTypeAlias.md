@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **source** | **String** | Used to group a set of transaction types | [optional] [default to String]
 **transactionRoles** | **String** | Transactions role within a class. E.g. Increase a long position. Available values: None, LongLonger, LongShorter, ShortShorter, Shorter, ShortLonger, Longer, AllRoles. | [default to String]
 **isDefault** | **Boolean** | IsDefault is a flag that denotes the default alias for a source. There can only be, at most, one per source. | [optional] [default to Boolean]
+**name** | **String** | An optional readable name for the transaction type. | [optional] [default to String]
 
 ```java
 import com.finbourne.lusid.model.TransactionConfigurationTypeAlias;
@@ -25,6 +26,7 @@ String TransactionClass = "example TransactionClass";
 @jakarta.annotation.Nullable String Source = "example Source";
 String TransactionRoles = "example TransactionRoles";
 Boolean IsDefault = true;
+@jakarta.annotation.Nullable String Name = "example Name";
 
 
 TransactionConfigurationTypeAlias transactionConfigurationTypeAliasInstance = new TransactionConfigurationTypeAlias()
@@ -34,7 +36,8 @@ TransactionConfigurationTypeAlias transactionConfigurationTypeAliasInstance = ne
     .TransactionGroup(TransactionGroup)
     .Source(Source)
     .TransactionRoles(TransactionRoles)
-    .IsDefault(IsDefault);
+    .IsDefault(IsDefault)
+    .Name(Name);
 ```
 
 

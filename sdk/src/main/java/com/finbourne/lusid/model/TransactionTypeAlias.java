@@ -18,6 +18,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -68,6 +69,10 @@ public class TransactionTypeAlias {
   public static final String SERIALIZED_NAME_IS_DEFAULT = "isDefault";
   @SerializedName(SERIALIZED_NAME_IS_DEFAULT)
   private Boolean isDefault;
+
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  private String name;
 
   public TransactionTypeAlias() {
   }
@@ -177,6 +182,27 @@ public class TransactionTypeAlias {
   }
 
 
+  public TransactionTypeAlias name(String name) {
+    
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * An optional readable name for the transaction type.
+   * @return name
+  **/
+  @jakarta.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -191,12 +217,24 @@ public class TransactionTypeAlias {
         Objects.equals(this.description, transactionTypeAlias.description) &&
         Objects.equals(this.transactionClass, transactionTypeAlias.transactionClass) &&
         Objects.equals(this.transactionRoles, transactionTypeAlias.transactionRoles) &&
-        Objects.equals(this.isDefault, transactionTypeAlias.isDefault);
+        Objects.equals(this.isDefault, transactionTypeAlias.isDefault) &&
+        Objects.equals(this.name, transactionTypeAlias.name);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, description, transactionClass, transactionRoles, isDefault);
+    return Objects.hash(type, description, transactionClass, transactionRoles, isDefault, name);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -208,6 +246,7 @@ public class TransactionTypeAlias {
     sb.append("    transactionClass: ").append(toIndentedString(transactionClass)).append("\n");
     sb.append("    transactionRoles: ").append(toIndentedString(transactionRoles)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -235,6 +274,7 @@ public class TransactionTypeAlias {
     openapiFields.add("transactionClass");
     openapiFields.add("transactionRoles");
     openapiFields.add("isDefault");
+    openapiFields.add("name");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -275,6 +315,9 @@ public class TransactionTypeAlias {
       }
       if (!jsonObj.get("transactionRoles").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `transactionRoles` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transactionRoles").toString()));
+      }
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
   }
 

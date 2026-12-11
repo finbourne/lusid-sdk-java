@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10938
+  version: 0.11.10955
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -86624,7 +86624,7 @@ paths:
           \ CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent,\
           \ InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent,\
           \ DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent,\
-          \ CashOnAccountEvent, InformationNoticeEvent."
+          \ CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent."
         explode: false
         in: path
         name: instrumentEventType
@@ -86749,7 +86749,7 @@ paths:
           \ CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent,\
           \ InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent,\
           \ DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent,\
-          \ CashOnAccountEvent, InformationNoticeEvent."
+          \ CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent."
         explode: false
         in: path
         name: instrumentEventType
@@ -86882,7 +86882,7 @@ paths:
           \ CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent,\
           \ InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent,\
           \ DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent,\
-          \ CashOnAccountEvent, InformationNoticeEvent."
+          \ CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent."
         explode: false
         in: path
         name: instrumentEventType
@@ -87121,7 +87121,7 @@ paths:
           \ CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent,\
           \ InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent,\
           \ DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent,\
-          \ CashOnAccountEvent, InformationNoticeEvent."
+          \ CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent."
         explode: false
         in: path
         name: instrumentEventType
@@ -87361,7 +87361,7 @@ paths:
           \ CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent,\
           \ InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent,\
           \ DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent,\
-          \ CashOnAccountEvent, InformationNoticeEvent."
+          \ CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent."
         explode: false
         in: path
         name: instrumentEventType
@@ -211654,7 +211654,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -211794,6 +211795,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - dividendCurrency
@@ -212534,7 +212536,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -212674,6 +212677,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -219517,7 +219521,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -219657,6 +219662,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -219754,7 +219760,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -219894,6 +219901,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amountReduced
@@ -222873,7 +222881,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -223013,6 +223022,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -229673,7 +229683,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -229813,6 +229824,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -229892,7 +229904,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -230032,6 +230045,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -230311,7 +230325,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -230451,6 +230466,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - agreedCleanPrice
@@ -230619,7 +230635,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -230759,6 +230776,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - agreedCleanPrice
@@ -230875,6 +230893,21 @@ components:
               \ instrument events are not affected. Applies to Bond, ComplexBond\r\
               \nand InflationLinkedBond. Defaults to false.\r\nCannot be combined\
               \ with SpreadAnchoredRisk."
+            nullable: true
+            type: boolean
+          projectUnfixedCashFlows:
+            description: "When true, a floating ComplexBond's unfixed coupons are\
+              \ reported projected off the index projection curve,\r\nor the discounting\
+              \ curve when the recipe resolves none, as the yield, duration and z-spread\
+              \ analytics project\r\nthem, instead of the last fixing carried flat.\
+              \ This applies to every floating index: an IBOR or RFR coupon is\r\n\
+              projected as its forward, and a swap-rate (CMS) coupon as the forward\
+              \ par swap rate when its index convention\r\ncarries the swap's fixed\
+              \ leg.\r\nAffects GetPortfolioCashFlows, GetPortfolioCashLadder, GetPortfolioCashStatement\
+              \ and GetBucketedCashFlows only.\r\nGetUpsertableCashFlows, instrument\
+              \ events, and any transactions generated or booked from them keep the\
+              \ last\r\nfixing carried flat.\r\nDefaults to false - the last fixing\
+              \ carried flat - when not supplied."
             nullable: true
             type: boolean
           modelOptionsType:
@@ -231128,7 +231161,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -231268,6 +231302,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - callPrice
@@ -231347,7 +231382,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -231487,6 +231523,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -231616,7 +231653,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -231756,6 +231794,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -235854,7 +235893,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -235994,6 +236034,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - exerciseCurrency
@@ -237252,7 +237293,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -237392,6 +237434,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -237738,7 +237781,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -237878,6 +237922,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -238018,7 +238063,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -238158,6 +238204,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -238249,7 +238296,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -238389,6 +238437,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashElections
@@ -238472,7 +238521,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -238612,6 +238662,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashElections
@@ -239072,7 +239123,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -239212,6 +239264,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - direction
@@ -239341,7 +239394,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -239481,6 +239535,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -239558,7 +239613,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -239698,6 +239754,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashFlowPerUnit
@@ -240235,7 +240292,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -240375,6 +240433,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashElections
@@ -240462,7 +240521,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -240602,6 +240662,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashElections
@@ -240887,7 +240948,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -241027,6 +241089,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashFlowValue
@@ -241439,7 +241502,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -241579,6 +241643,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -241780,7 +241845,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -241920,6 +241986,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -242534,7 +242601,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -242674,6 +242742,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - constituentWeight
@@ -242863,7 +242932,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -243003,6 +243073,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - changeType
@@ -244012,7 +244083,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -244152,6 +244224,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -244900,7 +244973,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -245040,6 +245114,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -246437,18 +246512,18 @@ components:
         instrument:
           $ref: '#/components/schemas/MasteredInstrument'
         collateralStartDate:
-          description: "The date from which the instrument is held as collateral for\
-            \ this repurchase agreement.\r\nRead only: an instrument upsert cannot\
-            \ set or change it. An existing value must be sent back unchanged.\r\n\
-            When not set, the instrument is held from the StartDate of the FlexibleRepo."
+          description: "Deprecated. The date from which the instrument is held as\
+            \ collateral for this repurchase agreement. Not read:\r\nthe collateral\
+            \ timeline is derived from the FlexibleRepoCollateralSubstitutionEvents\
+            \ stored against the repo."
           format: date-time
           nullable: true
           type: string
         collateralEndDate:
-          description: "The date on which the instrument stops being held as collateral\
-            \ for this repurchase agreement.\r\nRead only: an instrument upsert cannot\
-            \ set or change it. An existing value must be sent back unchanged.\r\n\
-            When not set, the instrument is held until the MaturityDate of the FlexibleRepo."
+          description: "Deprecated. The date on which the instrument stops being held\
+            \ as collateral for this repurchase agreement. Not\r\nread: the collateral\
+            \ timeline is derived from the FlexibleRepoCollateralSubstitutionEvents\
+            \ stored against the\r\nrepo."
           format: date-time
           nullable: true
           type: string
@@ -247056,7 +247131,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -247196,6 +247272,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -247412,7 +247489,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -247552,6 +247630,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - domCcy
@@ -247631,7 +247710,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -247771,6 +247851,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -254911,7 +254992,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -255051,6 +255133,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -255445,7 +255528,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -255585,6 +255669,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - contractDetails
@@ -255801,7 +255886,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -255941,6 +256027,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -262449,7 +262536,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -262589,6 +262677,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -267841,7 +267930,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -267981,6 +268071,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -268772,7 +268863,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -268912,6 +269004,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -269051,7 +269144,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -269191,6 +269285,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -269270,7 +269365,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -269410,6 +269506,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -269492,7 +269589,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -269632,6 +269730,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -269704,7 +269803,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -269844,6 +269944,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -269907,7 +270008,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -270047,6 +270149,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -270859,7 +270962,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -270999,6 +271103,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashElections
@@ -271092,7 +271197,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -271232,6 +271338,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashElections
@@ -271300,7 +271407,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -271440,6 +271548,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -271513,7 +271622,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -271653,6 +271763,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -271752,7 +271863,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -271892,6 +272004,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -272217,7 +272330,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -272357,6 +272471,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -272467,7 +272582,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -272607,6 +272723,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - closeOutAmount
@@ -272715,7 +272832,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -272855,6 +272973,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -275670,7 +275789,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -275810,6 +275930,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - eventSource
@@ -276505,7 +276626,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -276645,6 +276767,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - anchorDate
@@ -277032,7 +277155,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -277172,6 +277296,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -277644,7 +277769,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -277784,6 +277910,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -277868,7 +277995,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -278008,6 +278136,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -278100,7 +278229,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -278240,6 +278370,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -278560,7 +278691,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -278700,6 +278832,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -282203,7 +282336,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -282343,6 +282477,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -282418,7 +282553,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -282558,6 +282694,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -282698,7 +282835,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -282838,6 +282976,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - adjustCollateralUnits
@@ -282911,7 +283050,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -283051,6 +283191,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -283125,7 +283266,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -283265,6 +283407,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -283354,7 +283497,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -283494,6 +283638,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -284229,7 +284374,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -284369,6 +284515,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -287926,7 +288073,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -288066,6 +288214,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -292573,7 +292722,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -292713,6 +292863,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -292788,7 +292939,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -292928,6 +293080,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -293783,7 +293936,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -293923,6 +294077,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - domAmountPerUnit
@@ -295830,8 +295985,10 @@ components:
           code: code
           fixingReference: fixingReference
           paymentTenor: paymentTenor
+          swapFixedLegPaymentTenor: swapFixedLegPaymentTenor
           publicationDayLag: 0
           indexName: indexName
+          swapFixedLegDayCountConvention: swapFixedLegDayCountConvention
           scope: scope
           dayCountConvention: dayCountConvention
           currency: currency
@@ -297500,7 +297657,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -297640,6 +297798,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - contractStates
@@ -302356,7 +302515,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -302496,6 +302656,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -302517,8 +302678,10 @@ components:
         code: code
         fixingReference: fixingReference
         paymentTenor: paymentTenor
+        swapFixedLegPaymentTenor: swapFixedLegPaymentTenor
         publicationDayLag: 0
         indexName: indexName
+        swapFixedLegDayCountConvention: swapFixedLegDayCountConvention
         scope: scope
         dayCountConvention: dayCountConvention
         currency: currency
@@ -302561,6 +302724,34 @@ components:
             \ of.\r\nFor instance, \"SOFR\", \"LIBOR\", \"EURIBOR\", etc.\r\nDefaults\
             \ to \"INDEX\" if not specified."
           maxLength: 64
+          minLength: 0
+          nullable: true
+          type: string
+        swapFixedLegPaymentTenor:
+          description: "For a swap-rate (CMS) index, such as EURIBOR ICE Swap Rate,\
+            \ the payment tenor of the fixed leg of the swap\r\nwhose par rate the\
+            \ index quotes, e.g. \"1Y\". When both this and SwapFixedLegDayCountConvention\
+            \ are set, unfixed\r\nfixings of the index are projected as the forward\
+            \ par swap rate of PaymentTenor, rather than as a simple forward\r\nrate\
+            \ over PaymentTenor. Optional: omit for any other index.\r\nDefaults to\
+            \ null - not a swap-rate index - when not supplied.\r\n \r\nFor more information\
+            \ on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)"
+          maxLength: 32
+          minLength: 0
+          nullable: true
+          type: string
+        swapFixedLegDayCountConvention:
+          description: "For a swap-rate (CMS) index, the day count convention of the\
+            \ fixed leg of the swap whose par rate the index\r\nquotes, e.g. \"ThirtyE360Isda\"\
+            . See SwapFixedLegPaymentTenor. Optional: omit for any other index.\r\n\
+            Defaults to null - not a swap-rate index - when not supplied.\r\n \r\n\
+            Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket,\
+            \ Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond,\
+            \ ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364,\
+            \ Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB,\
+            \ Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda,\
+            \ ThirtyE365Isda, ThirtyU360EOM]."
+          maxLength: 32
           minLength: 0
           nullable: true
           type: string
@@ -303110,7 +303301,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -303250,6 +303442,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -304033,7 +304226,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -304173,6 +304367,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - effectiveAt
@@ -304250,7 +304445,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -304390,6 +304586,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - anchorDate
@@ -304473,7 +304670,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -304613,6 +304811,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -305322,7 +305521,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -305462,6 +305662,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - callCurrency
@@ -306957,7 +307158,7 @@ components:
             \ CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent,\
             \ InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent,\
             \ DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent,\
-            \ CashOnAccountEvent, InformationNoticeEvent."
+            \ CashOnAccountEvent, InformationNoticeEvent, MbsMaturityEvent."
           enum:
           - TransitionEvent
           - InformationalEvent
@@ -307097,6 +307298,7 @@ components:
           - PartialCallEvent
           - CashOnAccountEvent
           - InformationNoticeEvent
+          - MbsMaturityEvent
           type: string
       required:
       - instrumentEventType
@@ -308258,6 +308460,7 @@ components:
       - PartialCallEvent
       - CashOnAccountEvent
       - InformationNoticeEvent
+      - MbsMaturityEvent
       type: string
     InstrumentIdTypeDescriptor:
       additionalProperties: false
@@ -309279,7 +309482,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -309419,6 +309623,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashElections
@@ -309531,7 +309736,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -309671,6 +309877,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - couponPerUnit
@@ -310170,7 +310377,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -310310,6 +310518,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -313026,7 +313235,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -313166,6 +313376,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -315030,7 +315241,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -315170,6 +315382,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashOfferElections
@@ -316595,7 +316808,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -316735,6 +316949,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -316818,7 +317033,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -316958,6 +317174,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -317156,7 +317373,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -317296,6 +317514,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -317377,7 +317596,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -317517,6 +317737,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -317653,7 +317874,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -317793,6 +318015,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -322117,7 +322340,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -322257,6 +322481,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -322330,7 +322555,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -322470,6 +322696,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -322545,7 +322772,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -322685,6 +322913,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -322762,7 +322991,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -322902,6 +323132,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -322911,6 +323142,239 @@ components:
         \ that describes the occurence of a cashflow due to unpaid interest that was\
         \ deferred and\r\nnot capitalised into the outstanding principal balance of\
         \ a mortgage-backed security."
+    MbsMaturityEvent:
+      allOf:
+      - $ref: '#/components/schemas/InstrumentEvent'
+      - properties:
+          maturityDate:
+            description: "The maturity date of the bond, on which the face still outstanding\
+              \ is recorded.\r\nThis is a required field, unless otherwise supplied\
+              \ via \"EventDateStamps\" in\r\nthe instrument event upsert request."
+            format: date-time
+            type: string
+          currency:
+            description: The currency the outstanding face is expressed in.
+            minLength: 1
+            type: string
+          outstandingPoolFactor:
+            description: The pool factor still outstanding after the maturity-date
+              principal paydown.
+            format: double
+            type: number
+          outstandingPerUnit:
+            description: The face still outstanding for each unit of the bond held
+              on the maturity date.
+            format: double
+            type: number
+          paymentDate:
+            description: "The date the outstanding face settles: the payment date\
+              \ of the bond's final principal paydown, after any\r\nprincipal payment\
+              \ lag. When not set, it settles on the maturity date."
+            format: date-time
+            nullable: true
+            type: string
+          exDate:
+            description: "The date the holding is entitled to the outstanding face:\
+              \ the ex date of the bond's final principal paydown,\r\nwhich is the\
+              \ final period end under a pay delay. When not set, it is the maturity\
+              \ date."
+            format: date-time
+            nullable: true
+            type: string
+          instrumentEventType:
+            description: "The Type of Event. Available values: TransitionEvent, InformationalEvent,\
+              \ OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent,\
+              \ AmortisationEvent, CashFlowEvent, ExerciseEvent, ResetEvent, TriggerEvent,\
+              \ RawVendorEvent, InformationalErrorEvent, BondCouponEvent, DividendReinvestmentEvent,\
+              \ AccumulationEvent, BondPrincipalEvent, DividendOptionEvent, MaturityEvent,\
+              \ FxForwardSettlementEvent, ExpiryEvent, ScripDividendEvent, StockDividendEvent,\
+              \ ReverseStockSplitEvent, CapitalDistributionEvent, SpinOffEvent, MergerEvent,\
+              \ FutureExpiryEvent, SwapCashFlowEvent, SwapPrincipalEvent, CreditPremiumCashFlowEvent,\
+              \ CdsCreditEvent, CdxCreditEvent, MbsCouponEvent, MbsPrincipalEvent,\
+              \ BonusIssueEvent, MbsPrincipalWriteOffEvent, MbsInterestDeferralEvent,\
+              \ MbsInterestShortfallEvent, TenderEvent, CallOnIntermediateSecuritiesEvent,\
+              \ IntermediateSecuritiesDistributionEvent, OptionExercisePhysicalEvent,\
+              \ OptionExerciseCashEvent, ProtectionPayoutCashFlowEvent, TermDepositInterestEvent,\
+              \ TermDepositPrincipalEvent, EarlyRedemptionEvent, FutureMarkToMarketEvent,\
+              \ AdjustGlobalCommitmentEvent, ContractInitialisationEvent, DrawdownEvent,\
+              \ LoanInterestRepaymentEvent, UpdateDepositAmountEvent, LoanPrincipalRepaymentEvent,\
+              \ DepositInterestPaymentEvent, DepositCloseEvent, LoanFacilityContractRolloverEvent,\
+              \ RepurchaseOfferEvent, RepoPartialClosureEvent, RepoCashFlowEvent,\
+              \ FlexibleRepoInterestPaymentEvent, FlexibleRepoCashFlowEvent, FlexibleRepoCollateralEvent,\
+              \ ConversionEvent, FlexibleRepoPartialClosureEvent, FlexibleRepoFullClosureEvent,\
+              \ CapletFloorletCashFlowEvent, EarlyCloseOutEvent, DepositRollEvent,\
+              \ ConsentEvent, DrawingEvent, CapitalGainsDistributionEvent, ExchangeOfferEvent,\
+              \ DutchAuctionEvent, WorthlessEvent, PutRedemptionEvent, LoanFacilityDelayedCompensationPaymentEvent,\
+              \ InterestPaymentEvent, PriorityIssueEvent, ClassActionEvent, BankruptcyEvent,\
+              \ LiquidationPaymentEvent, PartialDefeasanceEvent, SecurityWriteOffEvent,\
+              \ WarrantsExerciseEvent, PariPassuEvent, ChangeEvent, PikBondCouponEvent,\
+              \ PikBondCashCouponEvent, PikBondInterestCapitalisationEvent, PikBondPrincipalEvent,\
+              \ DelistingEvent, PikBondInterestEvent, CommodityForwardCashSettlementEvent,\
+              \ PaymentInKindEvent, CommodityForwardPhysicalSettlementEvent, CancelSwapEvent,\
+              \ BondOptionTerminationEvent, TerminationEvent, CommodityCalendarSwapCashFlowEvent,\
+              \ DepositSweepEvent, BondForwardCashSettlementEvent, BondForwardTerminationEvent,\
+              \ AmendCommitmentEvent, CapitalCallEvent, FundDistributionEvent, NavReportEvent,\
+              \ DividendSuspensionEvent, LoanInterestCapitalisationEvent, TotalReturnSwapCashFlowEvent,\
+              \ GlobalLoanFacilityReinitialisationEvent, InvestorLoanFacilityReinitialisationEvent,\
+              \ CapitalCallReceiptEvent, RecallableCapitalExpiryEvent, CapitalInterestTransferEvent,\
+              \ FacilityDrawEvent, FacilityRepaymentEvent, FacilityInterestEvent,\
+              \ FacilityCommitmentFeeEvent, InstalmentCallEvent, DepositInterestCapitalisationEvent,\
+              \ PartialRedemptionWithoutReductionOfNominalValueEvent, StripBondCashflowEvent,\
+              \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
+              \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
+              \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
+            enum:
+            - TransitionEvent
+            - InformationalEvent
+            - OpenEvent
+            - CloseEvent
+            - StockSplitEvent
+            - BondDefaultEvent
+            - CashDividendEvent
+            - AmortisationEvent
+            - CashFlowEvent
+            - ExerciseEvent
+            - ResetEvent
+            - TriggerEvent
+            - RawVendorEvent
+            - InformationalErrorEvent
+            - BondCouponEvent
+            - DividendReinvestmentEvent
+            - AccumulationEvent
+            - BondPrincipalEvent
+            - DividendOptionEvent
+            - MaturityEvent
+            - FxForwardSettlementEvent
+            - ExpiryEvent
+            - ScripDividendEvent
+            - StockDividendEvent
+            - ReverseStockSplitEvent
+            - CapitalDistributionEvent
+            - SpinOffEvent
+            - MergerEvent
+            - FutureExpiryEvent
+            - SwapCashFlowEvent
+            - SwapPrincipalEvent
+            - CreditPremiumCashFlowEvent
+            - CdsCreditEvent
+            - CdxCreditEvent
+            - MbsCouponEvent
+            - MbsPrincipalEvent
+            - BonusIssueEvent
+            - MbsPrincipalWriteOffEvent
+            - MbsInterestDeferralEvent
+            - MbsInterestShortfallEvent
+            - TenderEvent
+            - CallOnIntermediateSecuritiesEvent
+            - IntermediateSecuritiesDistributionEvent
+            - OptionExercisePhysicalEvent
+            - OptionExerciseCashEvent
+            - ProtectionPayoutCashFlowEvent
+            - TermDepositInterestEvent
+            - TermDepositPrincipalEvent
+            - EarlyRedemptionEvent
+            - FutureMarkToMarketEvent
+            - AdjustGlobalCommitmentEvent
+            - ContractInitialisationEvent
+            - DrawdownEvent
+            - LoanInterestRepaymentEvent
+            - UpdateDepositAmountEvent
+            - LoanPrincipalRepaymentEvent
+            - DepositInterestPaymentEvent
+            - DepositCloseEvent
+            - LoanFacilityContractRolloverEvent
+            - RepurchaseOfferEvent
+            - RepoPartialClosureEvent
+            - RepoCashFlowEvent
+            - FlexibleRepoInterestPaymentEvent
+            - FlexibleRepoCashFlowEvent
+            - FlexibleRepoCollateralEvent
+            - ConversionEvent
+            - FlexibleRepoPartialClosureEvent
+            - FlexibleRepoFullClosureEvent
+            - CapletFloorletCashFlowEvent
+            - EarlyCloseOutEvent
+            - DepositRollEvent
+            - ConsentEvent
+            - DrawingEvent
+            - CapitalGainsDistributionEvent
+            - ExchangeOfferEvent
+            - DutchAuctionEvent
+            - WorthlessEvent
+            - PutRedemptionEvent
+            - LoanFacilityDelayedCompensationPaymentEvent
+            - InterestPaymentEvent
+            - PriorityIssueEvent
+            - ClassActionEvent
+            - BankruptcyEvent
+            - LiquidationPaymentEvent
+            - PartialDefeasanceEvent
+            - SecurityWriteOffEvent
+            - WarrantsExerciseEvent
+            - PariPassuEvent
+            - ChangeEvent
+            - PikBondCouponEvent
+            - PikBondCashCouponEvent
+            - PikBondInterestCapitalisationEvent
+            - PikBondPrincipalEvent
+            - DelistingEvent
+            - PikBondInterestEvent
+            - CommodityForwardCashSettlementEvent
+            - PaymentInKindEvent
+            - CommodityForwardPhysicalSettlementEvent
+            - CancelSwapEvent
+            - BondOptionTerminationEvent
+            - TerminationEvent
+            - CommodityCalendarSwapCashFlowEvent
+            - DepositSweepEvent
+            - BondForwardCashSettlementEvent
+            - BondForwardTerminationEvent
+            - AmendCommitmentEvent
+            - CapitalCallEvent
+            - FundDistributionEvent
+            - NavReportEvent
+            - DividendSuspensionEvent
+            - LoanInterestCapitalisationEvent
+            - TotalReturnSwapCashFlowEvent
+            - GlobalLoanFacilityReinitialisationEvent
+            - InvestorLoanFacilityReinitialisationEvent
+            - CapitalCallReceiptEvent
+            - RecallableCapitalExpiryEvent
+            - CapitalInterestTransferEvent
+            - FacilityDrawEvent
+            - FacilityRepaymentEvent
+            - FacilityInterestEvent
+            - FacilityCommitmentFeeEvent
+            - InstalmentCallEvent
+            - DepositInterestCapitalisationEvent
+            - PartialRedemptionWithoutReductionOfNominalValueEvent
+            - StripBondCashflowEvent
+            - CapitalisationEvent
+            - SharesPremiumDividendEvent
+            - CashDistributionFromNonEligibleSecuritiesSalesEvent
+            - InflationIndexationEvent
+            - InterestPaymentWithPrincipalEvent
+            - IncreaseInValueEvent
+            - FlexibleRepoCollateralSubstitutionEvent
+            - DecreaseInValueEvent
+            - OddLotSalePurchaseEvent
+            - FullCallEvent
+            - PartialCallEvent
+            - CashOnAccountEvent
+            - InformationNoticeEvent
+            - MbsMaturityEvent
+            type: string
+        required:
+        - currency
+        - instrumentEventType
+        - outstandingPerUnit
+        - outstandingPoolFactor
+        type: object
+      description: "The face of an asset-backed bond still outstanding at its maturity,\
+        \ after the maturity-date principal paydown: its\r\npool factor did not reach\
+        \ zero. It books before the maturity closes the position.\r\nMandatory participation."
     MbsPrincipalEvent:
       allOf:
       - $ref: '#/components/schemas/InstrumentEvent'
@@ -322979,7 +323443,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -323119,6 +323584,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -323195,7 +323661,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -323335,6 +323802,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -323717,7 +324185,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -323857,6 +324326,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -324767,7 +325237,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -324907,6 +325378,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -326071,7 +326543,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -326211,6 +326684,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -326661,7 +327135,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -326801,6 +327276,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -327039,7 +327515,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -327179,6 +327656,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - exerciseType
@@ -327315,7 +327793,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -327455,6 +327934,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - exerciseType
@@ -357714,7 +358194,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -357854,6 +358335,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -357941,7 +358423,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -358081,6 +358564,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -358230,7 +358714,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -358370,6 +358855,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -358475,7 +358961,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -358615,6 +359102,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -360817,7 +361305,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -360957,6 +361446,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -361992,7 +362482,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -362132,6 +362623,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -362204,7 +362696,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -362344,6 +362837,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -362436,7 +362930,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -362576,6 +363071,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -362713,7 +363209,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -362853,6 +363350,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -362933,7 +363431,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -363073,6 +363572,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -372620,7 +373120,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -372760,6 +373261,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -375626,7 +376128,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -375766,6 +376269,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -375913,7 +376417,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -376053,6 +376558,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashOfferElections
@@ -378204,7 +378710,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -378344,6 +378851,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - effectiveAt
@@ -379473,7 +379981,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -379613,6 +380122,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -388182,7 +388692,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -388322,6 +388833,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashFlowPerUnit
@@ -388410,7 +388922,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -388550,6 +389063,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -388849,7 +389363,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -388989,6 +389504,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashOfferElections
@@ -389082,7 +389598,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -389222,6 +389739,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - fixingDate
@@ -397608,8 +398126,10 @@ components:
             code: code
             fixingReference: fixingReference
             paymentTenor: paymentTenor
+            swapFixedLegPaymentTenor: swapFixedLegPaymentTenor
             publicationDayLag: 0
             indexName: indexName
+            swapFixedLegDayCountConvention: swapFixedLegDayCountConvention
             scope: scope
             dayCountConvention: dayCountConvention
             currency: currency
@@ -397635,8 +398155,10 @@ components:
             code: code
             fixingReference: fixingReference
             paymentTenor: paymentTenor
+            swapFixedLegPaymentTenor: swapFixedLegPaymentTenor
             publicationDayLag: 0
             indexName: indexName
+            swapFixedLegDayCountConvention: swapFixedLegDayCountConvention
             scope: scope
             dayCountConvention: dayCountConvention
             currency: currency
@@ -414449,11 +414971,13 @@ components:
           - transactionRoles: transactionRoles
             isDefault: true
             transactionClass: transactionClass
+            name: name
             description: description
             type: type
           - transactionRoles: transactionRoles
             isDefault: true
             transactionClass: transactionClass
+            name: name
             description: description
             type: type
           scope: scope
@@ -414650,11 +415174,13 @@ components:
           - transactionRoles: transactionRoles
             isDefault: true
             transactionClass: transactionClass
+            name: name
             description: description
             type: type
           - transactionRoles: transactionRoles
             isDefault: true
             transactionClass: transactionClass
+            name: name
             description: description
             type: type
           scope: scope
@@ -420882,7 +421408,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -421022,6 +421549,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -424014,7 +424542,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -424154,6 +424683,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -424368,7 +424898,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -424508,6 +425039,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -429054,6 +429586,7 @@ components:
         isDefault: true
         transactionClass: transactionClass
         transactionRole: transactionRole
+        name: name
         description: description
         type: type
       properties:
@@ -429076,6 +429609,12 @@ components:
           type: string
         isDefault:
           type: boolean
+        name:
+          maxLength: 512
+          minLength: 1
+          nullable: true
+          pattern: "^[\\s\\S]*$"
+          type: string
       required:
       - description
       - transactionClass
@@ -429089,11 +429628,13 @@ components:
         - isDefault: true
           transactionClass: transactionClass
           transactionRole: transactionRole
+          name: name
           description: description
           type: type
         - isDefault: true
           transactionClass: transactionClass
           transactionRole: transactionRole
+          name: name
           description: description
           type: type
         movements:
@@ -430345,7 +430886,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -430485,6 +431027,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashElections
@@ -431493,7 +432036,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -431633,6 +432177,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -432440,7 +432985,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -432580,6 +433126,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -432682,7 +433229,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -432822,6 +433370,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -433374,7 +433923,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -433514,6 +434064,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - cashFlowPerUnit
@@ -434216,7 +434767,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -434356,6 +434908,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -434430,7 +434983,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -434570,6 +435124,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -437641,7 +438196,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -437781,6 +438337,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -437999,7 +438556,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -438139,6 +438697,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -438206,7 +438765,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -438346,6 +438906,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - currency
@@ -438418,7 +438979,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             minLength: 1
             type: string
           triggeringEventId:
@@ -438510,7 +439072,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -438650,6 +439213,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -439324,7 +439888,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -439464,6 +440029,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - component
@@ -440154,6 +440720,7 @@ components:
           isDefault: true
           transactionClass: transactionClass
           transactionGroup: transactionGroup
+          name: name
           description: description
           source: source
           type: type
@@ -440161,6 +440728,7 @@ components:
           isDefault: true
           transactionClass: transactionClass
           transactionGroup: transactionGroup
+          name: name
           description: description
           source: source
           type: type
@@ -440271,6 +440839,7 @@ components:
           isDefault: true
           transactionClass: transactionClass
           transactionGroup: transactionGroup
+          name: name
           description: description
           source: source
           type: type
@@ -440278,6 +440847,7 @@ components:
           isDefault: true
           transactionClass: transactionClass
           transactionGroup: transactionGroup
+          name: name
           description: description
           source: source
           type: type
@@ -440672,6 +441242,7 @@ components:
         isDefault: true
         transactionClass: transactionClass
         transactionGroup: transactionGroup
+        name: name
         description: description
         source: source
         type: type
@@ -440718,6 +441289,13 @@ components:
           description: "IsDefault is a flag that denotes the default alias for a source.\
             \ There can only be, at most, one per source."
           type: boolean
+        name:
+          description: An optional readable name for the transaction type.
+          maxLength: 512
+          minLength: 1
+          nullable: true
+          pattern: "^[\\s\\S]*$"
+          type: string
       required:
       - description
       - transactionClass
@@ -443769,6 +444347,7 @@ components:
             isDefault: true
             transactionClass: transactionClass
             transactionGroup: transactionGroup
+            name: name
             description: description
             source: source
             type: type
@@ -443776,6 +444355,7 @@ components:
             isDefault: true
             transactionClass: transactionClass
             transactionGroup: transactionGroup
+            name: name
             description: description
             source: source
             type: type
@@ -443861,6 +444441,7 @@ components:
             isDefault: true
             transactionClass: transactionClass
             transactionGroup: transactionGroup
+            name: name
             description: description
             source: source
             type: type
@@ -443868,6 +444449,7 @@ components:
             isDefault: true
             transactionClass: transactionClass
             transactionGroup: transactionGroup
+            name: name
             description: description
             source: source
             type: type
@@ -443978,6 +444560,7 @@ components:
             isDefault: true
             transactionClass: transactionClass
             transactionGroup: transactionGroup
+            name: name
             description: description
             source: source
             type: type
@@ -443985,6 +444568,7 @@ components:
             isDefault: true
             transactionClass: transactionClass
             transactionGroup: transactionGroup
+            name: name
             description: description
             source: source
             type: type
@@ -444070,6 +444654,7 @@ components:
             isDefault: true
             transactionClass: transactionClass
             transactionGroup: transactionGroup
+            name: name
             description: description
             source: source
             type: type
@@ -444077,6 +444662,7 @@ components:
             isDefault: true
             transactionClass: transactionClass
             transactionGroup: transactionGroup
+            name: name
             description: description
             source: source
             type: type
@@ -447128,7 +447714,7 @@ components:
             \ CashDistributionFromNonEligibleSecuritiesSalesEvent, InflationIndexationEvent,\
             \ InterestPaymentWithPrincipalEvent, IncreaseInValueEvent, FlexibleRepoCollateralSubstitutionEvent,\
             \ DecreaseInValueEvent, OddLotSalePurchaseEvent, FullCallEvent, PartialCallEvent,\
-            \ CashOnAccountEvent, InformationNoticeEvent, AmortisationEvent."
+            \ CashOnAccountEvent, InformationNoticeEvent, AmortisationEvent, MbsMaturityEvent."
           minLength: 1
           type: string
         supportedInstrumentTypes:
@@ -447164,11 +447750,13 @@ components:
         - transactionRoles: transactionRoles
           isDefault: true
           transactionClass: transactionClass
+          name: name
           description: description
           type: type
         - transactionRoles: transactionRoles
           isDefault: true
           transactionClass: transactionClass
+          name: name
           description: description
           type: type
         scope: scope
@@ -447404,6 +447992,7 @@ components:
         transactionRoles: transactionRoles
         isDefault: true
         transactionClass: transactionClass
+        name: name
         description: description
         type: type
       properties:
@@ -447434,6 +448023,13 @@ components:
           description: "IsDefault is a flag that denotes the default alias for a source.\
             \ There can only be, at most, one per source."
           type: boolean
+        name:
+          description: An optional readable name for the transaction type.
+          maxLength: 512
+          minLength: 1
+          nullable: true
+          pattern: "^[\\s\\S]*$"
+          type: string
       required:
       - description
       - transactionClass
@@ -447813,11 +448409,13 @@ components:
         - transactionRoles: transactionRoles
           isDefault: true
           transactionClass: transactionClass
+          name: name
           description: description
           type: type
         - transactionRoles: transactionRoles
           isDefault: true
           transactionClass: transactionClass
+          name: name
           description: description
           type: type
         movements:
@@ -449298,7 +449896,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -449438,6 +450037,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -450247,7 +450847,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -450387,6 +450988,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -452574,7 +453176,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -452714,6 +453317,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - amount
@@ -457090,8 +457694,10 @@ components:
           code: code
           fixingReference: fixingReference
           paymentTenor: paymentTenor
+          swapFixedLegPaymentTenor: swapFixedLegPaymentTenor
           publicationDayLag: 0
           indexName: indexName
+          swapFixedLegDayCountConvention: swapFixedLegDayCountConvention
           scope: scope
           dayCountConvention: dayCountConvention
           currency: currency
@@ -486301,7 +486907,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -486441,6 +487048,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType
@@ -488153,7 +488761,8 @@ components:
               \ CapitalisationEvent, SharesPremiumDividendEvent, CashDistributionFromNonEligibleSecuritiesSalesEvent,\
               \ InflationIndexationEvent, InterestPaymentWithPrincipalEvent, IncreaseInValueEvent,\
               \ FlexibleRepoCollateralSubstitutionEvent, DecreaseInValueEvent, OddLotSalePurchaseEvent,\
-              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent."
+              \ FullCallEvent, PartialCallEvent, CashOnAccountEvent, InformationNoticeEvent,\
+              \ MbsMaturityEvent."
             enum:
             - TransitionEvent
             - InformationalEvent
@@ -488293,6 +488902,7 @@ components:
             - PartialCallEvent
             - CashOnAccountEvent
             - InformationNoticeEvent
+            - MbsMaturityEvent
             type: string
         required:
         - instrumentEventType

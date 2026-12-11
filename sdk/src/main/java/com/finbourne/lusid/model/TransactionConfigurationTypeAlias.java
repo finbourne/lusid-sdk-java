@@ -137,6 +137,10 @@ public class TransactionConfigurationTypeAlias {
   @SerializedName(SERIALIZED_NAME_IS_DEFAULT)
   private Boolean isDefault;
 
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  private String name;
+
   public TransactionConfigurationTypeAlias() {
   }
 
@@ -287,6 +291,27 @@ public class TransactionConfigurationTypeAlias {
   }
 
 
+  public TransactionConfigurationTypeAlias name(String name) {
+    
+    this.name = name;
+    return this;
+  }
+
+   /**
+   * An optional readable name for the transaction type.
+   * @return name
+  **/
+  @jakarta.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+
+  public void setName(String name) {
+    this.name = name;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -303,7 +328,8 @@ public class TransactionConfigurationTypeAlias {
         Objects.equals(this.transactionGroup, transactionConfigurationTypeAlias.transactionGroup) &&
         Objects.equals(this.source, transactionConfigurationTypeAlias.source) &&
         Objects.equals(this.transactionRoles, transactionConfigurationTypeAlias.transactionRoles) &&
-        Objects.equals(this.isDefault, transactionConfigurationTypeAlias.isDefault);
+        Objects.equals(this.isDefault, transactionConfigurationTypeAlias.isDefault) &&
+        Objects.equals(this.name, transactionConfigurationTypeAlias.name);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -312,7 +338,7 @@ public class TransactionConfigurationTypeAlias {
 
   @Override
   public int hashCode() {
-    return Objects.hash(type, description, transactionClass, transactionGroup, source, transactionRoles, isDefault);
+    return Objects.hash(type, description, transactionClass, transactionGroup, source, transactionRoles, isDefault, name);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -333,6 +359,7 @@ public class TransactionConfigurationTypeAlias {
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    transactionRoles: ").append(toIndentedString(transactionRoles)).append("\n");
     sb.append("    isDefault: ").append(toIndentedString(isDefault)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -362,6 +389,7 @@ public class TransactionConfigurationTypeAlias {
     openapiFields.add("source");
     openapiFields.add("transactionRoles");
     openapiFields.add("isDefault");
+    openapiFields.add("name");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -408,6 +436,9 @@ public class TransactionConfigurationTypeAlias {
       }
       if (!jsonObj.get("transactionRoles").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `transactionRoles` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transactionRoles").toString()));
+      }
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
   }
 

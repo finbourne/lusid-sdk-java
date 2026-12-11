@@ -299,7 +299,9 @@ public enum InstrumentEventType {
   
   CASHONACCOUNTEVENT("CashOnAccountEvent"),
   
-  INFORMATIONNOTICEEVENT("InformationNoticeEvent");
+  INFORMATIONNOTICEEVENT("InformationNoticeEvent"),
+  
+  MBSMATURITYEVENT("MbsMaturityEvent");
 
   private String value;
 

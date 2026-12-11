@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **units** | **java.math.BigDecimal** | The amount of the instrument in the basket for this repurchase agreement. | [default to java.math.BigDecimal]
 **instrument** | [**MasteredInstrument**](MasteredInstrument.md) |  | [default to MasteredInstrument]
-**collateralStartDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date from which the instrument is held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held from the StartDate of the FlexibleRepo. | [optional] [default to OffsetDateTime]
-**collateralEndDate** | [**OffsetDateTime**](OffsetDateTime.md) | The date on which the instrument stops being held as collateral for this repurchase agreement.  Read only: an instrument upsert cannot set or change it. An existing value must be sent back unchanged.  When not set, the instrument is held until the MaturityDate of the FlexibleRepo. | [optional] [default to OffsetDateTime]
+**collateralStartDate** | [**OffsetDateTime**](OffsetDateTime.md) | Deprecated. The date from which the instrument is held as collateral for this repurchase agreement. Not read:  the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the repo. | [optional] [default to OffsetDateTime]
+**collateralEndDate** | [**OffsetDateTime**](OffsetDateTime.md) | Deprecated. The date on which the instrument stops being held as collateral for this repurchase agreement. Not  read: the collateral timeline is derived from the FlexibleRepoCollateralSubstitutionEvents stored against the  repo. | [optional] [default to OffsetDateTime]
 
 ```java
 import com.finbourne.lusid.model.CollateralInstrument;

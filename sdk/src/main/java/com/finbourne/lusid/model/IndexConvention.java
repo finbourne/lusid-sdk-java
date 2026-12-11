@@ -74,6 +74,14 @@ public class IndexConvention {
   @SerializedName(SERIALIZED_NAME_INDEX_NAME)
   private String indexName;
 
+  public static final String SERIALIZED_NAME_SWAP_FIXED_LEG_PAYMENT_TENOR = "swapFixedLegPaymentTenor";
+  @SerializedName(SERIALIZED_NAME_SWAP_FIXED_LEG_PAYMENT_TENOR)
+  private String swapFixedLegPaymentTenor;
+
+  public static final String SERIALIZED_NAME_SWAP_FIXED_LEG_DAY_COUNT_CONVENTION = "swapFixedLegDayCountConvention";
+  @SerializedName(SERIALIZED_NAME_SWAP_FIXED_LEG_DAY_COUNT_CONVENTION)
+  private String swapFixedLegDayCountConvention;
+
   public static final String SERIALIZED_NAME_SCOPE = "scope";
   @SerializedName(SERIALIZED_NAME_SCOPE)
   private String scope;
@@ -211,6 +219,48 @@ public class IndexConvention {
   }
 
 
+  public IndexConvention swapFixedLegPaymentTenor(String swapFixedLegPaymentTenor) {
+    
+    this.swapFixedLegPaymentTenor = swapFixedLegPaymentTenor;
+    return this;
+  }
+
+   /**
+   * For a swap-rate (CMS) index, such as EURIBOR ICE Swap Rate, the payment tenor of the fixed leg of the swap  whose par rate the index quotes, e.g. \&quot;1Y\&quot;. When both this and SwapFixedLegDayCountConvention are set, unfixed  fixings of the index are projected as the forward par swap rate of PaymentTenor, rather than as a simple forward  rate over PaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.     For more information on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)
+   * @return swapFixedLegPaymentTenor
+  **/
+  @jakarta.annotation.Nullable
+  public String getSwapFixedLegPaymentTenor() {
+    return swapFixedLegPaymentTenor;
+  }
+
+
+  public void setSwapFixedLegPaymentTenor(String swapFixedLegPaymentTenor) {
+    this.swapFixedLegPaymentTenor = swapFixedLegPaymentTenor;
+  }
+
+
+  public IndexConvention swapFixedLegDayCountConvention(String swapFixedLegDayCountConvention) {
+    
+    this.swapFixedLegDayCountConvention = swapFixedLegDayCountConvention;
+    return this;
+  }
+
+   /**
+   * For a swap-rate (CMS) index, the day count convention of the fixed leg of the swap whose par rate the index  quotes, e.g. \&quot;ThirtyE360Isda\&quot;. See SwapFixedLegPaymentTenor. Optional: omit for any other index.  Defaults to null - not a swap-rate index - when not supplied.     Supported string (enumeration) values are: [Actual360, Act360, MoneyMarket, Actual365, Act365, Thirty360, ThirtyU360, Bond, ThirtyE360, EuroBond, ActualActual, ActAct, ActActIsda, ActActIcma, ActActIsma, OneOne, Act364, Act365F, Act365L, Act365_25, Act252, Bus252, NL360, NL365, ActActAFB, Act365Cad, ThirtyActIsda, Thirty365Isda, ThirtyEActIsda, ThirtyE360Isda, ThirtyE365Isda, ThirtyU360EOM].
+   * @return swapFixedLegDayCountConvention
+  **/
+  @jakarta.annotation.Nullable
+  public String getSwapFixedLegDayCountConvention() {
+    return swapFixedLegDayCountConvention;
+  }
+
+
+  public void setSwapFixedLegDayCountConvention(String swapFixedLegDayCountConvention) {
+    this.swapFixedLegDayCountConvention = swapFixedLegDayCountConvention;
+  }
+
+
   public IndexConvention scope(String scope) {
     
     this.scope = scope;
@@ -269,6 +319,8 @@ public class IndexConvention {
         Objects.equals(this.dayCountConvention, indexConvention.dayCountConvention) &&
         Objects.equals(this.currency, indexConvention.currency) &&
         Objects.equals(this.indexName, indexConvention.indexName) &&
+        Objects.equals(this.swapFixedLegPaymentTenor, indexConvention.swapFixedLegPaymentTenor) &&
+        Objects.equals(this.swapFixedLegDayCountConvention, indexConvention.swapFixedLegDayCountConvention) &&
         Objects.equals(this.scope, indexConvention.scope) &&
         Objects.equals(this.code, indexConvention.code);
   }
@@ -279,7 +331,7 @@ public class IndexConvention {
 
   @Override
   public int hashCode() {
-    return Objects.hash(fixingReference, publicationDayLag, paymentTenor, dayCountConvention, currency, indexName, scope, code);
+    return Objects.hash(fixingReference, publicationDayLag, paymentTenor, dayCountConvention, currency, indexName, swapFixedLegPaymentTenor, swapFixedLegDayCountConvention, scope, code);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -299,6 +351,8 @@ public class IndexConvention {
     sb.append("    dayCountConvention: ").append(toIndentedString(dayCountConvention)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    indexName: ").append(toIndentedString(indexName)).append("\n");
+    sb.append("    swapFixedLegPaymentTenor: ").append(toIndentedString(swapFixedLegPaymentTenor)).append("\n");
+    sb.append("    swapFixedLegDayCountConvention: ").append(toIndentedString(swapFixedLegDayCountConvention)).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("}");
@@ -329,6 +383,8 @@ public class IndexConvention {
     openapiFields.add("dayCountConvention");
     openapiFields.add("currency");
     openapiFields.add("indexName");
+    openapiFields.add("swapFixedLegPaymentTenor");
+    openapiFields.add("swapFixedLegDayCountConvention");
     openapiFields.add("scope");
     openapiFields.add("code");
 
@@ -375,6 +431,12 @@ public class IndexConvention {
       }
       if ((jsonObj.get("indexName") != null && !jsonObj.get("indexName").isJsonNull()) && !jsonObj.get("indexName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `indexName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("indexName").toString()));
+      }
+      if ((jsonObj.get("swapFixedLegPaymentTenor") != null && !jsonObj.get("swapFixedLegPaymentTenor").isJsonNull()) && !jsonObj.get("swapFixedLegPaymentTenor").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `swapFixedLegPaymentTenor` to be a primitive type in the JSON string but got `%s`", jsonObj.get("swapFixedLegPaymentTenor").toString()));
+      }
+      if ((jsonObj.get("swapFixedLegDayCountConvention") != null && !jsonObj.get("swapFixedLegDayCountConvention").isJsonNull()) && !jsonObj.get("swapFixedLegDayCountConvention").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `swapFixedLegDayCountConvention` to be a primitive type in the JSON string but got `%s`", jsonObj.get("swapFixedLegDayCountConvention").toString()));
       }
       if ((jsonObj.get("scope") != null && !jsonObj.get("scope").isJsonNull()) && !jsonObj.get("scope").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `scope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("scope").toString()));
