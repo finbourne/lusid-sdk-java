@@ -77,7 +77,7 @@ public class EstimateValuation {
   }
 
    /**
-   * The unit price the swing decision was taken on. &#39;EstimatePrice&#39; is the price struck at this valuation point; &#39;LastOfficialPrice&#39; is the unit price the previous valuation point published or, for a share class that has not published one yet, the launch price the class was set up with.
+   * The unit price the swing decision was taken on. &#39;EstimatePrice&#39; is the price struck at this valuation point; &#39;LastOfficialPrice&#39; is the unit price the share class last published at an earlier valuation point or, for a share class that has not published one yet, the launch price the class was set up with.
    * @return decisionPrice
   **/
   @jakarta.annotation.Nonnull

@@ -129,7 +129,7 @@ public class QueryWithholdingTaxClaimsRequest {
   }
 
    /**
-   * The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime.
+   * The latest dividend trade date to list claims for, as a datetime or cut label. Defaults to the effective datetime, and a later date also lists up to the effective datetime. A claim is listed by the earliest trade date of its dividends, so a listed claim also shows its dividends that trade after this date.
    * @return tradeDateTo
   **/
   @jakarta.annotation.Nullable

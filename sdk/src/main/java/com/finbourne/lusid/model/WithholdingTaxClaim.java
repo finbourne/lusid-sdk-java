@@ -13,6 +13,7 @@ package com.finbourne.lusid.model;
 import java.util.Objects;
 import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.WithholdingTaxClaimFutureBooking;
+import com.finbourne.lusid.model.WithholdingTaxClaimInstruction;
 import com.finbourne.lusid.model.WithholdingTaxClaimPart;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -159,6 +160,10 @@ public class WithholdingTaxClaim {
   public static final String SERIALIZED_NAME_FUTURE_BOOKINGS = "futureBookings";
   @SerializedName(SERIALIZED_NAME_FUTURE_BOOKINGS)
   private List<WithholdingTaxClaimFutureBooking> futureBookings = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_INSTRUCTIONS = "instructions";
+  @SerializedName(SERIALIZED_NAME_INSTRUCTIONS)
+  private List<WithholdingTaxClaimInstruction> instructions = new ArrayList<>();
 
   public WithholdingTaxClaim() {
   }
@@ -741,6 +746,35 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim instructions(List<WithholdingTaxClaimInstruction> instructions) {
+    
+    this.instructions = instructions;
+    return this;
+  }
+
+  public WithholdingTaxClaim addInstructionsItem(WithholdingTaxClaimInstruction instructionsItem) {
+    if (this.instructions == null) {
+      this.instructions = new ArrayList<>();
+    }
+    this.instructions.add(instructionsItem);
+    return this;
+  }
+
+   /**
+   * The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.
+   * @return instructions
+  **/
+  @jakarta.annotation.Nonnull
+  public List<WithholdingTaxClaimInstruction> getInstructions() {
+    return instructions;
+  }
+
+
+  public void setInstructions(List<WithholdingTaxClaimInstruction> instructions) {
+    this.instructions = instructions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -776,7 +810,8 @@ public class WithholdingTaxClaim {
         Objects.equals(this.noDeadlineReason, withholdingTaxClaim.noDeadlineReason) &&
         Objects.equals(this.flags, withholdingTaxClaim.flags) &&
         Objects.equals(this.parts, withholdingTaxClaim.parts) &&
-        Objects.equals(this.futureBookings, withholdingTaxClaim.futureBookings);
+        Objects.equals(this.futureBookings, withholdingTaxClaim.futureBookings) &&
+        Objects.equals(this.instructions, withholdingTaxClaim.instructions);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -785,7 +820,7 @@ public class WithholdingTaxClaim {
 
   @Override
   public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, custodianAccountId, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, held, windfall, taxMarket, deadline, noDeadlineReason, flags, parts, futureBookings);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, custodianAccountId, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, held, windfall, taxMarket, deadline, noDeadlineReason, flags, parts, futureBookings, instructions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -825,6 +860,7 @@ public class WithholdingTaxClaim {
     sb.append("    flags: ").append(toIndentedString(flags)).append("\n");
     sb.append("    parts: ").append(toIndentedString(parts)).append("\n");
     sb.append("    futureBookings: ").append(toIndentedString(futureBookings)).append("\n");
+    sb.append("    instructions: ").append(toIndentedString(instructions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -873,6 +909,7 @@ public class WithholdingTaxClaim {
     openapiFields.add("flags");
     openapiFields.add("parts");
     openapiFields.add("futureBookings");
+    openapiFields.add("instructions");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -892,6 +929,7 @@ public class WithholdingTaxClaim {
     openapiRequiredFields.add("instructionIds");
     openapiRequiredFields.add("parts");
     openapiRequiredFields.add("futureBookings");
+    openapiRequiredFields.add("instructions");
   }
 
  /**
@@ -974,6 +1012,16 @@ public class WithholdingTaxClaim {
       // validate the required field `futureBookings` (array)
       for (int i = 0; i < jsonArrayfutureBookings.size(); i++) {
         WithholdingTaxClaimFutureBooking.validateJsonElement(jsonArrayfutureBookings.get(i));
+      };
+      // ensure the json data is an array
+      if (!jsonObj.get("instructions").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `instructions` to be an array in the JSON string but got `%s`", jsonObj.get("instructions").toString()));
+      }
+
+      JsonArray jsonArrayinstructions = jsonObj.getAsJsonArray("instructions");
+      // validate the required field `instructions` (array)
+      for (int i = 0; i < jsonArrayinstructions.size(); i++) {
+        WithholdingTaxClaimInstruction.validateJsonElement(jsonArrayinstructions.get(i));
       };
   }
 

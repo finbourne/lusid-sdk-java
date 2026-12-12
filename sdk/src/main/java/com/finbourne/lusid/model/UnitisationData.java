@@ -109,10 +109,10 @@ public class UnitisationData {
   }
 
    /**
-   * The price of one unit of the share class at a valuation point.
+   * The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price.
    * @return unitPrice
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public java.math.BigDecimal getUnitPrice() {
     return unitPrice;
   }
@@ -307,7 +307,6 @@ public class UnitisationData {
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("sharesInIssue");
-    openapiRequiredFields.add("unitPrice");
     openapiRequiredFields.add("netDealingUnits");
   }
 

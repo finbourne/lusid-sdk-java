@@ -18,6 +18,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -150,10 +151,10 @@ public class SeriesBreakdown {
   }
 
    /**
-   * The series NAV per unit in the share class currency, rounded as the share class unit price is.
+   * The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.
    * @return navPerUnit
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public java.math.BigDecimal getNavPerUnit() {
     return navPerUnit;
   }
@@ -246,9 +247,20 @@ public class SeriesBreakdown {
         (this.previousNav.compareTo(seriesBreakdown.getPreviousNav()) == 0);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
     return Objects.hash(seriesIdentifier, units, nav, navPerUnit, capitalRatio, pnl, previousNav);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -297,7 +309,6 @@ public class SeriesBreakdown {
     openapiRequiredFields.add("seriesIdentifier");
     openapiRequiredFields.add("units");
     openapiRequiredFields.add("nav");
-    openapiRequiredFields.add("navPerUnit");
     openapiRequiredFields.add("capitalRatio");
     openapiRequiredFields.add("pnl");
     openapiRequiredFields.add("previousNav");

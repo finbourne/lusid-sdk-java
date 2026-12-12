@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10958
+  version: 0.11.10966
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -200991,18 +200991,20 @@ paths:
         \ its status and age, and its parts: one for each dividend and sub-holding\
         \ key. Each\r\nclaim also shows its tax market, its deadline, and why it has\
         \ no deadline when it still owes money. Each claim\r\nis shown as it stands\
-        \ at the effective datetime, with the bookings that are dated after it. A\
-        \ claim that still\r\nowes money or holds cash is listed even when its trade\
-        \ date is before tradeDateFrom. The claims are in the\r\norder of the portfolios\
-        \ in the request, then by trade date and claim id.\r\n \r\nThe request is\
-        \ refused if the caller may not read one of the portfolios, the withholding\
-        \ tax configuration of\r\na portfolio, the claim deadline dataset that the\
-        \ configuration names, one of the withholding tax properties\r\nthat the list\
-        \ reads from a dividend or a settlement instruction, or the alternative matching\
-        \ property of a\r\nportfolio. To read the next page, send the same\r\nrequest\
-        \ body with the page token of the previous response. The token keeps the effective\
-        \ datetime and the asAt\r\ndatetime of the first page, so every page reads\
-        \ the same claims."
+        \ at the effective datetime, with the bookings that are dated after it. Each\
+        \ claim also\r\nlists the receipts, write-offs and confirmations of held cash\
+        \ that name it, dated up to the effective datetime,\r\neach with what LUSID\
+        \ did with it. A claim that still owes money or holds cash is listed even\
+        \ when its trade\r\ndate is before tradeDateFrom. The claims are in the order\
+        \ of the portfolios in the request, then by trade date\r\nand claim id.\r\n\
+        \ \r\nThe request is refused if the caller may not read one of the portfolios,\
+        \ the withholding tax configuration of\r\na portfolio, the claim deadline\
+        \ dataset that the configuration names, one of the withholding tax properties\r\
+        \nthat the list reads from a dividend or a settlement instruction, or the\
+        \ alternative matching property of a\r\nportfolio. To read the next page,\
+        \ send the same\r\nrequest body with the page token of the previous response.\
+        \ The token keeps the effective datetime and the asAt\r\ndatetime of the first\
+        \ page, so every page reads the same claims."
       operationId: QueryWithholdingTaxClaims
       parameters:
       - description: The asAt datetime at which to list the claims. Defaults to the
@@ -201135,6 +201137,12 @@ paths:
                     held: 0
                     windfall: 0
                   futureBookings: []
+                  instructions:
+                  - instructionId: RECLAIM-RECEIPT-1
+                    kind: Receipt
+                    amount: 300
+                    date: 2026-04-10T00:00:00.0000000+00:00
+                    status: Applied
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -201179,6 +201187,12 @@ paths:
                     held: 0
                     windfall: 0
                   futureBookings: []
+                  instructions:
+                  - instructionId: RECLAIM-RECEIPT-1
+                    kind: Receipt
+                    amount: 300
+                    date: 2026-04-10T00:00:00.0000000+00:00
+                    status: Applied
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -201223,6 +201237,12 @@ paths:
                     held: 0
                     windfall: 0
                   futureBookings: []
+                  instructions:
+                  - instructionId: RECLAIM-RECEIPT-1
+                    kind: Receipt
+                    amount: 300
+                    date: 2026-04-10T00:00:00.0000000+00:00
+                    status: Applied
                 href: https://example.lusid.com/api/withholdingtax/claims/$query
                 links: []
               schema:
@@ -275396,9 +275416,9 @@ components:
         decisionPrice:
           description: "The unit price the swing decision was taken on. 'EstimatePrice'\
             \ is the price struck at this valuation point; 'LastOfficialPrice' is\
-            \ the unit price the previous valuation point published or, for a share\
-            \ class that has not published one yet, the launch price the class was\
-            \ set up with."
+            \ the unit price the share class last published at an earlier valuation\
+            \ point or, for a share class that has not published one yet, the launch\
+            \ price the class was set up with."
           minLength: 1
           type: string
         atEstimatePrice:
@@ -377947,7 +377967,9 @@ components:
         tradeDateTo:
           description: "The latest dividend trade date to list claims for, as a datetime\
             \ or cut label. Defaults to the effective datetime, and a later date also\
-            \ lists up to the effective datetime."
+            \ lists up to the effective datetime. A claim is listed by the earliest\
+            \ trade date of its dividends, so a listed claim also shows its dividends\
+            \ that trade after this date."
           format: dateorcutlabel
           nullable: true
           type: string
@@ -417563,7 +417585,26 @@ components:
         previousPage: previousPage
         nextPage: nextPage
         values:
-        - noDeadlineReason: noDeadlineReason
+        - instructions:
+          - date: 2000-01-23T04:56:07.000+00:00
+            problemCode: problemCode
+            amount: 9.965781217890562
+            kind: kind
+            instructionId: instructionId
+            reasonCode: reasonCode
+            paidCurrency: paidCurrency
+            paidAmount: 9.369310271410669
+            status: status
+          - date: 2000-01-23T04:56:07.000+00:00
+            problemCode: problemCode
+            amount: 9.965781217890562
+            kind: kind
+            instructionId: instructionId
+            reasonCode: reasonCode
+            paidCurrency: paidCurrency
+            paidAmount: 9.369310271410669
+            status: status
+          noDeadlineReason: noDeadlineReason
           windfall: 3.616076749251911
           futureBookings:
           - date: 2000-01-23T04:56:07.000+00:00
@@ -417669,7 +417710,26 @@ components:
             status: status
           payDate: 2000-01-23T04:56:07.000+00:00
           status: status
-        - noDeadlineReason: noDeadlineReason
+        - instructions:
+          - date: 2000-01-23T04:56:07.000+00:00
+            problemCode: problemCode
+            amount: 9.965781217890562
+            kind: kind
+            instructionId: instructionId
+            reasonCode: reasonCode
+            paidCurrency: paidCurrency
+            paidAmount: 9.369310271410669
+            status: status
+          - date: 2000-01-23T04:56:07.000+00:00
+            problemCode: problemCode
+            amount: 9.965781217890562
+            kind: kind
+            instructionId: instructionId
+            reasonCode: reasonCode
+            paidCurrency: paidCurrency
+            paidAmount: 9.369310271410669
+            status: status
+          noDeadlineReason: noDeadlineReason
           windfall: 3.616076749251911
           futureBookings:
           - date: 2000-01-23T04:56:07.000+00:00
@@ -425421,8 +425481,10 @@ components:
           type: number
         navPerUnit:
           description: "The series NAV per unit in the share class currency, rounded\
-            \ as the share class unit price is."
+            \ as the share class unit price is. May be absent: a series with no units\
+            \ in issue has no NAV per unit."
           format: double
+          nullable: true
           type: number
         capitalRatio:
           description: The series' opening NAV as a proportion of the share class's
@@ -425443,7 +425505,6 @@ components:
       required:
       - capitalRatio
       - nav
-      - navPerUnit
       - pnl
       - previousNav
       - seriesIdentifier
@@ -451288,8 +451349,10 @@ components:
           format: double
           type: number
         unitPrice:
-          description: The price of one unit of the share class at a valuation point.
+          description: "The price of one unit of the share class at a valuation point.\
+            \ May be absent: a share class with no units in issue has no unit price."
           format: double
+          nullable: true
           type: number
         netDealingUnits:
           description: The net dealing in units for the share class at a valuation
@@ -451332,7 +451395,6 @@ components:
       required:
       - netDealingUnits
       - sharesInIssue
-      - unitPrice
       type: object
     UnitSchema:
       enum:
@@ -487552,6 +487614,25 @@ components:
     WithholdingTaxClaim:
       additionalProperties: false
       example:
+        instructions:
+        - date: 2000-01-23T04:56:07.000+00:00
+          problemCode: problemCode
+          amount: 9.965781217890562
+          kind: kind
+          instructionId: instructionId
+          reasonCode: reasonCode
+          paidCurrency: paidCurrency
+          paidAmount: 9.369310271410669
+          status: status
+        - date: 2000-01-23T04:56:07.000+00:00
+          problemCode: problemCode
+          amount: 9.965781217890562
+          kind: kind
+          instructionId: instructionId
+          reasonCode: reasonCode
+          paidCurrency: paidCurrency
+          paidAmount: 9.369310271410669
+          status: status
         noDeadlineReason: noDeadlineReason
         windfall: 3.616076749251911
         futureBookings:
@@ -487814,6 +487895,14 @@ components:
           items:
             $ref: '#/components/schemas/WithholdingTaxClaimFutureBooking'
           type: array
+        instructions:
+          description: "The receipts, write-offs and confirmations of held cash that\
+            \ name the claim, dated up to the effective datetime of the list, in date\
+            \ order. Each one shows what LUSID did with it. Empty when the claim has\
+            \ none."
+          items:
+            $ref: '#/components/schemas/WithholdingTaxClaimInstruction'
+          type: array
       required:
       - ageInDays
       - baseCurrency
@@ -487822,6 +487911,7 @@ components:
       - currency
       - futureBookings
       - instructionIds
+      - instructions
       - lusidInstrumentId
       - outstanding
       - parts
@@ -487931,6 +488021,75 @@ components:
       - date
       - instructionId
       - kind
+      type: object
+    WithholdingTaxClaimInstruction:
+      additionalProperties: false
+      example:
+        date: 2000-01-23T04:56:07.000+00:00
+        problemCode: problemCode
+        amount: 9.965781217890562
+        kind: kind
+        instructionId: instructionId
+        reasonCode: reasonCode
+        paidCurrency: paidCurrency
+        paidAmount: 9.369310271410669
+        status: status
+      properties:
+        instructionId:
+          description: The id of the settlement instruction.
+          minLength: 1
+          type: string
+        kind:
+          description: "What the instruction is: Receipt for cash, WriteOff for a\
+            \ write-off, or HeldConfirmation for a confirmation of held cash as windfall.\
+            \ Available values: Receipt, WriteOff, HeldConfirmation."
+          minLength: 1
+          type: string
+        amount:
+          description: "The amount that the instruction states, in the claim currency.\
+            \ For a receipt in another currency that states no amount in the claim\
+            \ currency: the amount that LUSID applied to this claim, or null when\
+            \ LUSID did not apply it."
+          format: double
+          nullable: true
+          type: number
+        date:
+          description: The actual settlement datetime of the instruction.
+          format: date-time
+          type: string
+        status:
+          description: "What LUSID did with the instruction: Applied, Rejected when\
+            \ LUSID refused it on the claim, Invalid when LUSID could not put it on\
+            \ the claim, or Inactive when it was cancelled. Available values: Applied,\
+            \ Rejected, Invalid, Inactive."
+          minLength: 1
+          type: string
+        problemCode:
+          description: Why LUSID did not apply the instruction. Null when the instruction
+            is Applied or Inactive.
+          nullable: true
+          type: string
+        reasonCode:
+          description: The reason code of a write-off or of a confirmation of held
+            cash. Null for a receipt.
+          nullable: true
+          type: string
+        paidCurrency:
+          description: "The currency of the cash paid, for a receipt in another currency\
+            \ than the claim currency. Null otherwise."
+          nullable: true
+          type: string
+        paidAmount:
+          description: "The cash paid, in the paid currency, for a receipt in another\
+            \ currency than the claim currency. Null otherwise."
+          format: double
+          nullable: true
+          type: number
+      required:
+      - date
+      - instructionId
+      - kind
+      - status
       type: object
     WithholdingTaxClaimPart:
       additionalProperties: false
