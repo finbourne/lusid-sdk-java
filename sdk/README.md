@@ -436,6 +436,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**getValuationPointTrialBalance**](docs/FundsApi.md#getvaluationpointtrialbalance) | **POST** /api/funds/{scope}/{code}/valuationpoints/trialbalance/$query | [EARLY ACCESS] GetValuationPointTrialBalance: Get Trial Balance for the given Fund.
 *FundsApi* | [**getValuationPointUnsettledTransactions**](docs/FundsApi.md#getvaluationpointunsettledtransactions) | **POST** /api/funds/{scope}/{code}/valuationpoints/unsettledtransactions/$query | [EARLY ACCESS] GetValuationPointUnsettledTransactions: Get Unsettled Transactions for the given Fund.
 *FundsApi* | [**listFacilities**](docs/FundsApi.md#listfacilities) | **GET** /api/funds/{scope}/{code}/facilities | [EARLY ACCESS] ListFacilities: [EARLY ACCESS] ListFacilities: List Facilities for a specified Fund.
+*FundsApi* | [**listFeeCalculationBaseKeys**](docs/FundsApi.md#listfeecalculationbasekeys) | **GET** /api/funds/{scope}/{code}/fees/$calculationbasekeys | [EARLY ACCESS] ListFeeCalculationBaseKeys: List the keys the calculation base of a Fee can use.
 *FundsApi* | [**listFees**](docs/FundsApi.md#listfees) | **GET** /api/funds/{scope}/{code}/fees | [EARLY ACCESS] ListFees: List Fees for a specified Fund.
 *FundsApi* | [**listFundCalendar**](docs/FundsApi.md#listfundcalendar) | **GET** /api/funds/{scope}/{code}/calendar | [EARLY ACCESS] ListFundCalendar: List Fund Calendar.
 *FundsApi* | [**listFundCalendarEntries**](docs/FundsApi.md#listfundcalendarentries) | **GET** /api/funds/{scope}/{code}/calendars | [EARLY ACCESS] ListFundCalendarEntries: List Fund Calendar Entries.
@@ -1748,6 +1749,7 @@ Class | Method | HTTP request | Description
  - [FacilityReseedResult](docs/FacilityReseedResult.md)
  - [Fee](docs/Fee.md)
  - [FeeAccrual](docs/FeeAccrual.md)
+ - [FeeCalculationBaseKey](docs/FeeCalculationBaseKey.md)
  - [FeeCalculationDetails](docs/FeeCalculationDetails.md)
  - [FeeCalculationRequest](docs/FeeCalculationRequest.md)
  - [FeeDefinition](docs/FeeDefinition.md)
@@ -2731,6 +2733,7 @@ Class | Method | HTTP request | Description
  - [ResourceListOfDataModelSummary](docs/ResourceListOfDataModelSummary.md)
  - [ResourceListOfDataType](docs/ResourceListOfDataType.md)
  - [ResourceListOfExecution](docs/ResourceListOfExecution.md)
+ - [ResourceListOfFeeCalculationBaseKey](docs/ResourceListOfFeeCalculationBaseKey.md)
  - [ResourceListOfFeeRule](docs/ResourceListOfFeeRule.md)
  - [ResourceListOfFundTaxExceptionItem](docs/ResourceListOfFundTaxExceptionItem.md)
  - [ResourceListOfGetCdsFlowConventionsResponse](docs/ResourceListOfGetCdsFlowConventionsResponse.md)

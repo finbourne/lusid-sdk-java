@@ -80,6 +80,7 @@ import com.finbourne.lusid.model.PartnershipTypeCheckResult;
 import com.finbourne.lusid.model.Property;
 import com.finbourne.lusid.model.QueryFundCashStatementParameters;
 import com.finbourne.lusid.model.ReactivatedNavTypesResponse;
+import com.finbourne.lusid.model.ResourceListOfFeeCalculationBaseKey;
 import com.finbourne.lusid.model.ResourceListOfFundTaxExceptionItem;
 import com.finbourne.lusid.model.ResourceListOfNavActivityAdjustmentResponse;
 import com.finbourne.lusid.model.ResourceListOfPartnerStatement;
@@ -18387,6 +18388,277 @@ public class FundsApi {
      */
     public APIlistFacilitiesRequest listFacilities(String scope, String code) {
         return new APIlistFacilitiesRequest(scope, code);
+    }
+    private okhttp3.Call listFeeCalculationBaseKeysCall(String scope, String code, String navTypeCode, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return listFeeCalculationBaseKeysCall(scope, code, navTypeCode, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call listFeeCalculationBaseKeysCall(String scope, String code, String navTypeCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/fees/$calculationbasekeys"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (navTypeCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listFeeCalculationBaseKeysValidateBeforeCall(String scope, String code, String navTypeCode, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling listFeeCalculationBaseKeys(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling listFeeCalculationBaseKeys(Async)");
+        }
+
+        return listFeeCalculationBaseKeysCall(scope, code, navTypeCode, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ResourceListOfFeeCalculationBaseKey> listFeeCalculationBaseKeysWithHttpInfo(String scope, String code, String navTypeCode, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = listFeeCalculationBaseKeysValidateBeforeCall(scope, code, navTypeCode, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfFeeCalculationBaseKey>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ResourceListOfFeeCalculationBaseKey> listFeeCalculationBaseKeysWithHttpInfo(String scope, String code, String navTypeCode, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listFeeCalculationBaseKeysValidateBeforeCall(scope, code, navTypeCode, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfFeeCalculationBaseKey>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listFeeCalculationBaseKeysAsync(String scope, String code, String navTypeCode, OffsetDateTime asAt, final ApiCallback<ResourceListOfFeeCalculationBaseKey> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listFeeCalculationBaseKeysValidateBeforeCall(scope, code, navTypeCode, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfFeeCalculationBaseKey>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call listFeeCalculationBaseKeysAsync(String scope, String code, String navTypeCode, OffsetDateTime asAt, final ApiCallback<ResourceListOfFeeCalculationBaseKey> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = listFeeCalculationBaseKeysValidateBeforeCall(scope, code, navTypeCode, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfFeeCalculationBaseKey>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistFeeCalculationBaseKeysRequest {
+        private final String scope;
+        private final String code;
+        private String navTypeCode;
+        private OffsetDateTime asAt;
+
+        private APIlistFeeCalculationBaseKeysRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set navTypeCode
+         * @param navTypeCode When provided, lists the keys of a Fee against the specified NAV Type, with the bucket ids of the bucket sets that apply to it, otherwise the Primary NAV Type will be used. (optional)
+         * @return APIlistFeeCalculationBaseKeysRequest
+         */
+        public APIlistFeeCalculationBaseKeysRequest navTypeCode(String navTypeCode) {
+            this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the Fund and its FundConfiguration. Defaults to returning the latest version if not specified. (optional)
+         * @return APIlistFeeCalculationBaseKeysRequest
+         */
+        public APIlistFeeCalculationBaseKeysRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for listFeeCalculationBaseKeys
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The keys the calculation base of a Fee of the requested Fund can use. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listFeeCalculationBaseKeysCall(scope, code, navTypeCode, asAt, _callback);
+        }
+
+        /**
+         * Execute listFeeCalculationBaseKeys request
+         * @return ResourceListOfFeeCalculationBaseKey
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The keys the calculation base of a Fee of the requested Fund can use. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfFeeCalculationBaseKey execute() throws ApiException {
+            ApiResponse<ResourceListOfFeeCalculationBaseKey> localVarResp = listFeeCalculationBaseKeysWithHttpInfo(scope, code, navTypeCode, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listFeeCalculationBaseKeys request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ResourceListOfFeeCalculationBaseKey
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The keys the calculation base of a Fee of the requested Fund can use. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfFeeCalculationBaseKey execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListOfFeeCalculationBaseKey> localVarResp = listFeeCalculationBaseKeysWithHttpInfo(scope, code, navTypeCode, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listFeeCalculationBaseKeys request with HTTP info returned
+         * @return ApiResponse&lt;ResourceListOfFeeCalculationBaseKey&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The keys the calculation base of a Fee of the requested Fund can use. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfFeeCalculationBaseKey> executeWithHttpInfo() throws ApiException {
+            return listFeeCalculationBaseKeysWithHttpInfo(scope, code, navTypeCode, asAt);
+        }
+
+        /**
+         * Execute listFeeCalculationBaseKeys request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ResourceListOfFeeCalculationBaseKey&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The keys the calculation base of a Fee of the requested Fund can use. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfFeeCalculationBaseKey> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listFeeCalculationBaseKeysWithHttpInfo(scope, code, navTypeCode, asAt, opts);
+        }
+
+        /**
+         * Execute listFeeCalculationBaseKeys request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The keys the calculation base of a Fee of the requested Fund can use. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfFeeCalculationBaseKey> _callback) throws ApiException {
+            return listFeeCalculationBaseKeysAsync(scope, code, navTypeCode, asAt, _callback);
+        }
+
+        /**
+         * Execute listFeeCalculationBaseKeys request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The keys the calculation base of a Fee of the requested Fund can use. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfFeeCalculationBaseKey> _callback, ConfigurationOptions opts) throws ApiException {
+            return listFeeCalculationBaseKeysAsync(scope, code, navTypeCode, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ListFeeCalculationBaseKeys: List the keys the calculation base of a Fee can use.
+     * List every key the CalculationBase of a Fee of the specified Fund can use, with the ids its FundConfiguration defines.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIlistFeeCalculationBaseKeysRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The keys the calculation base of a Fee of the requested Fund can use. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistFeeCalculationBaseKeysRequest listFeeCalculationBaseKeys(String scope, String code) {
+        return new APIlistFeeCalculationBaseKeysRequest(scope, code);
     }
     private okhttp3.Call listFeesCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, List<String> propertyKeys, final ApiCallback _callback) throws ApiException {
         return listFeesCall(scope, code, effectiveAt, asAt, page, limit, filter, sortBy, propertyKeys,  _callback, new ConfigurationOptions());

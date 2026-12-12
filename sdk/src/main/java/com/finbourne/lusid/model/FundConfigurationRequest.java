@@ -320,7 +320,7 @@ public class FundConfigurationRequest {
   }
 
    /**
-   * The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation.
+   * The ordered set of component bucket set definitions for this fund configuration. Each bucket set defines how JE lines are grouped into buckets at VP finalisation. A change is refused while a Fee of a Fund that uses this fund configuration reads a bucket the change would remove, or would have it read from another bucket set.
    * @return bucketSets
   **/
   @jakarta.annotation.Nullable
