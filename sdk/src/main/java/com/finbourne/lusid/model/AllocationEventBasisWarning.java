@@ -58,6 +58,14 @@ public class AllocationEventBasisWarning {
   @SerializedName(SERIALIZED_NAME_INVESTOR_RECORD_ID)
   private String investorRecordId;
 
+  public static final String SERIALIZED_NAME_COMMITMENT_LINE_ID = "commitmentLineId";
+  @SerializedName(SERIALIZED_NAME_COMMITMENT_LINE_ID)
+  private String commitmentLineId;
+
+  public static final String SERIALIZED_NAME_ORIGIN_MEMBER_SHORT_CODE = "originMemberShortCode";
+  @SerializedName(SERIALIZED_NAME_ORIGIN_MEMBER_SHORT_CODE)
+  private String originMemberShortCode;
+
   public AllocationEventBasisWarning() {
   }
 
@@ -103,6 +111,48 @@ public class AllocationEventBasisWarning {
   }
 
 
+  public AllocationEventBasisWarning commitmentLineId(String commitmentLineId) {
+    
+    this.commitmentLineId = commitmentLineId;
+    return this;
+  }
+
+   /**
+   * The commitment (register) line the warning concerns, for example the line a DealPaidInLineWeighsNothing warning found with nothing paid into the deal. Absent when the warning concerns the investor record or the event as a whole.
+   * @return commitmentLineId
+  **/
+  @jakarta.annotation.Nullable
+  public String getCommitmentLineId() {
+    return commitmentLineId;
+  }
+
+
+  public void setCommitmentLineId(String commitmentLineId) {
+    this.commitmentLineId = commitmentLineId;
+  }
+
+
+  public AllocationEventBasisWarning originMemberShortCode(String originMemberShortCode) {
+    
+    this.originMemberShortCode = originMemberShortCode;
+    return this;
+  }
+
+   /**
+   * The deal the warning concerns, as the short code of the structure member it originates from, for example the deal a DealPaidInLineWeighsNothing warning&#39;s line has paid nothing into. Absent when the warning concerns no one deal.
+   * @return originMemberShortCode
+  **/
+  @jakarta.annotation.Nullable
+  public String getOriginMemberShortCode() {
+    return originMemberShortCode;
+  }
+
+
+  public void setOriginMemberShortCode(String originMemberShortCode) {
+    this.originMemberShortCode = originMemberShortCode;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -114,7 +164,9 @@ public class AllocationEventBasisWarning {
     }
     AllocationEventBasisWarning allocationEventBasisWarning = (AllocationEventBasisWarning) o;
     return Objects.equals(this.code, allocationEventBasisWarning.code) &&
-        Objects.equals(this.investorRecordId, allocationEventBasisWarning.investorRecordId);
+        Objects.equals(this.investorRecordId, allocationEventBasisWarning.investorRecordId) &&
+        Objects.equals(this.commitmentLineId, allocationEventBasisWarning.commitmentLineId) &&
+        Objects.equals(this.originMemberShortCode, allocationEventBasisWarning.originMemberShortCode);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -123,7 +175,7 @@ public class AllocationEventBasisWarning {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, investorRecordId);
+    return Objects.hash(code, investorRecordId, commitmentLineId, originMemberShortCode);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -139,6 +191,8 @@ public class AllocationEventBasisWarning {
     sb.append("class AllocationEventBasisWarning {\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    investorRecordId: ").append(toIndentedString(investorRecordId)).append("\n");
+    sb.append("    commitmentLineId: ").append(toIndentedString(commitmentLineId)).append("\n");
+    sb.append("    originMemberShortCode: ").append(toIndentedString(originMemberShortCode)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +217,8 @@ public class AllocationEventBasisWarning {
     openapiFields = new HashSet<String>();
     openapiFields.add("code");
     openapiFields.add("investorRecordId");
+    openapiFields.add("commitmentLineId");
+    openapiFields.add("originMemberShortCode");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -186,6 +242,12 @@ public class AllocationEventBasisWarning {
       }
       if ((jsonObj.get("investorRecordId") != null && !jsonObj.get("investorRecordId").isJsonNull()) && !jsonObj.get("investorRecordId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `investorRecordId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("investorRecordId").toString()));
+      }
+      if ((jsonObj.get("commitmentLineId") != null && !jsonObj.get("commitmentLineId").isJsonNull()) && !jsonObj.get("commitmentLineId").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `commitmentLineId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("commitmentLineId").toString()));
+      }
+      if ((jsonObj.get("originMemberShortCode") != null && !jsonObj.get("originMemberShortCode").isJsonNull()) && !jsonObj.get("originMemberShortCode").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `originMemberShortCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("originMemberShortCode").toString()));
       }
   }
 

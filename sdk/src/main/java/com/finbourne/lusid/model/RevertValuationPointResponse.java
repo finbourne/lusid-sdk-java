@@ -11,10 +11,10 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.DeemedDisposalSelection;
 import com.finbourne.lusid.model.EstimateVariant;
 import com.finbourne.lusid.model.Link;
 import com.finbourne.lusid.model.PreviousValuationPoint;
-import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.StagedModificationsInfo;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -81,7 +81,7 @@ public class RevertValuationPointResponse {
 
   public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
   @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
-  private List<ResourceId> applyDeemedDisposals;
+  private List<DeemedDisposalSelection> applyDeemedDisposals;
 
   public static final String SERIALIZED_NAME_EFFECTIVE_AT = "effectiveAt";
   @SerializedName(SERIALIZED_NAME_EFFECTIVE_AT)
@@ -211,13 +211,13 @@ public class RevertValuationPointResponse {
   }
 
 
-  public RevertValuationPointResponse applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public RevertValuationPointResponse applyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     
     this.applyDeemedDisposals = applyDeemedDisposals;
     return this;
   }
 
-  public RevertValuationPointResponse addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+  public RevertValuationPointResponse addApplyDeemedDisposalsItem(DeemedDisposalSelection applyDeemedDisposalsItem) {
     if (this.applyDeemedDisposals == null) {
       this.applyDeemedDisposals = new ArrayList<>();
     }
@@ -226,16 +226,16 @@ public class RevertValuationPointResponse {
   }
 
    /**
-   * The deemed disposal definitions this variant of the Valuation Point applies, in the order they run. Empty when it applies none.
+   * The deemed disposal definitions this variant of the Valuation Point applies, in the order they run, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
    * @return applyDeemedDisposals
   **/
   @jakarta.annotation.Nullable
-  public List<ResourceId> getApplyDeemedDisposals() {
+  public List<DeemedDisposalSelection> getApplyDeemedDisposals() {
     return applyDeemedDisposals;
   }
 
 
-  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public void setApplyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
   }
 
@@ -497,7 +497,7 @@ public class RevertValuationPointResponse {
 
           // validate the optional field `applyDeemedDisposals` (array)
           for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
-            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
+            DeemedDisposalSelection.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
           };
         }
       }

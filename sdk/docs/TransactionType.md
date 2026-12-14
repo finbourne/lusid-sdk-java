@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **properties** | [**Map&lt;String, PerpetualProperty&gt;**](PerpetualProperty.md) | Properties attached to the transaction type | [optional] [default to Map<String, PerpetualProperty>]
 **calculations** | [**List&lt;TransactionTypeCalculation&gt;**](TransactionTypeCalculation.md) | Calculations to be performed for the transaction type | [optional] [default to List<TransactionTypeCalculation>]
 **scope** | **String** | The scope in which the transaction type exists. | [optional] [default to String]
+**metadata** | [**Map&lt;String, List&lt;ResponseMetaData&gt;&gt;**](List.md) | Contains warnings related to the transaction type as saved, such as a copy of a platform transaction type whose movement lacks an option the platform&#39;s type now carries. | [optional] [default to Map<String, List<ResponseMetaData>>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -22,6 +23,7 @@ List<TransactionTypeMovement> Movements = new List<TransactionTypeMovement>();
 @jakarta.annotation.Nullable Map<String, PerpetualProperty> Properties = new Map<String, PerpetualProperty>();
 @jakarta.annotation.Nullable List<TransactionTypeCalculation> Calculations = new List<TransactionTypeCalculation>();
 @jakarta.annotation.Nullable String Scope = "example Scope";
+@jakarta.annotation.Nullable Map<String, List<ResponseMetaData>> Metadata = new Map<String, List<ResponseMetaData>>();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -31,6 +33,7 @@ TransactionType transactionTypeInstance = new TransactionType()
     .Properties(Properties)
     .Calculations(Calculations)
     .Scope(Scope)
+    .Metadata(Metadata)
     .Links(Links);
 ```
 

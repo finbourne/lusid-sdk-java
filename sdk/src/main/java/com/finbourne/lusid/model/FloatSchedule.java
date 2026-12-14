@@ -145,6 +145,10 @@ public class FloatSchedule extends Schedule {
   @SerializedName(SERIALIZED_NAME_SCHEDULE_ID)
   private String scheduleId;
 
+  public static final String SERIALIZED_NAME_COUPON_DAY_COUNT_SOURCE = "couponDayCountSource";
+  @SerializedName(SERIALIZED_NAME_COUPON_DAY_COUNT_SOURCE)
+  private String couponDayCountSource;
+
   public FloatSchedule() {
     // this.scheduleType = this.getClass().getSimpleName();
   }
@@ -611,6 +615,27 @@ public class FloatSchedule extends Schedule {
   }
 
 
+  public FloatSchedule couponDayCountSource(String couponDayCountSource) {
+    
+    this.couponDayCountSource = couponDayCountSource;
+    return this;
+  }
+
+   /**
+   * Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions, the one the accrued interest is calculated on.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow.
+   * @return couponDayCountSource
+  **/
+  @jakarta.annotation.Nullable
+  public String getCouponDayCountSource() {
+    return couponDayCountSource;
+  }
+
+
+  public void setCouponDayCountSource(String couponDayCountSource) {
+    this.couponDayCountSource = couponDayCountSource;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -643,6 +668,7 @@ public class FloatSchedule extends Schedule {
         (this.capRate.compareTo(floatSchedule.getCapRate()) == 0) &&
         (this.floorRate.compareTo(floatSchedule.getFloorRate()) == 0) &&
         Objects.equals(this.scheduleId, floatSchedule.scheduleId) &&
+        Objects.equals(this.couponDayCountSource, floatSchedule.couponDayCountSource) &&
         super.equals(o);
   }
 
@@ -652,7 +678,7 @@ public class FloatSchedule extends Schedule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(startDate, maturityDate, flowConventions, conventionName, exDividendDays, indexConventionName, indexConventions, notional, paymentCurrency, spread, stubType, firstCouponPayDate, secondPeriodStartDate, penultimateCouponPayDate, lastPeriodStartDate, exDividendConfiguration, compounding, resetConvention, useAnnualisedDirectRates, capRate, floorRate, scheduleId, super.hashCode());
+    return Objects.hash(startDate, maturityDate, flowConventions, conventionName, exDividendDays, indexConventionName, indexConventions, notional, paymentCurrency, spread, stubType, firstCouponPayDate, secondPeriodStartDate, penultimateCouponPayDate, lastPeriodStartDate, exDividendConfiguration, compounding, resetConvention, useAnnualisedDirectRates, capRate, floorRate, scheduleId, couponDayCountSource, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -689,6 +715,7 @@ public class FloatSchedule extends Schedule {
     sb.append("    capRate: ").append(toIndentedString(capRate)).append("\n");
     sb.append("    floorRate: ").append(toIndentedString(floorRate)).append("\n");
     sb.append("    scheduleId: ").append(toIndentedString(scheduleId)).append("\n");
+    sb.append("    couponDayCountSource: ").append(toIndentedString(couponDayCountSource)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -734,6 +761,7 @@ public class FloatSchedule extends Schedule {
     openapiFields.add("capRate");
     openapiFields.add("floorRate");
     openapiFields.add("scheduleId");
+    openapiFields.add("couponDayCountSource");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

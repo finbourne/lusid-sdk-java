@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **capRate** | **java.math.BigDecimal** | The maximum floating rate which a cashflow can accrue. | [optional] [default to java.math.BigDecimal]
 **floorRate** | **java.math.BigDecimal** | The minimum floating rate which a cashflow can accrue. | [optional] [default to java.math.BigDecimal]
 **scheduleId** | **String** | Optional: identifier for the Schedule. This is only used for Schedules on FlexibleDeposit instruments where the list of Schedules  on the instrument definition can be modified by upsert of a DepositRollEvent. | [optional] [default to String]
+**couponDayCountSource** | **String** | Optional. The day count the coupon amount is calculated on. Supported values are:  Index &#x3D; the day count of the index conventions. This is the default.  Flow &#x3D; the day count of the flow conventions, the one the accrued interest is calculated on.  The day count of the index conventions governs fixing, forward projection and compounding whichever is chosen. Available values: Index, Flow. | [optional] [default to String]
 
 ```java
 import com.finbourne.lusid.model.FloatSchedule;
@@ -56,6 +57,7 @@ Boolean UseAnnualisedDirectRates = true;
 @jakarta.annotation.Nullable java.math.BigDecimal CapRate = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable java.math.BigDecimal FloorRate = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable String ScheduleId = "example ScheduleId";
+@jakarta.annotation.Nullable String CouponDayCountSource = "example CouponDayCountSource";
 
 
 FloatSchedule floatScheduleInstance = new FloatSchedule()
@@ -80,7 +82,8 @@ FloatSchedule floatScheduleInstance = new FloatSchedule()
     .UseAnnualisedDirectRates(UseAnnualisedDirectRates)
     .CapRate(CapRate)
     .FloorRate(FloorRate)
-    .ScheduleId(ScheduleId);
+    .ScheduleId(ScheduleId)
+    .CouponDayCountSource(CouponDayCountSource);
 ```
 
 

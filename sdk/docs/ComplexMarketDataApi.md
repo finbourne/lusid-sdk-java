@@ -4,12 +4,108 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**buildComplexMarketData**](ComplexMarketDataApi.md#buildComplexMarketData) | **POST** /api/complexmarketdata/{scope}/$build | [EARLY ACCESS] BuildComplexMarketData: Build a curve and read its values. |
 | [**deleteComplexMarketData**](ComplexMarketDataApi.md#deleteComplexMarketData) | **POST** /api/complexmarketdata/{scope}/$delete | DeleteComplexMarketData: Delete one or more items of complex market data, assuming they are present. |
 | [**getComplexMarketData**](ComplexMarketDataApi.md#getComplexMarketData) | **POST** /api/complexmarketdata/{scope}/$get | GetComplexMarketData: Get complex market data |
 | [**listComplexMarketData**](ComplexMarketDataApi.md#listComplexMarketData) | **GET** /api/complexmarketdata | ListComplexMarketData: List the set of ComplexMarketData |
 | [**upsertAppendComplexMarketData**](ComplexMarketDataApi.md#upsertAppendComplexMarketData) | **POST** /api/complexmarketdata/{scope}/$append | [EARLY ACCESS] UpsertAppendComplexMarketData: Appends a new point to the end of a ComplexMarketData definition. |
 | [**upsertComplexMarketData**](ComplexMarketDataApi.md#upsertComplexMarketData) | **POST** /api/complexmarketdata/{scope} | UpsertComplexMarketData: Upsert a set of complex market data items. This creates or updates the data in Lusid. |
 
+
+
+## buildComplexMarketData
+
+> BuildComplexMarketDataResponse buildComplexMarketData(scope, buildComplexMarketDataRequest, asAt)
+
+[EARLY ACCESS] BuildComplexMarketData: Build a curve and read its values.
+
+Build a curve as a valuation builds it, and return its values at the curve&#39;s own nodes and at any further  dates or tenors asked for, with diagnostics on how well the build reproduces its inputs. Nothing is stored.     The curve is named in one of two ways. By its stored identity, the stored curve is built on its own; a curve  that needs other market data to build cannot be named this way. By a recipe and a market data key, the curve  is built exactly as a valuation under that recipe is given it, with any curves it depends on and any  market data overrides in the request.     A node is the date of one of the curve&#39;s inputs. The values at each point depend on the family of the curve:  discount factor, zero rate and forward rate for a rates curve; index level and inflation rates for an  inflation curve; forward rate and forward points for an FX forward curve; survival probability and hazard  rate for a credit curve; forward price for an equity curve. Volatility surfaces and cubes are not supported.     A point that cannot be read, for example one beyond the last node of a curve whose extrapolation is None,  is returned with the reason in place of its values. The other points are unaffected.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.ComplexMarketDataApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ComplexMarketDataApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // ComplexMarketDataApi apiInstance = apiFactory.build(ComplexMarketDataApi.class);
+
+        ComplexMarketDataApi apiInstance = ApiFactoryBuilder.build(fileName).build(ComplexMarketDataApi.class);
+        String scope = "scope_example"; // String | The scope of the stored curve, when the curve is named by its stored identity.   When the curve is named by recipe, the recipe's market data rules decide the scope and this is not used.
+        BuildComplexMarketDataRequest buildComplexMarketDataRequest = new BuildComplexMarketDataRequest(); // BuildComplexMarketDataRequest | The curve to build, the further points to read and the conventions for rates.
+        OffsetDateTime asAt = OffsetDateTime.now(); // OffsetDateTime | The asAt datetime at which to read the curve, the recipe and the market data the curve   depends on. Defaults to the latest if not specified.
+        try {
+            // uncomment the below to set overrides at the request level
+            // BuildComplexMarketDataResponse result = apiInstance.buildComplexMarketData(scope, buildComplexMarketDataRequest, asAt).execute(opts);
+
+            BuildComplexMarketDataResponse result = apiInstance.buildComplexMarketData(scope, buildComplexMarketDataRequest, asAt).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ComplexMarketDataApi#buildComplexMarketData");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The scope of the stored curve, when the curve is named by its stored identity.   When the curve is named by recipe, the recipe&#39;s market data rules decide the scope and this is not used. | |
+| **buildComplexMarketDataRequest** | [**BuildComplexMarketDataRequest**](BuildComplexMarketDataRequest.md)| The curve to build, the further points to read and the conventions for rates. | |
+| **asAt** | **OffsetDateTime**| The asAt datetime at which to read the curve, the recipe and the market data the curve   depends on. Defaults to the latest if not specified. | [optional] |
+
+### Return type
+
+[**BuildComplexMarketDataResponse**](BuildComplexMarketDataResponse.md)
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The built curve read at its nodes and at the points asked for |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 
 ## deleteComplexMarketData

@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.10972
+  version: 0.11.11006
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -6289,6 +6289,7 @@ paths:
                   refundPayments: []
                   transferees: []
                   defaulters: []
+                  dealResets: []
                 links: []
               schema:
                 $ref: '#/components/schemas/PagedResourceListOfAllocationEvent'
@@ -6336,6 +6337,7 @@ paths:
                   refundPayments: []
                   transferees: []
                   defaulters: []
+                  dealResets: []
                 links: []
               schema:
                 $ref: '#/components/schemas/PagedResourceListOfAllocationEvent'
@@ -6383,6 +6385,7 @@ paths:
                   refundPayments: []
                   transferees: []
                   defaulters: []
+                  dealResets: []
                 links: []
               schema:
                 $ref: '#/components/schemas/PagedResourceListOfAllocationEvent'
@@ -6578,6 +6581,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -6623,6 +6627,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -6668,6 +6673,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The newly created Allocation Event.
@@ -6886,6 +6892,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -6931,6 +6938,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -6976,6 +6984,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The requested Allocation Event.
@@ -7180,6 +7189,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -7225,6 +7235,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -7270,6 +7281,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The upserted Allocation Event.
@@ -7609,6 +7621,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -7654,6 +7667,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -7699,6 +7713,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The booked Allocation Event.
@@ -8090,6 +8105,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -8135,6 +8151,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -8180,6 +8197,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The reallocated Allocation Event.
@@ -8342,6 +8360,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -8387,6 +8406,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -8432,6 +8452,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The Allocation Event with the receipt recorded.
@@ -8681,6 +8702,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -8726,6 +8748,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -8771,6 +8794,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The Allocation Event with the refund payment recorded.
@@ -8922,6 +8946,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -8967,6 +8992,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -9012,6 +9038,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: The reversed Allocation Event.
@@ -9154,6 +9181,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             application/json:
@@ -9199,6 +9227,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
             text/json:
@@ -9244,6 +9273,7 @@ paths:
                 refundPayments: []
                 transferees: []
                 defaulters: []
+                dealResets: []
               schema:
                 $ref: '#/components/schemas/AllocationEvent'
           description: "The Allocation Event, back at Computed."
@@ -26700,6 +26730,161 @@ paths:
       - oauth2: []
       summary: "[EARLY ACCESS] UpsertAppendComplexMarketData: Appends a new point\
         \ to the end of a ComplexMarketData definition."
+      tags:
+      - Complex Market Data
+      x-fbn-apistatus: EarlyAccess
+      x-content-type: application/json-patch+json
+      x-accepts: application/json
+  /api/complexmarketdata/{scope}/$build:
+    post:
+      description: "Build a curve as a valuation builds it, and return its values\
+        \ at the curve's own nodes and at any further\r\ndates or tenors asked for,\
+        \ with diagnostics on how well the build reproduces its inputs. Nothing is\
+        \ stored.\r\n \r\nThe curve is named in one of two ways. By its stored identity,\
+        \ the stored curve is built on its own; a curve\r\nthat needs other market\
+        \ data to build cannot be named this way. By a recipe and a market data key,\
+        \ the curve\r\nis built exactly as a valuation under that recipe is given\
+        \ it, with any curves it depends on and any\r\nmarket data overrides in the\
+        \ request.\r\n \r\nA node is the date of one of the curve's inputs. The values\
+        \ at each point depend on the family of the curve:\r\ndiscount factor, zero\
+        \ rate and forward rate for a rates curve; index level and inflation rates\
+        \ for an\r\ninflation curve; forward rate and forward points for an FX forward\
+        \ curve; survival probability and hazard\r\nrate for a credit curve; forward\
+        \ price for an equity curve. Volatility surfaces and cubes are not supported.\r\
+        \n \r\nA point that cannot be read, for example one beyond the last node of\
+        \ a curve whose extrapolation is None,\r\nis returned with the reason in place\
+        \ of its values. The other points are unaffected."
+      operationId: BuildComplexMarketData
+      parameters:
+      - description: "The scope of the stored curve, when the curve is named by its\
+          \ stored identity.\r\n When the curve is named by recipe, the recipe's market\
+          \ data rules decide the scope and this is not used."
+        explode: false
+        in: path
+        name: scope
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: "The asAt datetime at which to read the curve, the recipe and\
+          \ the market data the curve\r\n depends on. Defaults to the latest if not\
+          \ specified."
+        explode: true
+        in: query
+        name: asAt
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+        x-nullable: true
+      requestBody:
+        content:
+          application/json-patch+json:
+            example:
+              effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+              recipeId:
+                scope: MyRecipeScope
+                code: MyRecipeCode
+              marketDataKey: Rates.USD.USDOIS
+              tenors:
+              - 2Y
+              - 5Y
+              - 10Y
+              options:
+                compounding: Annual
+                forwardPeriod: 6M
+            schema:
+              $ref: '#/components/schemas/BuildComplexMarketDataRequest'
+          application/json:
+            example:
+              effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+              recipeId:
+                scope: MyRecipeScope
+                code: MyRecipeCode
+              marketDataKey: Rates.USD.USDOIS
+              tenors:
+              - 2Y
+              - 5Y
+              - 10Y
+              options:
+                compounding: Annual
+                forwardPeriod: 6M
+            schema:
+              $ref: '#/components/schemas/BuildComplexMarketDataRequest'
+          text/json:
+            example:
+              effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+              recipeId:
+                scope: MyRecipeScope
+                code: MyRecipeCode
+              marketDataKey: Rates.USD.USDOIS
+              tenors:
+              - 2Y
+              - 5Y
+              - 10Y
+              options:
+                compounding: Annual
+                forwardPeriod: 6M
+            schema:
+              $ref: '#/components/schemas/BuildComplexMarketDataRequest'
+          application/*+json:
+            example:
+              effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+              recipeId:
+                scope: MyRecipeScope
+                code: MyRecipeCode
+              marketDataKey: Rates.USD.USDOIS
+              tenors:
+              - 2Y
+              - 5Y
+              - 10Y
+              options:
+                compounding: Annual
+                forwardPeriod: 6M
+            schema:
+              $ref: '#/components/schemas/BuildComplexMarketDataRequest'
+        description: "The curve to build, the further points to read and the conventions\
+          \ for rates."
+        required: true
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/BuildComplexMarketDataResponse'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuildComplexMarketDataResponse'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/BuildComplexMarketDataResponse'
+          description: The built curve read at its nodes and at the points asked for
+        "400":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+          description: The details of the input related failure
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidProblemDetails'
+          description: Error response
+      security:
+      - oauth2: []
+      summary: "[EARLY ACCESS] BuildComplexMarketData: Build a curve and read its\
+        \ values."
       tags:
       - Complex Market Data
       x-fbn-apistatus: EarlyAccess
@@ -53707,28 +53892,10 @@ paths:
               code: FundConfigurationCode
               displayName: My Fund Configuration
               description: Standard Fund Configuration
-              dealingFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              pnlFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              backOutFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              externalFeeFilters:
-              - filterId: ShareClassAFee
-                filter: account.code eq 'ShareClassAFees'
-                appliesTo: Fees
-              - filterId: ShareClassAPnLAdjustment
-                filter: account.code eq 'ShareClassAPnl'
-                appliesTo: PnLBucket
+              dealingFilters: []
+              pnlFilters: []
+              backOutFilters: []
+              externalFeeFilters: []
               bucketSets:
               - code: INCOME_CAPITAL
                 displayName: Income and capital
@@ -53741,6 +53908,63 @@ paths:
                 - bucketId: income
                   displayName: Income
                   filterExpression: account.code startswith '4001'
+                  bucketType: PnL
+              - code: TAX_TREATMENT
+                displayName: Tax treatment
+                unitised: false
+                buckets:
+                - bucketId: TaxProvisionPostings
+                  displayName: Corporation tax charge and compensation (excluded from
+                    the calculation)
+                  filterExpression: account.code startswith '7001'
+                  bucketType: PnL
+                - bucketId: TaxableRevenueOTTDividends
+                  displayName: Taxable (revenue) – overseas dividends taxed (OTT)
+                  filterExpression: account.code startswith '4002'
+                  bucketType: PnL
+                - bucketId: TaxableRevenuePID
+                  displayName: Taxable (revenue) – property income distributions (PID)
+                  filterExpression: account.code startswith '4003'
+                  bucketType: PnL
+                - bucketId: CreditableOverseasTaxOTT
+                  displayName: Creditable overseas tax – OTT dividends only
+                  filterExpression: account.code startswith '6001'
+                  bucketType: PnL
+                - bucketId: CreditableIncomeTaxPID
+                  displayName: Creditable income tax deducted from PIDs
+                  filterExpression: account.code startswith '6002'
+                  bucketType: PnL
+                - bucketId: TaxableRevenue
+                  displayName: Taxable (revenue)
+                  filterExpression: account.code startswith '4001'
+                  bucketType: PnL
+                - bucketId: TaxableCapital
+                  displayName: Taxable (capital)
+                  filterExpression: account.code startswith '4101'
+                  bucketType: PnL
+                - bucketId: NonTaxableRevenue
+                  displayName: Non-taxable (revenue)
+                  filterExpression: account.code startswith '4201'
+                  bucketType: PnL
+                - bucketId: NonTaxableCapital
+                  displayName: Non-taxable (capital)
+                  filterExpression: account.code startswith '4301'
+                  bucketType: PnL
+                - bucketId: AllowableExpensesRevenue
+                  displayName: Allowable expenses (revenue)
+                  filterExpression: account.code startswith '5001'
+                  bucketType: PnL
+                - bucketId: AllowableExpensesCapital
+                  displayName: Allowable expenses (capital)
+                  filterExpression: account.code startswith '5101'
+                  bucketType: PnL
+                - bucketId: NonAllowableExpensesRevenue
+                  displayName: Non-allowable expenses (revenue)
+                  filterExpression: account.code startswith '5201'
+                  bucketType: PnL
+                - bucketId: NonAllowableExpensesCapital
+                  displayName: Non-allowable expenses (capital)
+                  filterExpression: account.code startswith '5301'
                   bucketType: PnL
               properties:
                 FundConfiguration/MyScope/FundManagerName:
@@ -53762,6 +53986,8 @@ paths:
                 totalRateRounding:
                   precision: 4
                   roundingType: Nearest
+              bucketSetMappings:
+                UKCorporationTax: TAX_TREATMENT
             schema:
               $ref: '#/components/schemas/FundConfigurationRequest'
           application/json:
@@ -53769,28 +53995,10 @@ paths:
               code: FundConfigurationCode
               displayName: My Fund Configuration
               description: Standard Fund Configuration
-              dealingFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              pnlFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              backOutFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              externalFeeFilters:
-              - filterId: ShareClassAFee
-                filter: account.code eq 'ShareClassAFees'
-                appliesTo: Fees
-              - filterId: ShareClassAPnLAdjustment
-                filter: account.code eq 'ShareClassAPnl'
-                appliesTo: PnLBucket
+              dealingFilters: []
+              pnlFilters: []
+              backOutFilters: []
+              externalFeeFilters: []
               bucketSets:
               - code: INCOME_CAPITAL
                 displayName: Income and capital
@@ -53803,6 +54011,63 @@ paths:
                 - bucketId: income
                   displayName: Income
                   filterExpression: account.code startswith '4001'
+                  bucketType: PnL
+              - code: TAX_TREATMENT
+                displayName: Tax treatment
+                unitised: false
+                buckets:
+                - bucketId: TaxProvisionPostings
+                  displayName: Corporation tax charge and compensation (excluded from
+                    the calculation)
+                  filterExpression: account.code startswith '7001'
+                  bucketType: PnL
+                - bucketId: TaxableRevenueOTTDividends
+                  displayName: Taxable (revenue) – overseas dividends taxed (OTT)
+                  filterExpression: account.code startswith '4002'
+                  bucketType: PnL
+                - bucketId: TaxableRevenuePID
+                  displayName: Taxable (revenue) – property income distributions (PID)
+                  filterExpression: account.code startswith '4003'
+                  bucketType: PnL
+                - bucketId: CreditableOverseasTaxOTT
+                  displayName: Creditable overseas tax – OTT dividends only
+                  filterExpression: account.code startswith '6001'
+                  bucketType: PnL
+                - bucketId: CreditableIncomeTaxPID
+                  displayName: Creditable income tax deducted from PIDs
+                  filterExpression: account.code startswith '6002'
+                  bucketType: PnL
+                - bucketId: TaxableRevenue
+                  displayName: Taxable (revenue)
+                  filterExpression: account.code startswith '4001'
+                  bucketType: PnL
+                - bucketId: TaxableCapital
+                  displayName: Taxable (capital)
+                  filterExpression: account.code startswith '4101'
+                  bucketType: PnL
+                - bucketId: NonTaxableRevenue
+                  displayName: Non-taxable (revenue)
+                  filterExpression: account.code startswith '4201'
+                  bucketType: PnL
+                - bucketId: NonTaxableCapital
+                  displayName: Non-taxable (capital)
+                  filterExpression: account.code startswith '4301'
+                  bucketType: PnL
+                - bucketId: AllowableExpensesRevenue
+                  displayName: Allowable expenses (revenue)
+                  filterExpression: account.code startswith '5001'
+                  bucketType: PnL
+                - bucketId: AllowableExpensesCapital
+                  displayName: Allowable expenses (capital)
+                  filterExpression: account.code startswith '5101'
+                  bucketType: PnL
+                - bucketId: NonAllowableExpensesRevenue
+                  displayName: Non-allowable expenses (revenue)
+                  filterExpression: account.code startswith '5201'
+                  bucketType: PnL
+                - bucketId: NonAllowableExpensesCapital
+                  displayName: Non-allowable expenses (capital)
+                  filterExpression: account.code startswith '5301'
                   bucketType: PnL
               properties:
                 FundConfiguration/MyScope/FundManagerName:
@@ -53824,6 +54089,8 @@ paths:
                 totalRateRounding:
                   precision: 4
                   roundingType: Nearest
+              bucketSetMappings:
+                UKCorporationTax: TAX_TREATMENT
             schema:
               $ref: '#/components/schemas/FundConfigurationRequest'
           text/json:
@@ -53831,28 +54098,10 @@ paths:
               code: FundConfigurationCode
               displayName: My Fund Configuration
               description: Standard Fund Configuration
-              dealingFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              pnlFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              backOutFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              externalFeeFilters:
-              - filterId: ShareClassAFee
-                filter: account.code eq 'ShareClassAFees'
-                appliesTo: Fees
-              - filterId: ShareClassAPnLAdjustment
-                filter: account.code eq 'ShareClassAPnl'
-                appliesTo: PnLBucket
+              dealingFilters: []
+              pnlFilters: []
+              backOutFilters: []
+              externalFeeFilters: []
               bucketSets:
               - code: INCOME_CAPITAL
                 displayName: Income and capital
@@ -53865,6 +54114,63 @@ paths:
                 - bucketId: income
                   displayName: Income
                   filterExpression: account.code startswith '4001'
+                  bucketType: PnL
+              - code: TAX_TREATMENT
+                displayName: Tax treatment
+                unitised: false
+                buckets:
+                - bucketId: TaxProvisionPostings
+                  displayName: Corporation tax charge and compensation (excluded from
+                    the calculation)
+                  filterExpression: account.code startswith '7001'
+                  bucketType: PnL
+                - bucketId: TaxableRevenueOTTDividends
+                  displayName: Taxable (revenue) – overseas dividends taxed (OTT)
+                  filterExpression: account.code startswith '4002'
+                  bucketType: PnL
+                - bucketId: TaxableRevenuePID
+                  displayName: Taxable (revenue) – property income distributions (PID)
+                  filterExpression: account.code startswith '4003'
+                  bucketType: PnL
+                - bucketId: CreditableOverseasTaxOTT
+                  displayName: Creditable overseas tax – OTT dividends only
+                  filterExpression: account.code startswith '6001'
+                  bucketType: PnL
+                - bucketId: CreditableIncomeTaxPID
+                  displayName: Creditable income tax deducted from PIDs
+                  filterExpression: account.code startswith '6002'
+                  bucketType: PnL
+                - bucketId: TaxableRevenue
+                  displayName: Taxable (revenue)
+                  filterExpression: account.code startswith '4001'
+                  bucketType: PnL
+                - bucketId: TaxableCapital
+                  displayName: Taxable (capital)
+                  filterExpression: account.code startswith '4101'
+                  bucketType: PnL
+                - bucketId: NonTaxableRevenue
+                  displayName: Non-taxable (revenue)
+                  filterExpression: account.code startswith '4201'
+                  bucketType: PnL
+                - bucketId: NonTaxableCapital
+                  displayName: Non-taxable (capital)
+                  filterExpression: account.code startswith '4301'
+                  bucketType: PnL
+                - bucketId: AllowableExpensesRevenue
+                  displayName: Allowable expenses (revenue)
+                  filterExpression: account.code startswith '5001'
+                  bucketType: PnL
+                - bucketId: AllowableExpensesCapital
+                  displayName: Allowable expenses (capital)
+                  filterExpression: account.code startswith '5101'
+                  bucketType: PnL
+                - bucketId: NonAllowableExpensesRevenue
+                  displayName: Non-allowable expenses (revenue)
+                  filterExpression: account.code startswith '5201'
+                  bucketType: PnL
+                - bucketId: NonAllowableExpensesCapital
+                  displayName: Non-allowable expenses (capital)
+                  filterExpression: account.code startswith '5301'
                   bucketType: PnL
               properties:
                 FundConfiguration/MyScope/FundManagerName:
@@ -53886,6 +54192,8 @@ paths:
                 totalRateRounding:
                   precision: 4
                   roundingType: Nearest
+              bucketSetMappings:
+                UKCorporationTax: TAX_TREATMENT
             schema:
               $ref: '#/components/schemas/FundConfigurationRequest'
           application/*+json:
@@ -53893,28 +54201,10 @@ paths:
               code: FundConfigurationCode
               displayName: My Fund Configuration
               description: Standard Fund Configuration
-              dealingFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              pnlFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              backOutFilters:
-              - filterId: SUB
-                filter: account.code startswith '3001'
-              - filterId: RED
-                filter: account.code startswith '3002'
-              externalFeeFilters:
-              - filterId: ShareClassAFee
-                filter: account.code eq 'ShareClassAFees'
-                appliesTo: Fees
-              - filterId: ShareClassAPnLAdjustment
-                filter: account.code eq 'ShareClassAPnl'
-                appliesTo: PnLBucket
+              dealingFilters: []
+              pnlFilters: []
+              backOutFilters: []
+              externalFeeFilters: []
               bucketSets:
               - code: INCOME_CAPITAL
                 displayName: Income and capital
@@ -53927,6 +54217,63 @@ paths:
                 - bucketId: income
                   displayName: Income
                   filterExpression: account.code startswith '4001'
+                  bucketType: PnL
+              - code: TAX_TREATMENT
+                displayName: Tax treatment
+                unitised: false
+                buckets:
+                - bucketId: TaxProvisionPostings
+                  displayName: Corporation tax charge and compensation (excluded from
+                    the calculation)
+                  filterExpression: account.code startswith '7001'
+                  bucketType: PnL
+                - bucketId: TaxableRevenueOTTDividends
+                  displayName: Taxable (revenue) – overseas dividends taxed (OTT)
+                  filterExpression: account.code startswith '4002'
+                  bucketType: PnL
+                - bucketId: TaxableRevenuePID
+                  displayName: Taxable (revenue) – property income distributions (PID)
+                  filterExpression: account.code startswith '4003'
+                  bucketType: PnL
+                - bucketId: CreditableOverseasTaxOTT
+                  displayName: Creditable overseas tax – OTT dividends only
+                  filterExpression: account.code startswith '6001'
+                  bucketType: PnL
+                - bucketId: CreditableIncomeTaxPID
+                  displayName: Creditable income tax deducted from PIDs
+                  filterExpression: account.code startswith '6002'
+                  bucketType: PnL
+                - bucketId: TaxableRevenue
+                  displayName: Taxable (revenue)
+                  filterExpression: account.code startswith '4001'
+                  bucketType: PnL
+                - bucketId: TaxableCapital
+                  displayName: Taxable (capital)
+                  filterExpression: account.code startswith '4101'
+                  bucketType: PnL
+                - bucketId: NonTaxableRevenue
+                  displayName: Non-taxable (revenue)
+                  filterExpression: account.code startswith '4201'
+                  bucketType: PnL
+                - bucketId: NonTaxableCapital
+                  displayName: Non-taxable (capital)
+                  filterExpression: account.code startswith '4301'
+                  bucketType: PnL
+                - bucketId: AllowableExpensesRevenue
+                  displayName: Allowable expenses (revenue)
+                  filterExpression: account.code startswith '5001'
+                  bucketType: PnL
+                - bucketId: AllowableExpensesCapital
+                  displayName: Allowable expenses (capital)
+                  filterExpression: account.code startswith '5101'
+                  bucketType: PnL
+                - bucketId: NonAllowableExpensesRevenue
+                  displayName: Non-allowable expenses (revenue)
+                  filterExpression: account.code startswith '5201'
+                  bucketType: PnL
+                - bucketId: NonAllowableExpensesCapital
+                  displayName: Non-allowable expenses (capital)
+                  filterExpression: account.code startswith '5301'
                   bucketType: PnL
               properties:
                 FundConfiguration/MyScope/FundManagerName:
@@ -53948,6 +54295,8 @@ paths:
                 totalRateRounding:
                   precision: 4
                   roundingType: Nearest
+              bucketSetMappings:
+                UKCorporationTax: TAX_TREATMENT
             schema:
               $ref: '#/components/schemas/FundConfigurationRequest'
         description: The definition of the FundConfiguration.
@@ -54173,7 +54522,7 @@ paths:
         \ supported fields are: DisplayName, Description, DealingFilters, PnlFilters,\
         \ BackOutFilters, ExternalFeeFilters, BucketSets, ApportionmentBucketSet,\
         \ ApportionmentMethodProperty, PartnershipAccounting, FundTerms, Closings,\
-        \ SplitMappings."
+        \ SplitMappings, BucketSetMappings."
       operationId: PatchFundConfiguration
       parameters:
       - description: The scope of the FundConfiguration.
@@ -57378,9 +57727,11 @@ paths:
         style: form
       - description: "When true, builds the valuation from the values stored for the\
           \ valuation point and does not run the valuation engine. The stored values\
-          \ are aggregated as the request specifies. Returns no data if none are stored,\
-          \ and fails if a requested metric is not among the stored values. Defaults\
-          \ to false."
+          \ are aggregated as the request specifies. Returns no data if none are stored.\
+          \ A requested metric with no stored value is named in a warning. With no\
+          \ metrics, returns every stored key that has a value, under the operation\
+          \ its valuation template gives it; a key with no value on any holding is\
+          \ not returned. Defaults to false."
         explode: true
         in: query
         name: auditMode
@@ -71384,6 +71735,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/UpsertValuationPointRequest'
           application/json:
@@ -71401,6 +71753,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/UpsertValuationPointRequest'
           text/json:
@@ -71418,6 +71771,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/UpsertValuationPointRequest'
           application/*+json:
@@ -71435,6 +71789,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/UpsertValuationPointRequest'
         description: The Valuation Point Estimate definition to upsert.
@@ -71590,6 +71945,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/UpdateValuationPointRequest'
           application/json:
@@ -71608,6 +71964,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/UpdateValuationPointRequest'
           text/json:
@@ -71626,6 +71983,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/UpdateValuationPointRequest'
           application/*+json:
@@ -71644,6 +72002,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/UpdateValuationPointRequest'
         description: The Valuation Point Estimate definition to upsert.
@@ -72724,6 +73083,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/CreateValuationPointRequest'
           application/json:
@@ -72748,6 +73108,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/CreateValuationPointRequest'
           text/json:
@@ -72772,6 +73133,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/CreateValuationPointRequest'
           application/*+json:
@@ -72796,6 +73158,7 @@ paths:
               applyDeemedDisposals:
               - scope: DeemedDisposals
                 code: NonBaseCurrencyCash
+                mode: Fixed
             schema:
               $ref: '#/components/schemas/CreateValuationPointRequest'
         description: The Valuation Point Estimate definition to create.
@@ -208432,9 +208795,11 @@ components:
             shareSource: shareSource
             viaInstrumentId: viaInstrumentId
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           links:
           - method: method
@@ -209446,9 +209811,11 @@ components:
             shareSource: shareSource
             viaInstrumentId: viaInstrumentId
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           links:
           - method: method
@@ -214852,6 +215219,17 @@ components:
           recallableUntil: 2000-01-23T04:56:07.000+00:00
           originMemberShortCode: originMemberShortCode
           taxCharacter: taxCharacter
+        dealResets:
+        - commitmentLineId: commitmentLineId
+          amount: 2.8841621266687802
+          unroundedShare: 6.778324963048013
+          investorRecordId: investorRecordId
+          originMemberShortCode: originMemberShortCode
+        - commitmentLineId: commitmentLineId
+          amount: 2.8841621266687802
+          unroundedShare: 6.778324963048013
+          investorRecordId: investorRecordId
+          originMemberShortCode: originMemberShortCode
         dueDate: 2000-01-23T04:56:07.000+00:00
         description: description
         transferees:
@@ -214980,10 +215358,14 @@ components:
           - excluded
           participantCount: 2
           warnings:
-          - code: code
+          - commitmentLineId: commitmentLineId
+            code: code
             investorRecordId: investorRecordId
-          - code: code
+            originMemberShortCode: originMemberShortCode
+          - commitmentLineId: commitmentLineId
+            code: code
             investorRecordId: investorRecordId
+            originMemberShortCode: originMemberShortCode
         amount: 0.8008281904610115
         basisSource: basisSource
         dealFunding:
@@ -215371,6 +215753,17 @@ components:
           format: double
           nullable: true
           type: number
+        dealResets:
+          description: "For an Equalisation event, what the close moved of each commitment\
+            \ line's paid-in in each deal and at fund level, so that after it every\
+            \ line holds its share, by paid-in after the close, of each deal's total\
+            \ and of fund level. LUSID works these out when the event is computed;\
+            \ they cannot be supplied. Empty on every other event, and on an Equalisation\
+            \ computed before they were kept."
+          items:
+            $ref: '#/components/schemas/AllocationEventDealReset'
+          nullable: true
+          type: array
         links:
           items:
             $ref: '#/components/schemas/Link'
@@ -215396,10 +215789,14 @@ components:
         - excluded
         participantCount: 2
         warnings:
-        - code: code
+        - commitmentLineId: commitmentLineId
+          code: code
           investorRecordId: investorRecordId
-        - code: code
+          originMemberShortCode: originMemberShortCode
+        - commitmentLineId: commitmentLineId
+          code: code
           investorRecordId: investorRecordId
+          originMemberShortCode: originMemberShortCode
       properties:
         participantCount:
           description: The number of investor records whose basis values were read.
@@ -215424,8 +215821,10 @@ components:
       description: One thing the basis source had to work around when it read the
         register for an Allocation Event.
       example:
+        commitmentLineId: commitmentLineId
         code: code
         investorRecordId: investorRecordId
+        originMemberShortCode: originMemberShortCode
       properties:
         code:
           description: "The warning, for example MissingFeeRate or RoundingPartnerNotParticipant."
@@ -215437,6 +215836,26 @@ components:
         investorRecordId:
           description: "The investor record the warning concerns, or absent when it\
             \ concerns the event as a whole."
+          maxLength: 64
+          minLength: 1
+          nullable: true
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        commitmentLineId:
+          description: "The commitment (register) line the warning concerns, for example\
+            \ the line a DealPaidInLineWeighsNothing warning found with nothing paid\
+            \ into the deal. Absent when the warning concerns the investor record\
+            \ or the event as a whole."
+          maxLength: 64
+          minLength: 1
+          nullable: true
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        originMemberShortCode:
+          description: "The deal the warning concerns, as the short code of the structure\
+            \ member it originates from, for example the deal a DealPaidInLineWeighsNothing\
+            \ warning's line has paid nothing into. Absent when the warning concerns\
+            \ no one deal."
           maxLength: 64
           minLength: 1
           nullable: true
@@ -215531,9 +215950,11 @@ components:
           format: double
           type: number
         originMemberShortCode:
-          description: "The member of the structure the component originates from,\
-            \ for a basis measured per deal such as PaidInForDeal. Absent means the\
-            \ map's own member."
+          description: "The deal the component is for, as the short code of the structure\
+            \ member it originates from. A component weighted on PaidInForDeal is\
+            \ shared by what each participant has paid into this deal, and is refused\
+            \ when no deal is named here unless a basis value is supplied for every\
+            \ participant."
           maxLength: 64
           minLength: 1
           nullable: true
@@ -215611,6 +216032,43 @@ components:
           type: array
       required:
       - dealId
+      type: object
+    AllocationEventDealReset:
+      additionalProperties: false
+      description: "What an Equalisation event moved of one commitment line's paid-in\
+        \ in one deal, or at fund level, so that after the close the line holds its\
+        \ paid-in share there."
+      example:
+        commitmentLineId: commitmentLineId
+        amount: 2.8841621266687802
+        unroundedShare: 6.778324963048013
+        investorRecordId: investorRecordId
+        originMemberShortCode: originMemberShortCode
+      properties:
+        investorRecordId:
+          description: The investor record that holds the line.
+          nullable: true
+          type: string
+        commitmentLineId:
+          description: The commitment line whose paid-in moved.
+          nullable: true
+          type: string
+        originMemberShortCode:
+          description: "The deal the paid-in moved in. Absent means fund level: paid-in\
+            \ that no call named a deal for."
+          nullable: true
+          type: string
+        amount:
+          description: "What the line gained in the deal or at fund level, in the\
+            \ event currency; negative where it gave up."
+          format: double
+          type: number
+        unroundedShare:
+          description: "What the line holds in the deal or at fund level after the\
+            \ close, before rounding to the currency's minor unit. Later events that\
+            \ weight on paid-in for a deal use this figure."
+          format: double
+          type: number
       type: object
     AllocationEventDefaulter:
       additionalProperties: false
@@ -217838,9 +218296,15 @@ components:
             \ pro rata to the property named in 'property'; FixedPercentage apportions\
             \ by the factors in fixedFactors; FixedAmount takes the supplied basis\
             \ values as the shares themselves. Committed, CommittedExGP, UncalledCommitment,\
-            \ PaidIn, PaidInForDeal, Recallable and FeeWeightedCommitment apportion\
-            \ pro rata to the corresponding balance on each participant's register\
-            \ line at the event date. Available values: ValueWeighted, PropertyWeighted,\
+            \ PaidIn, Recallable and FeeWeightedCommitment apportion pro rata to the\
+            \ corresponding balance on each participant's register line at the event\
+            \ date. PaidInForDeal apportions pro rata to what each participant's line\
+            \ has paid into the deal the event names, measured as the partner allocation's\
+            \ deal pools measure it: receipts against capital calls on the Investment\
+            \ and Recall components for the deal, less returns of excess, plus equalisation\
+            \ catch-up and transfers of interest. It needs the deal named and at least\
+            \ one participant with paid-in for it; otherwise the event is refused\
+            \ unless basis values are supplied. Available values: ValueWeighted, PropertyWeighted,\
             \ FixedPercentage, Committed, CommittedExGP, UncalledCommitment, PaidIn,\
             \ PaidInForDeal, Recallable, FeeWeightedCommitment, FixedAmount."
           nullable: true
@@ -224763,6 +225227,27 @@ components:
       required:
       - values
       type: object
+    BatchReviewAdoptedRecResult:
+      additionalProperties: false
+      description: "A result of an earlier instance that the batch item's instance\
+        \ has adopted, named by its id in its home instance."
+      example:
+        instanceId:
+          instanceIdType: instanceIdType
+          instanceIdValue: instanceIdValue
+        recResultId: recResultId
+      properties:
+        recResultId:
+          description: "The result's id within its home instance, e.g. 'Holding-break-3'."
+          maxLength: 256
+          minLength: 1
+          type: string
+        instanceId:
+          $ref: '#/components/schemas/RecInstanceId'
+      required:
+      - instanceId
+      - recResultId
+      type: object
     BatchReviewRecResultItemResult:
       additionalProperties: false
       description: "The successful outcome of a single batch review item: every rec\
@@ -225447,10 +225932,10 @@ components:
     BatchReviewRecResultRequest:
       additionalProperties: false
       description: "One item of a batch review request: applies review content to\
-        \ its targeted rec result(s). Exactly\r\none target, except FixAsGroup/ForceMatch\
-        \ which require two or more. A result id is unique within one\r\ninstance.\
-        \ Every item names the rec type of its targets, so a group decision covers\
-        \ results of one rec type\r\nonly."
+        \ its targeted rec result(s), the instance's own and\r\nthose it has adopted.\
+        \ Exactly one target, except FixAsGroup/ForceMatch which require two or more.\
+        \ A result id is\r\nunique within one instance. Every item names the rec type\
+        \ of its targets, so a group decision covers results of one\r\nrec type only."
       example:
         recType: recType
         recResultIds:
@@ -225468,6 +225953,15 @@ components:
           value: value
         assignedRole:
           value: value
+        adoptedResults:
+        - instanceId:
+            instanceIdType: instanceIdType
+            instanceIdValue: instanceIdValue
+          recResultId: recResultId
+        - instanceId:
+            instanceIdType: instanceIdType
+            instanceIdValue: instanceIdValue
+          recResultId: recResultId
         addCommentText: addCommentText
         assignedUser:
           value: value
@@ -225512,10 +226006,22 @@ components:
           minLength: 1
           type: string
         recResultIds:
-          description: "The rec results targeted by this batch item. Exactly one,\
-            \ except FixAsGroup/ForceMatch which require two or more."
+          description: "The instance's own rec results targeted by this batch item,\
+            \ which may be empty when adoptedResults names the targets. Exactly one\
+            \ target across both, except FixAsGroup/ForceMatch which require two or\
+            \ more."
           items:
             type: string
+          type: array
+        adoptedResults:
+          description: "Results of earlier instances that this item's instance has\
+            \ adopted, decided in this instance's result set. Optional. Each must\
+            \ have review.adoptedBy naming this item's instance and be of this item's\
+            \ rec type. FixAtSource, FixAsGroup and propagateUntil are refused on\
+            \ them."
+          items:
+            $ref: '#/components/schemas/BatchReviewAdoptedRecResult'
+          nullable: true
           type: array
         decision:
           $ref: '#/components/schemas/RecResultDecisionUpdate'
@@ -231285,6 +231791,22 @@ components:
               \ carried flat - when not supplied."
             nullable: true
             type: boolean
+          inflationIndexRatioBusinessDayOffset:
+            description: "For an InflationLinkedBond, the signed number of business\
+              \ days, on the bond's payment calendars, from the\r\nvaluation date\
+              \ to the date whose index ratio is used. With 1, a linker valued on\
+              \ date D uses the index ratio of\r\nthe next business day, as markets\
+              \ that index to the T+1 settlement date do. The accrued interest and\
+              \ the\r\nindexed principal in the market value both use that ratio,\
+              \ and the daily inflation indexation memos are\r\nbooked one per business\
+              \ day, each with trade date D and settlement date that many business\
+              \ days later.\r\nQuarterly linkers and coupons known at the start of\
+              \ their period are unchanged. Other instruments ignore it.\r\nBetween\
+              \ -10 and 10. Defaults to 0, which keeps the ratio of the valuation\
+              \ date itself."
+            format: int32
+            nullable: true
+            type: integer
           modelOptionsType:
             description: "Available values: Invalid, OpaqueModelOptions, EmptyModelOptions,\
               \ IndexModelOptions, FxForwardModelOptions, FundingLegModelOptions,\
@@ -232215,9 +232737,11 @@ components:
             holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
             valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           leaderNavTypeCode: leaderNavTypeCode
@@ -232285,9 +232809,11 @@ components:
             holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
             valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           leaderNavTypeCode: leaderNavTypeCode
@@ -232359,9 +232885,11 @@ components:
             holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
             valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           leaderNavTypeCode: leaderNavTypeCode
@@ -235773,6 +236301,185 @@ components:
       - instrumentActive
       - shortCode
       type: object
+    BuildComplexMarketDataRequest:
+      additionalProperties: false
+      description: "Names a curve to build and read. The curve is named in one of\
+        \ two ways, and exactly one must be given:\r\nby its stored identity (`marketDataId`),\
+        \ or by a recipe and a market data key (`recipeId` and `marketDataKey`)."
+      example:
+        marketDataKey: marketDataKey
+        tenors:
+        - tenors
+        - tenors
+        effectiveAt: effectiveAt
+        options:
+          compounding: compounding
+          dayCount: dayCount
+          forwardPeriod: forwardPeriod
+        dates:
+        - 2000-01-23T04:56:07.000+00:00
+        - 2000-01-23T04:56:07.000+00:00
+        marketDataId:
+          lineage: lineage
+          provider: provider
+          priceSource: priceSource
+          effectiveAt: effectiveAt
+          marketAsset: marketAsset
+        recipeId:
+          code: code
+          scope: scope
+        marketDataOverrides:
+          complexMarketData:
+          - complexMarketData:
+              marketDataType: DiscountFactorCurveData
+            economicDependency:
+              dependencyType: OpaqueDependency
+          - complexMarketData:
+              marketDataType: DiscountFactorCurveData
+            economicDependency:
+              dependencyType: OpaqueDependency
+          quotes:
+          - scaleFactor: 0.8008281904610115
+            economicDependency:
+              dependencyType: OpaqueDependency
+            metricValue:
+              unit: unit
+              value: 0.8008281904610115
+          - scaleFactor: 0.8008281904610115
+            economicDependency:
+              dependencyType: OpaqueDependency
+            metricValue:
+              unit: unit
+              value: 0.8008281904610115
+      properties:
+        effectiveAt:
+          description: The effective datetime or cut label on which to build the curve.
+          format: dateorcutlabel
+          minLength: 1
+          type: string
+        marketDataId:
+          $ref: '#/components/schemas/ComplexMarketDataId'
+        recipeId:
+          $ref: '#/components/schemas/ResourceId'
+        marketDataKey:
+          description: "The market data key a pricer would ask for, in full and without\
+            \ wildcards, for example \"Rates.USD.USDOIS\".\r\nRequires `recipeId`."
+          maxLength: 512
+          minLength: 0
+          nullable: true
+          type: string
+        marketDataOverrides:
+          $ref: '#/components/schemas/MarketDataOverrides'
+        dates:
+          description: "Further dates at which to read the curve, beyond its own nodes,\
+            \ which are always returned.\r\nDates and tenors together may number at\
+            \ most 200."
+          items:
+            format: date-time
+            type: string
+          nullable: true
+          type: array
+        tenors:
+          description: "Further points at which to read the curve, as tenors from\
+            \ the curve's base date, for example \"5Y\".\r\nFor more information on\
+            \ tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)\r\
+            \nDates and tenors together may number at most 200."
+          items:
+            type: string
+          nullable: true
+          type: array
+        options:
+          $ref: '#/components/schemas/BuiltCurveReadOptions'
+      required:
+      - effectiveAt
+      type: object
+    BuildComplexMarketDataResponse:
+      additionalProperties: false
+      description: "A curve as built, read at its own nodes and at any further points\
+        \ asked for, with diagnostics on how well\r\nthe build reproduces its inputs.\
+        \ The values are those a valuation uses."
+      example:
+        curveType: curveType
+        interpolation: interpolation
+        backExtrapolation: backExtrapolation
+        baseDate: 2000-01-23T04:56:07.000+00:00
+        diagnosticsNote: diagnosticsNote
+        curveFamily: curveFamily
+        frontExtrapolation: frontExtrapolation
+        points:
+        - date: 2000-01-23T04:56:07.000+00:00
+          tenor: tenor
+          failure: failure
+          values:
+            key: 0.8008281904610115
+          isNode: true
+        - date: 2000-01-23T04:56:07.000+00:00
+          tenor: tenor
+          failure: failure
+          values:
+            key: 0.8008281904610115
+          isNode: true
+        inputDiagnostics:
+        - input: input
+          quote: 6.027456183070403
+          maturity: 2000-01-23T04:56:07.000+00:00
+          difference: 5.962133916683182
+          builtValue: 1.4658129805029452
+        - input: input
+          quote: 6.027456183070403
+          maturity: 2000-01-23T04:56:07.000+00:00
+          difference: 5.962133916683182
+          builtValue: 1.4658129805029452
+      properties:
+        curveType:
+          description: The type of the built curve.
+          nullable: true
+          type: string
+        curveFamily:
+          description: "The family the curve belongs to, which decides the values\
+            \ returned at each point.\r\nRates: DiscountFactor, ZeroRate, ForwardRate.\r\
+            \nInflation: IndexLevel, ZeroCouponInflationRate, AnnualForwardInflationRate.\r\
+            \nFxForward: ForwardFxRate, ForwardPoints.\r\nCredit: SurvivalProbability,\
+            \ HazardRate.\r\nEquity: ForwardPrice.\r\n \r\nAvailable values are: [Rates,\
+            \ Inflation, FxForward, Credit, Equity]."
+          nullable: true
+          type: string
+        baseDate:
+          description: The base date of the curve. Tenors are measured from it.
+          format: date-time
+          type: string
+        interpolation:
+          description: The interpolation in force between the curve's nodes.
+          nullable: true
+          type: string
+        frontExtrapolation:
+          description: The extrapolation in force before the curve's first node.
+          nullable: true
+          type: string
+        backExtrapolation:
+          description: The extrapolation in force after the curve's last node.
+          nullable: true
+          type: string
+        points:
+          description: "The curve's own nodes in date order, followed by the points\
+            \ asked for in the order they were asked for."
+          items:
+            $ref: '#/components/schemas/BuiltCurvePoint'
+          nullable: true
+          type: array
+        inputDiagnostics:
+          description: "For a curve built from instruments: for each input instrument,\
+            \ the quote given and the value the built\r\ncurve gives it. Empty for\
+            \ a curve stored as values."
+          items:
+            $ref: '#/components/schemas/BuiltCurveInputDiagnostic'
+          nullable: true
+          type: array
+        diagnosticsNote:
+          description: "Says why there are no input diagnostics, when there are none."
+          nullable: true
+          type: string
+      type: object
     BuildTransactionsForPortfoliosRequest:
       additionalProperties: false
       description: The request used to build transactions across a set of transaction
@@ -235810,6 +236517,111 @@ components:
       required:
       - portfolioIds
       - queryParameters
+      type: object
+    BuiltCurveInputDiagnostic:
+      additionalProperties: false
+      description: How well a built curve reproduces one of the instruments it was
+        built from.
+      example:
+        input: input
+        quote: 6.027456183070403
+        maturity: 2000-01-23T04:56:07.000+00:00
+        difference: 5.962133916683182
+        builtValue: 1.4658129805029452
+      properties:
+        input:
+          description: "The input instrument, by type and maturity."
+          nullable: true
+          type: string
+        maturity:
+          description: The maturity of the input instrument.
+          format: date-time
+          type: string
+        quote:
+          description: The quote given for the instrument.
+          format: double
+          type: number
+        builtValue:
+          description: "The value the built curve gives the instrument, on the same\
+            \ terms as the quote."
+          format: double
+          type: number
+        difference:
+          description: The built value less the quote.
+          format: double
+          type: number
+      type: object
+    BuiltCurvePoint:
+      additionalProperties: false
+      description: The values of a built curve at one date.
+      example:
+        date: 2000-01-23T04:56:07.000+00:00
+        tenor: tenor
+        failure: failure
+        values:
+          key: 0.8008281904610115
+        isNode: true
+      properties:
+        date:
+          description: The date of the point.
+          format: date-time
+          type: string
+        tenor:
+          description: "The tenor from the curve's base date, when the point was asked\
+            \ for as a tenor."
+          nullable: true
+          type: string
+        isNode:
+          description: "True for one of the curve's own nodes: the date of one of\
+            \ the inputs it was built from.\r\nFalse for a point that was asked for."
+          type: boolean
+        values:
+          additionalProperties:
+            format: double
+            type: number
+          description: "The values at the point, by name. Which names are present\
+            \ depends on the curve family.\r\nAbsent when the point could not be read."
+          nullable: true
+          type: object
+        failure:
+          description: "Why the point could not be read, for example a point beyond\
+            \ the last node of a curve whose extrapolation\r\nis None. The other points\
+            \ are unaffected."
+          nullable: true
+          type: string
+      type: object
+    BuiltCurveReadOptions:
+      additionalProperties: false
+      description: Conventions for the zero rate and forward rate read off a rates
+        curve. They do not change the curve.
+      example:
+        compounding: compounding
+        dayCount: dayCount
+        forwardPeriod: forwardPeriod
+      properties:
+        compounding:
+          description: "The compounding of the zero rate. Optional and, if omitted,\
+            \ Continuous.\r\n \r\nSupported string (enumeration) values are: [Continuous,\
+            \ Annual, SemiAnnual]."
+          maxLength: 32
+          minLength: 0
+          nullable: true
+          type: string
+        forwardPeriod:
+          description: "The period of the forward rate, as a tenor, for example \"\
+            6M\". Optional and, if omitted, 3M."
+          maxLength: 32
+          minLength: 0
+          nullable: true
+          type: string
+        dayCount:
+          description: "The day count convention that turns dates into times for the\
+            \ zero rate and forward rate, for example\r\nAct365F. Optional and, if\
+            \ omitted, the curve's own."
+          maxLength: 50
+          minLength: 0
+          nullable: true
+          type: string
       type: object
     CalculateOrderDatesRequest:
       additionalProperties: false
@@ -254473,11 +255285,11 @@ components:
             \ is longer than one day.\r\nPaymentPeriodStart restarts the grid at each\
             \ payment period. LegStart runs it on from the leg's start date\r\nby\
             \ whole multiples of the reset frequency, so a payment period's first\
-            \ and last reset periods can be\r\nstubs of a grid period, each fixing\
-            \ on the grid date (for example weekly CNY FR007 resets).\r\nLegStart\
-            \ cannot be used with CompoundingMethod 'CompoundedIndex' or annualised\
-            \ direct rates.\r\n\r\nDefault value: PaymentPeriodStart. Available values:\
-            \ PaymentPeriodStart, LegStart."
+            \ and last reset periods can be\r\nstubs of a grid period. The first fixes\
+            \ on the payment period's start date and the last on its grid date (for\
+            \ example weekly CNY FR007 resets).\r\nLegStart cannot be used with CompoundingMethod\
+            \ 'CompoundedIndex' or annualised direct rates.\r\n\r\nDefault value:\
+            \ PaymentPeriodStart. Available values: PaymentPeriodStart, LegStart."
           maxLength: 32
           minLength: 0
           nullable: true
@@ -262428,9 +263240,11 @@ components:
               bucketId: bucketId
               perUnitValue: 1.4658129805029452
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         variant: variant
         name: name
@@ -262532,9 +263346,10 @@ components:
           description: "Defaults to none. The deemed disposal definitions, each given\
             \ by scope and code, that this valuation point applies when it is struck,\
             \ in the order they run. Each definition must exist and may be named once.\
-            \ Each estimate variant carries its own selection."
+            \ Each may carry a mode, 'Recalculate' or 'Fixed'; one given without a\
+            \ mode is 'Recalculate'. Each estimate variant carries its own selection."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
       required:
@@ -268579,6 +269394,39 @@ components:
       - code
       - displayName
       - filter
+      type: object
+    DeemedDisposalSelection:
+      additionalProperties: false
+      description: "A deemed disposal definition a Valuation Point applies, and how\
+        \ its deemed disposals are kept once the Valuation Point is final."
+      example:
+        mode: mode
+        code: code
+        scope: scope
+      properties:
+        scope:
+          description: The scope of the deemed disposal definition.
+          maxLength: 512
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        code:
+          description: The code of the deemed disposal definition.
+          maxLength: 512
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        mode:
+          description: "Defaults to 'Recalculate'. How the deemed disposals of this\
+            \ definition are kept once the Valuation Point is final. 'Recalculate'\
+            \ works them out again on every read, so a later correction reverses them\
+            \ and trues them up. 'Fixed' keeps them as they were booked when the Valuation\
+            \ Point was made final. Available values: Recalculate, Fixed."
+          nullable: true
+          type: string
+      required:
+      - code
+      - scope
       type: object
     DeleteAccountsResponse:
       additionalProperties: false
@@ -275805,9 +276653,11 @@ components:
         dateOfLastPcaScan: 2000-01-23T04:56:07.000+00:00
         displayName: displayName
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         variant: variant
         asAt: 2000-01-23T04:56:07.000+00:00
@@ -275883,9 +276733,10 @@ components:
           type: string
         applyDeemedDisposals:
           description: "The deemed disposal definitions the Valuation Point applies,\
-            \ in the order they run. Empty when it applies none."
+            \ in the order they run, each with its mode, 'Recalculate' or 'Fixed'.\
+            \ Empty when it applies none."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
         properties:
@@ -281930,9 +282781,10 @@ components:
             type: string
           applyDeemedDisposals:
             description: "The deemed disposal definitions the Valuation Point applies,\
-              \ in the order they run. Empty when it applies none."
+              \ in the order they run, each with its mode, 'Recalculate' or 'Fixed'.\
+              \ Empty when it applies none."
             items:
-              $ref: '#/components/schemas/ResourceId'
+              $ref: '#/components/schemas/DeemedDisposalSelection'
             nullable: true
             type: array
           properties:
@@ -284490,6 +285342,17 @@ components:
               \non the instrument definition can be modified by upsert of a DepositRollEvent."
             nullable: true
             type: string
+          couponDayCountSource:
+            description: "Optional. The day count the coupon amount is calculated\
+              \ on. Supported values are:\r\nIndex = the day count of the index conventions.\
+              \ This is the default.\r\nFlow = the day count of the flow conventions,\
+              \ the one the accrued interest is calculated on.\r\nThe day count of\
+              \ the index conventions governs fixing, forward projection and compounding\
+              \ whichever is chosen. Available values: Index, Flow."
+            maxLength: 16
+            minLength: 0
+            nullable: true
+            type: string
           scheduleType:
             description: "Available values: FixedSchedule, FloatSchedule, OptionalitySchedule,\
               \ StepSchedule, Exercise, FxRateSchedule, FxLinkedNotionalSchedule,\
@@ -286434,9 +287297,11 @@ components:
           holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         variant: variant
         leaderNavTypeCode: leaderNavTypeCode
@@ -286534,9 +287399,10 @@ components:
           type: string
         applyDeemedDisposals:
           description: "The deemed disposal definitions the Valuation Point applies,\
-            \ in the order they run. Empty when it applies none."
+            \ in the order they run, each with its mode, 'Recalculate' or 'Fixed'.\
+            \ Empty when it applies none."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
         properties:
@@ -287310,6 +288176,8 @@ components:
                 - values
             effectiveFrom: 2000-01-23T04:56:07.000+00:00
             key: key
+        bucketSetMappings:
+          key: bucketSetMappings
       properties:
         href:
           description: The specific Uniform Resource Identifier (URI) for this resource
@@ -287402,6 +288270,15 @@ components:
             $ref: '#/components/schemas/SplitMapping'
           nullable: true
           type: array
+        bucketSetMappings:
+          additionalProperties:
+            nullable: true
+            type: string
+          description: "Maps a usage that LUSID knows, for example UKCorporationTax,\
+            \ to the code of the bucket set on this FundConfiguration that serves\
+            \ it."
+          nullable: true
+          type: object
         links:
           items:
             $ref: '#/components/schemas/Link'
@@ -287778,6 +288655,8 @@ components:
                 - values
             effectiveFrom: 2000-01-23T04:56:07.000+00:00
             key: key
+        bucketSetMappings:
+          key: bucketSetMappings
       properties:
         code:
           description: ""
@@ -287873,6 +288752,15 @@ components:
             $ref: '#/components/schemas/SplitMapping'
           nullable: true
           type: array
+        bucketSetMappings:
+          additionalProperties:
+            nullable: true
+            type: string
+          description: "Maps a usage that LUSID knows, for example UKCorporationTax,\
+            \ to the code of the bucket set on this FundConfiguration that serves\
+            \ it."
+          nullable: true
+          type: object
       required:
       - code
       type: object
@@ -303825,6 +304713,16 @@ components:
               \ before)."
             format: double
             type: number
+          settlementDate:
+            description: "The date the indexation settles. LUSID sets it on the events\
+              \ it generates when the recipe's bond lookup pricer\r\nreads the index\
+              \ ratio a number of business days after the valuation date\r\n(InflationIndexRatioBusinessDayOffset):\
+              \ it is then the date whose ratio the event books. When not set, the\r\
+              \nindexation settles on the event date. An upserted event may give it\
+              \ with any offset; it is normalised to UTC\r\nwhen stored."
+            format: date-time
+            nullable: true
+            type: string
           instrumentEventType:
             description: "The Type of Event. Available values: TransitionEvent, InformationalEvent,\
               \ OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent,\
@@ -333499,6 +334397,17 @@ components:
             recallableUntil: 2000-01-23T04:56:07.000+00:00
             originMemberShortCode: originMemberShortCode
             taxCharacter: taxCharacter
+          dealResets:
+          - commitmentLineId: commitmentLineId
+            amount: 2.8841621266687802
+            unroundedShare: 6.778324963048013
+            investorRecordId: investorRecordId
+            originMemberShortCode: originMemberShortCode
+          - commitmentLineId: commitmentLineId
+            amount: 2.8841621266687802
+            unroundedShare: 6.778324963048013
+            investorRecordId: investorRecordId
+            originMemberShortCode: originMemberShortCode
           dueDate: 2000-01-23T04:56:07.000+00:00
           description: description
           transferees:
@@ -333627,10 +334536,14 @@ components:
             - excluded
             participantCount: 2
             warnings:
-            - code: code
+            - commitmentLineId: commitmentLineId
+              code: code
               investorRecordId: investorRecordId
-            - code: code
+              originMemberShortCode: originMemberShortCode
+            - commitmentLineId: commitmentLineId
+              code: code
               investorRecordId: investorRecordId
+              originMemberShortCode: originMemberShortCode
           amount: 0.8008281904610115
           basisSource: basisSource
           dealFunding:
@@ -333806,6 +334719,17 @@ components:
             recallableUntil: 2000-01-23T04:56:07.000+00:00
             originMemberShortCode: originMemberShortCode
             taxCharacter: taxCharacter
+          dealResets:
+          - commitmentLineId: commitmentLineId
+            amount: 2.8841621266687802
+            unroundedShare: 6.778324963048013
+            investorRecordId: investorRecordId
+            originMemberShortCode: originMemberShortCode
+          - commitmentLineId: commitmentLineId
+            amount: 2.8841621266687802
+            unroundedShare: 6.778324963048013
+            investorRecordId: investorRecordId
+            originMemberShortCode: originMemberShortCode
           dueDate: 2000-01-23T04:56:07.000+00:00
           description: description
           transferees:
@@ -333934,10 +334858,14 @@ components:
             - excluded
             participantCount: 2
             warnings:
-            - code: code
+            - commitmentLineId: commitmentLineId
+              code: code
               investorRecordId: investorRecordId
-            - code: code
+              originMemberShortCode: originMemberShortCode
+            - commitmentLineId: commitmentLineId
+              code: code
               investorRecordId: investorRecordId
+              originMemberShortCode: originMemberShortCode
           amount: 0.8008281904610115
           basisSource: basisSource
           dealFunding:
@@ -341595,9 +342523,11 @@ components:
             holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
             valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           leaderNavTypeCode: leaderNavTypeCode
@@ -341663,9 +342593,11 @@ components:
             holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
             valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           leaderNavTypeCode: leaderNavTypeCode
@@ -342058,6 +342990,8 @@ components:
                   - values
               effectiveFrom: 2000-01-23T04:56:07.000+00:00
               key: key
+          bucketSetMappings:
+            key: bucketSetMappings
         - apportionmentMethodProperty:
             code: code
             scope: scope
@@ -342382,6 +343316,8 @@ components:
                   - values
               effectiveFrom: 2000-01-23T04:56:07.000+00:00
               key: key
+          bucketSetMappings:
+            key: bucketSetMappings
         links:
         - method: method
           description: description
@@ -357980,9 +358916,11 @@ components:
                 bucketId: bucketId
                 perUnitValue: 5.962133916683182
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           diaryEntryVariant: diaryEntryVariant
           links:
@@ -358061,9 +358999,11 @@ components:
                 bucketId: bucketId
                 perUnitValue: 5.962133916683182
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           diaryEntryVariant: diaryEntryVariant
           links:
@@ -415613,7 +416553,21 @@ components:
         previousPage: previousPage
         nextPage: nextPage
         values:
-        - aliases:
+        - metadata:
+            key:
+            - identifiers:
+              - identifiers
+              - identifiers
+              description: description
+              identifierType: identifierType
+              type: type
+            - identifiers:
+              - identifiers
+              - identifiers
+              description: description
+              identifierType: identifierType
+              type: type
+          aliases:
           - transactionRoles: transactionRoles
             isDefault: true
             transactionClass: transactionClass
@@ -415816,7 +416770,21 @@ components:
                   - values
                   - values
               key: key
-        - aliases:
+        - metadata:
+            key:
+            - identifiers:
+              - identifiers
+              - identifiers
+              description: description
+              identifierType: identifierType
+              type: type
+            - identifiers:
+              - identifiers
+              - identifiers
+              description: description
+              identifierType: identifierType
+              type: type
+          aliases:
           - transactionRoles: transactionRoles
             isDefault: true
             transactionClass: transactionClass
@@ -422665,9 +423633,11 @@ components:
           valuationAsAt: 2000-01-23T04:56:07.000+00:00
           holdingsAsAt: 2000-01-23T04:56:07.000+00:00
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         effectiveAt: 2000-01-23T04:56:07.000+00:00
         valuationPointCode: valuationPointCode
@@ -422685,9 +423655,11 @@ components:
         - dateOfLastPcaScan: 2000-01-23T04:56:07.000+00:00
           displayName: displayName
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           asAt: 2000-01-23T04:56:07.000+00:00
@@ -422729,9 +423701,11 @@ components:
         - dateOfLastPcaScan: 2000-01-23T04:56:07.000+00:00
           displayName: displayName
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           asAt: 2000-01-23T04:56:07.000+00:00
@@ -422805,9 +423779,10 @@ components:
           type: boolean
         applyDeemedDisposals:
           description: "The deemed disposal definitions this variant of the Valuation\
-            \ Point applies, in the order they run. Empty when it applies none."
+            \ Point applies, in the order they run, each with its mode, 'Recalculate'\
+            \ or 'Fixed'. Empty when it applies none."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
         effectiveAt:
@@ -429063,55 +430038,90 @@ components:
           key: key
       properties:
         settlementInstructionId:
+          description: The instruction identifier. Unique within the portfolio.
           maxLength: 64
           minLength: 1
           type: string
         transactionId:
+          description: The ID for the transaction being instructed.
           maxLength: 1024
           minLength: 1
           type: string
         settlementCategory:
-          description: "Available values: StockSettlement, CashSettlement, DeferredCashReceipt."
+          description: "A category representing the set of movement types that this\
+            \ instruction applies to. Available values: StockSettlement, CashSettlement,\
+            \ DeferredCashReceipt."
           minLength: 1
           type: string
         instructionType:
-          description: "Available values: Complete, CancelAutomatic, Partial."
+          description: "The type of instruction which can be Complete or CancelAutomatic.\
+            \ Complete means that the instruction is intended to completely settle\
+            \ a settlement bucket. CancelAutomatic means that it is intended to cancel\
+            \ Automatic settlement. Available values: Complete, CancelAutomatic, Partial."
           nullable: true
           type: string
         instrumentIdentifiers:
           additionalProperties:
             nullable: true
             type: string
+          description: A set of instrument identifiers that can resolve the settlement
+            instruction to a unique instrument.
           type: object
         contractualSettlementDate:
+          description: "The contractual settlement date. Used to match the instruction\
+            \ to the correct settlement bucket. Required when the portfolio's settlement\
+            \ method for the instruction's settlement category is Automatic, or when\
+            \ that category has an override settlement method, whatever value the\
+            \ override returns and whatever the transaction type. An instruction without\
+            \ the date is then refused. The date can be left out only when the settlement\
+            \ method for the category is Instructed and the category has no override\
+            \ settlement method. An instruction of type CancelAutomatic always needs\
+            \ the date, and it must equal the actual settlement date. A date that\
+            \ differs from the transaction's settlement date is accepted, but the\
+            \ instruction then does not match the settlement bucket and does not settle\
+            \ it."
           format: date-time
           nullable: true
           type: string
         actualSettlementDate:
+          description: The date that settlement takes place.
           format: date-time
           type: string
         units:
+          description: The number of units for the instruction.
           format: double
           type: number
         subHoldingKeyOverrides:
           additionalProperties:
             $ref: '#/components/schemas/PerpetualProperty'
+          description: 'Allows one or more sub-holding keys to be overridden for any
+            movement being settled by an instruction. Providing a key and value will
+            set the sub-holding key to the specified value; Providing a key only will
+            nullify the sub-holding key. Not referenced sub-holding keys will not
+            be impacted. '
           nullable: true
           type: object
         custodianAccountOverride:
           $ref: '#/components/schemas/ResourceId'
         instructionToPortfolioRate:
+          description: The exchange rate between the Settlement Instruction and Portfolio.
           format: double
           nullable: true
           type: number
         settlementInLieu:
           $ref: '#/components/schemas/SettlementInLieu'
         properties:
+          description: A list of unique settlement instruction properties and associated
+            values to store for the instruction. Each property must be from the 'SettlementInstruction'
+            domain.
           items:
             $ref: '#/components/schemas/PerpetualProperty'
           nullable: true
           type: array
         applyTolerance:
+          description: "Whether the portfolio's settlement tolerance may be applied\
+            \ to this instruction. If not provided, a new instruction defaults to\
+            \ true and an existing instruction keeps its current value."
           nullable: true
           type: boolean
       required:
@@ -441851,31 +442861,31 @@ components:
           description: "Allows extra specifications for the movement. The options\
             \ currently available are 'DirectAdjustment', 'IncludesTradedInterest',\
             \ 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend',\
-            \ 'Fee', 'Tax', 'TaxLotAdjustment' and 'Registry'. More than one option\
-            \ may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment'\
-            \ will allow you to adjust the units of a holding without affecting its\
-            \ cost base. You will, therefore, be able to reflect the impact of a stock\
-            \ split by loading a Transaction. A movement type of 'Carry' with the\
-            \ option as 'Expense' will not impact the interest accrual for cash-type\
-            \ holdings such loans, loan facilities and deposits. 'Bought' and 'Sold'\
-            \ declare the direction of traded interest and are only valid alongside\
-            \ 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without\
-            \ them the direction is inferred from the sign of the amount. 'Coupon'\
-            \ and 'Dividend' declare the kind of income and are valid alongside 'Income'\
-            \ for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry'\
-            \ or 'CarryAsPnl' movement for a charge taken out of that income, such\
-            \ as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of\
-            \ charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements;\
-            \ on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside\
-            \ 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with\
-            \ 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest'\
-            \ are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend',\
-            \ and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on\
-            \ a 'StockMovement'. It sets the amortised cost of the tax lot named by\
-            \ 'Transaction/default/TargetTaxlotId', or apportions one across the holding's\
-            \ open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit'\
-            \ or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at\
-            \ the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate'\
+            \ 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'.\
+            \ More than one option may be given. A movement type of 'StockMovement'\
+            \ with an option of 'DirectAdjusment' will allow you to adjust the units\
+            \ of a holding without affecting its cost base. You will, therefore, be\
+            \ able to reflect the impact of a stock split by loading a Transaction.\
+            \ A movement type of 'Carry' with the option as 'Expense' will not impact\
+            \ the interest accrual for cash-type holdings such loans, loan facilities\
+            \ and deposits. 'Bought' and 'Sold' declare the direction of traded interest\
+            \ and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or\
+            \ 'CarryAsPnl' movement; without them the direction is inferred from the\
+            \ sign of the amount. 'Coupon' and 'Dividend' declare the kind of income\
+            \ and are valid alongside 'Income' for the gross income line, or alongside\
+            \ 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken\
+            \ out of that income, such as withholding tax on a dividend. 'Fee' and\
+            \ 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital',\
+            \ 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement\
+            \ they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and\
+            \ they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income',\
+            \ 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are\
+            \ 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment'\
+            \ is valid only on its own on a 'StockMovement'. It sets the amortised\
+            \ cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or\
+            \ apportions one across the holding's open lots when no lot is named,\
+            \ from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit',\
+            \ anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate'\
             \ for a named lot, at the lot's amortisation start date, and books no\
             \ units, cost or cash. The outcome is reported on the output transaction\
             \ as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the\
@@ -441885,7 +442895,11 @@ components:
             \ valued and never appears in the holdings output. It is valid only on\
             \ a movement type that includes 'Traded', such as 'StockMovement'; declared\
             \ beside 'Virtual' on a zero-unit movement with holding property deltas\
-            \ it moves the line's capital balances without booking cost."
+            \ it moves the line's capital balances without booking cost. 'ReturnOfCapital'\
+            \ is valid only alongside 'Registry', and not with 'Virtual'. It books\
+            \ the cost the movement takes off a partner register line to the 'CA_Capital'\
+            \ economic bucket in place of 'NA_Cost': the partners' capital a fund\
+            \ returns, so that a valuation lowers NAV by the amount paid."
           items:
             type: string
           nullable: true
@@ -441990,31 +443004,31 @@ components:
           description: "Allows extra specifications for the movement. The options\
             \ currently available are 'DirectAdjustment', 'IncludesTradedInterest',\
             \ 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend',\
-            \ 'Fee', 'Tax', 'TaxLotAdjustment' and 'Registry'. More than one option\
-            \ may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment'\
-            \ will allow you to adjust the units of a holding without affecting its\
-            \ cost base. You will, therefore, be able to reflect the impact of a stock\
-            \ split by loading a Transaction. A movement type of 'Carry' with the\
-            \ option as 'Expense' will not impact the interest accrual for cash-type\
-            \ holdings such loans, loan facilities and deposits. 'Bought' and 'Sold'\
-            \ declare the direction of traded interest and are only valid alongside\
-            \ 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without\
-            \ them the direction is inferred from the sign of the amount. 'Coupon'\
-            \ and 'Dividend' declare the kind of income and are valid alongside 'Income'\
-            \ for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry'\
-            \ or 'CarryAsPnl' movement for a charge taken out of that income, such\
-            \ as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of\
-            \ charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements;\
-            \ on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside\
-            \ 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with\
-            \ 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest'\
-            \ are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend',\
-            \ and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on\
-            \ a 'StockMovement'. It sets the amortised cost of the tax lot named by\
-            \ 'Transaction/default/TargetTaxlotId', or apportions one across the holding's\
-            \ open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit'\
-            \ or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at\
-            \ the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate'\
+            \ 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'.\
+            \ More than one option may be given. A movement type of 'StockMovement'\
+            \ with an option of 'DirectAdjusment' will allow you to adjust the units\
+            \ of a holding without affecting its cost base. You will, therefore, be\
+            \ able to reflect the impact of a stock split by loading a Transaction.\
+            \ A movement type of 'Carry' with the option as 'Expense' will not impact\
+            \ the interest accrual for cash-type holdings such loans, loan facilities\
+            \ and deposits. 'Bought' and 'Sold' declare the direction of traded interest\
+            \ and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or\
+            \ 'CarryAsPnl' movement; without them the direction is inferred from the\
+            \ sign of the amount. 'Coupon' and 'Dividend' declare the kind of income\
+            \ and are valid alongside 'Income' for the gross income line, or alongside\
+            \ 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken\
+            \ out of that income, such as withholding tax on a dividend. 'Fee' and\
+            \ 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital',\
+            \ 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement\
+            \ they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and\
+            \ they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income',\
+            \ 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are\
+            \ 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment'\
+            \ is valid only on its own on a 'StockMovement'. It sets the amortised\
+            \ cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or\
+            \ apportions one across the holding's open lots when no lot is named,\
+            \ from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit',\
+            \ anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate'\
             \ for a named lot, at the lot's amortisation start date, and books no\
             \ units, cost or cash. The outcome is reported on the output transaction\
             \ as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the\
@@ -442024,7 +443038,11 @@ components:
             \ valued and never appears in the holdings output. It is valid only on\
             \ a movement type that includes 'Traded', such as 'StockMovement'; declared\
             \ beside 'Virtual' on a zero-unit movement with holding property deltas\
-            \ it moves the line's capital balances without booking cost."
+            \ it moves the line's capital balances without booking cost. 'ReturnOfCapital'\
+            \ is valid only alongside 'Registry', and not with 'Virtual'. It books\
+            \ the cost the movement takes off a partner register line to the 'CA_Capital'\
+            \ economic bucket in place of 'NA_Cost': the partners' capital a fund\
+            \ returns, so that a valuation lowers NAV by the amount paid."
           items:
             type: string
           nullable: true
@@ -448545,6 +449563,20 @@ components:
     TransactionType:
       additionalProperties: false
       example:
+        metadata:
+          key:
+          - identifiers:
+            - identifiers
+            - identifiers
+            description: description
+            identifierType: identifierType
+            type: type
+          - identifiers:
+            - identifiers
+            - identifiers
+            description: description
+            identifierType: identifierType
+            type: type
         aliases:
         - transactionRoles: transactionRoles
           isDefault: true
@@ -448776,6 +449808,16 @@ components:
           description: The scope in which the transaction type exists.
           nullable: true
           type: string
+        metadata:
+          additionalProperties:
+            items:
+              $ref: '#/components/schemas/ResponseMetaData'
+            type: array
+          description: "Contains warnings related to the transaction type as saved,\
+            \ such as a copy of a platform transaction type whose movement lacks an\
+            \ option the platform's type now carries."
+          nullable: true
+          type: object
         links:
           items:
             $ref: '#/components/schemas/Link'
@@ -449053,31 +450095,31 @@ components:
           description: "Allows extra specifications for the movement. The options\
             \ currently available are 'DirectAdjustment', 'IncludesTradedInterest',\
             \ 'Virtual', 'Income', 'Expense', 'Bought', 'Sold', 'Coupon', 'Dividend',\
-            \ 'Fee', 'Tax', 'TaxLotAdjustment' and 'Registry'. More than one option\
-            \ may be given. A movement type of 'StockMovement' with an option of 'DirectAdjusment'\
-            \ will allow you to adjust the units of a holding without affecting its\
-            \ cost base. You will, therefore, be able to reflect the impact of a stock\
-            \ split by loading a Transaction. A movement type of 'Carry' with the\
-            \ option as 'Expense' will not impact the interest accrual for cash-type\
-            \ holdings such loans, loan facilities and deposits. 'Bought' and 'Sold'\
-            \ declare the direction of traded interest and are only valid alongside\
-            \ 'IncludesTradedInterest' on a 'Carry' or 'CarryAsPnl' movement; without\
-            \ them the direction is inferred from the sign of the amount. 'Coupon'\
-            \ and 'Dividend' declare the kind of income and are valid alongside 'Income'\
-            \ for the gross income line, or alongside 'Fee' or 'Tax' on a 'Carry'\
-            \ or 'CarryAsPnl' movement for a charge taken out of that income, such\
-            \ as withholding tax on a dividend. 'Fee' and 'Tax' declare the kind of\
-            \ charge and are valid on 'Fee', 'Capital', 'Carry' and 'CarryAsPnl' movements;\
-            \ on a 'Carry' or 'CarryAsPnl' movement they must be declared alongside\
-            \ 'Expense', 'Coupon' or 'Dividend', and they cannot be combined with\
-            \ 'Income' or 'IncludesTradedInterest'. 'Income', 'Expense' and 'IncludesTradedInterest'\
-            \ are mutually exclusive, as are 'Bought' and 'Sold', 'Coupon' and 'Dividend',\
-            \ and 'Fee' and 'Tax'. 'TaxLotAdjustment' is valid only on its own on\
-            \ a 'StockMovement'. It sets the amortised cost of the tax lot named by\
-            \ 'Transaction/default/TargetTaxlotId', or apportions one across the holding's\
-            \ open lots when no lot is named, from 'Transaction/default/TargetAmortisedCostPerUnit'\
-            \ or 'Transaction/default/TargetIncomeToAmortisePerUnit', anchored at\
-            \ the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate'\
+            \ 'Fee', 'Tax', 'TaxLotAdjustment', 'Registry' and 'ReturnOfCapital'.\
+            \ More than one option may be given. A movement type of 'StockMovement'\
+            \ with an option of 'DirectAdjusment' will allow you to adjust the units\
+            \ of a holding without affecting its cost base. You will, therefore, be\
+            \ able to reflect the impact of a stock split by loading a Transaction.\
+            \ A movement type of 'Carry' with the option as 'Expense' will not impact\
+            \ the interest accrual for cash-type holdings such loans, loan facilities\
+            \ and deposits. 'Bought' and 'Sold' declare the direction of traded interest\
+            \ and are only valid alongside 'IncludesTradedInterest' on a 'Carry' or\
+            \ 'CarryAsPnl' movement; without them the direction is inferred from the\
+            \ sign of the amount. 'Coupon' and 'Dividend' declare the kind of income\
+            \ and are valid alongside 'Income' for the gross income line, or alongside\
+            \ 'Fee' or 'Tax' on a 'Carry' or 'CarryAsPnl' movement for a charge taken\
+            \ out of that income, such as withholding tax on a dividend. 'Fee' and\
+            \ 'Tax' declare the kind of charge and are valid on 'Fee', 'Capital',\
+            \ 'Carry' and 'CarryAsPnl' movements; on a 'Carry' or 'CarryAsPnl' movement\
+            \ they must be declared alongside 'Expense', 'Coupon' or 'Dividend', and\
+            \ they cannot be combined with 'Income' or 'IncludesTradedInterest'. 'Income',\
+            \ 'Expense' and 'IncludesTradedInterest' are mutually exclusive, as are\
+            \ 'Bought' and 'Sold', 'Coupon' and 'Dividend', and 'Fee' and 'Tax'. 'TaxLotAdjustment'\
+            \ is valid only on its own on a 'StockMovement'. It sets the amortised\
+            \ cost of the tax lot named by 'Transaction/default/TargetTaxlotId', or\
+            \ apportions one across the holding's open lots when no lot is named,\
+            \ from 'Transaction/default/TargetAmortisedCostPerUnit' or 'Transaction/default/TargetIncomeToAmortisePerUnit',\
+            \ anchored at the transaction's date or, given in 'Transaction/default/AmortisationAnchorDate'\
             \ for a named lot, at the lot's amortisation start date, and books no\
             \ units, cost or cash. The outcome is reported on the output transaction\
             \ as 'Transaction/system/TaxLotAdjustmentResult'. 'Registry' applies the\
@@ -449087,7 +450129,11 @@ components:
             \ valued and never appears in the holdings output. It is valid only on\
             \ a movement type that includes 'Traded', such as 'StockMovement'; declared\
             \ beside 'Virtual' on a zero-unit movement with holding property deltas\
-            \ it moves the line's capital balances without booking cost."
+            \ it moves the line's capital balances without booking cost. 'ReturnOfCapital'\
+            \ is valid only alongside 'Registry', and not with 'Virtual'. It books\
+            \ the cost the movement takes off a partner register line to the 'CA_Capital'\
+            \ economic bucket in place of 'NA_Cost': the partners' capital a fund\
+            \ returns, so that a valuation lowers NAV by the amount paid."
           items:
             type: string
           nullable: true
@@ -456059,9 +457105,11 @@ components:
               bucketId: bucketId
               perUnitValue: 1.4658129805029452
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         variant: variant
         name: name
@@ -456145,10 +457193,12 @@ components:
             \ by scope and code, that this valuation point applies when it is struck,\
             \ in the order they run. They replace the definitions this variant of\
             \ the valuation point applied, and none removes them. Null leaves them\
-            \ as they are. Each definition must exist and may be named once. The selection\
-            \ cannot be changed once the valuation point is finalised."
+            \ as they are. Each definition must exist and may be named once. Each\
+            \ may carry a mode, 'Recalculate' or 'Fixed'; one given without a mode\
+            \ is 'Recalculate'. The selection cannot be changed once the valuation\
+            \ point is finalised."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
       required:
@@ -464586,9 +465636,11 @@ components:
       example:
         applyClearDown: true
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         diaryEntryVariant: diaryEntryVariant
         name: name
@@ -464677,9 +465729,11 @@ components:
         applyDeemedDisposals:
           description: "Defaults to none. The deemed disposal definitions, each given\
             \ by scope and code, that this valuation point applies when it is struck,\
-            \ in the order they run. Each definition must exist and may be named once."
+            \ in the order they run. Each definition must exist and may be named once.\
+            \ Each may carry a mode, 'Recalculate' or 'Fixed'; one given without a\
+            \ mode is 'Recalculate'."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
       required:
@@ -465433,9 +466487,11 @@ components:
               bucketId: bucketId
               perUnitValue: 5.962133916683182
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         variant: variant
         name: name
@@ -465547,9 +466603,10 @@ components:
           type: array
         applyDeemedDisposals:
           description: "The deemed disposal definitions this variant of the Valuation\
-            \ Point applies, in the order they run. Empty when it applies none."
+            \ Point applies, in the order they run, each with its mode, 'Recalculate'\
+            \ or 'Fixed'. Empty when it applies none."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
         links:
@@ -466522,9 +467579,11 @@ components:
           shareSource: shareSource
           viaInstrumentId: viaInstrumentId
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         links:
         - method: method
@@ -466718,9 +467777,10 @@ components:
         applyDeemedDisposals:
           description: "The deemed disposal definitions the Valuation Point applies,\
             \ in the order they run, when the request resolved to the Valuation Point\
-            \ itself. Empty when it applies none."
+            \ itself, each with its mode, 'Recalculate' or 'Fixed'. Empty when it\
+            \ applies none."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
         links:
@@ -466857,9 +467917,11 @@ components:
             holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
             valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           leaderNavTypeCode: leaderNavTypeCode
@@ -466937,9 +467999,11 @@ components:
             holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
             valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           leaderNavTypeCode: leaderNavTypeCode
@@ -467007,9 +468071,11 @@ components:
             holdingsAsAtOverride: 2000-01-23T04:56:07.000+00:00
             valuationsAsAtOverride: 2000-01-23T04:56:07.000+00:00
           applyDeemedDisposals:
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
-          - code: code
+          - mode: mode
+            code: code
             scope: scope
           variant: variant
           leaderNavTypeCode: leaderNavTypeCode
@@ -467434,9 +468500,11 @@ components:
               bucketId: bucketId
               perUnitValue: 5.962133916683182
         applyDeemedDisposals:
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
-        - code: code
+        - mode: mode
+          code: code
           scope: scope
         diaryEntryVariant: diaryEntryVariant
         links:
@@ -467548,9 +468616,10 @@ components:
           type: array
         applyDeemedDisposals:
           description: "The deemed disposal definitions this variant of the Valuation\
-            \ Point applies, in the order they run. Empty when it applies none."
+            \ Point applies, in the order they run, each with its mode, 'Recalculate'\
+            \ or 'Fixed'. Empty when it applies none."
           items:
-            $ref: '#/components/schemas/ResourceId'
+            $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
         links:

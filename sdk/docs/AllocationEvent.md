@@ -42,6 +42,7 @@ Name | Type | Description | Notes
 **defaultedEventId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **defaulters** | [**List&lt;AllocationEventDefaulter&gt;**](AllocationEventDefaulter.md) | For a Default event, the commitment lines that defaulted on the call, each named once, with the amount it defaulted on or none for its whole outstanding on the call. Several defaulters on one call go in one Default. Each line that the call called and that does not default is overcalled for the shortfall pro rata to its commitment, held at its uncalled commitment and at the map&#39;s defaultOvercallCapPct; excused lines and lines with a zero share on the call take none. | [optional] [default to List<AllocationEventDefaulter>]
 **uncoveredShortfall** | **java.math.BigDecimal** | For a Default event, the part of the shortfall that no line could be overcalled for, which stays with the defaulters. Zero when the overcall covers the shortfall; the whole shortfall when every line on the call defaults. | [optional] [default to java.math.BigDecimal]
+**dealResets** | [**List&lt;AllocationEventDealReset&gt;**](AllocationEventDealReset.md) | For an Equalisation event, what the close moved of each commitment line&#39;s paid-in in each deal and at fund level, so that after it every line holds its share, by paid-in after the close, of each deal&#39;s total and of fund level. LUSID works these out when the event is computed; they cannot be supplied. Empty on every other event, and on an Equalisation computed before they were kept. | [optional] [default to List<AllocationEventDealReset>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -87,6 +88,7 @@ AllocationEventReversal Reversal = new AllocationEventReversal();
 ResourceId DefaultedEventId = new ResourceId();
 @jakarta.annotation.Nullable List<AllocationEventDefaulter> Defaulters = new List<AllocationEventDefaulter>();
 @jakarta.annotation.Nullable java.math.BigDecimal UncoveredShortfall = new java.math.BigDecimal("100.00");
+@jakarta.annotation.Nullable List<AllocationEventDealReset> DealResets = new List<AllocationEventDealReset>();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -128,6 +130,7 @@ AllocationEvent allocationEventInstance = new AllocationEvent()
     .DefaultedEventId(DefaultedEventId)
     .Defaulters(Defaulters)
     .UncoveredShortfall(UncoveredShortfall)
+    .DealResets(DealResets)
     .Links(Links);
 ```
 

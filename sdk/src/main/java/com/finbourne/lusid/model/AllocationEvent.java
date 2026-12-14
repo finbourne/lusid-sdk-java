@@ -16,6 +16,7 @@ import com.finbourne.lusid.model.AllocationEventBookingError;
 import com.finbourne.lusid.model.AllocationEventBookingWarning;
 import com.finbourne.lusid.model.AllocationEventComponent;
 import com.finbourne.lusid.model.AllocationEventDealFunding;
+import com.finbourne.lusid.model.AllocationEventDealReset;
 import com.finbourne.lusid.model.AllocationEventDefaulter;
 import com.finbourne.lusid.model.AllocationEventEqualisation;
 import com.finbourne.lusid.model.AllocationEventReceipt;
@@ -219,6 +220,10 @@ public class AllocationEvent {
   public static final String SERIALIZED_NAME_UNCOVERED_SHORTFALL = "uncoveredShortfall";
   @SerializedName(SERIALIZED_NAME_UNCOVERED_SHORTFALL)
   private java.math.BigDecimal uncoveredShortfall;
+
+  public static final String SERIALIZED_NAME_DEAL_RESETS = "dealResets";
+  @SerializedName(SERIALIZED_NAME_DEAL_RESETS)
+  private List<AllocationEventDealReset> dealResets;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -1100,6 +1105,35 @@ public class AllocationEvent {
   }
 
 
+  public AllocationEvent dealResets(List<AllocationEventDealReset> dealResets) {
+    
+    this.dealResets = dealResets;
+    return this;
+  }
+
+  public AllocationEvent addDealResetsItem(AllocationEventDealReset dealResetsItem) {
+    if (this.dealResets == null) {
+      this.dealResets = new ArrayList<>();
+    }
+    this.dealResets.add(dealResetsItem);
+    return this;
+  }
+
+   /**
+   * For an Equalisation event, what the close moved of each commitment line&#39;s paid-in in each deal and at fund level, so that after it every line holds its share, by paid-in after the close, of each deal&#39;s total and of fund level. LUSID works these out when the event is computed; they cannot be supplied. Empty on every other event, and on an Equalisation computed before they were kept.
+   * @return dealResets
+  **/
+  @jakarta.annotation.Nullable
+  public List<AllocationEventDealReset> getDealResets() {
+    return dealResets;
+  }
+
+
+  public void setDealResets(List<AllocationEventDealReset> dealResets) {
+    this.dealResets = dealResets;
+  }
+
+
   public AllocationEvent links(List<Link> links) {
     
     this.links = links;
@@ -1176,6 +1210,7 @@ public class AllocationEvent {
         Objects.equals(this.defaultedEventId, allocationEvent.defaultedEventId) &&
         Objects.equals(this.defaulters, allocationEvent.defaulters) &&
         (this.uncoveredShortfall.compareTo(allocationEvent.getUncoveredShortfall()) == 0) &&
+        Objects.equals(this.dealResets, allocationEvent.dealResets) &&
         Objects.equals(this.links, allocationEvent.links);
   }
 
@@ -1185,7 +1220,7 @@ public class AllocationEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, description, allocationMapId, eventType, amount, currency, eventDate, status, basisSource, allocations, bookingReference, bookedAt, reallocationReason, components, residuals, basisDiagnostics, writtenIds, bookingErrors, warnings, transfers, equalisation, useOfProceeds, dealFunding, version, parentAllocationEventId, replaces, reversal, noticeDate, dueDate, settlementDate, receipts, refundPayments, transferees, defaultedEventId, defaulters, uncoveredShortfall, links);
+    return Objects.hash(href, id, description, allocationMapId, eventType, amount, currency, eventDate, status, basisSource, allocations, bookingReference, bookedAt, reallocationReason, components, residuals, basisDiagnostics, writtenIds, bookingErrors, warnings, transfers, equalisation, useOfProceeds, dealFunding, version, parentAllocationEventId, replaces, reversal, noticeDate, dueDate, settlementDate, receipts, refundPayments, transferees, defaultedEventId, defaulters, uncoveredShortfall, dealResets, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1236,6 +1271,7 @@ public class AllocationEvent {
     sb.append("    defaultedEventId: ").append(toIndentedString(defaultedEventId)).append("\n");
     sb.append("    defaulters: ").append(toIndentedString(defaulters)).append("\n");
     sb.append("    uncoveredShortfall: ").append(toIndentedString(uncoveredShortfall)).append("\n");
+    sb.append("    dealResets: ").append(toIndentedString(dealResets)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1296,6 +1332,7 @@ public class AllocationEvent {
     openapiFields.add("defaultedEventId");
     openapiFields.add("defaulters");
     openapiFields.add("uncoveredShortfall");
+    openapiFields.add("dealResets");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -1541,6 +1578,20 @@ public class AllocationEvent {
           // validate the optional field `defaulters` (array)
           for (int i = 0; i < jsonArraydefaulters.size(); i++) {
             AllocationEventDefaulter.validateJsonElement(jsonArraydefaulters.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("dealResets") != null && !jsonObj.get("dealResets").isJsonNull()) {
+        JsonArray jsonArraydealResets = jsonObj.getAsJsonArray("dealResets");
+        if (jsonArraydealResets != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("dealResets").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `dealResets` to be an array in the JSON string but got `%s`", jsonObj.get("dealResets").toString()));
+          }
+
+          // validate the optional field `dealResets` (array)
+          for (int i = 0; i < jsonArraydealResets.size(); i++) {
+            AllocationEventDealReset.validateJsonElement(jsonArraydealResets.get(i));
           };
         }
       }

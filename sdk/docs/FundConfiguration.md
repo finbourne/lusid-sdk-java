@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **fundTerms** | [**FundTerms**](FundTerms.md) |  | [optional] [default to FundTerms]
 **closings** | [**List&lt;FundClosing&gt;**](FundClosing.md) | The register of fund closings (first close, subsequent closes, final close) for partnership funds using this configuration. | [optional] [default to List<FundClosing>]
 **splitMappings** | [**List&lt;SplitMapping&gt;**](SplitMapping.md) | How transactions are split into price components, by transaction class. Each mapping names the transaction classes it applies to, the bucket set whose per-unit values give the rates, and the buckets to split out. A transaction whose type requests a split but whose class has no mapping is not split. | [optional] [default to List<SplitMapping>]
+**bucketSetMappings** | **Map&lt;String, String&gt;** | Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it. | [optional] [default to Map<String, String>]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -46,6 +47,7 @@ PartnershipAccountingConfiguration PartnershipAccounting = new PartnershipAccoun
 FundTerms FundTerms = new FundTerms();
 @jakarta.annotation.Nullable List<FundClosing> Closings = new List<FundClosing>();
 @jakarta.annotation.Nullable List<SplitMapping> SplitMappings = new List<SplitMapping>();
+@jakarta.annotation.Nullable Map<String, String> BucketSetMappings = new Map<String, String>();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -67,6 +69,7 @@ FundConfiguration fundConfigurationInstance = new FundConfiguration()
     .FundTerms(FundTerms)
     .Closings(Closings)
     .SplitMappings(SplitMappings)
+    .BucketSetMappings(BucketSetMappings)
     .Links(Links);
 ```
 

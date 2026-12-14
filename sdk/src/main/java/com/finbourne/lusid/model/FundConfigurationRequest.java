@@ -123,6 +123,10 @@ public class FundConfigurationRequest {
   @SerializedName(SERIALIZED_NAME_SPLIT_MAPPINGS)
   private List<SplitMapping> splitMappings;
 
+  public static final String SERIALIZED_NAME_BUCKET_SET_MAPPINGS = "bucketSetMappings";
+  @SerializedName(SERIALIZED_NAME_BUCKET_SET_MAPPINGS)
+  private Map<String, String> bucketSetMappings;
+
   public FundConfigurationRequest() {
   }
 
@@ -505,6 +509,35 @@ public class FundConfigurationRequest {
   }
 
 
+  public FundConfigurationRequest bucketSetMappings(Map<String, String> bucketSetMappings) {
+    
+    this.bucketSetMappings = bucketSetMappings;
+    return this;
+  }
+
+  public FundConfigurationRequest putBucketSetMappingsItem(String key, String bucketSetMappingsItem) {
+    if (this.bucketSetMappings == null) {
+      this.bucketSetMappings = new HashMap<>();
+    }
+    this.bucketSetMappings.put(key, bucketSetMappingsItem);
+    return this;
+  }
+
+   /**
+   * Maps a usage that LUSID knows, for example UKCorporationTax, to the code of the bucket set on this FundConfiguration that serves it.
+   * @return bucketSetMappings
+  **/
+  @jakarta.annotation.Nullable
+  public Map<String, String> getBucketSetMappings() {
+    return bucketSetMappings;
+  }
+
+
+  public void setBucketSetMappings(Map<String, String> bucketSetMappings) {
+    this.bucketSetMappings = bucketSetMappings;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -529,7 +562,8 @@ public class FundConfigurationRequest {
         Objects.equals(this.partnershipAccounting, fundConfigurationRequest.partnershipAccounting) &&
         Objects.equals(this.fundTerms, fundConfigurationRequest.fundTerms) &&
         Objects.equals(this.closings, fundConfigurationRequest.closings) &&
-        Objects.equals(this.splitMappings, fundConfigurationRequest.splitMappings);
+        Objects.equals(this.splitMappings, fundConfigurationRequest.splitMappings) &&
+        Objects.equals(this.bucketSetMappings, fundConfigurationRequest.bucketSetMappings);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -538,7 +572,7 @@ public class FundConfigurationRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, bucketSets, properties, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, splitMappings);
+    return Objects.hash(code, displayName, description, dealingFilters, pnlFilters, backOutFilters, externalFeeFilters, bucketSets, properties, apportionmentBucketSet, apportionmentMethodProperty, partnershipAccounting, fundTerms, closings, splitMappings, bucketSetMappings);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -567,6 +601,7 @@ public class FundConfigurationRequest {
     sb.append("    fundTerms: ").append(toIndentedString(fundTerms)).append("\n");
     sb.append("    closings: ").append(toIndentedString(closings)).append("\n");
     sb.append("    splitMappings: ").append(toIndentedString(splitMappings)).append("\n");
+    sb.append("    bucketSetMappings: ").append(toIndentedString(bucketSetMappings)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -604,6 +639,7 @@ public class FundConfigurationRequest {
     openapiFields.add("fundTerms");
     openapiFields.add("closings");
     openapiFields.add("splitMappings");
+    openapiFields.add("bucketSetMappings");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

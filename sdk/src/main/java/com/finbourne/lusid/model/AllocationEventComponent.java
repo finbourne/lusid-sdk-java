@@ -131,7 +131,7 @@ public class AllocationEventComponent {
   }
 
    /**
-   * The member of the structure the component originates from, for a basis measured per deal such as PaidInForDeal. Absent means the map&#39;s own member.
+   * The deal the component is for, as the short code of the structure member it originates from. A component weighted on PaidInForDeal is shared by what each participant has paid into this deal, and is refused when no deal is named here unless a basis value is supplied for every participant.
    * @return originMemberShortCode
   **/
   @jakarta.annotation.Nullable

@@ -14,11 +14,11 @@ import java.util.Objects;
 import com.finbourne.lusid.model.ApportionmentBreakdown;
 import com.finbourne.lusid.model.BucketSetResult;
 import com.finbourne.lusid.model.BucketSetSeed;
+import com.finbourne.lusid.model.DeemedDisposalSelection;
 import com.finbourne.lusid.model.FundDetails;
 import com.finbourne.lusid.model.FundValuationPointData;
 import com.finbourne.lusid.model.Link;
 import com.finbourne.lusid.model.PartnerInterestShare;
-import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.ShareClassData;
 import com.finbourne.lusid.model.StagedModificationsInfo;
 import com.finbourne.lusid.model.ValuationPointDiagnostic;
@@ -130,7 +130,7 @@ public class ValuationPointDataResponse {
 
   public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
   @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
-  private List<ResourceId> applyDeemedDisposals;
+  private List<DeemedDisposalSelection> applyDeemedDisposals;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -523,13 +523,13 @@ public class ValuationPointDataResponse {
   }
 
 
-  public ValuationPointDataResponse applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public ValuationPointDataResponse applyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     
     this.applyDeemedDisposals = applyDeemedDisposals;
     return this;
   }
 
-  public ValuationPointDataResponse addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+  public ValuationPointDataResponse addApplyDeemedDisposalsItem(DeemedDisposalSelection applyDeemedDisposalsItem) {
     if (this.applyDeemedDisposals == null) {
       this.applyDeemedDisposals = new ArrayList<>();
     }
@@ -538,16 +538,16 @@ public class ValuationPointDataResponse {
   }
 
    /**
-   * The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself. Empty when it applies none.
+   * The deemed disposal definitions the Valuation Point applies, in the order they run, when the request resolved to the Valuation Point itself, each with its mode, &#39;Recalculate&#39; or &#39;Fixed&#39;. Empty when it applies none.
    * @return applyDeemedDisposals
   **/
   @jakarta.annotation.Nullable
-  public List<ResourceId> getApplyDeemedDisposals() {
+  public List<DeemedDisposalSelection> getApplyDeemedDisposals() {
     return applyDeemedDisposals;
   }
 
 
-  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public void setApplyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
   }
 
@@ -832,7 +832,7 @@ public class ValuationPointDataResponse {
 
           // validate the optional field `applyDeemedDisposals` (array)
           for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
-            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
+            DeemedDisposalSelection.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
           };
         }
       }

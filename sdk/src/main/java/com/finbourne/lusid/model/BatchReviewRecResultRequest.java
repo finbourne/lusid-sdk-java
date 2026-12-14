@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.BatchReviewAdoptedRecResult;
 import com.finbourne.lusid.model.PerpetualProperty;
 import com.finbourne.lusid.model.RecInstanceId;
 import com.finbourne.lusid.model.RecResultAssignmentUpdate;
@@ -52,7 +53,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * One item of a batch review request: applies review content to its targeted rec result(s). Exactly  one target, except FixAsGroup/ForceMatch which require two or more. A result id is unique within one  instance. Every item names the rec type of its targets, so a group decision covers results of one rec type  only.
+ * One item of a batch review request: applies review content to its targeted rec result(s), the instance&#39;s own and  those it has adopted. Exactly one target, except FixAsGroup/ForceMatch which require two or more. A result id is  unique within one instance. Every item names the rec type of its targets, so a group decision covers results of one  rec type only.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class BatchReviewRecResultRequest {
@@ -67,6 +68,10 @@ public class BatchReviewRecResultRequest {
   public static final String SERIALIZED_NAME_REC_RESULT_IDS = "recResultIds";
   @SerializedName(SERIALIZED_NAME_REC_RESULT_IDS)
   private List<String> recResultIds = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ADOPTED_RESULTS = "adoptedResults";
+  @SerializedName(SERIALIZED_NAME_ADOPTED_RESULTS)
+  private List<BatchReviewAdoptedRecResult> adoptedResults;
 
   public static final String SERIALIZED_NAME_DECISION = "decision";
   @SerializedName(SERIALIZED_NAME_DECISION)
@@ -148,7 +153,7 @@ public class BatchReviewRecResultRequest {
   }
 
    /**
-   * The rec results targeted by this batch item. Exactly one, except FixAsGroup/ForceMatch which require two or more.
+   * The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.
    * @return recResultIds
   **/
   @jakarta.annotation.Nonnull
@@ -159,6 +164,35 @@ public class BatchReviewRecResultRequest {
 
   public void setRecResultIds(List<String> recResultIds) {
     this.recResultIds = recResultIds;
+  }
+
+
+  public BatchReviewRecResultRequest adoptedResults(List<BatchReviewAdoptedRecResult> adoptedResults) {
+    
+    this.adoptedResults = adoptedResults;
+    return this;
+  }
+
+  public BatchReviewRecResultRequest addAdoptedResultsItem(BatchReviewAdoptedRecResult adoptedResultsItem) {
+    if (this.adoptedResults == null) {
+      this.adoptedResults = new ArrayList<>();
+    }
+    this.adoptedResults.add(adoptedResultsItem);
+    return this;
+  }
+
+   /**
+   * Results of earlier instances that this item&#39;s instance has adopted, decided in this instance&#39;s result set. Optional. Each must have review.adoptedBy naming this item&#39;s instance and be of this item&#39;s rec type. FixAtSource, FixAsGroup and propagateUntil are refused on them.
+   * @return adoptedResults
+  **/
+  @jakarta.annotation.Nullable
+  public List<BatchReviewAdoptedRecResult> getAdoptedResults() {
+    return adoptedResults;
+  }
+
+
+  public void setAdoptedResults(List<BatchReviewAdoptedRecResult> adoptedResults) {
+    this.adoptedResults = adoptedResults;
   }
 
 
@@ -288,6 +322,7 @@ public class BatchReviewRecResultRequest {
     return Objects.equals(this.instanceId, batchReviewRecResultRequest.instanceId) &&
         Objects.equals(this.recType, batchReviewRecResultRequest.recType) &&
         Objects.equals(this.recResultIds, batchReviewRecResultRequest.recResultIds) &&
+        Objects.equals(this.adoptedResults, batchReviewRecResultRequest.adoptedResults) &&
         Objects.equals(this.decision, batchReviewRecResultRequest.decision) &&
         Objects.equals(this.assignedUser, batchReviewRecResultRequest.assignedUser) &&
         Objects.equals(this.assignedRole, batchReviewRecResultRequest.assignedRole) &&
@@ -301,7 +336,7 @@ public class BatchReviewRecResultRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instanceId, recType, recResultIds, decision, assignedUser, assignedRole, addCommentText, properties);
+    return Objects.hash(instanceId, recType, recResultIds, adoptedResults, decision, assignedUser, assignedRole, addCommentText, properties);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -318,6 +353,7 @@ public class BatchReviewRecResultRequest {
     sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("    recType: ").append(toIndentedString(recType)).append("\n");
     sb.append("    recResultIds: ").append(toIndentedString(recResultIds)).append("\n");
+    sb.append("    adoptedResults: ").append(toIndentedString(adoptedResults)).append("\n");
     sb.append("    decision: ").append(toIndentedString(decision)).append("\n");
     sb.append("    assignedUser: ").append(toIndentedString(assignedUser)).append("\n");
     sb.append("    assignedRole: ").append(toIndentedString(assignedRole)).append("\n");
@@ -348,6 +384,7 @@ public class BatchReviewRecResultRequest {
     openapiFields.add("instanceId");
     openapiFields.add("recType");
     openapiFields.add("recResultIds");
+    openapiFields.add("adoptedResults");
     openapiFields.add("decision");
     openapiFields.add("assignedUser");
     openapiFields.add("assignedRole");
@@ -391,6 +428,20 @@ public class BatchReviewRecResultRequest {
         throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
       } else if (!jsonObj.get("recResultIds").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `recResultIds` to be an array in the JSON string but got `%s`", jsonObj.get("recResultIds").toString()));
+      }
+      if (jsonObj.get("adoptedResults") != null && !jsonObj.get("adoptedResults").isJsonNull()) {
+        JsonArray jsonArrayadoptedResults = jsonObj.getAsJsonArray("adoptedResults");
+        if (jsonArrayadoptedResults != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("adoptedResults").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `adoptedResults` to be an array in the JSON string but got `%s`", jsonObj.get("adoptedResults").toString()));
+          }
+
+          // validate the optional field `adoptedResults` (array)
+          for (int i = 0; i < jsonArrayadoptedResults.size(); i++) {
+            BatchReviewAdoptedRecResult.validateJsonElement(jsonArrayadoptedResults.get(i));
+          };
+        }
       }
       // validate the optional field `decision`
       if (jsonObj.get("decision") != null && !jsonObj.get("decision").isJsonNull()) {

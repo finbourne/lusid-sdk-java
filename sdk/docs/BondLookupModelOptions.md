@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **workout** | **String** | The redemption date a ComplexBond is struck to.     Supported string (enumeration) values are: [Maturity, NextCall, NextReset, ExpectedMaturity].  Defaults to Maturity - the bond&#39;s flows to final maturity - when not supplied.     NextCall: the spread-anchored valuation (and so every Risk/Rates and Risk/Credit bump of it), the  anchor solved from the price, and the z-spread family (Analytic/ZSpread, SpreadDuration, CS01,  CS01/Central) discount the flows the bond pays if redeemed at its next call: no flow after the call,  the principal outstanding on the call date repaid at the call strike. The looked-up PV is unchanged,  and Valuation/Diagnostics/Model/PricingHorizon reports the call date. A bond with no live call is  struck to maturity; a shape the workout truncation refuses fails by name.     NextReset: a floater is struck the same way to the accrual start of its next floating coupon, repaid  at par, and PricingHorizon reports the reset date. A fixed bond, or a floater past its last reset, is  struck to maturity.     ExpectedMaturity: an amortising bond, an asset-backed pool in particular, is struck to the  weighted-average life of its principal flows after the valuation date rounded to the nearest payment  date: the scheduled and projected paydowns are kept to that date and the balance outstanding there is  repaid at par. The paydowns of an asset-backed pool follow its pool factors and constant prepayment  rate, so the date agrees with the WeightedAverageLife analytic, and PricingHorizon reports it. A bullet,  or a bond whose expected maturity is its final payment date, is struck to maturity. | [optional] [default to String]
 **setAccruedZeroIfPricedDirty** | **Boolean** | When true, and the instrument&#39;s TradingConventions.PriceQuotationType is Dirty, the instrument&#39;s price  quote is read as a dirty price and accrued interest is reported as 0. Accrued interest is not calculated,  and rate fixings needed only for the accrual are not requested. Transactions calculated with this recipe  also see accrued as 0. Cashflows and instrument events are not affected. Applies to Bond, ComplexBond  and InflationLinkedBond. Defaults to false.  Cannot be combined with SpreadAnchoredRisk. | [optional] [default to Boolean]
 **projectUnfixedCashFlows** | **Boolean** | When true, a floating ComplexBond&#39;s unfixed coupons are reported projected off the index projection curve,  or the discounting curve when the recipe resolves none, as the yield, duration and z-spread analytics project  them, instead of the last fixing carried flat. This applies to every floating index: an IBOR or RFR coupon is  projected as its forward, and a swap-rate (CMS) coupon as the forward par swap rate when its index convention  carries the swap&#39;s fixed leg.  Affects GetPortfolioCashFlows, GetPortfolioCashLadder, GetPortfolioCashStatement and GetBucketedCashFlows only.  GetUpsertableCashFlows, instrument events, and any transactions generated or booked from them keep the last  fixing carried flat.  Defaults to false - the last fixing carried flat - when not supplied. | [optional] [default to Boolean]
+**inflationIndexRatioBusinessDayOffset** | **Integer** | For an InflationLinkedBond, the signed number of business days, on the bond&#39;s payment calendars, from the  valuation date to the date whose index ratio is used. With 1, a linker valued on date D uses the index ratio of  the next business day, as markets that index to the T+1 settlement date do. The accrued interest and the  indexed principal in the market value both use that ratio, and the daily inflation indexation memos are  booked one per business day, each with trade date D and settlement date that many business days later.  Quarterly linkers and coupons known at the start of their period are unchanged. Other instruments ignore it.  Between -10 and 10. Defaults to 0, which keeps the ratio of the valuation date itself. | [optional] [default to Integer]
 
 ```java
 import com.finbourne.lusid.model.BondLookupModelOptions;
@@ -26,6 +27,7 @@ Boolean SpreadAnchoredRisk = true;
 @jakarta.annotation.Nullable String Workout = "example Workout";
 @jakarta.annotation.Nullable Boolean SetAccruedZeroIfPricedDirty = true;
 @jakarta.annotation.Nullable Boolean ProjectUnfixedCashFlows = true;
+@jakarta.annotation.Nullable Integer InflationIndexRatioBusinessDayOffset = new Integer("100.00");
 
 
 BondLookupModelOptions bondLookupModelOptionsInstance = new BondLookupModelOptions()
@@ -35,7 +37,8 @@ BondLookupModelOptions bondLookupModelOptionsInstance = new BondLookupModelOptio
     .SpreadTermStructure(SpreadTermStructure)
     .Workout(Workout)
     .SetAccruedZeroIfPricedDirty(SetAccruedZeroIfPricedDirty)
-    .ProjectUnfixedCashFlows(ProjectUnfixedCashFlows);
+    .ProjectUnfixedCashFlows(ProjectUnfixedCashFlows)
+    .InflationIndexRatioBusinessDayOffset(InflationIndexRatioBusinessDayOffset);
 ```
 
 

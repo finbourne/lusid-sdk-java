@@ -79,6 +79,10 @@ public class BondLookupModelOptions extends ModelOptions {
   @SerializedName(SERIALIZED_NAME_PROJECT_UNFIXED_CASH_FLOWS)
   private Boolean projectUnfixedCashFlows;
 
+  public static final String SERIALIZED_NAME_INFLATION_INDEX_RATIO_BUSINESS_DAY_OFFSET = "inflationIndexRatioBusinessDayOffset";
+  @SerializedName(SERIALIZED_NAME_INFLATION_INDEX_RATIO_BUSINESS_DAY_OFFSET)
+  private Integer inflationIndexRatioBusinessDayOffset;
+
   public BondLookupModelOptions() {
     // this.modelOptionsType = this.getClass().getSimpleName();
   }
@@ -230,6 +234,27 @@ public class BondLookupModelOptions extends ModelOptions {
   }
 
 
+  public BondLookupModelOptions inflationIndexRatioBusinessDayOffset(Integer inflationIndexRatioBusinessDayOffset) {
+    
+    this.inflationIndexRatioBusinessDayOffset = inflationIndexRatioBusinessDayOffset;
+    return this;
+  }
+
+   /**
+   * For an InflationLinkedBond, the signed number of business days, on the bond&#39;s payment calendars, from the  valuation date to the date whose index ratio is used. With 1, a linker valued on date D uses the index ratio of  the next business day, as markets that index to the T+1 settlement date do. The accrued interest and the  indexed principal in the market value both use that ratio, and the daily inflation indexation memos are  booked one per business day, each with trade date D and settlement date that many business days later.  Quarterly linkers and coupons known at the start of their period are unchanged. Other instruments ignore it.  Between -10 and 10. Defaults to 0, which keeps the ratio of the valuation date itself.
+   * @return inflationIndexRatioBusinessDayOffset
+  **/
+  @jakarta.annotation.Nullable
+  public Integer getInflationIndexRatioBusinessDayOffset() {
+    return inflationIndexRatioBusinessDayOffset;
+  }
+
+
+  public void setInflationIndexRatioBusinessDayOffset(Integer inflationIndexRatioBusinessDayOffset) {
+    this.inflationIndexRatioBusinessDayOffset = inflationIndexRatioBusinessDayOffset;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -247,6 +272,7 @@ public class BondLookupModelOptions extends ModelOptions {
         Objects.equals(this.workout, bondLookupModelOptions.workout) &&
         Objects.equals(this.setAccruedZeroIfPricedDirty, bondLookupModelOptions.setAccruedZeroIfPricedDirty) &&
         Objects.equals(this.projectUnfixedCashFlows, bondLookupModelOptions.projectUnfixedCashFlows) &&
+        Objects.equals(this.inflationIndexRatioBusinessDayOffset, bondLookupModelOptions.inflationIndexRatioBusinessDayOffset) &&
         super.equals(o);
   }
 
@@ -256,7 +282,7 @@ public class BondLookupModelOptions extends ModelOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(spreadAnchoredRisk, cs01BumpWidth, spreadAnchorSource, spreadTermStructure, workout, setAccruedZeroIfPricedDirty, projectUnfixedCashFlows, super.hashCode());
+    return Objects.hash(spreadAnchoredRisk, cs01BumpWidth, spreadAnchorSource, spreadTermStructure, workout, setAccruedZeroIfPricedDirty, projectUnfixedCashFlows, inflationIndexRatioBusinessDayOffset, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -278,6 +304,7 @@ public class BondLookupModelOptions extends ModelOptions {
     sb.append("    workout: ").append(toIndentedString(workout)).append("\n");
     sb.append("    setAccruedZeroIfPricedDirty: ").append(toIndentedString(setAccruedZeroIfPricedDirty)).append("\n");
     sb.append("    projectUnfixedCashFlows: ").append(toIndentedString(projectUnfixedCashFlows)).append("\n");
+    sb.append("    inflationIndexRatioBusinessDayOffset: ").append(toIndentedString(inflationIndexRatioBusinessDayOffset)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -308,6 +335,7 @@ public class BondLookupModelOptions extends ModelOptions {
     openapiFields.add("workout");
     openapiFields.add("setAccruedZeroIfPricedDirty");
     openapiFields.add("projectUnfixedCashFlows");
+    openapiFields.add("inflationIndexRatioBusinessDayOffset");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

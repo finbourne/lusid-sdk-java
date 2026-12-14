@@ -11,8 +11,8 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.DeemedDisposalSelection;
 import com.finbourne.lusid.model.Property;
-import com.finbourne.lusid.model.ResourceId;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -99,7 +99,7 @@ public class UpsertValuationPointRequest {
 
   public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
   @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
-  private List<ResourceId> applyDeemedDisposals;
+  private List<DeemedDisposalSelection> applyDeemedDisposals;
 
   public UpsertValuationPointRequest() {
   }
@@ -322,13 +322,13 @@ public class UpsertValuationPointRequest {
   }
 
 
-  public UpsertValuationPointRequest applyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public UpsertValuationPointRequest applyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     
     this.applyDeemedDisposals = applyDeemedDisposals;
     return this;
   }
 
-  public UpsertValuationPointRequest addApplyDeemedDisposalsItem(ResourceId applyDeemedDisposalsItem) {
+  public UpsertValuationPointRequest addApplyDeemedDisposalsItem(DeemedDisposalSelection applyDeemedDisposalsItem) {
     if (this.applyDeemedDisposals == null) {
       this.applyDeemedDisposals = new ArrayList<>();
     }
@@ -337,16 +337,16 @@ public class UpsertValuationPointRequest {
   }
 
    /**
-   * Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once.
+   * Defaults to none. The deemed disposal definitions, each given by scope and code, that this valuation point applies when it is struck, in the order they run. Each definition must exist and may be named once. Each may carry a mode, &#39;Recalculate&#39; or &#39;Fixed&#39;; one given without a mode is &#39;Recalculate&#39;.
    * @return applyDeemedDisposals
   **/
   @jakarta.annotation.Nullable
-  public List<ResourceId> getApplyDeemedDisposals() {
+  public List<DeemedDisposalSelection> getApplyDeemedDisposals() {
     return applyDeemedDisposals;
   }
 
 
-  public void setApplyDeemedDisposals(List<ResourceId> applyDeemedDisposals) {
+  public void setApplyDeemedDisposals(List<DeemedDisposalSelection> applyDeemedDisposals) {
     this.applyDeemedDisposals = applyDeemedDisposals;
   }
 
@@ -484,7 +484,7 @@ public class UpsertValuationPointRequest {
 
           // validate the optional field `applyDeemedDisposals` (array)
           for (int i = 0; i < jsonArrayapplyDeemedDisposals.size(); i++) {
-            ResourceId.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
+            DeemedDisposalSelection.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
           };
         }
       }

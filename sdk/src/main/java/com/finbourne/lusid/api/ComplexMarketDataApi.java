@@ -27,6 +27,8 @@ import java.io.IOException;
 
 import com.finbourne.lusid.model.AnnulStructuredDataResponse;
 import com.finbourne.lusid.model.AppendComplexMarketDataRequest;
+import com.finbourne.lusid.model.BuildComplexMarketDataRequest;
+import com.finbourne.lusid.model.BuildComplexMarketDataResponse;
 import com.finbourne.lusid.model.ComplexMarketDataId;
 import com.finbourne.lusid.model.GetComplexMarketDataResponse;
 import com.finbourne.lusid.model.LusidProblemDetails;
@@ -80,6 +82,265 @@ public class ComplexMarketDataApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call buildComplexMarketDataCall(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return buildComplexMarketDataCall(scope, buildComplexMarketDataRequest, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call buildComplexMarketDataCall(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = buildComplexMarketDataRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/complexmarketdata/{scope}/$build"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call buildComplexMarketDataValidateBeforeCall(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling buildComplexMarketData(Async)");
+        }
+
+        // verify the required parameter 'buildComplexMarketDataRequest' is set
+        if (buildComplexMarketDataRequest == null) {
+            throw new ApiException("Missing the required parameter 'buildComplexMarketDataRequest' when calling buildComplexMarketData(Async)");
+        }
+
+        return buildComplexMarketDataCall(scope, buildComplexMarketDataRequest, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<BuildComplexMarketDataResponse> buildComplexMarketDataWithHttpInfo(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = buildComplexMarketDataValidateBeforeCall(scope, buildComplexMarketDataRequest, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BuildComplexMarketDataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<BuildComplexMarketDataResponse> buildComplexMarketDataWithHttpInfo(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = buildComplexMarketDataValidateBeforeCall(scope, buildComplexMarketDataRequest, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<BuildComplexMarketDataResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call buildComplexMarketDataAsync(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest, OffsetDateTime asAt, final ApiCallback<BuildComplexMarketDataResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = buildComplexMarketDataValidateBeforeCall(scope, buildComplexMarketDataRequest, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<BuildComplexMarketDataResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call buildComplexMarketDataAsync(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest, OffsetDateTime asAt, final ApiCallback<BuildComplexMarketDataResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = buildComplexMarketDataValidateBeforeCall(scope, buildComplexMarketDataRequest, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<BuildComplexMarketDataResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIbuildComplexMarketDataRequest {
+        private final String scope;
+        private final BuildComplexMarketDataRequest buildComplexMarketDataRequest;
+        private OffsetDateTime asAt;
+
+        private APIbuildComplexMarketDataRequest(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest) {
+            this.scope = scope;
+            this.buildComplexMarketDataRequest = buildComplexMarketDataRequest;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the curve, the recipe and the market data the curve   depends on. Defaults to the latest if not specified. (optional)
+         * @return APIbuildComplexMarketDataRequest
+         */
+        public APIbuildComplexMarketDataRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for buildComplexMarketData
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The built curve read at its nodes and at the points asked for </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return buildComplexMarketDataCall(scope, buildComplexMarketDataRequest, asAt, _callback);
+        }
+
+        /**
+         * Execute buildComplexMarketData request
+         * @return BuildComplexMarketDataResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The built curve read at its nodes and at the points asked for </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BuildComplexMarketDataResponse execute() throws ApiException {
+            ApiResponse<BuildComplexMarketDataResponse> localVarResp = buildComplexMarketDataWithHttpInfo(scope, buildComplexMarketDataRequest, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute buildComplexMarketData request. Use any specified configuration options to override any other configuration for this request only.
+         * @return BuildComplexMarketDataResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The built curve read at its nodes and at the points asked for </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public BuildComplexMarketDataResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<BuildComplexMarketDataResponse> localVarResp = buildComplexMarketDataWithHttpInfo(scope, buildComplexMarketDataRequest, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute buildComplexMarketData request with HTTP info returned
+         * @return ApiResponse&lt;BuildComplexMarketDataResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The built curve read at its nodes and at the points asked for </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BuildComplexMarketDataResponse> executeWithHttpInfo() throws ApiException {
+            return buildComplexMarketDataWithHttpInfo(scope, buildComplexMarketDataRequest, asAt);
+        }
+
+        /**
+         * Execute buildComplexMarketData request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;BuildComplexMarketDataResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The built curve read at its nodes and at the points asked for </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<BuildComplexMarketDataResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return buildComplexMarketDataWithHttpInfo(scope, buildComplexMarketDataRequest, asAt, opts);
+        }
+
+        /**
+         * Execute buildComplexMarketData request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The built curve read at its nodes and at the points asked for </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BuildComplexMarketDataResponse> _callback) throws ApiException {
+            return buildComplexMarketDataAsync(scope, buildComplexMarketDataRequest, asAt, _callback);
+        }
+
+        /**
+         * Execute buildComplexMarketData request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The built curve read at its nodes and at the points asked for </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<BuildComplexMarketDataResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return buildComplexMarketDataAsync(scope, buildComplexMarketDataRequest, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] BuildComplexMarketData: Build a curve and read its values.
+     * Build a curve as a valuation builds it, and return its values at the curve&#39;s own nodes and at any further  dates or tenors asked for, with diagnostics on how well the build reproduces its inputs. Nothing is stored.     The curve is named in one of two ways. By its stored identity, the stored curve is built on its own; a curve  that needs other market data to build cannot be named this way. By a recipe and a market data key, the curve  is built exactly as a valuation under that recipe is given it, with any curves it depends on and any  market data overrides in the request.     A node is the date of one of the curve&#39;s inputs. The values at each point depend on the family of the curve:  discount factor, zero rate and forward rate for a rates curve; index level and inflation rates for an  inflation curve; forward rate and forward points for an FX forward curve; survival probability and hazard  rate for a credit curve; forward price for an equity curve. Volatility surfaces and cubes are not supported.     A point that cannot be read, for example one beyond the last node of a curve whose extrapolation is None,  is returned with the reason in place of its values. The other points are unaffected.
+     * @param scope The scope of the stored curve, when the curve is named by its stored identity.   When the curve is named by recipe, the recipe&#39;s market data rules decide the scope and this is not used. (required)
+     * @param buildComplexMarketDataRequest The curve to build, the further points to read and the conventions for rates. (required)
+     * @return APIbuildComplexMarketDataRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The built curve read at its nodes and at the points asked for </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIbuildComplexMarketDataRequest buildComplexMarketData(String scope, BuildComplexMarketDataRequest buildComplexMarketDataRequest) {
+        return new APIbuildComplexMarketDataRequest(scope, buildComplexMarketDataRequest);
+    }
     private okhttp3.Call deleteComplexMarketDataCall(String scope, Map<String, ComplexMarketDataId> requestBody, final ApiCallback _callback) throws ApiException {
         return deleteComplexMarketDataCall(scope, requestBody,  _callback, new ConfigurationOptions());
     }
