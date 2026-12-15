@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **intermediateNotionalExchange** | **Boolean** | Indicates whether there are intermediate notional exchanges. | [optional] [default to Boolean]
 **initialExchangeAmount** | **java.math.BigDecimal** | The amount exchanged at the start of the leg, when NotionalExchangeType is Initial or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule. | [optional] [default to java.math.BigDecimal]
 **finalExchangeAmount** | **java.math.BigDecimal** | The amount exchanged at maturity, when NotionalExchangeType is Final or Both.  Defaults to the notional. Coupons accrue on the notional regardless. Must be non-negative, and cannot be  set together with an FxLinkedNotionalSchedule. | [optional] [default to java.math.BigDecimal]
+**zeroCoupon** | **Boolean** | Marks a leg that accrues nothing and pays all its interest in one payment at maturity. A fixed zero-coupon  leg pays notional x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg&#39;s accrual period  under its day count convention. A floating zero-coupon leg&#39;s cash flow is unchanged. Defaults to false.  Requires explicit conventions (not a conventionName) with paymentFrequency 1T and a day count other than OneOne,  no amortisation, FX-linked notional schedule, intermediate notional exchange or cash-flow overrides, and  firstCouponType and lastCouponType other than Full. Accepted only on the legs of an InterestRateSwap  and on a FixedLeg or FloatingLeg booked on its own. | [optional] [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.LegDefinition;
@@ -50,6 +51,7 @@ FxLinkedNotionalSchedule FxLinkedNotionalSchedule = new FxLinkedNotionalSchedule
 @jakarta.annotation.Nullable Boolean IntermediateNotionalExchange = true;
 @jakarta.annotation.Nullable java.math.BigDecimal InitialExchangeAmount = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable java.math.BigDecimal FinalExchangeAmount = new java.math.BigDecimal("100.00");
+@jakarta.annotation.Nullable Boolean ZeroCoupon = true;
 
 
 LegDefinition legDefinitionInstance = new LegDefinition()
@@ -71,7 +73,8 @@ LegDefinition legDefinitionInstance = new LegDefinition()
     .FxLinkedNotionalSchedule(FxLinkedNotionalSchedule)
     .IntermediateNotionalExchange(IntermediateNotionalExchange)
     .InitialExchangeAmount(InitialExchangeAmount)
-    .FinalExchangeAmount(FinalExchangeAmount);
+    .FinalExchangeAmount(FinalExchangeAmount)
+    .ZeroCoupon(ZeroCoupon);
 ```
 
 

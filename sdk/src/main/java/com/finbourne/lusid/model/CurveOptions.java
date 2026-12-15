@@ -12,6 +12,7 @@ package com.finbourne.lusid.model;
 
 import java.util.Objects;
 import com.finbourne.lusid.model.MarketDataOptions;
+import com.finbourne.lusid.model.SmithWilsonOptions;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -70,6 +71,10 @@ public class CurveOptions extends MarketDataOptions {
   public static final String SERIALIZED_NAME_ORIGIN_ANCHOR = "originAnchor";
   @SerializedName(SERIALIZED_NAME_ORIGIN_ANCHOR)
   private String originAnchor;
+
+  public static final String SERIALIZED_NAME_SMITH_WILSON = "smithWilson";
+  @SerializedName(SERIALIZED_NAME_SMITH_WILSON)
+  private SmithWilsonOptions smithWilson;
 
   public CurveOptions() {
     // this.marketDataOptionsType = this.getClass().getSimpleName();
@@ -180,6 +185,27 @@ public class CurveOptions extends MarketDataOptions {
   }
 
 
+  public CurveOptions smithWilson(SmithWilsonOptions smithWilson) {
+    
+    this.smithWilson = smithWilson;
+    return this;
+  }
+
+   /**
+   * Get smithWilson
+   * @return smithWilson
+  **/
+  @jakarta.annotation.Nullable
+  public SmithWilsonOptions getSmithWilson() {
+    return smithWilson;
+  }
+
+
+  public void setSmithWilson(SmithWilsonOptions smithWilson) {
+    this.smithWilson = smithWilson;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -195,6 +221,7 @@ public class CurveOptions extends MarketDataOptions {
         Objects.equals(this.backExtrapolationType, curveOptions.backExtrapolationType) &&
         Objects.equals(this.interpolationType, curveOptions.interpolationType) &&
         Objects.equals(this.originAnchor, curveOptions.originAnchor) &&
+        Objects.equals(this.smithWilson, curveOptions.smithWilson) &&
         super.equals(o);
   }
 
@@ -204,7 +231,7 @@ public class CurveOptions extends MarketDataOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dayCountConvention, frontExtrapolationType, backExtrapolationType, interpolationType, originAnchor, super.hashCode());
+    return Objects.hash(dayCountConvention, frontExtrapolationType, backExtrapolationType, interpolationType, originAnchor, smithWilson, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -224,6 +251,7 @@ public class CurveOptions extends MarketDataOptions {
     sb.append("    backExtrapolationType: ").append(toIndentedString(backExtrapolationType)).append("\n");
     sb.append("    interpolationType: ").append(toIndentedString(interpolationType)).append("\n");
     sb.append("    originAnchor: ").append(toIndentedString(originAnchor)).append("\n");
+    sb.append("    smithWilson: ").append(toIndentedString(smithWilson)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -252,6 +280,7 @@ public class CurveOptions extends MarketDataOptions {
     openapiFields.add("backExtrapolationType");
     openapiFields.add("interpolationType");
     openapiFields.add("originAnchor");
+    openapiFields.add("smithWilson");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

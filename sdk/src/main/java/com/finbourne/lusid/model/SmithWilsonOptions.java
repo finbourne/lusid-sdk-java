@@ -76,7 +76,7 @@ public class SmithWilsonOptions {
   }
 
    /**
-   * The ultimate forward rate, annually compounded, as a decimal: 0.033 is 3.3%.
+   * The long-run rate the curve converges to, annually compounded, as a decimal: 0.033 is 3.3%.  On a rates curve it is the long-run nominal forward rate. On an inflation curve it is the long-run  inflation rate. It is never a real rate.
    * @return ultimateForwardRate
   **/
   @jakarta.annotation.Nonnull

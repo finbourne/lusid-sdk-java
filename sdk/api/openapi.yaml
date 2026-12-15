@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11030
+  version: 0.11.11032
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -265933,6 +265933,8 @@ components:
             minLength: 0
             nullable: true
             type: string
+          smithWilson:
+            $ref: '#/components/schemas/SmithWilsonOptions'
           marketDataOptionsType:
             description: "Available values: CurveOptions, VolCubeOptions, BondCurveOptions.\
               \ Available values: CurveOptions, VolCubeOptions, BondCurveOptions."
@@ -284963,11 +284965,18 @@ components:
               and PV will effectively just be the Accrual.
             type: boolean
           usePriceQuoteForCleanPV:
-            description: If set to true the CleanPV calculation will be looking for
-              a price quote (no default price is assumed). CleanPV will be calculated
-              as Holding/Balance docker-compose.yml Dockerfile Dockerfile.cicd docs
-              generate justfile LICENSE.md publish README.md resources test_sdk priceQuote
-              / quoteScaleFactor
+            description: "If set to true the valuation reads the instrument's quote\
+              \ (no default price is assumed: a missing quote fails the valuation).\
+              \ A Price quote is the recommended route: CleanPV is Holding/Balance\
+              \ docker-compose.yml Dockerfile Dockerfile.cicd docs generate justfile\
+              \ LICENSE.md publish README.md resources test_sdk priceQuote / quoteScaleFactor,\
+              \ and PV is the accrued interest plus CleanPV. A DirtyPrice quote is\
+              \ also accepted, for a holding that has no clean price: PV is Holding/Balance\
+              \ docker-compose.yml Dockerfile Dockerfile.cicd docs generate justfile\
+              \ LICENSE.md publish README.md resources test_sdk priceQuote / quoteScaleFactor\
+              \ and CleanPV is that PV minus Valuation/Accrued. Valuation/Accrued\
+              \ is always the figure LUSID calculates (or a holding-level override)\
+              \ and is never taken from the quote."
             nullable: true
             type: boolean
           excludeIncomeFromPV:
@@ -318332,6 +318341,19 @@ components:
           format: double
           nullable: true
           type: number
+        zeroCoupon:
+          description: "Marks a leg that accrues nothing and pays all its interest\
+            \ in one payment at maturity. A fixed zero-coupon\r\nleg pays notional\
+            \ x ((1 + rateOrSpread)^t - 1), where t is the year fraction of the leg's\
+            \ accrual period\r\nunder its day count convention. A floating zero-coupon\
+            \ leg's cash flow is unchanged. Defaults to false.\r\nRequires explicit\
+            \ conventions (not a conventionName) with paymentFrequency 1T and a day\
+            \ count other than OneOne,\r\nno amortisation, FX-linked notional schedule,\
+            \ intermediate notional exchange or cash-flow overrides, and\r\nfirstCouponType\
+            \ and lastCouponType other than Full. Accepted only on the legs of an\
+            \ InterestRateSwap\r\nand on a FixedLeg or FloatingLeg booked on its own."
+          nullable: true
+          type: boolean
       required:
       - notionalExchangeType
       - payReceive
@@ -436529,8 +436551,10 @@ components:
         \ rate there by less than the bump."
       properties:
         ultimateForwardRate:
-          description: "The ultimate forward rate, annually compounded, as a decimal:\
-            \ 0.033 is 3.3%."
+          description: "The long-run rate the curve converges to, annually compounded,\
+            \ as a decimal: 0.033 is 3.3%.\r\nOn a rates curve it is the long-run\
+            \ nominal forward rate. On an inflation curve it is the long-run\r\ninflation\
+            \ rate. It is never a real rate."
           format: double
           type: number
         lastLiquidPoint:

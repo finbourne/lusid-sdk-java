@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **backExtrapolationType** | **String** | What type of extrapolation is used to build the curve.    Imagine that the curve is facing the observer(you), then the \&quot;back\&quot; direction is the furthest point on the curve onward.  example: 30Y tenor to infinity    Default value: Flat. Available values: None, Flat, Linear, SmithWilson. | [optional] [default to String]
 **interpolationType** | **String** | What type of interpolation is used to build the curve. Default value: LinearOnRates. Available values: LinearOnRates, LinearOnLogOfRates, LinearOnDiscountFactors, LinearOnLogDiscountFactors, PiecewiseLinearForward, MonotoneConvex, LinearOnLogProbability. | [optional] [default to String]
 **originAnchor** | **String** | How the curve builder anchors the origin of a bootstrapped curve, i.e. the value the curve  carries in front of its shortest calibration instrument. Default value: ZeroRate, the  historical anchor, under which existing curves are unchanged. Available values: ZeroRate, FirstInstrumentRate. | [optional] [default to String]
+**smithWilson** | [**SmithWilsonOptions**](SmithWilsonOptions.md) |  | [optional] [default to SmithWilsonOptions]
 
 ```java
 import com.finbourne.lusid.model.CurveOptions;
@@ -22,6 +23,7 @@ import java.net.URI;
 @jakarta.annotation.Nullable String BackExtrapolationType = "example BackExtrapolationType";
 @jakarta.annotation.Nullable String InterpolationType = "example InterpolationType";
 @jakarta.annotation.Nullable String OriginAnchor = "example OriginAnchor";
+SmithWilsonOptions SmithWilson = new SmithWilsonOptions();
 
 
 CurveOptions curveOptionsInstance = new CurveOptions()
@@ -29,7 +31,8 @@ CurveOptions curveOptionsInstance = new CurveOptions()
     .FrontExtrapolationType(FrontExtrapolationType)
     .BackExtrapolationType(BackExtrapolationType)
     .InterpolationType(InterpolationType)
-    .OriginAnchor(OriginAnchor);
+    .OriginAnchor(OriginAnchor)
+    .SmithWilson(SmithWilson);
 ```
 
 
