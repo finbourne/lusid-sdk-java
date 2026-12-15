@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11032
+  version: 0.11.11033
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -434126,14 +434126,13 @@ components:
           nullable: true
           type: string
         reason:
-          description: "'WithinTolerance' when the instruction closed the leg, exactly\
-            \ or within the tolerance, 'AboveTolerance' when the difference is above\
-            \ the tolerance and the leg stays open, 'NotApplied' when the instruction\
-            \ does not apply the tolerance, or 'ZeroTolerance' when the tolerance\
-            \ in force allows no difference. A strategy's part of an instruction that\
-            \ matches the whole but not its own leg, by rounding, reads 'NotApplied'\
-            \ or 'ZeroTolerance'. Available values: WithinTolerance, AboveTolerance,\
-            \ NotApplied, ZeroTolerance."
+          description: "The tolerance setting the instruction was tested under: 'NotApplied'\
+            \ when the instruction does not apply the tolerance, and 'ZeroTolerance'\
+            \ when the tolerance in force allows no difference, even when the instruction\
+            \ matches the open balance. Otherwise 'WithinTolerance' when the difference\
+            \ is within the tolerance and the instruction closed the leg, or 'AboveTolerance'\
+            \ when the difference is above it and the leg stays open. Available values:\
+            \ WithinTolerance, AboveTolerance, NotApplied, ZeroTolerance."
           nullable: true
           type: string
         thresholdAmount:

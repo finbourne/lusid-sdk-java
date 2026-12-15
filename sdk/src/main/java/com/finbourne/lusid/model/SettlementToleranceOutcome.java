@@ -122,7 +122,7 @@ public class SettlementToleranceOutcome {
   }
 
    /**
-   * &#39;WithinTolerance&#39; when the instruction closed the leg, exactly or within the tolerance, &#39;AboveTolerance&#39; when the difference is above the tolerance and the leg stays open, &#39;NotApplied&#39; when the instruction does not apply the tolerance, or &#39;ZeroTolerance&#39; when the tolerance in force allows no difference. A strategy&#39;s part of an instruction that matches the whole but not its own leg, by rounding, reads &#39;NotApplied&#39; or &#39;ZeroTolerance&#39;. Available values: WithinTolerance, AboveTolerance, NotApplied, ZeroTolerance.
+   * The tolerance setting the instruction was tested under: &#39;NotApplied&#39; when the instruction does not apply the tolerance, and &#39;ZeroTolerance&#39; when the tolerance in force allows no difference, even when the instruction matches the open balance. Otherwise &#39;WithinTolerance&#39; when the difference is within the tolerance and the instruction closed the leg, or &#39;AboveTolerance&#39; when the difference is above it and the leg stays open. Available values: WithinTolerance, AboveTolerance, NotApplied, ZeroTolerance.
    * @return reason
   **/
   @jakarta.annotation.Nullable
