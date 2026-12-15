@@ -50,13 +50,15 @@ import com.finbourne.lusid.JSON;
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class MarketDataOptions {
   /**
-   * Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.
+   * Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.
    */
   @JsonAdapter(MarketDataOptionsTypeEnum.Adapter.class)
   public enum MarketDataOptionsTypeEnum {
     CURVEOPTIONS("CurveOptions"),
     
-    VOLCUBEOPTIONS("VolCubeOptions");
+    VOLCUBEOPTIONS("VolCubeOptions"),
+    
+    BONDCURVEOPTIONS("BondCurveOptions");
 
     private String value;
 
@@ -110,7 +112,7 @@ public class MarketDataOptions {
   }
 
    /**
-   * Available values: CurveOptions, VolCubeOptions. Available values: CurveOptions, VolCubeOptions.
+   * Available values: CurveOptions, VolCubeOptions, BondCurveOptions. Available values: CurveOptions, VolCubeOptions, BondCurveOptions.
    * @return marketDataOptionsType
   **/
   @jakarta.annotation.Nonnull
@@ -191,6 +193,9 @@ public class MarketDataOptions {
 
       String discriminatorValue = jsonElement.getAsJsonObject().get("marketDataOptionsType").getAsString();
       switch (discriminatorValue) {
+        case "BondCurveOptions":
+          BondCurveOptions.validateJsonElement(jsonElement);
+          break;
         case "CurveOptions":
           CurveOptions.validateJsonElement(jsonElement);
           break;

@@ -55,7 +55,9 @@ public enum MarketDataType {
   
   INFLATIONCURVEDATA("InflationCurveData"),
   
-  SPREADCURVEDATA("SpreadCurveData");
+  SPREADCURVEDATA("SpreadCurveData"),
+  
+  BONDCURVEDATA("BondCurveData");
 
   private String value;
 

@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.BuiltCurveFitDiagnostics;
 import com.finbourne.lusid.model.BuiltCurveInputDiagnostic;
 import com.finbourne.lusid.model.BuiltCurvePoint;
 import com.google.gson.TypeAdapter;
@@ -90,6 +91,10 @@ public class BuildComplexMarketDataResponse {
   public static final String SERIALIZED_NAME_DIAGNOSTICS_NOTE = "diagnosticsNote";
   @SerializedName(SERIALIZED_NAME_DIAGNOSTICS_NOTE)
   private String diagnosticsNote;
+
+  public static final String SERIALIZED_NAME_FIT_DIAGNOSTICS = "fitDiagnostics";
+  @SerializedName(SERIALIZED_NAME_FIT_DIAGNOSTICS)
+  private BuiltCurveFitDiagnostics fitDiagnostics;
 
   public BuildComplexMarketDataResponse() {
   }
@@ -299,6 +304,27 @@ public class BuildComplexMarketDataResponse {
   }
 
 
+  public BuildComplexMarketDataResponse fitDiagnostics(BuiltCurveFitDiagnostics fitDiagnostics) {
+    
+    this.fitDiagnostics = fitDiagnostics;
+    return this;
+  }
+
+   /**
+   * Get fitDiagnostics
+   * @return fitDiagnostics
+  **/
+  @jakarta.annotation.Nullable
+  public BuiltCurveFitDiagnostics getFitDiagnostics() {
+    return fitDiagnostics;
+  }
+
+
+  public void setFitDiagnostics(BuiltCurveFitDiagnostics fitDiagnostics) {
+    this.fitDiagnostics = fitDiagnostics;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -317,7 +343,8 @@ public class BuildComplexMarketDataResponse {
         Objects.equals(this.backExtrapolation, buildComplexMarketDataResponse.backExtrapolation) &&
         Objects.equals(this.points, buildComplexMarketDataResponse.points) &&
         Objects.equals(this.inputDiagnostics, buildComplexMarketDataResponse.inputDiagnostics) &&
-        Objects.equals(this.diagnosticsNote, buildComplexMarketDataResponse.diagnosticsNote);
+        Objects.equals(this.diagnosticsNote, buildComplexMarketDataResponse.diagnosticsNote) &&
+        Objects.equals(this.fitDiagnostics, buildComplexMarketDataResponse.fitDiagnostics);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -326,7 +353,7 @@ public class BuildComplexMarketDataResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(curveType, curveFamily, baseDate, interpolation, frontExtrapolation, backExtrapolation, points, inputDiagnostics, diagnosticsNote);
+    return Objects.hash(curveType, curveFamily, baseDate, interpolation, frontExtrapolation, backExtrapolation, points, inputDiagnostics, diagnosticsNote, fitDiagnostics);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -349,6 +376,7 @@ public class BuildComplexMarketDataResponse {
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
     sb.append("    inputDiagnostics: ").append(toIndentedString(inputDiagnostics)).append("\n");
     sb.append("    diagnosticsNote: ").append(toIndentedString(diagnosticsNote)).append("\n");
+    sb.append("    fitDiagnostics: ").append(toIndentedString(fitDiagnostics)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -380,6 +408,7 @@ public class BuildComplexMarketDataResponse {
     openapiFields.add("points");
     openapiFields.add("inputDiagnostics");
     openapiFields.add("diagnosticsNote");
+    openapiFields.add("fitDiagnostics");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -443,6 +472,10 @@ public class BuildComplexMarketDataResponse {
       }
       if ((jsonObj.get("diagnosticsNote") != null && !jsonObj.get("diagnosticsNote").isJsonNull()) && !jsonObj.get("diagnosticsNote").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `diagnosticsNote` to be a primitive type in the JSON string but got `%s`", jsonObj.get("diagnosticsNote").toString()));
+      }
+      // validate the optional field `fitDiagnostics`
+      if (jsonObj.get("fitDiagnostics") != null && !jsonObj.get("fitDiagnostics").isJsonNull()) {
+        BuiltCurveFitDiagnostics.validateJsonElement(jsonObj.get("fitDiagnostics"));
       }
   }
 

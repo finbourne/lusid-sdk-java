@@ -222,6 +222,24 @@ public class JSON {
                                 getDiscriminatorValue(readElement, "instrumentEventType"));
                     }
           })
+                .registerTypeSelector(com.finbourne.lusid.model.BondCurveData.class, new TypeSelector<com.finbourne.lusid.model.BondCurveData>() {
+                    @Override
+                    public Class<? extends com.finbourne.lusid.model.BondCurveData> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("BondCurveData", com.finbourne.lusid.model.BondCurveData.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "marketDataType"));
+                    }
+          })
+                .registerTypeSelector(com.finbourne.lusid.model.BondCurveOptions.class, new TypeSelector<com.finbourne.lusid.model.BondCurveOptions>() {
+                    @Override
+                    public Class<? extends com.finbourne.lusid.model.BondCurveOptions> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("BondCurveOptions", com.finbourne.lusid.model.BondCurveOptions.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "marketDataOptionsType"));
+                    }
+          })
                 .registerTypeSelector(com.finbourne.lusid.model.BondDefaultEvent.class, new TypeSelector<com.finbourne.lusid.model.BondDefaultEvent>() {
                     @Override
                     public Class<? extends com.finbourne.lusid.model.BondDefaultEvent> getClassForElement(JsonElement readElement) {
@@ -703,6 +721,7 @@ public class JSON {
                     @Override
                     public Class<? extends com.finbourne.lusid.model.ComplexMarketData> getClassForElement(JsonElement readElement) {
                         Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("BondCurveData", com.finbourne.lusid.model.BondCurveData.class);
                         classByDiscriminatorValue.put("ConstantVolatilitySurface", com.finbourne.lusid.model.ConstantVolatilitySurface.class);
                         classByDiscriminatorValue.put("CreditSpreadCurveData", com.finbourne.lusid.model.CreditSpreadCurveData.class);
                         classByDiscriminatorValue.put("DiscountFactorCurveData", com.finbourne.lusid.model.DiscountFactorCurveData.class);
@@ -2381,6 +2400,7 @@ public class JSON {
                     @Override
                     public Class<? extends com.finbourne.lusid.model.MarketDataOptions> getClassForElement(JsonElement readElement) {
                         Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("BondCurveOptions", com.finbourne.lusid.model.BondCurveOptions.class);
                         classByDiscriminatorValue.put("CurveOptions", com.finbourne.lusid.model.CurveOptions.class);
                         classByDiscriminatorValue.put("VolCubeOptions", com.finbourne.lusid.model.VolCubeOptions.class);
                         classByDiscriminatorValue.put("MarketDataOptions", com.finbourne.lusid.model.MarketDataOptions.class);
@@ -4012,6 +4032,9 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondConversionEntry.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondConversionSchedule.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondCouponEvent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondCurveConstituent.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondCurveData.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondCurveOptions.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondDefaultEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondDefaultSuppressionDetails.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BondForward.CustomTypeAdapterFactory());
@@ -4056,6 +4079,8 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BuildComplexMarketDataRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BuildComplexMarketDataResponse.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BuildTransactionsForPortfoliosRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BuiltCurveBondFit.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BuiltCurveFitDiagnostics.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BuiltCurveInputDiagnostic.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BuiltCurvePoint.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.BuiltCurveReadOptions.CustomTypeAdapterFactory());
@@ -5645,6 +5670,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SimpleRoundingConvention.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SinglePriceDealing.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SingleValuationPointQueryParameters.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SmithWilsonOptions.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SpecificHoldingPricingInfo.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SpinOffEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SplitMapping.CustomTypeAdapterFactory());

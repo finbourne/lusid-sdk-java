@@ -30,6 +30,7 @@ MarketDataType method = MarketDataType.EQUITYCURVEBYPRICESDATA;
 MarketDataType method = MarketDataType.CONSTANTVOLATILITYSURFACE;
 MarketDataType method = MarketDataType.INFLATIONCURVEDATA;
 MarketDataType method = MarketDataType.SPREADCURVEDATA;
+MarketDataType method = MarketDataType.BONDCURVEDATA;
 ```
 
 

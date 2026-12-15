@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11028
+  version: 0.11.11030
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -25091,6 +25091,59 @@ paths:
                     compounding: Continuous
                     lineage: Some-market-data-provider-or-other
                     marketDataType: SpreadCurveData
+                - scope: ExampleScope
+                  marketDataId:
+                    provider: Client
+                    effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+                    marketAsset: USD/USDGOVT
+                  marketData:
+                    baseDate: 2021-01-20T00:00:00.0000000+00:00
+                    domCcy: USD
+                    instrumentScopes:
+                    - govt-bonds
+                    constituents:
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBE03
+                      quote:
+                        quoteType: Price
+                        value: 99.62
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBH34
+                      quote:
+                        quoteType: Price
+                        value: 98.75
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBL46
+                        Instrument/default/Figi: BBG00Z8KYH72
+                      quote:
+                        quoteType: Price
+                        value: 97.1
+                      bidOfferSpread: 0.5
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US912810SU34
+                      quote:
+                        quoteType: Price
+                        value: 101.2
+                      bid:
+                        quoteType: Price
+                        value: 101
+                      ask:
+                        quoteType: Price
+                        value: 101.3
+                    lineage: Some-market-data-provider-or-other
+                    marketDataOptions:
+                      method: PenalisedSpline
+                      fitTolerance: 1
+                      excludeOutliers: false
+                      outlierThreshold: 5
+                      strictWithinBand: false
+                      backExtrapolationType: SmithWilson
+                      smithWilson:
+                        ultimateForwardRate: 0.033
+                        lastLiquidPoint: 20Y
+                        convergencePoint: 60Y
+                      marketDataOptionsType: BondCurveOptions
+                    marketDataType: BondCurveData
                 href: https://lusid.com/api/
                 links:
                 - relation: RequestLogs
@@ -25354,6 +25407,59 @@ paths:
                     compounding: Continuous
                     lineage: Some-market-data-provider-or-other
                     marketDataType: SpreadCurveData
+                - scope: ExampleScope
+                  marketDataId:
+                    provider: Client
+                    effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+                    marketAsset: USD/USDGOVT
+                  marketData:
+                    baseDate: 2021-01-20T00:00:00.0000000+00:00
+                    domCcy: USD
+                    instrumentScopes:
+                    - govt-bonds
+                    constituents:
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBE03
+                      quote:
+                        quoteType: Price
+                        value: 99.62
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBH34
+                      quote:
+                        quoteType: Price
+                        value: 98.75
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBL46
+                        Instrument/default/Figi: BBG00Z8KYH72
+                      quote:
+                        quoteType: Price
+                        value: 97.1
+                      bidOfferSpread: 0.5
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US912810SU34
+                      quote:
+                        quoteType: Price
+                        value: 101.2
+                      bid:
+                        quoteType: Price
+                        value: 101
+                      ask:
+                        quoteType: Price
+                        value: 101.3
+                    lineage: Some-market-data-provider-or-other
+                    marketDataOptions:
+                      method: PenalisedSpline
+                      fitTolerance: 1
+                      excludeOutliers: false
+                      outlierThreshold: 5
+                      strictWithinBand: false
+                      backExtrapolationType: SmithWilson
+                      smithWilson:
+                        ultimateForwardRate: 0.033
+                        lastLiquidPoint: 20Y
+                        convergencePoint: 60Y
+                      marketDataOptionsType: BondCurveOptions
+                    marketDataType: BondCurveData
                 href: https://lusid.com/api/
                 links:
                 - relation: RequestLogs
@@ -25617,6 +25723,59 @@ paths:
                     compounding: Continuous
                     lineage: Some-market-data-provider-or-other
                     marketDataType: SpreadCurveData
+                - scope: ExampleScope
+                  marketDataId:
+                    provider: Client
+                    effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+                    marketAsset: USD/USDGOVT
+                  marketData:
+                    baseDate: 2021-01-20T00:00:00.0000000+00:00
+                    domCcy: USD
+                    instrumentScopes:
+                    - govt-bonds
+                    constituents:
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBE03
+                      quote:
+                        quoteType: Price
+                        value: 99.62
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBH34
+                      quote:
+                        quoteType: Price
+                        value: 98.75
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US91282CBL46
+                        Instrument/default/Figi: BBG00Z8KYH72
+                      quote:
+                        quoteType: Price
+                        value: 97.1
+                      bidOfferSpread: 0.5
+                    - instrumentIdentifiers:
+                        Instrument/default/Isin: US912810SU34
+                      quote:
+                        quoteType: Price
+                        value: 101.2
+                      bid:
+                        quoteType: Price
+                        value: 101
+                      ask:
+                        quoteType: Price
+                        value: 101.3
+                    lineage: Some-market-data-provider-or-other
+                    marketDataOptions:
+                      method: PenalisedSpline
+                      fitTolerance: 1
+                      excludeOutliers: false
+                      outlierThreshold: 5
+                      strictWithinBand: false
+                      backExtrapolationType: SmithWilson
+                      smithWilson:
+                        ultimateForwardRate: 0.033
+                        lastLiquidPoint: 20Y
+                        convergencePoint: 60Y
+                      marketDataOptionsType: BondCurveOptions
+                    marketDataType: BondCurveData
                 href: https://lusid.com/api/
                 links:
                 - relation: RequestLogs
@@ -25933,6 +26092,59 @@ paths:
                   compounding: Continuous
                   lineage: Some-market-data-provider-or-other
                   marketDataType: SpreadCurveData
+              sixth-item:
+                marketDataId:
+                  provider: Client
+                  effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+                  marketAsset: USD/USDGOVT
+                marketData:
+                  baseDate: 2021-01-20T00:00:00.0000000+00:00
+                  domCcy: USD
+                  instrumentScopes:
+                  - govt-bonds
+                  constituents:
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBE03
+                    quote:
+                      quoteType: Price
+                      value: 99.62
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBH34
+                    quote:
+                      quoteType: Price
+                      value: 98.75
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBL46
+                      Instrument/default/Figi: BBG00Z8KYH72
+                    quote:
+                      quoteType: Price
+                      value: 97.1
+                    bidOfferSpread: 0.5
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US912810SU34
+                    quote:
+                      quoteType: Price
+                      value: 101.2
+                    bid:
+                      quoteType: Price
+                      value: 101
+                    ask:
+                      quoteType: Price
+                      value: 101.3
+                  lineage: Some-market-data-provider-or-other
+                  marketDataOptions:
+                    method: PenalisedSpline
+                    fitTolerance: 1
+                    excludeOutliers: false
+                    outlierThreshold: 5
+                    strictWithinBand: false
+                    backExtrapolationType: SmithWilson
+                    smithWilson:
+                      ultimateForwardRate: 0.033
+                      lastLiquidPoint: 20Y
+                      convergencePoint: 60Y
+                    marketDataOptionsType: BondCurveOptions
+                  marketDataType: BondCurveData
             schema:
               additionalProperties:
                 $ref: '#/components/schemas/UpsertComplexMarketDataRequest'
@@ -26190,6 +26402,59 @@ paths:
                   compounding: Continuous
                   lineage: Some-market-data-provider-or-other
                   marketDataType: SpreadCurveData
+              sixth-item:
+                marketDataId:
+                  provider: Client
+                  effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+                  marketAsset: USD/USDGOVT
+                marketData:
+                  baseDate: 2021-01-20T00:00:00.0000000+00:00
+                  domCcy: USD
+                  instrumentScopes:
+                  - govt-bonds
+                  constituents:
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBE03
+                    quote:
+                      quoteType: Price
+                      value: 99.62
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBH34
+                    quote:
+                      quoteType: Price
+                      value: 98.75
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBL46
+                      Instrument/default/Figi: BBG00Z8KYH72
+                    quote:
+                      quoteType: Price
+                      value: 97.1
+                    bidOfferSpread: 0.5
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US912810SU34
+                    quote:
+                      quoteType: Price
+                      value: 101.2
+                    bid:
+                      quoteType: Price
+                      value: 101
+                    ask:
+                      quoteType: Price
+                      value: 101.3
+                  lineage: Some-market-data-provider-or-other
+                  marketDataOptions:
+                    method: PenalisedSpline
+                    fitTolerance: 1
+                    excludeOutliers: false
+                    outlierThreshold: 5
+                    strictWithinBand: false
+                    backExtrapolationType: SmithWilson
+                    smithWilson:
+                      ultimateForwardRate: 0.033
+                      lastLiquidPoint: 20Y
+                      convergencePoint: 60Y
+                    marketDataOptionsType: BondCurveOptions
+                  marketDataType: BondCurveData
             schema:
               additionalProperties:
                 $ref: '#/components/schemas/UpsertComplexMarketDataRequest'
@@ -26447,6 +26712,59 @@ paths:
                   compounding: Continuous
                   lineage: Some-market-data-provider-or-other
                   marketDataType: SpreadCurveData
+              sixth-item:
+                marketDataId:
+                  provider: Client
+                  effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+                  marketAsset: USD/USDGOVT
+                marketData:
+                  baseDate: 2021-01-20T00:00:00.0000000+00:00
+                  domCcy: USD
+                  instrumentScopes:
+                  - govt-bonds
+                  constituents:
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBE03
+                    quote:
+                      quoteType: Price
+                      value: 99.62
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBH34
+                    quote:
+                      quoteType: Price
+                      value: 98.75
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBL46
+                      Instrument/default/Figi: BBG00Z8KYH72
+                    quote:
+                      quoteType: Price
+                      value: 97.1
+                    bidOfferSpread: 0.5
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US912810SU34
+                    quote:
+                      quoteType: Price
+                      value: 101.2
+                    bid:
+                      quoteType: Price
+                      value: 101
+                    ask:
+                      quoteType: Price
+                      value: 101.3
+                  lineage: Some-market-data-provider-or-other
+                  marketDataOptions:
+                    method: PenalisedSpline
+                    fitTolerance: 1
+                    excludeOutliers: false
+                    outlierThreshold: 5
+                    strictWithinBand: false
+                    backExtrapolationType: SmithWilson
+                    smithWilson:
+                      ultimateForwardRate: 0.033
+                      lastLiquidPoint: 20Y
+                      convergencePoint: 60Y
+                    marketDataOptionsType: BondCurveOptions
+                  marketDataType: BondCurveData
             schema:
               additionalProperties:
                 $ref: '#/components/schemas/UpsertComplexMarketDataRequest'
@@ -26704,6 +27022,59 @@ paths:
                   compounding: Continuous
                   lineage: Some-market-data-provider-or-other
                   marketDataType: SpreadCurveData
+              sixth-item:
+                marketDataId:
+                  provider: Client
+                  effectiveAt: 2021-01-20T00:00:00.0000000+00:00
+                  marketAsset: USD/USDGOVT
+                marketData:
+                  baseDate: 2021-01-20T00:00:00.0000000+00:00
+                  domCcy: USD
+                  instrumentScopes:
+                  - govt-bonds
+                  constituents:
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBE03
+                    quote:
+                      quoteType: Price
+                      value: 99.62
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBH34
+                    quote:
+                      quoteType: Price
+                      value: 98.75
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US91282CBL46
+                      Instrument/default/Figi: BBG00Z8KYH72
+                    quote:
+                      quoteType: Price
+                      value: 97.1
+                    bidOfferSpread: 0.5
+                  - instrumentIdentifiers:
+                      Instrument/default/Isin: US912810SU34
+                    quote:
+                      quoteType: Price
+                      value: 101.2
+                    bid:
+                      quoteType: Price
+                      value: 101
+                    ask:
+                      quoteType: Price
+                      value: 101.3
+                  lineage: Some-market-data-provider-or-other
+                  marketDataOptions:
+                    method: PenalisedSpline
+                    fitTolerance: 1
+                    excludeOutliers: false
+                    outlierThreshold: 5
+                    strictWithinBand: false
+                    backExtrapolationType: SmithWilson
+                    smithWilson:
+                      ultimateForwardRate: 0.033
+                      lastLiquidPoint: 20Y
+                      convergencePoint: 60Y
+                    marketDataOptionsType: BondCurveOptions
+                  marketDataType: BondCurveData
             schema:
               additionalProperties:
                 $ref: '#/components/schemas/UpsertComplexMarketDataRequest'
@@ -231157,6 +231528,214 @@ components:
         type: object
       description: "Definition of a Bond Coupon Event\r\nThis is an event that describes\
         \ the occurence of a cashflow due to a fixed rate bond coupon payment."
+    BondCurveConstituent:
+      additionalProperties: false
+      description: "One bond of a BondCurveData: which bond it is, its price, and\
+        \ optionally the band inside which a miss by\r\nthe fitted curve costs nothing."
+      properties:
+        instrumentIdentifiers:
+          additionalProperties:
+            nullable: true
+            type: string
+          description: "The identifiers of a mastered bond, written as on a transaction:\
+            \ a map from an identifier key such as\r\n'Instrument/default/Isin' to\
+            \ its value. Several identifiers can be given. The definition of the bond\
+            \ is\r\nread from the instrument master when the curve is built, at the\
+            \ effective date and as-at time of the\r\nvaluation, and the identifiers\
+            \ are resolved as they are for a transaction, in the instrument scopes\
+            \ of\r\nthe curve. Identifiers that match no instrument, or more than\
+            \ one, fail the curve.\r\nAt most 10 identifiers, each key and each value\
+            \ at most 256 characters long.\r\nGive exactly one of `instrumentIdentifiers`\
+            \ and `instrument`."
+          nullable: true
+          type: object
+        instrument:
+          $ref: '#/components/schemas/LusidInstrument'
+        quote:
+          $ref: '#/components/schemas/MarketQuote'
+        bidOfferSpread:
+          description: "The full width of the band from bid to offer, in the units\
+            \ of the quote, centred on the quote.\r\nA quote of 97.10 with a spread\
+            \ of 0.50 gives a band of 96.85 to 97.35.\r\nCannot be given together\
+            \ with `bid` or `ask`. When no band is given, the fit tolerance of the\
+            \ curve applies."
+          format: double
+          nullable: true
+          type: number
+        bid:
+          $ref: '#/components/schemas/MarketQuote'
+        ask:
+          $ref: '#/components/schemas/MarketQuote'
+      type: object
+    BondCurveData:
+      allOf:
+      - $ref: '#/components/schemas/ComplexMarketData'
+      - properties:
+          baseDate:
+            description: The date the curve is for. Discount factors read from the
+              curve are from this date.
+            format: date-time
+            type: string
+          settlementDate:
+            description: "The date the prices settle on. Optional: the base date when\
+              \ omitted. It must not be before the base date.\r\nIt is where the fitted\
+              \ curve starts: its discount factor is 1 there, each quote is turned\
+              \ into a dirty price\r\non it (a clean price has the accrued interest\
+              \ of this date added), and each bond's cash flows after it are\r\ndiscounted\
+              \ to it. The days from the base date to the settlement date are covered\
+              \ by carrying the fitted\r\ncurve back over them, so a value on the\
+              \ base date is the value on the settlement date carried back."
+            format: date-time
+            nullable: true
+            type: string
+          domCcy:
+            description: The currency of the bonds and of the curve.
+            type: string
+          instrumentScopes:
+            description: "The instrument scopes in which a bond named by identifiers\
+              \ is looked up, as on a portfolio. The scopes\r\nare searched in order\
+              \ and the default scope is searched last. When omitted or empty, only\
+              \ the default\r\nscope is searched."
+            items:
+              type: string
+            nullable: true
+            type: array
+          constituents:
+            description: "The bonds the curve is fitted to. If any of them cannot\
+              \ be resolved or priced, the curve fails as a whole:\r\nno bond is left\
+              \ out to let the rest of the curve build."
+            items:
+              $ref: '#/components/schemas/BondCurveConstituent'
+            type: array
+          lineage:
+            description: Description of the complex market data's lineage e.g. 'FundAccountant_GreenQuality'.
+            maxLength: 1024
+            minLength: 0
+            nullable: true
+            type: string
+          marketDataOptions:
+            $ref: '#/components/schemas/MarketDataOptions'
+          version:
+            $ref: '#/components/schemas/Version'
+          marketDataType:
+            description: "Available values: DiscountFactorCurveData, EquityVolSurfaceData,\
+              \ FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData,\
+              \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
+              \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
+              \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
+              \ SpreadCurveData, BondCurveData."
+            enum:
+            - DiscountFactorCurveData
+            - EquityVolSurfaceData
+            - FxVolSurfaceData
+            - IrVolCubeData
+            - OpaqueMarketData
+            - YieldCurveData
+            - FxForwardCurveData
+            - FxForwardPipsCurveData
+            - FxForwardTenorCurveData
+            - FxForwardTenorPipsCurveData
+            - FxForwardCurveByQuoteReference
+            - CreditSpreadCurveData
+            - EquityCurveByPricesData
+            - ConstantVolatilitySurface
+            - InflationCurveData
+            - SpreadCurveData
+            - BondCurveData
+            type: string
+        required:
+        - baseDate
+        - constituents
+        - domCcy
+        - marketDataType
+        type: object
+      description: "A curve defined by a list of bonds, each with its price stated\
+        \ on the curve. LUSID fits one smooth curve to\r\nthem: by default a spline\
+        \ on the instantaneous forward rate with a penalty on its curvature.\r\nA\
+        \ bond is named by its identifiers, and its definition is then read from the\
+        \ instrument master when the\r\ncurve is built, or it is given as a full definition.\
+        \ Prices, and bids and asks where they are known, are\r\nalways stated on\
+        \ the curve and never read from the quote store.\r\nThe fitted curve can be\
+        \ used wherever a discount or projection curve is used. It is always fitted\
+        \ to the\r\nquote of each bond, whatever the pricing basis of the valuation."
+    BondCurveOptions:
+      allOf:
+      - $ref: '#/components/schemas/MarketDataOptions'
+      - properties:
+          method:
+            description: "The form of the fitted curve.\r\nPenalisedSpline: a spline\
+              \ on the instantaneous forward rate with a penalty on its curvature.\
+              \ Needs at least 4 bonds.\r\nNelsonSiegelSvensson: the six-parameter\
+              \ Nelson-Siegel-Svensson forward curve. Needs at least 6 bonds.\r\n\
+              \ \r\nSupported string (enumeration) values are: [PenalisedSpline, NelsonSiegelSvensson].\
+              \ Default value: PenalisedSpline."
+            maxLength: 50
+            minLength: 0
+            nullable: true
+            type: string
+          fitTolerance:
+            description: "The fit tolerance, in basis points of yield, given to every\
+              \ bond that has no band of its own.\r\nLUSID returns the smoothest curve\
+              \ that prices every bond inside its band. When omitted, and\r\n`strictWithinBand`\
+              \ is false, the smoothing level is chosen by generalised cross-validation.\r\
+              \nWith cross-validation, a change to one bond can move the whole curve.\
+              \ Set a fit tolerance for a\r\nsteadier curve: a change to one bond\
+              \ then moves the curve far less."
+            format: double
+            nullable: true
+            type: number
+          excludeOutliers:
+            description: "When true, each bond is judged against the curve fitted\
+              \ without it. A bond whose yield is more than\r\n`outlierThreshold`\
+              \ of its band-widths from that curve is flagged as an outlier in the\
+              \ fit diagnostics and\r\nleft out of the fit. The bond furthest out\
+              \ is flagged first and the others are judged again without it,\r\nuntil\
+              \ none is beyond the threshold or one bond in five has been flagged.\r\
+              \nA band-width is the full width of the bond's band: twice the fit tolerance,\
+              \ or its bid to ask width.\r\nFor a bond with no band, the unit is the\
+              \ standard deviation that distance would have by chance, given the\r\
+              \nscatter of the bonds about the curve. A flagged bond does not fail\
+              \ `strictWithinBand`.\r\nThis is for a bond whose stated price is stale\
+              \ or wrong. A curve with this option set may have at most\r\n100 constituents.\
+              \ Default value: false."
+            type: boolean
+          outlierThreshold:
+            description: "How many band-widths from the curve fitted without it a\
+              \ bond's yield must be for the bond to be flagged\r\nas an outlier.\
+              \ Used only when `excludeOutliers` is true. Must be above 0. Default\
+              \ value: 5."
+            format: double
+            type: number
+          strictWithinBand:
+            description: "When true, the curve is the smoothest that prices every\
+              \ bond inside its band. When there is no such curve\r\nthe build fails\
+              \ and names the bonds that cannot be fitted. Default value: false."
+            type: boolean
+          backExtrapolationType:
+            description: "What happens past the last bond.\r\nFlat: the forward rate\
+              \ is held flat.\r\nSmithWilson: the fitted curve is used up to the last\
+              \ liquid point, and past it the forward rate converges to\r\nthe ultimate\
+              \ forward rate. Requires `smithWilson`.\r\n \r\nSupported string (enumeration)\
+              \ values are: [Flat, SmithWilson]. Default value: Flat."
+            maxLength: 50
+            minLength: 0
+            nullable: true
+            type: string
+          smithWilson:
+            $ref: '#/components/schemas/SmithWilsonOptions'
+          marketDataOptionsType:
+            description: "Available values: CurveOptions, VolCubeOptions, BondCurveOptions.\
+              \ Available values: CurveOptions, VolCubeOptions, BondCurveOptions."
+            enum:
+            - CurveOptions
+            - VolCubeOptions
+            - BondCurveOptions
+            type: string
+        required:
+        - marketDataOptionsType
+        type: object
+      description: Options for how the curve of a BondCurveData is fitted to its bonds
+        and extrapolated past the last of them.
     BondDefaultEvent:
       allOf:
       - $ref: '#/components/schemas/InstrumentEvent'
@@ -236847,6 +237426,34 @@ components:
         interpolation: interpolation
         backExtrapolation: backExtrapolation
         baseDate: 2000-01-23T04:56:07.000+00:00
+        fitDiagnostics:
+          rmsYieldError: 2.3021358869347655
+          method: method
+          roughness: 3.616076749251911
+          convergenceSpeed: 2.027123023002322
+          bonds:
+          - outlierDistance: 1.4894159098541704
+            input: input
+            priceResidual: 7.386281948385884
+            yieldResidual: 1.2315135367772556
+            maturity: 2000-01-23T04:56:07.000+00:00
+            outlier: true
+            index: 4
+            weight: 1.0246457001441578
+            insideBand: true
+          - outlierDistance: 1.4894159098541704
+            input: input
+            priceResidual: 7.386281948385884
+            yieldResidual: 1.2315135367772556
+            maturity: 2000-01-23T04:56:07.000+00:00
+            outlier: true
+            index: 4
+            weight: 1.0246457001441578
+            insideBand: true
+          smoothingLevel: 5.637376656633329
+          maxYieldError: 7.061401241503109
+          outlierCapReached: true
+          iterations: 9
         diagnosticsNote: diagnosticsNote
         curveFamily: curveFamily
         frontExtrapolation: frontExtrapolation
@@ -236923,6 +237530,8 @@ components:
           description: "Says why there are no input diagnostics, when there are none."
           nullable: true
           type: string
+        fitDiagnostics:
+          $ref: '#/components/schemas/BuiltCurveFitDiagnostics'
       type: object
     BuildTransactionsForPortfoliosRequest:
       additionalProperties: false
@@ -236961,6 +237570,150 @@ components:
       required:
       - portfolioIds
       - queryParameters
+      type: object
+    BuiltCurveBondFit:
+      additionalProperties: false
+      description: How well a curve fitted to bonds prices one of them.
+      example:
+        outlierDistance: 1.4894159098541704
+        input: input
+        priceResidual: 7.386281948385884
+        yieldResidual: 1.2315135367772556
+        maturity: 2000-01-23T04:56:07.000+00:00
+        outlier: true
+        index: 4
+        weight: 1.0246457001441578
+        insideBand: true
+      properties:
+        index:
+          description: "The position of the bond among the constituents of the curve,\
+            \ from zero."
+          format: int32
+          type: integer
+        input:
+          description: "The bond, by its position and its identifiers."
+          nullable: true
+          type: string
+        maturity:
+          description: The date of the last cash flow of the bond.
+          format: date-time
+          type: string
+        priceResidual:
+          description: "The dirty price the curve was fitted to less the dirty price\
+            \ the fitted curve gives the bond, per 100 of face value."
+          format: double
+          type: number
+        yieldResidual:
+          description: "The yield at the price the curve was fitted to less the yield\
+            \ at the price the fitted curve gives the bond,\r\ncontinuously compounded,\
+            \ as a decimal: 0.0001 is one basis point."
+          format: double
+          type: number
+        insideBand:
+          description: Whether the fitted curve prices the bond inside its band.
+          type: boolean
+        outlier:
+          description: Whether the bond was flagged as an outlier and left out of
+            the fit.
+          type: boolean
+        weight:
+          description: "The weight the bond carried in the fit: 1, or 0 for a bond\
+            \ flagged as an outlier."
+          format: double
+          type: number
+        outlierDistance:
+          description: "When the curve was fitted with excludeOutliers: how far the\
+            \ yield of the bond is from the curve\r\nfitted without it, in band-widths\
+            \ of the bond. A bond further away than the outlier threshold of the curve\
+            \ is flagged as an outlier.\r\nFor a bond with no band, or one narrower\
+            \ than a basis point, the unit is the standard deviation the\r\ndistance\
+            \ would have by chance, given the scatter of the bonds about the curve."
+          format: double
+          nullable: true
+          type: number
+      type: object
+    BuiltCurveFitDiagnostics:
+      additionalProperties: false
+      description: How well a curve fitted to bonds fits them.
+      example:
+        rmsYieldError: 2.3021358869347655
+        method: method
+        roughness: 3.616076749251911
+        convergenceSpeed: 2.027123023002322
+        bonds:
+        - outlierDistance: 1.4894159098541704
+          input: input
+          priceResidual: 7.386281948385884
+          yieldResidual: 1.2315135367772556
+          maturity: 2000-01-23T04:56:07.000+00:00
+          outlier: true
+          index: 4
+          weight: 1.0246457001441578
+          insideBand: true
+        - outlierDistance: 1.4894159098541704
+          input: input
+          priceResidual: 7.386281948385884
+          yieldResidual: 1.2315135367772556
+          maturity: 2000-01-23T04:56:07.000+00:00
+          outlier: true
+          index: 4
+          weight: 1.0246457001441578
+          insideBand: true
+        smoothingLevel: 5.637376656633329
+        maxYieldError: 7.061401241503109
+        outlierCapReached: true
+        iterations: 9
+      properties:
+        method:
+          description: "The form of the fitted curve: PenalisedSpline or NelsonSiegelSvensson."
+          nullable: true
+          type: string
+        smoothingLevel:
+          description: "The smoothing level the curve was fitted at. Zero for NelsonSiegelSvensson,\
+            \ which has none."
+          format: double
+          type: number
+        rmsYieldError:
+          description: "The root-mean-square of the yield residuals of the bonds in\
+            \ the fit, as a decimal: 0.0001 is one basis point.\r\nA bond flagged\
+            \ as an outlier is not counted; its own residual is reported with the\
+            \ bond."
+          format: double
+          type: number
+        maxYieldError:
+          description: "The largest yield residual of any bond in the fit, ignoring\
+            \ its sign, as a decimal.\r\nA bond flagged as an outlier is not counted;\
+            \ its own residual is reported with the bond."
+          format: double
+          type: number
+        iterations:
+          description: The number of solver iterations the fit took.
+          format: int32
+          type: integer
+        roughness:
+          description: "The roughness of the fitted forward rates: the integral of\
+            \ the square of their second derivative."
+          format: double
+          type: number
+        outlierCapReached:
+          description: "True when the curve was fitted with excludeOutliers and the\
+            \ flagging of outliers stopped at its cap of one\r\nbond in five while\
+            \ another bond was still beyond the outlier threshold. That bond is in\
+            \ the fit."
+          type: boolean
+        convergenceSpeed:
+          description: "The Smith-Wilson convergence speed used, when the curve is\
+            \ extrapolated by Smith-Wilson."
+          format: double
+          nullable: true
+          type: number
+        bonds:
+          description: "The fit of each bond, in the order of the constituents of\
+            \ the curve."
+          items:
+            $ref: '#/components/schemas/BuiltCurveBondFit'
+          nullable: true
+          type: array
       type: object
     BuiltCurveInputDiagnostic:
       additionalProperties: false
@@ -250074,7 +250827,7 @@ components:
             \ FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData,\
             \ FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData,\
             \ FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData,\
-            \ ConstantVolatilitySurface, InflationCurveData, SpreadCurveData."
+            \ ConstantVolatilitySurface, InflationCurveData, SpreadCurveData, BondCurveData."
           enum:
           - DiscountFactorCurveData
           - EquityVolSurfaceData
@@ -250092,6 +250845,7 @@ components:
           - ConstantVolatilitySurface
           - InflationCurveData
           - SpreadCurveData
+          - BondCurveData
           type: string
       required:
       - marketDataType
@@ -257010,7 +257764,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -257028,6 +257782,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - assetType
@@ -264748,7 +265503,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -264766,6 +265521,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -265143,7 +265899,7 @@ components:
               Imagine that the curve is facing the observer(you), then the \"front\"\
               \ direction is the closest point on the curve onward.\r\n\r\nexample:\
               \ 0D tenor to past\r\nDefault value: Flat. Available values: None, Flat,\
-              \ Linear."
+              \ Linear, SmithWilson."
             maxLength: 50
             minLength: 0
             nullable: true
@@ -265153,7 +265909,7 @@ components:
               \n\r\nImagine that the curve is facing the observer(you), then the \"\
               back\" direction is the furthest point on the curve onward.\r\nexample:\
               \ 30Y tenor to infinity\r\n\r\nDefault value: Flat. Available values:\
-              \ None, Flat, Linear."
+              \ None, Flat, Linear, SmithWilson."
             maxLength: 50
             minLength: 0
             nullable: true
@@ -265178,11 +265934,12 @@ components:
             nullable: true
             type: string
           marketDataOptionsType:
-            description: "Available values: CurveOptions, VolCubeOptions. Available\
-              \ values: CurveOptions, VolCubeOptions."
+            description: "Available values: CurveOptions, VolCubeOptions, BondCurveOptions.\
+              \ Available values: CurveOptions, VolCubeOptions, BondCurveOptions."
             enum:
             - CurveOptions
             - VolCubeOptions
+            - BondCurveOptions
             type: string
         required:
         - marketDataOptionsType
@@ -272782,7 +273539,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -272800,6 +273557,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -276621,7 +277379,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -276639,6 +277397,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -277170,7 +277929,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -277188,6 +277947,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -295858,7 +296618,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -295876,6 +296636,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - domCcy
@@ -295929,7 +296690,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -295947,6 +296708,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -296074,7 +296836,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -296092,6 +296854,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -296479,7 +297242,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -296497,6 +297260,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -296576,7 +297340,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -296594,6 +297358,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -297136,7 +297901,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -297154,6 +297919,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -305560,7 +306326,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -305578,6 +306344,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - buildDate
@@ -316586,7 +317353,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -316604,6 +317371,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -324239,11 +325007,12 @@ components:
         propertyName: marketDataOptionsType
       properties:
         marketDataOptionsType:
-          description: "Available values: CurveOptions, VolCubeOptions. Available\
-            \ values: CurveOptions, VolCubeOptions."
+          description: "Available values: CurveOptions, VolCubeOptions, BondCurveOptions.\
+            \ Available values: CurveOptions, VolCubeOptions, BondCurveOptions."
           enum:
           - CurveOptions
           - VolCubeOptions
+          - BondCurveOptions
           type: string
       required:
       - marketDataOptionsType
@@ -324253,6 +325022,7 @@ components:
       enum:
       - CurveOptions
       - VolCubeOptions
+      - BondCurveOptions
       type: string
     MarketDataOverrides:
       additionalProperties: false
@@ -324498,6 +325268,7 @@ components:
       - ConstantVolatilitySurface
       - InflationCurveData
       - SpreadCurveData
+      - BondCurveData
       type: string
     MarketObservableType:
       enum:
@@ -329704,7 +330475,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -329722,6 +330493,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - document
@@ -435747,6 +436519,48 @@ components:
       required:
       - dateOrDiaryEntry
       type: object
+    SmithWilsonOptions:
+      additionalProperties: false
+      description: "The parameters of a Smith-Wilson extrapolation. The curve itself\
+        \ is used up to the last liquid point.\r\nPast it, the forward rate converges\
+        \ to the ultimate forward rate.\r\nIn a rates risk run the curve past the\
+        \ last liquid point is extrapolated again from the bumped curve up to\r\n\
+        that point. So a bump at a risk point after the last liquid point moves the\
+        \ rate there by less than the bump."
+      properties:
+        ultimateForwardRate:
+          description: "The ultimate forward rate, annually compounded, as a decimal:\
+            \ 0.033 is 3.3%."
+          format: double
+          type: number
+        lastLiquidPoint:
+          description: "The maturity up to which the curve itself is used, as a tenor\
+            \ of at least one year, for example 20Y.\r\nIt must not be after the last\
+            \ cash flow of the bonds the curve is fitted to.\r\nFor more information\
+            \ on tenors, see [Specifying tenors in LUSID](https://support.lusid.com/docs/specifying-tenors-in-lusid)"
+          maxLength: 32
+          minLength: 1
+          type: string
+        convergenceSpeed:
+          description: "The convergence speed. Give this or `convergencePoint`, not\
+            \ both."
+          format: double
+          nullable: true
+          type: number
+        convergencePoint:
+          description: "The maturity by which the forward rate is within one basis\
+            \ point of the ultimate forward rate, as a tenor\r\nafter the last liquid\
+            \ point, for example 60Y. The convergence speed used is then the smallest,\
+            \ not below 0.05,\r\nthat achieves it. Give this or `convergenceSpeed`,\
+            \ not both."
+          maxLength: 32
+          minLength: 0
+          nullable: true
+          type: string
+      required:
+      - lastLiquidPoint
+      - ultimateForwardRate
+      type: object
     SortOrder:
       enum:
       - Ascending
@@ -436198,7 +437012,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -436216,6 +437030,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
@@ -491154,11 +491969,12 @@ components:
             nullable: true
             type: string
           marketDataOptionsType:
-            description: "Available values: CurveOptions, VolCubeOptions. Available\
-              \ values: CurveOptions, VolCubeOptions."
+            description: "Available values: CurveOptions, VolCubeOptions, BondCurveOptions.\
+              \ Available values: CurveOptions, VolCubeOptions, BondCurveOptions."
             enum:
             - CurveOptions
             - VolCubeOptions
+            - BondCurveOptions
             type: string
         required:
         - marketDataOptionsType
@@ -493852,7 +494668,7 @@ components:
               \ FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData,\
               \ FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData,\
               \ EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData,\
-              \ SpreadCurveData."
+              \ SpreadCurveData, BondCurveData."
             enum:
             - DiscountFactorCurveData
             - EquityVolSurfaceData
@@ -493870,6 +494686,7 @@ components:
             - ConstantVolatilitySurface
             - InflationCurveData
             - SpreadCurveData
+            - BondCurveData
             type: string
         required:
         - baseDate
