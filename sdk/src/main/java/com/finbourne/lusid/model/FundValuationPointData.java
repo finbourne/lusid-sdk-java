@@ -93,6 +93,14 @@ public class FundValuationPointData {
   @SerializedName(SERIALIZED_NAME_PARTNERSHIP_ACCOUNTING)
   private PartnershipAccountingValuationPointData partnershipAccounting;
 
+  public static final String SERIALIZED_NAME_CLOSURE_RESIDUAL = "closureResidual";
+  @SerializedName(SERIALIZED_NAME_CLOSURE_RESIDUAL)
+  private java.math.BigDecimal closureResidual;
+
+  public static final String SERIALIZED_NAME_UNAPPORTIONED_PNL = "unapportionedPnl";
+  @SerializedName(SERIALIZED_NAME_UNAPPORTIONED_PNL)
+  private java.math.BigDecimal unapportionedPnl;
+
   public FundValuationPointData() {
   }
 
@@ -317,6 +325,48 @@ public class FundValuationPointData {
   }
 
 
+  public FundValuationPointData closureResidual(java.math.BigDecimal closureResidual) {
+    
+    this.closureResidual = closureResidual;
+    return this;
+  }
+
+   /**
+   * The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off.
+   * @return closureResidual
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getClosureResidual() {
+    return closureResidual;
+  }
+
+
+  public void setClosureResidual(java.math.BigDecimal closureResidual) {
+    this.closureResidual = closureResidual;
+  }
+
+
+  public FundValuationPointData unapportionedPnl(java.math.BigDecimal unapportionedPnl) {
+    
+    this.unapportionedPnl = unapportionedPnl;
+    return this;
+  }
+
+   /**
+   * The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not.
+   * @return unapportionedPnl
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getUnapportionedPnl() {
+    return unapportionedPnl;
+  }
+
+
+  public void setUnapportionedPnl(java.math.BigDecimal unapportionedPnl) {
+    this.unapportionedPnl = unapportionedPnl;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -335,7 +385,9 @@ public class FundValuationPointData {
         (this.nav.compareTo(fundValuationPointData.getNav()) == 0) &&
         Objects.equals(this.miscellaneous, fundValuationPointData.miscellaneous) &&
         Objects.equals(this.previousValuationPointData, fundValuationPointData.previousValuationPointData) &&
-        Objects.equals(this.partnershipAccounting, fundValuationPointData.partnershipAccounting);
+        Objects.equals(this.partnershipAccounting, fundValuationPointData.partnershipAccounting) &&
+        (this.closureResidual.compareTo(fundValuationPointData.getClosureResidual()) == 0) &&
+        (this.unapportionedPnl.compareTo(fundValuationPointData.getUnapportionedPnl()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -344,7 +396,7 @@ public class FundValuationPointData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(backOut, dealing, pnL, gav, fees, nav, miscellaneous, previousValuationPointData, partnershipAccounting);
+    return Objects.hash(backOut, dealing, pnL, gav, fees, nav, miscellaneous, previousValuationPointData, partnershipAccounting, closureResidual, unapportionedPnl);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -367,6 +419,8 @@ public class FundValuationPointData {
     sb.append("    miscellaneous: ").append(toIndentedString(miscellaneous)).append("\n");
     sb.append("    previousValuationPointData: ").append(toIndentedString(previousValuationPointData)).append("\n");
     sb.append("    partnershipAccounting: ").append(toIndentedString(partnershipAccounting)).append("\n");
+    sb.append("    closureResidual: ").append(toIndentedString(closureResidual)).append("\n");
+    sb.append("    unapportionedPnl: ").append(toIndentedString(unapportionedPnl)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -398,6 +452,8 @@ public class FundValuationPointData {
     openapiFields.add("miscellaneous");
     openapiFields.add("previousValuationPointData");
     openapiFields.add("partnershipAccounting");
+    openapiFields.add("closureResidual");
+    openapiFields.add("unapportionedPnl");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

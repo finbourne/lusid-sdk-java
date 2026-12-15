@@ -15,6 +15,7 @@ import com.finbourne.lusid.model.FeeAccrual;
 import com.finbourne.lusid.model.PreviousShareClassBreakdown;
 import com.finbourne.lusid.model.SeriesBreakdown;
 import com.finbourne.lusid.model.ShareClassAmount;
+import com.finbourne.lusid.model.ShareClassClosure;
 import com.finbourne.lusid.model.ShareClassDealingBreakdown;
 import com.finbourne.lusid.model.ShareClassPnlBreakdown;
 import com.finbourne.lusid.model.UnitisationData;
@@ -108,6 +109,18 @@ public class ShareClassBreakdown {
   public static final String SERIALIZED_NAME_SERIES_BREAKDOWNS = "seriesBreakdowns";
   @SerializedName(SERIALIZED_NAME_SERIES_BREAKDOWNS)
   private List<SeriesBreakdown> seriesBreakdowns;
+
+  public static final String SERIALIZED_NAME_NAV_IN_MINOR_UNITS = "navInMinorUnits";
+  @SerializedName(SERIALIZED_NAME_NAV_IN_MINOR_UNITS)
+  private java.math.BigDecimal navInMinorUnits;
+
+  public static final String SERIALIZED_NAME_CLOSURE = "closure";
+  @SerializedName(SERIALIZED_NAME_CLOSURE)
+  private ShareClassClosure closure;
+
+  public static final String SERIALIZED_NAME_APPORTIONED_CLOSURE_RESIDUAL = "apportionedClosureResidual";
+  @SerializedName(SERIALIZED_NAME_APPORTIONED_CLOSURE_RESIDUAL)
+  private ShareClassAmount apportionedClosureResidual;
 
   public ShareClassBreakdown() {
   }
@@ -396,6 +409,69 @@ public class ShareClassBreakdown {
   }
 
 
+  public ShareClassBreakdown navInMinorUnits(java.math.BigDecimal navInMinorUnits) {
+    
+    this.navInMinorUnits = navInMinorUnits;
+    return this;
+  }
+
+   /**
+   * The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was.
+   * @return navInMinorUnits
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getNavInMinorUnits() {
+    return navInMinorUnits;
+  }
+
+
+  public void setNavInMinorUnits(java.math.BigDecimal navInMinorUnits) {
+    this.navInMinorUnits = navInMinorUnits;
+  }
+
+
+  public ShareClassBreakdown closure(ShareClassClosure closure) {
+    
+    this.closure = closure;
+    return this;
+  }
+
+   /**
+   * Get closure
+   * @return closure
+  **/
+  @jakarta.annotation.Nullable
+  public ShareClassClosure getClosure() {
+    return closure;
+  }
+
+
+  public void setClosure(ShareClassClosure closure) {
+    this.closure = closure;
+  }
+
+
+  public ShareClassBreakdown apportionedClosureResidual(ShareClassAmount apportionedClosureResidual) {
+    
+    this.apportionedClosureResidual = apportionedClosureResidual;
+    return this;
+  }
+
+   /**
+   * Get apportionedClosureResidual
+   * @return apportionedClosureResidual
+  **/
+  @jakarta.annotation.Nullable
+  public ShareClassAmount getApportionedClosureResidual() {
+    return apportionedClosureResidual;
+  }
+
+
+  public void setApportionedClosureResidual(ShareClassAmount apportionedClosureResidual) {
+    this.apportionedClosureResidual = apportionedClosureResidual;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -417,7 +493,10 @@ public class ShareClassBreakdown {
         (this.shareClassToFundFxRate.compareTo(shareClassBreakdown.getShareClassToFundFxRate()) == 0) &&
         (this.capitalRatio.compareTo(shareClassBreakdown.getCapitalRatio()) == 0) &&
         Objects.equals(this.previousShareClassBreakdown, shareClassBreakdown.previousShareClassBreakdown) &&
-        Objects.equals(this.seriesBreakdowns, shareClassBreakdown.seriesBreakdowns);
+        Objects.equals(this.seriesBreakdowns, shareClassBreakdown.seriesBreakdowns) &&
+        (this.navInMinorUnits.compareTo(shareClassBreakdown.getNavInMinorUnits()) == 0) &&
+        Objects.equals(this.closure, shareClassBreakdown.closure) &&
+        Objects.equals(this.apportionedClosureResidual, shareClassBreakdown.apportionedClosureResidual);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -426,7 +505,7 @@ public class ShareClassBreakdown {
 
   @Override
   public int hashCode() {
-    return Objects.hash(backOut, dealing, pnL, gav, fees, nav, unitisation, miscellaneous, shareClassToFundFxRate, capitalRatio, previousShareClassBreakdown, seriesBreakdowns);
+    return Objects.hash(backOut, dealing, pnL, gav, fees, nav, unitisation, miscellaneous, shareClassToFundFxRate, capitalRatio, previousShareClassBreakdown, seriesBreakdowns, navInMinorUnits, closure, apportionedClosureResidual);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -452,6 +531,9 @@ public class ShareClassBreakdown {
     sb.append("    capitalRatio: ").append(toIndentedString(capitalRatio)).append("\n");
     sb.append("    previousShareClassBreakdown: ").append(toIndentedString(previousShareClassBreakdown)).append("\n");
     sb.append("    seriesBreakdowns: ").append(toIndentedString(seriesBreakdowns)).append("\n");
+    sb.append("    navInMinorUnits: ").append(toIndentedString(navInMinorUnits)).append("\n");
+    sb.append("    closure: ").append(toIndentedString(closure)).append("\n");
+    sb.append("    apportionedClosureResidual: ").append(toIndentedString(apportionedClosureResidual)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -486,6 +568,9 @@ public class ShareClassBreakdown {
     openapiFields.add("capitalRatio");
     openapiFields.add("previousShareClassBreakdown");
     openapiFields.add("seriesBreakdowns");
+    openapiFields.add("navInMinorUnits");
+    openapiFields.add("closure");
+    openapiFields.add("apportionedClosureResidual");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -547,6 +632,14 @@ public class ShareClassBreakdown {
             SeriesBreakdown.validateJsonElement(jsonArrayseriesBreakdowns.get(i));
           };
         }
+      }
+      // validate the optional field `closure`
+      if (jsonObj.get("closure") != null && !jsonObj.get("closure").isJsonNull()) {
+        ShareClassClosure.validateJsonElement(jsonObj.get("closure"));
+      }
+      // validate the optional field `apportionedClosureResidual`
+      if (jsonObj.get("apportionedClosureResidual") != null && !jsonObj.get("apportionedClosureResidual").isJsonNull()) {
+        ShareClassAmount.validateJsonElement(jsonObj.get("apportionedClosureResidual"));
       }
   }
 

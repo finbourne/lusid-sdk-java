@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.SpreadCurveReference;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -18,7 +19,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -187,6 +190,10 @@ public class MarketDataKeyRule {
   public static final String SERIALIZED_NAME_FALL_THROUGH_ON_ACCESS_DENIED = "fallThroughOnAccessDenied";
   @SerializedName(SERIALIZED_NAME_FALL_THROUGH_ON_ACCESS_DENIED)
   private Boolean fallThroughOnAccessDenied;
+
+  public static final String SERIALIZED_NAME_SPREAD_CURVES = "spreadCurves";
+  @SerializedName(SERIALIZED_NAME_SPREAD_CURVES)
+  private List<SpreadCurveReference> spreadCurves;
 
   public MarketDataKeyRule() {
   }
@@ -422,6 +429,35 @@ public class MarketDataKeyRule {
   }
 
 
+  public MarketDataKeyRule spreadCurves(List<SpreadCurveReference> spreadCurves) {
+    
+    this.spreadCurves = spreadCurves;
+    return this;
+  }
+
+  public MarketDataKeyRule addSpreadCurvesItem(SpreadCurveReference spreadCurvesItem) {
+    if (this.spreadCurves == null) {
+      this.spreadCurves = new ArrayList<>();
+    }
+    this.spreadCurves.add(spreadCurvesItem);
+    return this;
+  }
+
+   /**
+   * The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \&quot;Rates.\&quot;.  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding.
+   * @return spreadCurves
+  **/
+  @jakarta.annotation.Nullable
+  public List<SpreadCurveReference> getSpreadCurves() {
+    return spreadCurves;
+  }
+
+
+  public void setSpreadCurves(List<SpreadCurveReference> spreadCurves) {
+    this.spreadCurves = spreadCurves;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -442,7 +478,8 @@ public class MarketDataKeyRule {
         Objects.equals(this.priceSource, marketDataKeyRule.priceSource) &&
         Objects.equals(this.mask, marketDataKeyRule.mask) &&
         Objects.equals(this.sourceSystem, marketDataKeyRule.sourceSystem) &&
-        Objects.equals(this.fallThroughOnAccessDenied, marketDataKeyRule.fallThroughOnAccessDenied);
+        Objects.equals(this.fallThroughOnAccessDenied, marketDataKeyRule.fallThroughOnAccessDenied) &&
+        Objects.equals(this.spreadCurves, marketDataKeyRule.spreadCurves);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -451,7 +488,7 @@ public class MarketDataKeyRule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, sourceSystem, fallThroughOnAccessDenied);
+    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, sourceSystem, fallThroughOnAccessDenied, spreadCurves);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -476,6 +513,7 @@ public class MarketDataKeyRule {
     sb.append("    mask: ").append(toIndentedString(mask)).append("\n");
     sb.append("    sourceSystem: ").append(toIndentedString(sourceSystem)).append("\n");
     sb.append("    fallThroughOnAccessDenied: ").append(toIndentedString(fallThroughOnAccessDenied)).append("\n");
+    sb.append("    spreadCurves: ").append(toIndentedString(spreadCurves)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -509,6 +547,7 @@ public class MarketDataKeyRule {
     openapiFields.add("mask");
     openapiFields.add("sourceSystem");
     openapiFields.add("fallThroughOnAccessDenied");
+    openapiFields.add("spreadCurves");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -564,6 +603,20 @@ public class MarketDataKeyRule {
       }
       if ((jsonObj.get("sourceSystem") != null && !jsonObj.get("sourceSystem").isJsonNull()) && !jsonObj.get("sourceSystem").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `sourceSystem` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sourceSystem").toString()));
+      }
+      if (jsonObj.get("spreadCurves") != null && !jsonObj.get("spreadCurves").isJsonNull()) {
+        JsonArray jsonArrayspreadCurves = jsonObj.getAsJsonArray("spreadCurves");
+        if (jsonArrayspreadCurves != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("spreadCurves").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `spreadCurves` to be an array in the JSON string but got `%s`", jsonObj.get("spreadCurves").toString()));
+          }
+
+          // validate the optional field `spreadCurves` (array)
+          for (int i = 0; i < jsonArrayspreadCurves.size(); i++) {
+            SpreadCurveReference.validateJsonElement(jsonArrayspreadCurves.get(i));
+          };
+        }
       }
   }
 

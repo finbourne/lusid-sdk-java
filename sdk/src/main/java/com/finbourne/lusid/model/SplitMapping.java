@@ -75,6 +75,14 @@ public class SplitMapping {
   @SerializedName(SERIALIZED_NAME_POST_DILUTION_TO_FUND)
   private Boolean postDilutionToFund;
 
+  public static final String SERIALIZED_NAME_VARIANTS = "variants";
+  @SerializedName(SERIALIZED_NAME_VARIANTS)
+  private Map<String, String> variants;
+
+  public static final String SERIALIZED_NAME_POST_ROUNDING_TO_FUND = "postRoundingToFund";
+  @SerializedName(SERIALIZED_NAME_POST_ROUNDING_TO_FUND)
+  private Boolean postRoundingToFund;
+
   public SplitMapping() {
   }
 
@@ -199,6 +207,56 @@ public class SplitMapping {
   }
 
 
+  public SplitMapping variants(Map<String, String> variants) {
+    
+    this.variants = variants;
+    return this;
+  }
+
+  public SplitMapping putVariantsItem(String key, String variantsItem) {
+    if (this.variants == null) {
+      this.variants = new HashMap<>();
+    }
+    this.variants.put(key, variantsItem);
+    return this;
+  }
+
+   /**
+   * Get variants
+   * @return variants
+  **/
+  @jakarta.annotation.Nullable
+  public Map<String, String> getVariants() {
+    return variants;
+  }
+
+
+  public void setVariants(Map<String, String> variants) {
+    this.variants = variants;
+  }
+
+
+  public SplitMapping postRoundingToFund(Boolean postRoundingToFund) {
+    
+    this.postRoundingToFund = postRoundingToFund;
+    return this;
+  }
+
+   /**
+   * Get postRoundingToFund
+   * @return postRoundingToFund
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getPostRoundingToFund() {
+    return postRoundingToFund;
+  }
+
+
+  public void setPostRoundingToFund(Boolean postRoundingToFund) {
+    this.postRoundingToFund = postRoundingToFund;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -213,7 +271,9 @@ public class SplitMapping {
         Objects.equals(this.bucketSet, splitMapping.bucketSet) &&
         Objects.equals(this.components, splitMapping.components) &&
         Objects.equals(this.totalRateRounding, splitMapping.totalRateRounding) &&
-        Objects.equals(this.postDilutionToFund, splitMapping.postDilutionToFund);
+        Objects.equals(this.postDilutionToFund, splitMapping.postDilutionToFund) &&
+        Objects.equals(this.variants, splitMapping.variants) &&
+        Objects.equals(this.postRoundingToFund, splitMapping.postRoundingToFund);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -222,7 +282,7 @@ public class SplitMapping {
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionClasses, bucketSet, components, totalRateRounding, postDilutionToFund);
+    return Objects.hash(transactionClasses, bucketSet, components, totalRateRounding, postDilutionToFund, variants, postRoundingToFund);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -241,6 +301,8 @@ public class SplitMapping {
     sb.append("    components: ").append(toIndentedString(components)).append("\n");
     sb.append("    totalRateRounding: ").append(toIndentedString(totalRateRounding)).append("\n");
     sb.append("    postDilutionToFund: ").append(toIndentedString(postDilutionToFund)).append("\n");
+    sb.append("    variants: ").append(toIndentedString(variants)).append("\n");
+    sb.append("    postRoundingToFund: ").append(toIndentedString(postRoundingToFund)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -268,6 +330,8 @@ public class SplitMapping {
     openapiFields.add("components");
     openapiFields.add("totalRateRounding");
     openapiFields.add("postDilutionToFund");
+    openapiFields.add("variants");
+    openapiFields.add("postRoundingToFund");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

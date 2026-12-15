@@ -47,7 +47,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * The later instance that has taken over the review of an open exception, and its latest run that holds it.
+ * The later instance that has taken over the review of an open exception, and its latest run that holds it.  List an instance&#39;s adopted results by review.adoptedBy.instanceId. Test for an adopter with exists or not exists.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class RecResultAdoptedBy {
@@ -102,7 +102,7 @@ public class RecResultAdoptedBy {
   }
 
    /**
-   * The asAtInstantiated of the instance that adopted the result.
+   * The asAtInstantiated of the instance that adopted the result. Filterable and sortable. A null sorts last in either direction.
    * @return asAtInstantiated
   **/
   @jakarta.annotation.Nonnull
@@ -123,7 +123,7 @@ public class RecResultAdoptedBy {
   }
 
    /**
-   * The latest run of the adopting instance that holds the result.
+   * The latest run of the adopting instance that holds the result. Filterable and sortable. A null sorts last in either direction.
    * @return runNumber
   **/
   @jakarta.annotation.Nonnull
@@ -144,7 +144,7 @@ public class RecResultAdoptedBy {
   }
 
    /**
-   * The asAt of that run.
+   * The asAt of that run. Filterable and sortable. A null sorts last in either direction.
    * @return runAsAt
   **/
   @jakarta.annotation.Nonnull
@@ -165,7 +165,7 @@ public class RecResultAdoptedBy {
   }
 
    /**
-   * runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding.
+   * runAsAt minus this result&#39;s own runAsAt, as an ISO 8601 duration. Added to streak.openStreak.age, it gives how long the exception has been outstanding. Filterable against ISO 8601 durations, such as gt P2D, and sortable. A null sorts last in either direction.
    * @return carriedForwardDuration
   **/
   @jakarta.annotation.Nonnull

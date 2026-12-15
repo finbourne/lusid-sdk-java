@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **parPerUnit** | **java.math.BigDecimal** | Optional value used to scale accrued interest and coupon amounts only (not CleanPV), in addition to  currentNotional and units. If you do not set this field, the value is 1 and no amount changes.  A model that calculates the price from the cash flows, for example InflationForward, includes the scaled  coupons in the PV and thus in the CleanPV. The CleanPV exclusion applies to a quoted price. | [optional] [default to java.math.BigDecimal]
 **timeZoneConventions** | [**TimeZoneConventions**](TimeZoneConventions.md) |  | [optional] [default to TimeZoneConventions]
 **amortisationSchedule** | [**StepSchedule**](StepSchedule.md) |  | [optional] [default to StepSchedule]
+**optionalitySchedules** | [**List&lt;OptionalitySchedule&gt;**](OptionalitySchedule.md) | Optional call and put schedules. Each schedule has an option type (Call or Put), an exercise type  (European or American) and one or more entries giving a date and a strike. The strike is a  percentage of par. A bond with a schedule reports the Call or Put feature and generates a voluntary  early redemption event for each entry.  A redemption pays the strike on the un-indexed face outstanding, multiplied by the index ratio on  the redemption date. The index ratio is floored at 1 where PrincipalProtection applies. The price is  filled in on the event once the redemption date has passed and the CPI fixing for it is available.  A price loaded on the event is the cash paid per unit and is not indexed.  The schedules do not change the valuation, yield or duration of the bond. | [optional] [default to List<OptionalitySchedule>]
 
 ```java
 import com.finbourne.lusid.model.InflationLinkedBond;
@@ -60,6 +61,7 @@ TradingConventions TradingConventions = new TradingConventions();
 @jakarta.annotation.Nullable java.math.BigDecimal ParPerUnit = new java.math.BigDecimal("100.00");
 TimeZoneConventions TimeZoneConventions = new TimeZoneConventions();
 StepSchedule AmortisationSchedule = new StepSchedule();
+@jakarta.annotation.Nullable List<OptionalitySchedule> OptionalitySchedules = new List<OptionalitySchedule>();
 
 
 InflationLinkedBond inflationLinkedBondInstance = new InflationLinkedBond()
@@ -86,7 +88,8 @@ InflationLinkedBond inflationLinkedBondInstance = new InflationLinkedBond()
     .OriginalIssuePrice(OriginalIssuePrice)
     .ParPerUnit(ParPerUnit)
     .TimeZoneConventions(TimeZoneConventions)
-    .AmortisationSchedule(AmortisationSchedule);
+    .AmortisationSchedule(AmortisationSchedule)
+    .OptionalitySchedules(OptionalitySchedules);
 ```
 
 

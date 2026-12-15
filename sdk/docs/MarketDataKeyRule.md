@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **mask** | **String** | Allows for partial or complete override of the market asset resolved for a dependency  Either a named override or a dot separated string (A.B.C.D.*).  e.g. for Rates curve &#39;EUR.*&#39; will replace the resolve MarketAsset &#39;GBP/12M&#39;, &#39;GBP/3M&#39; with the EUR equivalent, if there  are no wildcards in the mask, the mask is taken as the MarketAsset for any dependency matching the rule. | [optional] [default to String]
 **sourceSystem** | **String** | If set, this parameter will seek an external source of market data.  Optional and, if omitted, will default to \&quot;Lusid\&quot;.  This means that data will be retrieved from the LUSID Quote Store and LUSID Complex Market Data Store.     This can be set to \&quot;MarketDataOverrides\&quot; if Supplier is set to \&quot;Client\&quot;. | [optional] [default to String]
 **fallThroughOnAccessDenied** | **Boolean** | When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false. | [optional] [default to Boolean]
+**spreadCurves** | [**List&lt;SpreadCurveReference&gt;**](SpreadCurveReference.md) | The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \&quot;Rates.\&quot;.  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding. | [optional] [default to List<SpreadCurveReference>]
 
 ```java
 import com.finbourne.lusid.model.MarketDataKeyRule;
@@ -34,6 +35,7 @@ String QuoteType = "example QuoteType";
 @jakarta.annotation.Nullable String Mask = "example Mask";
 @jakarta.annotation.Nullable String SourceSystem = "example SourceSystem";
 Boolean FallThroughOnAccessDenied = true;
+@jakarta.annotation.Nullable List<SpreadCurveReference> SpreadCurves = new List<SpreadCurveReference>();
 
 
 MarketDataKeyRule marketDataKeyRuleInstance = new MarketDataKeyRule()
@@ -47,7 +49,8 @@ MarketDataKeyRule marketDataKeyRuleInstance = new MarketDataKeyRule()
     .PriceSource(PriceSource)
     .Mask(Mask)
     .SourceSystem(SourceSystem)
-    .FallThroughOnAccessDenied(FallThroughOnAccessDenied);
+    .FallThroughOnAccessDenied(FallThroughOnAccessDenied)
+    .SpreadCurves(SpreadCurves);
 ```
 
 

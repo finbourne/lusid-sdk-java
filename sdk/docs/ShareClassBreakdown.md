@@ -17,6 +17,9 @@ Name | Type | Description | Notes
 **capitalRatio** | **java.math.BigDecimal** | The proportion of the fund&#39;s non-class-specific P&amp;L apportioned to this share class. Sums to 1 across the fund&#39;s share classes. | [default to java.math.BigDecimal]
 **previousShareClassBreakdown** | [**PreviousShareClassBreakdown**](PreviousShareClassBreakdown.md) |  | [default to PreviousShareClassBreakdown]
 **seriesBreakdowns** | [**List&lt;SeriesBreakdown&gt;**](SeriesBreakdown.md) | The share class NAV split across the series within the share class, one entry per series. Empty for a share class without series. | [optional] [default to List<SeriesBreakdown>]
+**navInMinorUnits** | **java.math.BigDecimal** | The share class NAV in the minor units of the fund&#39;s currency, for display and reporting. The figures of a fund&#39;s share classes are shared so that they add up to the fund NAV. Prices, the next valuation point&#39;s opening NAV and holding funds are worked out from the NAV, which is not rounded, and never from this figure. Absent on a valuation point stored before this figure was. | [optional] [default to java.math.BigDecimal]
+**closure** | [**ShareClassClosure**](ShareClassClosure.md) |  | [optional] [default to ShareClassClosure]
+**apportionedClosureResidual** | [**ShareClassAmount**](ShareClassAmount.md) |  | [optional] [default to ShareClassAmount]
 
 ```java
 import com.finbourne.lusid.model.ShareClassBreakdown;
@@ -36,6 +39,9 @@ java.math.BigDecimal ShareClassToFundFxRate = new java.math.BigDecimal("100.00")
 java.math.BigDecimal CapitalRatio = new java.math.BigDecimal("100.00");
 PreviousShareClassBreakdown PreviousShareClassBreakdown = new PreviousShareClassBreakdown();
 @jakarta.annotation.Nullable List<SeriesBreakdown> SeriesBreakdowns = new List<SeriesBreakdown>();
+@jakarta.annotation.Nullable java.math.BigDecimal NavInMinorUnits = new java.math.BigDecimal("100.00");
+ShareClassClosure Closure = new ShareClassClosure();
+ShareClassAmount ApportionedClosureResidual = new ShareClassAmount();
 
 
 ShareClassBreakdown shareClassBreakdownInstance = new ShareClassBreakdown()
@@ -50,7 +56,10 @@ ShareClassBreakdown shareClassBreakdownInstance = new ShareClassBreakdown()
     .ShareClassToFundFxRate(ShareClassToFundFxRate)
     .CapitalRatio(CapitalRatio)
     .PreviousShareClassBreakdown(PreviousShareClassBreakdown)
-    .SeriesBreakdowns(SeriesBreakdowns);
+    .SeriesBreakdowns(SeriesBreakdowns)
+    .NavInMinorUnits(NavInMinorUnits)
+    .Closure(Closure)
+    .ApportionedClosureResidual(ApportionedClosureResidual);
 ```
 
 

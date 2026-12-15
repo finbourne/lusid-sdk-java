@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **recipeEntity** | **String** | Entity a recipe is retrieved from for use in the aggregated returns calculation. Either RecipeId or RecipeEntity must be specified. Available values: Portfolio, PortfolioGroup, ABOR. | [optional] [default to String]
 **feeHandling** | **String** | Configures how fees are handled in the aggregated returns calculation. Available values: Net, Gross. | [optional] [default to String]
 **flowHandling** | **String** | How a day&#39;s flows count in the base its calculated return is measured against. EndOfDay, which is the default when unset: the base is the net opening market value, so a flow booked during the day is not in it. BeginningOfDay: the base is the net opening market value plus the day&#39;s net flow. Available values: BeginningOfDay, EndOfDay. | [optional] [default to String]
-**businessCalendar** | **String** | Calendar used in the aggregated returns calculation. | [optional] [default to String]
+**businessCalendar** | **String** | The calendar that picks the business days Volatility is measured over, named by its code among the standard holiday calendars or as scope/code. The return of a day that is not a business day is linked into the next business day. When unset, the business days are Monday to Friday. The calendar does not change the daily returns: there is a row for every calendar day whatever the calendar. A portfolio group uses the calendar of its own Returns entity, the one the request names. | [optional] [default to String]
 **handleFlowDiscrepancy** | **String** | Configures handling for the case where net flows do not match the sum of tagged flows. Available values: TreatAsFlow, TreatAsGainloss, Error. | [optional] [default to String]
 
 ```java

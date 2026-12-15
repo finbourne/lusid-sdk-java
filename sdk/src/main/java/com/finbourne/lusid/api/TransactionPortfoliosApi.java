@@ -16209,7 +16209,7 @@ public class TransactionPortfoliosApi {
      * Create or update instructions to settle specific transactions.
      * @param scope The scope of the portfolio. (required)
      * @param code The code of the portfolio. (required)
-     * @param settlementInstructionRequest The definition of the settlement instruction. (required)
+     * @param settlementInstructionRequest The definitions of the settlement instructions. One request can hold from 1 to 10,000 instructions. (required)
      * @return APIupsertSettlementInstructionsRequest
      * @http.response.details
      <table summary="Response Details" border="1">

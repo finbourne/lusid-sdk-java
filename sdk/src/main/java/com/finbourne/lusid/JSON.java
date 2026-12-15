@@ -717,6 +717,7 @@ public class JSON {
                         classByDiscriminatorValue.put("InflationCurveData", com.finbourne.lusid.model.InflationCurveData.class);
                         classByDiscriminatorValue.put("IrVolCubeData", com.finbourne.lusid.model.IrVolCubeData.class);
                         classByDiscriminatorValue.put("OpaqueMarketData", com.finbourne.lusid.model.OpaqueMarketData.class);
+                        classByDiscriminatorValue.put("SpreadCurveData", com.finbourne.lusid.model.SpreadCurveData.class);
                         classByDiscriminatorValue.put("YieldCurveData", com.finbourne.lusid.model.YieldCurveData.class);
                         classByDiscriminatorValue.put("ComplexMarketData", com.finbourne.lusid.model.ComplexMarketData.class);
                         return getClassByDiscriminator(classByDiscriminatorValue,
@@ -1110,6 +1111,7 @@ public class JSON {
                         classByDiscriminatorValue.put("IrVolDependency", com.finbourne.lusid.model.IrVolDependency.class);
                         classByDiscriminatorValue.put("OpaqueDependency", com.finbourne.lusid.model.OpaqueDependency.class);
                         classByDiscriminatorValue.put("QuoteDependency", com.finbourne.lusid.model.QuoteDependency.class);
+                        classByDiscriminatorValue.put("SpreadCurveDependency", com.finbourne.lusid.model.SpreadCurveDependency.class);
                         classByDiscriminatorValue.put("VendorDependency", com.finbourne.lusid.model.VendorDependency.class);
                         classByDiscriminatorValue.put("EconomicDependency", com.finbourne.lusid.model.EconomicDependency.class);
                         return getClassByDiscriminator(classByDiscriminatorValue,
@@ -3412,6 +3414,24 @@ public class JSON {
                                 getDiscriminatorValue(readElement, "instrumentEventType"));
                     }
           })
+                .registerTypeSelector(com.finbourne.lusid.model.SpreadCurveData.class, new TypeSelector<com.finbourne.lusid.model.SpreadCurveData>() {
+                    @Override
+                    public Class<? extends com.finbourne.lusid.model.SpreadCurveData> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("SpreadCurveData", com.finbourne.lusid.model.SpreadCurveData.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "marketDataType"));
+                    }
+          })
+                .registerTypeSelector(com.finbourne.lusid.model.SpreadCurveDependency.class, new TypeSelector<com.finbourne.lusid.model.SpreadCurveDependency>() {
+                    @Override
+                    public Class<? extends com.finbourne.lusid.model.SpreadCurveDependency> getClassForElement(JsonElement readElement) {
+                        Map<String, Class> classByDiscriminatorValue = new HashMap<String, Class>();
+                        classByDiscriminatorValue.put("SpreadCurveDependency", com.finbourne.lusid.model.SpreadCurveDependency.class);
+                        return getClassByDiscriminator(classByDiscriminatorValue,
+                                getDiscriminatorValue(readElement, "dependencyType"));
+                    }
+          })
                 .registerTypeSelector(com.finbourne.lusid.model.StepSchedule.class, new TypeSelector<com.finbourne.lusid.model.StepSchedule>() {
                     @Override
                     public Class<? extends com.finbourne.lusid.model.StepSchedule> getClassForElement(JsonElement readElement) {
@@ -5598,6 +5618,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.ShareClass.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.ShareClassAmount.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.ShareClassBreakdown.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.ShareClassClosure.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.ShareClassData.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.ShareClassDealingBreakdown.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.ShareClassDefinition.CustomTypeAdapterFactory());
@@ -5624,6 +5645,9 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SpinOffEvent.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SplitMapping.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SplitRateRounding.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SpreadCurveData.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SpreadCurveDependency.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.SpreadCurveReference.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.StagedModification.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.StagedModificationDecision.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new com.finbourne.lusid.model.StagedModificationDecisionRequest.CustomTypeAdapterFactory());

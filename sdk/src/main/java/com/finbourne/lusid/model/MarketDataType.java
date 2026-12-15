@@ -53,7 +53,9 @@ public enum MarketDataType {
   
   CONSTANTVOLATILITYSURFACE("ConstantVolatilitySurface"),
   
-  INFLATIONCURVEDATA("InflationCurveData");
+  INFLATIONCURVEDATA("InflationCurveData"),
+  
+  SPREADCURVEDATA("SpreadCurveData");
 
   private String value;
 

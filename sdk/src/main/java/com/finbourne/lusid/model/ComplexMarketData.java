@@ -50,7 +50,7 @@ import com.finbourne.lusid.JSON;
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ComplexMarketData {
   /**
-   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData.
+   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData.
    */
   @JsonAdapter(MarketDataTypeEnum.Adapter.class)
   public enum MarketDataTypeEnum {
@@ -82,7 +82,9 @@ public class ComplexMarketData {
     
     CONSTANTVOLATILITYSURFACE("ConstantVolatilitySurface"),
     
-    INFLATIONCURVEDATA("InflationCurveData");
+    INFLATIONCURVEDATA("InflationCurveData"),
+    
+    SPREADCURVEDATA("SpreadCurveData");
 
     private String value;
 
@@ -136,7 +138,7 @@ public class ComplexMarketData {
   }
 
    /**
-   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData.
+   * Available values: DiscountFactorCurveData, EquityVolSurfaceData, FxVolSurfaceData, IrVolCubeData, OpaqueMarketData, YieldCurveData, FxForwardCurveData, FxForwardPipsCurveData, FxForwardTenorCurveData, FxForwardTenorPipsCurveData, FxForwardCurveByQuoteReference, CreditSpreadCurveData, EquityCurveByPricesData, ConstantVolatilitySurface, InflationCurveData, SpreadCurveData.
    * @return marketDataType
   **/
   @jakarta.annotation.Nonnull
@@ -258,6 +260,9 @@ public class ComplexMarketData {
           break;
         case "OpaqueMarketData":
           OpaqueMarketData.validateJsonElement(jsonElement);
+          break;
+        case "SpreadCurveData":
+          SpreadCurveData.validateJsonElement(jsonElement);
           break;
         case "YieldCurveData":
           YieldCurveData.validateJsonElement(jsonElement);

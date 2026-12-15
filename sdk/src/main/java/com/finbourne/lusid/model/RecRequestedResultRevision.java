@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecInstanceId;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -58,6 +59,10 @@ public class RecRequestedResultRevision {
   @SerializedName(SERIALIZED_NAME_COMMENT_TEXT)
   private String commentText;
 
+  public static final String SERIALIZED_NAME_INSTANCE_ID = "instanceId";
+  @SerializedName(SERIALIZED_NAME_INSTANCE_ID)
+  private RecInstanceId instanceId;
+
   public RecRequestedResultRevision() {
   }
 
@@ -68,7 +73,7 @@ public class RecRequestedResultRevision {
   }
 
    /**
-   * The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for.
+   * The id of the result to flag for re-review, as carried on the result itself, e.g. &#39;Holding-break-3&#39;. Resolved within the run this result set is for, or within instanceId when it is given.
    * @return recResultId
   **/
   @jakarta.annotation.Nonnull
@@ -103,6 +108,27 @@ public class RecRequestedResultRevision {
   }
 
 
+  public RecRequestedResultRevision instanceId(RecInstanceId instanceId) {
+    
+    this.instanceId = instanceId;
+    return this;
+  }
+
+   /**
+   * Get instanceId
+   * @return instanceId
+  **/
+  @jakarta.annotation.Nullable
+  public RecInstanceId getInstanceId() {
+    return instanceId;
+  }
+
+
+  public void setInstanceId(RecInstanceId instanceId) {
+    this.instanceId = instanceId;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -114,7 +140,8 @@ public class RecRequestedResultRevision {
     }
     RecRequestedResultRevision recRequestedResultRevision = (RecRequestedResultRevision) o;
     return Objects.equals(this.recResultId, recRequestedResultRevision.recResultId) &&
-        Objects.equals(this.commentText, recRequestedResultRevision.commentText);
+        Objects.equals(this.commentText, recRequestedResultRevision.commentText) &&
+        Objects.equals(this.instanceId, recRequestedResultRevision.instanceId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -123,7 +150,7 @@ public class RecRequestedResultRevision {
 
   @Override
   public int hashCode() {
-    return Objects.hash(recResultId, commentText);
+    return Objects.hash(recResultId, commentText, instanceId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -139,6 +166,7 @@ public class RecRequestedResultRevision {
     sb.append("class RecRequestedResultRevision {\n");
     sb.append("    recResultId: ").append(toIndentedString(recResultId)).append("\n");
     sb.append("    commentText: ").append(toIndentedString(commentText)).append("\n");
+    sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -163,6 +191,7 @@ public class RecRequestedResultRevision {
     openapiFields = new HashSet<String>();
     openapiFields.add("recResultId");
     openapiFields.add("commentText");
+    openapiFields.add("instanceId");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -194,6 +223,10 @@ public class RecRequestedResultRevision {
       }
       if ((jsonObj.get("commentText") != null && !jsonObj.get("commentText").isJsonNull()) && !jsonObj.get("commentText").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `commentText` to be a primitive type in the JSON string but got `%s`", jsonObj.get("commentText").toString()));
+      }
+      // validate the optional field `instanceId`
+      if (jsonObj.get("instanceId") != null && !jsonObj.get("instanceId").isJsonNull()) {
+        RecInstanceId.validateJsonElement(jsonObj.get("instanceId"));
       }
   }
 

@@ -50,7 +50,7 @@ import com.finbourne.lusid.JSON;
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class EconomicDependency {
   /**
-   * Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency.
+   * Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency.
    */
   @JsonAdapter(DependencyTypeEnum.Adapter.class)
   public enum DependencyTypeEnum {
@@ -80,7 +80,9 @@ public class EconomicDependency {
     
     CALENDARDEPENDENCY("CalendarDependency"),
     
-    INFLATIONFIXINGDEPENDENCY("InflationFixingDependency");
+    INFLATIONFIXINGDEPENDENCY("InflationFixingDependency"),
+    
+    SPREADCURVEDEPENDENCY("SpreadCurveDependency");
 
     private String value;
 
@@ -134,7 +136,7 @@ public class EconomicDependency {
   }
 
    /**
-   * Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency.
+   * Available values: OpaqueDependency, CashDependency, DiscountingDependency, EquityCurveDependency, EquityVolDependency, FxDependency, FxForwardsDependency, FxVolDependency, IndexProjectionDependency, IrVolDependency, QuoteDependency, Vendor, CalendarDependency, InflationFixingDependency, SpreadCurveDependency.
    * @return dependencyType
   **/
   @jakarta.annotation.Nonnull
@@ -253,6 +255,9 @@ public class EconomicDependency {
           break;
         case "QuoteDependency":
           QuoteDependency.validateJsonElement(jsonElement);
+          break;
+        case "SpreadCurveDependency":
+          SpreadCurveDependency.validateJsonElement(jsonElement);
           break;
         case "VendorDependency":
           VendorDependency.validateJsonElement(jsonElement);

@@ -132,6 +132,10 @@ public class Fund {
   @SerializedName(SERIALIZED_NAME_DECIMAL_PLACES)
   private Integer decimalPlaces;
 
+  public static final String SERIALIZED_NAME_SHARE_CLASS_CLOSURE_TOLERANCE = "shareClassClosureTolerance";
+  @SerializedName(SERIALIZED_NAME_SHARE_CLASS_CLOSURE_TOLERANCE)
+  private java.math.BigDecimal shareClassClosureTolerance;
+
   public static final String SERIALIZED_NAME_YEAR_END_DATE = "yearEndDate";
   @SerializedName(SERIALIZED_NAME_YEAR_END_DATE)
   private DayMonth yearEndDate;
@@ -537,6 +541,28 @@ public class Fund {
 
   public void setDecimalPlaces(Integer decimalPlaces) {
     this.decimalPlaces = decimalPlaces;
+  }
+
+
+  public Fund shareClassClosureTolerance(java.math.BigDecimal shareClassClosureTolerance) {
+    
+    this.shareClassClosureTolerance = shareClassClosureTolerance;
+    return this;
+  }
+
+   /**
+   * The largest residual NAV, as an absolute amount in the Fund&#39;s base currency, that a share class redeemed to zero units in issue has written off to the Fund automatically at the valuation point where it reaches zero units. The residual is compared after rounding to the base currency&#39;s minor unit, half away from zero, so a tolerance of zero still writes off a residual that rounds to nothing in that currency and keeps one of half a minor unit or more. A residual above the tolerance stays on the class and the valuation point carries a diagnostic. Cannot be negative. Optional; defaults to 10.
+   * minimum: 0
+   * @return shareClassClosureTolerance
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getShareClassClosureTolerance() {
+    return shareClassClosureTolerance;
+  }
+
+
+  public void setShareClassClosureTolerance(java.math.BigDecimal shareClassClosureTolerance) {
+    this.shareClassClosureTolerance = shareClassClosureTolerance;
   }
 
 
@@ -991,6 +1017,7 @@ public class Fund {
         Objects.equals(this.taxTransparency, fund.taxTransparency) &&
         Objects.equals(this.inceptionDate, fund.inceptionDate) &&
         Objects.equals(this.decimalPlaces, fund.decimalPlaces) &&
+        (this.shareClassClosureTolerance.compareTo(fund.getShareClassClosureTolerance()) == 0) &&
         Objects.equals(this.yearEndDate, fund.yearEndDate) &&
         Objects.equals(this.primaryNavType, fund.primaryNavType) &&
         Objects.equals(this.additionalNavTypes, fund.additionalNavTypes) &&
@@ -1017,7 +1044,7 @@ public class Fund {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, timeZoneConventions, links);
+    return Objects.hash(href, id, displayName, description, baseCurrency, investorStructure, portfolioIds, fundConfigurationId, shortCode, aborId, shareClassInstruments, type, taxTransparency, inceptionDate, decimalPlaces, shareClassClosureTolerance, yearEndDate, primaryNavType, additionalNavTypes, properties, createInstrument, instrumentScope, allocationGroups, shareClasses, fundInstrument, pricingMethodology, reportingPrices, dealingEstimates, version, whtParameters, valuationTemplateId, partnershipAccountingPortfolioId, timeZoneConventions, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1046,6 +1073,7 @@ public class Fund {
     sb.append("    taxTransparency: ").append(toIndentedString(taxTransparency)).append("\n");
     sb.append("    inceptionDate: ").append(toIndentedString(inceptionDate)).append("\n");
     sb.append("    decimalPlaces: ").append(toIndentedString(decimalPlaces)).append("\n");
+    sb.append("    shareClassClosureTolerance: ").append(toIndentedString(shareClassClosureTolerance)).append("\n");
     sb.append("    yearEndDate: ").append(toIndentedString(yearEndDate)).append("\n");
     sb.append("    primaryNavType: ").append(toIndentedString(primaryNavType)).append("\n");
     sb.append("    additionalNavTypes: ").append(toIndentedString(additionalNavTypes)).append("\n");
@@ -1101,6 +1129,7 @@ public class Fund {
     openapiFields.add("taxTransparency");
     openapiFields.add("inceptionDate");
     openapiFields.add("decimalPlaces");
+    openapiFields.add("shareClassClosureTolerance");
     openapiFields.add("yearEndDate");
     openapiFields.add("primaryNavType");
     openapiFields.add("additionalNavTypes");

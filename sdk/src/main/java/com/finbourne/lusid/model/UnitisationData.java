@@ -78,6 +78,10 @@ public class UnitisationData {
   @SerializedName(SERIALIZED_NAME_OFFER_PRICE_INC_NDC)
   private java.math.BigDecimal offerPriceIncNdc;
 
+  public static final String SERIALIZED_NAME_UNROUNDED_UNIT_PRICE = "unroundedUnitPrice";
+  @SerializedName(SERIALIZED_NAME_UNROUNDED_UNIT_PRICE)
+  private java.math.BigDecimal unroundedUnitPrice;
+
   public UnitisationData() {
   }
 
@@ -228,6 +232,27 @@ public class UnitisationData {
   }
 
 
+  public UnitisationData unroundedUnitPrice(java.math.BigDecimal unroundedUnitPrice) {
+    
+    this.unroundedUnitPrice = unroundedUnitPrice;
+    return this;
+  }
+
+   /**
+   * The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was.
+   * @return unroundedUnitPrice
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getUnroundedUnitPrice() {
+    return unroundedUnitPrice;
+  }
+
+
+  public void setUnroundedUnitPrice(java.math.BigDecimal unroundedUnitPrice) {
+    this.unroundedUnitPrice = unroundedUnitPrice;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -244,7 +269,8 @@ public class UnitisationData {
         (this.bidPrice.compareTo(unitisationData.getBidPrice()) == 0) &&
         (this.offerPrice.compareTo(unitisationData.getOfferPrice()) == 0) &&
         (this.bidPriceIncNdc.compareTo(unitisationData.getBidPriceIncNdc()) == 0) &&
-        (this.offerPriceIncNdc.compareTo(unitisationData.getOfferPriceIncNdc()) == 0);
+        (this.offerPriceIncNdc.compareTo(unitisationData.getOfferPriceIncNdc()) == 0) &&
+        (this.unroundedUnitPrice.compareTo(unitisationData.getUnroundedUnitPrice()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -253,7 +279,7 @@ public class UnitisationData {
 
   @Override
   public int hashCode() {
-    return Objects.hash(sharesInIssue, unitPrice, netDealingUnits, bidPrice, offerPrice, bidPriceIncNdc, offerPriceIncNdc);
+    return Objects.hash(sharesInIssue, unitPrice, netDealingUnits, bidPrice, offerPrice, bidPriceIncNdc, offerPriceIncNdc, unroundedUnitPrice);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -274,6 +300,7 @@ public class UnitisationData {
     sb.append("    offerPrice: ").append(toIndentedString(offerPrice)).append("\n");
     sb.append("    bidPriceIncNdc: ").append(toIndentedString(bidPriceIncNdc)).append("\n");
     sb.append("    offerPriceIncNdc: ").append(toIndentedString(offerPriceIncNdc)).append("\n");
+    sb.append("    unroundedUnitPrice: ").append(toIndentedString(unroundedUnitPrice)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -303,6 +330,7 @@ public class UnitisationData {
     openapiFields.add("offerPrice");
     openapiFields.add("bidPriceIncNdc");
     openapiFields.add("offerPriceIncNdc");
+    openapiFields.add("unroundedUnitPrice");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

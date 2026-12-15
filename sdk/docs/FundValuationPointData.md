@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **miscellaneous** | [**Map&lt;String, FundAmount&gt;**](FundAmount.md) | Not used directly by the LUSID engines but serves as a holding area for any custom derived data points that may be useful in, for example, fee calculations). | [optional] [default to Map<String, FundAmount>]
 **previousValuationPointData** | [**PreviousFundValuationPointData**](PreviousFundValuationPointData.md) |  | [optional] [default to PreviousFundValuationPointData]
 **partnershipAccounting** | [**PartnershipAccountingValuationPointData**](PartnershipAccountingValuationPointData.md) |  | [optional] [default to PartnershipAccountingValuationPointData]
+**closureResidual** | **java.math.BigDecimal** | The residual NAV written off the fund&#39;s zero-unit share classes at this valuation point, in the fund currency: the sum of the classes&#39; written-off closure residuals, apportioned to the remaining classes by capital ratio as fund-level P&amp;L and recorded by system journal entry lines on the NAV type&#39;s share class closure residual account, one under each class&#39;s key and one at fund level. Zero when none was written off. | [optional] [default to java.math.BigDecimal]
+**unapportionedPnl** | **java.math.BigDecimal** | The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.lusid.model.FundValuationPointData;
@@ -30,6 +32,8 @@ java.math.BigDecimal Nav = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable Map<String, FundAmount> Miscellaneous = new Map<String, FundAmount>();
 PreviousFundValuationPointData PreviousValuationPointData = new PreviousFundValuationPointData();
 PartnershipAccountingValuationPointData PartnershipAccounting = new PartnershipAccountingValuationPointData();
+java.math.BigDecimal ClosureResidual = new java.math.BigDecimal("100.00");
+java.math.BigDecimal UnapportionedPnl = new java.math.BigDecimal("100.00");
 
 
 FundValuationPointData fundValuationPointDataInstance = new FundValuationPointData()
@@ -41,7 +45,9 @@ FundValuationPointData fundValuationPointDataInstance = new FundValuationPointDa
     .Nav(Nav)
     .Miscellaneous(Miscellaneous)
     .PreviousValuationPointData(PreviousValuationPointData)
-    .PartnershipAccounting(PartnershipAccounting);
+    .PartnershipAccounting(PartnershipAccounting)
+    .ClosureResidual(ClosureResidual)
+    .UnapportionedPnl(UnapportionedPnl);
 ```
 
 

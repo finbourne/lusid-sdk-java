@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **components** | **Map&lt;String, String&gt;** |  | [default to Map<String, String>]
 **totalRateRounding** | [**SplitRateRounding**](SplitRateRounding.md) |  | [optional] [default to SplitRateRounding]
 **postDilutionToFund** | **Boolean** |  | [optional] [default to Boolean]
+**variants** | **Map&lt;String, String&gt;** |  | [optional] [default to Map<String, String>]
+**postRoundingToFund** | **Boolean** |  | [optional] [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.SplitMapping;
@@ -21,6 +23,8 @@ String BucketSet = "example BucketSet";
 Map<String, String> Components = new Map<String, String>();
 SplitRateRounding TotalRateRounding = new SplitRateRounding();
 @jakarta.annotation.Nullable Boolean PostDilutionToFund = true;
+@jakarta.annotation.Nullable Map<String, String> Variants = new Map<String, String>();
+@jakarta.annotation.Nullable Boolean PostRoundingToFund = true;
 
 
 SplitMapping splitMappingInstance = new SplitMapping()
@@ -28,7 +32,9 @@ SplitMapping splitMappingInstance = new SplitMapping()
     .BucketSet(BucketSet)
     .Components(Components)
     .TotalRateRounding(TotalRateRounding)
-    .PostDilutionToFund(PostDilutionToFund);
+    .PostDilutionToFund(PostDilutionToFund)
+    .Variants(Variants)
+    .PostRoundingToFund(PostRoundingToFund);
 ```
 
 
