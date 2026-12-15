@@ -267,7 +267,7 @@ public class RecAgedResult {
   }
 
    /**
-   * The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched.
+   * The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.
    * @return closureType
   **/
   @jakarta.annotation.Nullable

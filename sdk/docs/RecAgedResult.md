@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **asAtFirstSeen** | [**OffsetDateTime**](OffsetDateTime.md) | The runAsAt of the run in which the result first appeared in its instance, the run numbered firstRunSeen. Written once: re-runs leave it unchanged. | [default to OffsetDateTime]
 **datesReconciled** | [**RecDatesReconciled**](RecDatesReconciled.md) |  | [default to RecDatesReconciled]
 **exceptionStatus** | **String** | The result&#39;s exception status as at the stamp: Open or Closed. Available values: Open, Closed. | [default to String]
-**closureType** | **String** | The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched. | [optional] [default to String]
+**closureType** | **String** | The result&#39;s exception closure type as at the stamp. Null while the exception is open. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor. | [optional] [default to String]
 
 ```java
 import com.finbourne.lusid.model.RecAgedResult;

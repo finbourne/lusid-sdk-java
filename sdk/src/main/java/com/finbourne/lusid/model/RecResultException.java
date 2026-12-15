@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecAgedResult;
 import com.finbourne.lusid.model.RecInstanceNextAbsent;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -72,6 +73,14 @@ public class RecResultException {
   @SerializedName(SERIALIZED_NAME_INSTANCE_NEXT_ABSENT)
   private RecInstanceNextAbsent instanceNextAbsent;
 
+  public static final String SERIALIZED_NAME_STREAK_CLOSED = "streakClosed";
+  @SerializedName(SERIALIZED_NAME_STREAK_CLOSED)
+  private Boolean streakClosed;
+
+  public static final String SERIALIZED_NAME_CLOSED_BY = "closedBy";
+  @SerializedName(SERIALIZED_NAME_CLOSED_BY)
+  private RecAgedResult closedBy;
+
   public RecResultException() {
   }
 
@@ -103,7 +112,7 @@ public class RecResultException {
   }
 
    /**
-   * How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched.
+   * How the exception was closed. Non-null only when status is Closed. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor.
    * @return closureType
   **/
   @jakarta.annotation.Nullable
@@ -180,6 +189,48 @@ public class RecResultException {
   }
 
 
+  public RecResultException streakClosed(Boolean streakClosed) {
+    
+    this.streakClosed = streakClosed;
+    return this;
+  }
+
+   /**
+   * True while this result closes at least one earlier member of its streak as ClosedBySuccessor.
+   * @return streakClosed
+  **/
+  @jakarta.annotation.Nonnull
+  public Boolean getStreakClosed() {
+    return streakClosed;
+  }
+
+
+  public void setStreakClosed(Boolean streakClosed) {
+    this.streakClosed = streakClosed;
+  }
+
+
+  public RecResultException closedBy(RecAgedResult closedBy) {
+    
+    this.closedBy = closedBy;
+    return this;
+  }
+
+   /**
+   * Get closedBy
+   * @return closedBy
+  **/
+  @jakarta.annotation.Nullable
+  public RecAgedResult getClosedBy() {
+    return closedBy;
+  }
+
+
+  public void setClosedBy(RecAgedResult closedBy) {
+    this.closedBy = closedBy;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -194,7 +245,9 @@ public class RecResultException {
         Objects.equals(this.closureType, recResultException.closureType) &&
         Objects.equals(this.asAtClosed, recResultException.asAtClosed) &&
         Objects.equals(this.asAtClosureInvalidated, recResultException.asAtClosureInvalidated) &&
-        Objects.equals(this.instanceNextAbsent, recResultException.instanceNextAbsent);
+        Objects.equals(this.instanceNextAbsent, recResultException.instanceNextAbsent) &&
+        Objects.equals(this.streakClosed, recResultException.streakClosed) &&
+        Objects.equals(this.closedBy, recResultException.closedBy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -203,7 +256,7 @@ public class RecResultException {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, closureType, asAtClosed, asAtClosureInvalidated, instanceNextAbsent);
+    return Objects.hash(status, closureType, asAtClosed, asAtClosureInvalidated, instanceNextAbsent, streakClosed, closedBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -222,6 +275,8 @@ public class RecResultException {
     sb.append("    asAtClosed: ").append(toIndentedString(asAtClosed)).append("\n");
     sb.append("    asAtClosureInvalidated: ").append(toIndentedString(asAtClosureInvalidated)).append("\n");
     sb.append("    instanceNextAbsent: ").append(toIndentedString(instanceNextAbsent)).append("\n");
+    sb.append("    streakClosed: ").append(toIndentedString(streakClosed)).append("\n");
+    sb.append("    closedBy: ").append(toIndentedString(closedBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -249,10 +304,13 @@ public class RecResultException {
     openapiFields.add("asAtClosed");
     openapiFields.add("asAtClosureInvalidated");
     openapiFields.add("instanceNextAbsent");
+    openapiFields.add("streakClosed");
+    openapiFields.add("closedBy");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("status");
+    openapiRequiredFields.add("streakClosed");
   }
 
  /**
@@ -284,6 +342,10 @@ public class RecResultException {
       // validate the optional field `instanceNextAbsent`
       if (jsonObj.get("instanceNextAbsent") != null && !jsonObj.get("instanceNextAbsent").isJsonNull()) {
         RecInstanceNextAbsent.validateJsonElement(jsonObj.get("instanceNextAbsent"));
+      }
+      // validate the optional field `closedBy`
+      if (jsonObj.get("closedBy") != null && !jsonObj.get("closedBy").isJsonNull()) {
+        RecAgedResult.validateJsonElement(jsonObj.get("closedBy"));
       }
   }
 

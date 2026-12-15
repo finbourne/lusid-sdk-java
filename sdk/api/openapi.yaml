@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11033
+  version: 0.11.11035
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -123665,6 +123665,23 @@ paths:
         schema:
           type: string
         style: form
+      - description: "A list of at most 2 field names or properties to sort by, each\
+          \ optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is\
+          \ given). The sort is applied before pagination. Text is sorted ignoring\
+          \ case, transactions with no value for a field are always last, and transactions\
+          \ which are equal on every field are returned in the order they would be\
+          \ without a sort. The request fails if there are more transactions to sort\
+          \ than the limit, which is 50,000 by default."
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+        x-nullable: true
       requestBody:
         content:
           application/json-patch+json:
@@ -194295,6 +194312,23 @@ paths:
         schema:
           type: string
         style: form
+      - description: "A list of at most 2 field names or properties to sort by, each\
+          \ optionally suffixed by \" ASC\" or \" DESC\" (ascending if neither is\
+          \ given). The sort is applied before pagination. Text is sorted ignoring\
+          \ case, transactions with no value for a field are always last, and transactions\
+          \ which are equal on every field are returned in the order they would be\
+          \ without a sort. The request fails if there are more transactions to sort\
+          \ than the limit, which is 50,000 by default."
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+        x-nullable: true
       requestBody:
         content:
           application/json-patch+json:
@@ -225649,6 +225683,25 @@ components:
         values:
           key:
             exception:
+              streakClosed: true
+              closedBy:
+                instanceId:
+                  instanceIdType: instanceIdType
+                  instanceIdValue: instanceIdValue
+                exceptionStatus: exceptionStatus
+                runNumber: 5
+                runAsAt: 2000-01-23T04:56:07.000+00:00
+                id: id
+                asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                datesReconciled:
+                  rightAsAt: 2000-01-23T04:56:07.000+00:00
+                  leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftAsAt: 2000-01-23T04:56:07.000+00:00
+                  rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                firstRunSeen: 2
+                closureType: closureType
               asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
               asAtClosed: 2000-01-23T04:56:07.000+00:00
               closureType: closureType
@@ -225691,8 +225744,9 @@ components:
                 coreRulesExcused:
                 - coreRulesExcused
                 - coreRulesExcused
-                groupNumber: 5
+                groupNumber: 7
               propagateUntil: 2000-01-23T04:56:07.000+00:00
+              closeStreak: true
               propagated: true
               adoptedBy:
                 carriedForwardDuration: carriedForwardDuration
@@ -225700,7 +225754,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-                runNumber: 2
+                runNumber: 9
                 runAsAt: 2000-01-23T04:56:07.000+00:00
               status: status
             links:
@@ -225754,7 +225808,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -225774,7 +225828,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -225796,7 +225850,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -225818,7 +225872,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -225848,7 +225902,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -225949,7 +226003,7 @@ components:
                 writebackSuggestions:
                 - writebackType: writebackType
                 - writebackType: writebackType
-              countLeft: 7
+              countLeft: 3
               right:
               - itemType: itemType
                 ruleAndAttributeValues:
@@ -225963,7 +226017,7 @@ components:
                 writebackSuggestions:
                 - writebackType: writebackType
                 - writebackType: writebackType
-              countRight: 9
+              countRight: 2
             properties:
               key:
                 referenceData:
@@ -226065,6 +226119,25 @@ components:
       example:
         recResults:
         - exception:
+            streakClosed: true
+            closedBy:
+              instanceId:
+                instanceIdType: instanceIdType
+                instanceIdValue: instanceIdValue
+              exceptionStatus: exceptionStatus
+              runNumber: 5
+              runAsAt: 2000-01-23T04:56:07.000+00:00
+              id: id
+              asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+              datesReconciled:
+                rightAsAt: 2000-01-23T04:56:07.000+00:00
+                leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftAsAt: 2000-01-23T04:56:07.000+00:00
+                rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              firstRunSeen: 2
+              closureType: closureType
             asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
             asAtClosed: 2000-01-23T04:56:07.000+00:00
             closureType: closureType
@@ -226107,8 +226180,9 @@ components:
               coreRulesExcused:
               - coreRulesExcused
               - coreRulesExcused
-              groupNumber: 5
+              groupNumber: 7
             propagateUntil: 2000-01-23T04:56:07.000+00:00
+            closeStreak: true
             propagated: true
             adoptedBy:
               carriedForwardDuration: carriedForwardDuration
@@ -226116,7 +226190,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-              runNumber: 2
+              runNumber: 9
               runAsAt: 2000-01-23T04:56:07.000+00:00
             status: status
           links:
@@ -226170,7 +226244,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226190,7 +226264,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226212,7 +226286,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226234,7 +226308,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226264,7 +226338,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226365,7 +226439,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countLeft: 7
+            countLeft: 3
             right:
             - itemType: itemType
               ruleAndAttributeValues:
@@ -226379,7 +226453,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countRight: 9
+            countRight: 2
           properties:
             key:
               referenceData:
@@ -226397,6 +226471,25 @@ components:
                   - values
               key: key
         - exception:
+            streakClosed: true
+            closedBy:
+              instanceId:
+                instanceIdType: instanceIdType
+                instanceIdValue: instanceIdValue
+              exceptionStatus: exceptionStatus
+              runNumber: 5
+              runAsAt: 2000-01-23T04:56:07.000+00:00
+              id: id
+              asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+              datesReconciled:
+                rightAsAt: 2000-01-23T04:56:07.000+00:00
+                leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftAsAt: 2000-01-23T04:56:07.000+00:00
+                rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              firstRunSeen: 2
+              closureType: closureType
             asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
             asAtClosed: 2000-01-23T04:56:07.000+00:00
             closureType: closureType
@@ -226439,8 +226532,9 @@ components:
               coreRulesExcused:
               - coreRulesExcused
               - coreRulesExcused
-              groupNumber: 5
+              groupNumber: 7
             propagateUntil: 2000-01-23T04:56:07.000+00:00
+            closeStreak: true
             propagated: true
             adoptedBy:
               carriedForwardDuration: carriedForwardDuration
@@ -226448,7 +226542,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-              runNumber: 2
+              runNumber: 9
               runAsAt: 2000-01-23T04:56:07.000+00:00
             status: status
           links:
@@ -226502,7 +226596,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226522,7 +226616,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226544,7 +226638,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226566,7 +226660,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226596,7 +226690,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -226697,7 +226791,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countLeft: 7
+            countLeft: 3
             right:
             - itemType: itemType
               ruleAndAttributeValues:
@@ -226711,7 +226805,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countRight: 9
+            countRight: 2
           properties:
             key:
               referenceData:
@@ -226756,6 +226850,7 @@ components:
         decision:
           affirm: true
           propagateUntil: propagateUntil
+          closeStreak: true
           coreRulesExcused:
           - coreRulesExcused
           - coreRulesExcused
@@ -226880,6 +226975,25 @@ components:
           key:
             recResults:
             - exception:
+                streakClosed: true
+                closedBy:
+                  instanceId:
+                    instanceIdType: instanceIdType
+                    instanceIdValue: instanceIdValue
+                  exceptionStatus: exceptionStatus
+                  runNumber: 5
+                  runAsAt: 2000-01-23T04:56:07.000+00:00
+                  id: id
+                  asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                  datesReconciled:
+                    rightAsAt: 2000-01-23T04:56:07.000+00:00
+                    leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftAsAt: 2000-01-23T04:56:07.000+00:00
+                    rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  firstRunSeen: 2
+                  closureType: closureType
                 asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
                 asAtClosed: 2000-01-23T04:56:07.000+00:00
                 closureType: closureType
@@ -226922,8 +227036,9 @@ components:
                   coreRulesExcused:
                   - coreRulesExcused
                   - coreRulesExcused
-                  groupNumber: 5
+                  groupNumber: 7
                 propagateUntil: 2000-01-23T04:56:07.000+00:00
+                closeStreak: true
                 propagated: true
                 adoptedBy:
                   carriedForwardDuration: carriedForwardDuration
@@ -226931,7 +227046,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-                  runNumber: 2
+                  runNumber: 9
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                 status: status
               links:
@@ -226985,7 +227100,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227005,7 +227120,7 @@ components:
                       instanceIdType: instanceIdType
                       instanceIdValue: instanceIdValue
                     exceptionStatus: exceptionStatus
-                    runNumber: 3
+                    runNumber: 5
                     runAsAt: 2000-01-23T04:56:07.000+00:00
                     id: id
                     asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227027,7 +227142,7 @@ components:
                       instanceIdType: instanceIdType
                       instanceIdValue: instanceIdValue
                     exceptionStatus: exceptionStatus
-                    runNumber: 3
+                    runNumber: 5
                     runAsAt: 2000-01-23T04:56:07.000+00:00
                     id: id
                     asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227049,7 +227164,7 @@ components:
                       instanceIdType: instanceIdType
                       instanceIdValue: instanceIdValue
                     exceptionStatus: exceptionStatus
-                    runNumber: 3
+                    runNumber: 5
                     runAsAt: 2000-01-23T04:56:07.000+00:00
                     id: id
                     asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227079,7 +227194,7 @@ components:
                       instanceIdType: instanceIdType
                       instanceIdValue: instanceIdValue
                     exceptionStatus: exceptionStatus
-                    runNumber: 3
+                    runNumber: 5
                     runAsAt: 2000-01-23T04:56:07.000+00:00
                     id: id
                     asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227180,7 +227295,7 @@ components:
                   writebackSuggestions:
                   - writebackType: writebackType
                   - writebackType: writebackType
-                countLeft: 7
+                countLeft: 3
                 right:
                 - itemType: itemType
                   ruleAndAttributeValues:
@@ -227194,7 +227309,7 @@ components:
                   writebackSuggestions:
                   - writebackType: writebackType
                   - writebackType: writebackType
-                countRight: 9
+                countRight: 2
               properties:
                 key:
                   referenceData:
@@ -227212,6 +227327,25 @@ components:
                       - values
                   key: key
             - exception:
+                streakClosed: true
+                closedBy:
+                  instanceId:
+                    instanceIdType: instanceIdType
+                    instanceIdValue: instanceIdValue
+                  exceptionStatus: exceptionStatus
+                  runNumber: 5
+                  runAsAt: 2000-01-23T04:56:07.000+00:00
+                  id: id
+                  asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                  datesReconciled:
+                    rightAsAt: 2000-01-23T04:56:07.000+00:00
+                    leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    leftAsAt: 2000-01-23T04:56:07.000+00:00
+                    rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                    rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  firstRunSeen: 2
+                  closureType: closureType
                 asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
                 asAtClosed: 2000-01-23T04:56:07.000+00:00
                 closureType: closureType
@@ -227254,8 +227388,9 @@ components:
                   coreRulesExcused:
                   - coreRulesExcused
                   - coreRulesExcused
-                  groupNumber: 5
+                  groupNumber: 7
                 propagateUntil: 2000-01-23T04:56:07.000+00:00
+                closeStreak: true
                 propagated: true
                 adoptedBy:
                   carriedForwardDuration: carriedForwardDuration
@@ -227263,7 +227398,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-                  runNumber: 2
+                  runNumber: 9
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                 status: status
               links:
@@ -227317,7 +227452,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227337,7 +227472,7 @@ components:
                       instanceIdType: instanceIdType
                       instanceIdValue: instanceIdValue
                     exceptionStatus: exceptionStatus
-                    runNumber: 3
+                    runNumber: 5
                     runAsAt: 2000-01-23T04:56:07.000+00:00
                     id: id
                     asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227359,7 +227494,7 @@ components:
                       instanceIdType: instanceIdType
                       instanceIdValue: instanceIdValue
                     exceptionStatus: exceptionStatus
-                    runNumber: 3
+                    runNumber: 5
                     runAsAt: 2000-01-23T04:56:07.000+00:00
                     id: id
                     asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227381,7 +227516,7 @@ components:
                       instanceIdType: instanceIdType
                       instanceIdValue: instanceIdValue
                     exceptionStatus: exceptionStatus
-                    runNumber: 3
+                    runNumber: 5
                     runAsAt: 2000-01-23T04:56:07.000+00:00
                     id: id
                     asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227411,7 +227546,7 @@ components:
                       instanceIdType: instanceIdType
                       instanceIdValue: instanceIdValue
                     exceptionStatus: exceptionStatus
-                    runNumber: 3
+                    runNumber: 5
                     runAsAt: 2000-01-23T04:56:07.000+00:00
                     id: id
                     asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -227512,7 +227647,7 @@ components:
                   writebackSuggestions:
                   - writebackType: writebackType
                   - writebackType: writebackType
-                countLeft: 7
+                countLeft: 3
                 right:
                 - itemType: itemType
                   ruleAndAttributeValues:
@@ -227526,7 +227661,7 @@ components:
                   writebackSuggestions:
                   - writebackType: writebackType
                   - writebackType: writebackType
-                countRight: 9
+                countRight: 2
               properties:
                 key:
                   referenceData:
@@ -236840,11 +236975,10 @@ components:
           type: string
         nav:
           description: "The net asset value at this node, in the fund currency. It\
-            \ is the sum of the node's buckets' cumulative values, leaving out the\
-            \ reserved _unmatched_* buckets: those hold journal entry lines no bucket\
-            \ classified, which are reported for diagnosis but are not part of the\
-            \ valuation. On an estimate with unmatched lines the NAV is therefore\
-            \ less than the sum of every bucket shown. A finalised valuation point\
+            \ is the sum of the node's buckets' cumulative values, including the reserved\
+            \ _unmatched_* buckets: those hold journal entry lines no bucket classified,\
+            \ and they are part of the valuation. It therefore equals the NAV of the\
+            \ matching fund or share class breakdown. A finalised valuation point\
             \ has no unmatched amounts."
           format: double
           nullable: true
@@ -356049,6 +356183,7 @@ components:
                     byClosureType:
                       forceMatched: 1
                       accepted: 1
+                      closedBySuccessor: 1
                       cleared: 7
                   openExceptions:
                     byReviewStatus:
@@ -356065,16 +356200,16 @@ components:
                       notRequired: 3
                       reviewed: 2
                       required: 9
-                    total: 1
+                    total: 6
                     byResultType:
-                      match: 6
-                      cross: 7
+                      match: 7
+                      cross: 1
                   adopted:
                     byReviewStatus:
                       notRequired: 3
                       reviewed: 2
                       required: 9
-                    total: 1
+                    total: 4
                     closedExceptions:
                       byReviewStatus:
                         notRequired: 3
@@ -356084,6 +356219,7 @@ components:
                       byClosureType:
                         forceMatched: 1
                         accepted: 1
+                        closedBySuccessor: 1
                         cleared: 7
                     openExceptions:
                       byReviewStatus:
@@ -356096,10 +356232,10 @@ components:
                         partialCross: 7
                         break: 5
                 review:
-                  countReviewed: 4
-                  countRequired: 5
+                  countReviewed: 5
+                  countRequired: 9
                   countNotRequired: 9
-                  completionRatio: 9.369310271410669
+                  completionRatio: 6.683562403749608
                 runNumber: 6
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 datesReconciled:
@@ -356126,6 +356262,7 @@ components:
                     byClosureType:
                       forceMatched: 1
                       accepted: 1
+                      closedBySuccessor: 1
                       cleared: 7
                   openExceptions:
                     byReviewStatus:
@@ -356142,16 +356279,16 @@ components:
                       notRequired: 3
                       reviewed: 2
                       required: 9
-                    total: 1
+                    total: 6
                     byResultType:
-                      match: 6
-                      cross: 7
+                      match: 7
+                      cross: 1
                   adopted:
                     byReviewStatus:
                       notRequired: 3
                       reviewed: 2
                       required: 9
-                    total: 1
+                    total: 4
                     closedExceptions:
                       byReviewStatus:
                         notRequired: 3
@@ -356161,6 +356298,7 @@ components:
                       byClosureType:
                         forceMatched: 1
                         accepted: 1
+                        closedBySuccessor: 1
                         cleared: 7
                     openExceptions:
                       byReviewStatus:
@@ -356173,10 +356311,10 @@ components:
                         partialCross: 7
                         break: 5
                 review:
-                  countReviewed: 4
-                  countRequired: 5
+                  countReviewed: 5
+                  countRequired: 9
                   countNotRequired: 9
-                  completionRatio: 9.369310271410669
+                  completionRatio: 6.683562403749608
                 runNumber: 6
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 datesReconciled:
@@ -356263,6 +356401,7 @@ components:
                     byClosureType:
                       forceMatched: 1
                       accepted: 1
+                      closedBySuccessor: 1
                       cleared: 7
                   openExceptions:
                     byReviewStatus:
@@ -356279,16 +356418,16 @@ components:
                       notRequired: 3
                       reviewed: 2
                       required: 9
-                    total: 1
+                    total: 6
                     byResultType:
-                      match: 6
-                      cross: 7
+                      match: 7
+                      cross: 1
                   adopted:
                     byReviewStatus:
                       notRequired: 3
                       reviewed: 2
                       required: 9
-                    total: 1
+                    total: 4
                     closedExceptions:
                       byReviewStatus:
                         notRequired: 3
@@ -356298,6 +356437,7 @@ components:
                       byClosureType:
                         forceMatched: 1
                         accepted: 1
+                        closedBySuccessor: 1
                         cleared: 7
                     openExceptions:
                       byReviewStatus:
@@ -356310,10 +356450,10 @@ components:
                         partialCross: 7
                         break: 5
                 review:
-                  countReviewed: 4
-                  countRequired: 5
+                  countReviewed: 5
+                  countRequired: 9
                   countNotRequired: 9
-                  completionRatio: 9.369310271410669
+                  completionRatio: 6.683562403749608
                 runNumber: 6
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 datesReconciled:
@@ -356340,6 +356480,7 @@ components:
                     byClosureType:
                       forceMatched: 1
                       accepted: 1
+                      closedBySuccessor: 1
                       cleared: 7
                   openExceptions:
                     byReviewStatus:
@@ -356356,16 +356497,16 @@ components:
                       notRequired: 3
                       reviewed: 2
                       required: 9
-                    total: 1
+                    total: 6
                     byResultType:
-                      match: 6
-                      cross: 7
+                      match: 7
+                      cross: 1
                   adopted:
                     byReviewStatus:
                       notRequired: 3
                       reviewed: 2
                       required: 9
-                    total: 1
+                    total: 4
                     closedExceptions:
                       byReviewStatus:
                         notRequired: 3
@@ -356375,6 +356516,7 @@ components:
                       byClosureType:
                         forceMatched: 1
                         accepted: 1
+                        closedBySuccessor: 1
                         cleared: 7
                     openExceptions:
                       byReviewStatus:
@@ -356387,10 +356529,10 @@ components:
                         partialCross: 7
                         break: 5
                 review:
-                  countReviewed: 4
-                  countRequired: 5
+                  countReviewed: 5
+                  countRequired: 9
                   countNotRequired: 9
-                  completionRatio: 9.369310271410669
+                  completionRatio: 6.683562403749608
                 runNumber: 6
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 datesReconciled:
@@ -356724,6 +356866,25 @@ components:
         nextPage: nextPage
         values:
         - exception:
+            streakClosed: true
+            closedBy:
+              instanceId:
+                instanceIdType: instanceIdType
+                instanceIdValue: instanceIdValue
+              exceptionStatus: exceptionStatus
+              runNumber: 5
+              runAsAt: 2000-01-23T04:56:07.000+00:00
+              id: id
+              asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+              datesReconciled:
+                rightAsAt: 2000-01-23T04:56:07.000+00:00
+                leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftAsAt: 2000-01-23T04:56:07.000+00:00
+                rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              firstRunSeen: 2
+              closureType: closureType
             asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
             asAtClosed: 2000-01-23T04:56:07.000+00:00
             closureType: closureType
@@ -356766,8 +356927,9 @@ components:
               coreRulesExcused:
               - coreRulesExcused
               - coreRulesExcused
-              groupNumber: 5
+              groupNumber: 7
             propagateUntil: 2000-01-23T04:56:07.000+00:00
+            closeStreak: true
             propagated: true
             adoptedBy:
               carriedForwardDuration: carriedForwardDuration
@@ -356775,7 +356937,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-              runNumber: 2
+              runNumber: 9
               runAsAt: 2000-01-23T04:56:07.000+00:00
             status: status
           links:
@@ -356829,7 +356991,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -356849,7 +357011,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -356871,7 +357033,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -356893,7 +357055,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -356923,7 +357085,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -357024,7 +357186,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countLeft: 7
+            countLeft: 3
             right:
             - itemType: itemType
               ruleAndAttributeValues:
@@ -357038,7 +357200,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countRight: 9
+            countRight: 2
           properties:
             key:
               referenceData:
@@ -357056,6 +357218,25 @@ components:
                   - values
               key: key
         - exception:
+            streakClosed: true
+            closedBy:
+              instanceId:
+                instanceIdType: instanceIdType
+                instanceIdValue: instanceIdValue
+              exceptionStatus: exceptionStatus
+              runNumber: 5
+              runAsAt: 2000-01-23T04:56:07.000+00:00
+              id: id
+              asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+              datesReconciled:
+                rightAsAt: 2000-01-23T04:56:07.000+00:00
+                leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftAsAt: 2000-01-23T04:56:07.000+00:00
+                rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              firstRunSeen: 2
+              closureType: closureType
             asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
             asAtClosed: 2000-01-23T04:56:07.000+00:00
             closureType: closureType
@@ -357098,8 +357279,9 @@ components:
               coreRulesExcused:
               - coreRulesExcused
               - coreRulesExcused
-              groupNumber: 5
+              groupNumber: 7
             propagateUntil: 2000-01-23T04:56:07.000+00:00
+            closeStreak: true
             propagated: true
             adoptedBy:
               carriedForwardDuration: carriedForwardDuration
@@ -357107,7 +357289,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-              runNumber: 2
+              runNumber: 9
               runAsAt: 2000-01-23T04:56:07.000+00:00
             status: status
           links:
@@ -357161,7 +357343,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -357181,7 +357363,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -357203,7 +357385,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -357225,7 +357407,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -357255,7 +357437,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -357356,7 +357538,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countLeft: 7
+            countLeft: 3
             right:
             - itemType: itemType
               ruleAndAttributeValues:
@@ -357370,7 +357552,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countRight: 9
+            countRight: 2
           properties:
             key:
               referenceData:
@@ -357476,6 +357658,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -357492,16 +357675,16 @@ components:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 6
               byResultType:
-                match: 6
-                cross: 7
+                match: 7
+                cross: 1
             adopted:
               byReviewStatus:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 4
               closedExceptions:
                 byReviewStatus:
                   notRequired: 3
@@ -357511,6 +357694,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -357523,10 +357707,10 @@ components:
                   partialCross: 7
                   break: 5
           review:
-            countReviewed: 4
-            countRequired: 5
+            countReviewed: 5
+            countRequired: 9
             countNotRequired: 9
-            completionRatio: 9.369310271410669
+            completionRatio: 6.683562403749608
           submissions:
           - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
             asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -357561,6 +357745,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -357577,16 +357762,16 @@ components:
                   notRequired: 3
                   reviewed: 2
                   required: 9
-                total: 1
+                total: 6
                 byResultType:
-                  match: 6
-                  cross: 7
+                  match: 7
+                  cross: 1
               adopted:
                 byReviewStatus:
                   notRequired: 3
                   reviewed: 2
                   required: 9
-                total: 1
+                total: 4
                 closedExceptions:
                   byReviewStatus:
                     notRequired: 3
@@ -357596,6 +357781,7 @@ components:
                   byClosureType:
                     forceMatched: 1
                     accepted: 1
+                    closedBySuccessor: 1
                     cleared: 7
                 openExceptions:
                   byReviewStatus:
@@ -357608,10 +357794,10 @@ components:
                     partialCross: 7
                     break: 5
             review:
-              countReviewed: 4
-              countRequired: 5
+              countReviewed: 5
+              countRequired: 9
               countNotRequired: 9
-              completionRatio: 9.369310271410669
+              completionRatio: 6.683562403749608
             submissions:
             - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
               asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -357666,6 +357852,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -357682,16 +357869,16 @@ components:
                   notRequired: 3
                   reviewed: 2
                   required: 9
-                total: 1
+                total: 6
                 byResultType:
-                  match: 6
-                  cross: 7
+                  match: 7
+                  cross: 1
               adopted:
                 byReviewStatus:
                   notRequired: 3
                   reviewed: 2
                   required: 9
-                total: 1
+                total: 4
                 closedExceptions:
                   byReviewStatus:
                     notRequired: 3
@@ -357701,6 +357888,7 @@ components:
                   byClosureType:
                     forceMatched: 1
                     accepted: 1
+                    closedBySuccessor: 1
                     cleared: 7
                 openExceptions:
                   byReviewStatus:
@@ -357713,10 +357901,10 @@ components:
                     partialCross: 7
                     break: 5
             review:
-              countReviewed: 4
-              countRequired: 5
+              countReviewed: 5
+              countRequired: 9
               countNotRequired: 9
-              completionRatio: 9.369310271410669
+              completionRatio: 6.683562403749608
             submissions:
             - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
               asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -357833,6 +358021,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -357849,16 +358038,16 @@ components:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 6
               byResultType:
-                match: 6
-                cross: 7
+                match: 7
+                cross: 1
             adopted:
               byReviewStatus:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 4
               closedExceptions:
                 byReviewStatus:
                   notRequired: 3
@@ -357868,6 +358057,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -357880,10 +358070,10 @@ components:
                   partialCross: 7
                   break: 5
           review:
-            countReviewed: 4
-            countRequired: 5
+            countReviewed: 5
+            countRequired: 9
             countNotRequired: 9
-            completionRatio: 9.369310271410669
+            completionRatio: 6.683562403749608
           submissions:
           - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
             asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -357918,6 +358108,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -357934,16 +358125,16 @@ components:
                   notRequired: 3
                   reviewed: 2
                   required: 9
-                total: 1
+                total: 6
                 byResultType:
-                  match: 6
-                  cross: 7
+                  match: 7
+                  cross: 1
               adopted:
                 byReviewStatus:
                   notRequired: 3
                   reviewed: 2
                   required: 9
-                total: 1
+                total: 4
                 closedExceptions:
                   byReviewStatus:
                     notRequired: 3
@@ -357953,6 +358144,7 @@ components:
                   byClosureType:
                     forceMatched: 1
                     accepted: 1
+                    closedBySuccessor: 1
                     cleared: 7
                 openExceptions:
                   byReviewStatus:
@@ -357965,10 +358157,10 @@ components:
                     partialCross: 7
                     break: 5
             review:
-              countReviewed: 4
-              countRequired: 5
+              countReviewed: 5
+              countRequired: 9
               countNotRequired: 9
-              completionRatio: 9.369310271410669
+              completionRatio: 6.683562403749608
             submissions:
             - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
               asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -358023,6 +358215,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -358039,16 +358232,16 @@ components:
                   notRequired: 3
                   reviewed: 2
                   required: 9
-                total: 1
+                total: 6
                 byResultType:
-                  match: 6
-                  cross: 7
+                  match: 7
+                  cross: 1
               adopted:
                 byReviewStatus:
                   notRequired: 3
                   reviewed: 2
                   required: 9
-                total: 1
+                total: 4
                 closedExceptions:
                   byReviewStatus:
                     notRequired: 3
@@ -358058,6 +358251,7 @@ components:
                   byClosureType:
                     forceMatched: 1
                     accepted: 1
+                    closedBySuccessor: 1
                     cleared: 7
                 openExceptions:
                   byReviewStatus:
@@ -358070,10 +358264,10 @@ components:
                     partialCross: 7
                     break: 5
             review:
-              countReviewed: 4
-              countRequired: 5
+              countReviewed: 5
+              countRequired: 9
               countNotRequired: 9
-              completionRatio: 9.369310271410669
+              completionRatio: 6.683562403749608
             submissions:
             - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
               asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -358181,6 +358375,25 @@ components:
         values:
         - result:
             exception:
+              streakClosed: true
+              closedBy:
+                instanceId:
+                  instanceIdType: instanceIdType
+                  instanceIdValue: instanceIdValue
+                exceptionStatus: exceptionStatus
+                runNumber: 5
+                runAsAt: 2000-01-23T04:56:07.000+00:00
+                id: id
+                asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                datesReconciled:
+                  rightAsAt: 2000-01-23T04:56:07.000+00:00
+                  leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftAsAt: 2000-01-23T04:56:07.000+00:00
+                  rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                firstRunSeen: 2
+                closureType: closureType
               asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
               asAtClosed: 2000-01-23T04:56:07.000+00:00
               closureType: closureType
@@ -358223,8 +358436,9 @@ components:
                 coreRulesExcused:
                 - coreRulesExcused
                 - coreRulesExcused
-                groupNumber: 5
+                groupNumber: 7
               propagateUntil: 2000-01-23T04:56:07.000+00:00
+              closeStreak: true
               propagated: true
               adoptedBy:
                 carriedForwardDuration: carriedForwardDuration
@@ -358232,7 +358446,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-                runNumber: 2
+                runNumber: 9
                 runAsAt: 2000-01-23T04:56:07.000+00:00
               status: status
             links:
@@ -358286,7 +358500,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358306,7 +358520,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358328,7 +358542,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358350,7 +358564,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358380,7 +358594,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358481,7 +358695,7 @@ components:
                 writebackSuggestions:
                 - writebackType: writebackType
                 - writebackType: writebackType
-              countLeft: 7
+              countLeft: 3
               right:
               - itemType: itemType
                 ruleAndAttributeValues:
@@ -358495,7 +358709,7 @@ components:
                 writebackSuggestions:
                 - writebackType: writebackType
                 - writebackType: writebackType
-              countRight: 9
+              countRight: 2
             properties:
               key:
                 referenceData:
@@ -358518,6 +358732,25 @@ components:
           relation: relation
         - result:
             exception:
+              streakClosed: true
+              closedBy:
+                instanceId:
+                  instanceIdType: instanceIdType
+                  instanceIdValue: instanceIdValue
+                exceptionStatus: exceptionStatus
+                runNumber: 5
+                runAsAt: 2000-01-23T04:56:07.000+00:00
+                id: id
+                asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+                datesReconciled:
+                  rightAsAt: 2000-01-23T04:56:07.000+00:00
+                  leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  leftAsAt: 2000-01-23T04:56:07.000+00:00
+                  rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                  rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                firstRunSeen: 2
+                closureType: closureType
               asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
               asAtClosed: 2000-01-23T04:56:07.000+00:00
               closureType: closureType
@@ -358560,8 +358793,9 @@ components:
                 coreRulesExcused:
                 - coreRulesExcused
                 - coreRulesExcused
-                groupNumber: 5
+                groupNumber: 7
               propagateUntil: 2000-01-23T04:56:07.000+00:00
+              closeStreak: true
               propagated: true
               adoptedBy:
                 carriedForwardDuration: carriedForwardDuration
@@ -358569,7 +358803,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-                runNumber: 2
+                runNumber: 9
                 runAsAt: 2000-01-23T04:56:07.000+00:00
               status: status
             links:
@@ -358623,7 +358857,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358643,7 +358877,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358665,7 +358899,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358687,7 +358921,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358717,7 +358951,7 @@ components:
                     instanceIdType: instanceIdType
                     instanceIdValue: instanceIdValue
                   exceptionStatus: exceptionStatus
-                  runNumber: 3
+                  runNumber: 5
                   runAsAt: 2000-01-23T04:56:07.000+00:00
                   id: id
                   asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -358818,7 +359052,7 @@ components:
                 writebackSuggestions:
                 - writebackType: writebackType
                 - writebackType: writebackType
-              countLeft: 7
+              countLeft: 3
               right:
               - itemType: itemType
                 ruleAndAttributeValues:
@@ -358832,7 +359066,7 @@ components:
                 writebackSuggestions:
                 - writebackType: writebackType
                 - writebackType: writebackType
-              countRight: 9
+              countRight: 2
             properties:
               key:
                 referenceData:
@@ -383640,7 +383874,7 @@ components:
           notRequired: 3
           reviewed: 2
           required: 9
-        total: 1
+        total: 4
         closedExceptions:
           byReviewStatus:
             notRequired: 3
@@ -383650,6 +383884,7 @@ components:
           byClosureType:
             forceMatched: 1
             accepted: 1
+            closedBySuccessor: 1
             cleared: 7
         openExceptions:
           byReviewStatus:
@@ -383686,7 +383921,7 @@ components:
           instanceIdType: instanceIdType
           instanceIdValue: instanceIdValue
         exceptionStatus: exceptionStatus
-        runNumber: 3
+        runNumber: 5
         runAsAt: 2000-01-23T04:56:07.000+00:00
         id: id
         asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -383734,7 +383969,8 @@ components:
           type: string
         closureType:
           description: "The result's exception closure type as at the stamp. Null\
-            \ while the exception is open. Available values: Cleared, Accepted, ForceMatched."
+            \ while the exception is open. Available values: Cleared, Accepted, ForceMatched,\
+            \ ClosedBySuccessor."
           nullable: true
           type: string
       required:
@@ -384105,6 +384341,7 @@ components:
         byClosureType:
           forceMatched: 1
           accepted: 1
+          closedBySuccessor: 1
           cleared: 7
       properties:
         total:
@@ -384576,6 +384813,7 @@ components:
       example:
         forceMatched: 1
         accepted: 1
+        closedBySuccessor: 1
         cleared: 7
       properties:
         cleared:
@@ -384590,9 +384828,15 @@ components:
           description: The number of Force Matched results.
           format: int32
           type: integer
+        closedBySuccessor:
+          description: The number of results closed because a later member of their
+            streak was closed with closeStreak.
+          format: int32
+          type: integer
       required:
       - accepted
       - cleared
+      - closedBySuccessor
       - forceMatched
       type: object
     RecExceptionCountByResultType:
@@ -384677,6 +384921,7 @@ components:
                   byClosureType:
                     forceMatched: 1
                     accepted: 1
+                    closedBySuccessor: 1
                     cleared: 7
                 openExceptions:
                   byReviewStatus:
@@ -384693,16 +384938,16 @@ components:
                     notRequired: 3
                     reviewed: 2
                     required: 9
-                  total: 1
+                  total: 6
                   byResultType:
-                    match: 6
-                    cross: 7
+                    match: 7
+                    cross: 1
                 adopted:
                   byReviewStatus:
                     notRequired: 3
                     reviewed: 2
                     required: 9
-                  total: 1
+                  total: 4
                   closedExceptions:
                     byReviewStatus:
                       notRequired: 3
@@ -384712,6 +384957,7 @@ components:
                     byClosureType:
                       forceMatched: 1
                       accepted: 1
+                      closedBySuccessor: 1
                       cleared: 7
                   openExceptions:
                     byReviewStatus:
@@ -384724,10 +384970,10 @@ components:
                       partialCross: 7
                       break: 5
               review:
-                countReviewed: 4
-                countRequired: 5
+                countReviewed: 5
+                countRequired: 9
                 countNotRequired: 9
-                completionRatio: 9.369310271410669
+                completionRatio: 6.683562403749608
               runNumber: 6
               runAsAt: 2000-01-23T04:56:07.000+00:00
               datesReconciled:
@@ -384754,6 +385000,7 @@ components:
                   byClosureType:
                     forceMatched: 1
                     accepted: 1
+                    closedBySuccessor: 1
                     cleared: 7
                 openExceptions:
                   byReviewStatus:
@@ -384770,16 +385017,16 @@ components:
                     notRequired: 3
                     reviewed: 2
                     required: 9
-                  total: 1
+                  total: 6
                   byResultType:
-                    match: 6
-                    cross: 7
+                    match: 7
+                    cross: 1
                 adopted:
                   byReviewStatus:
                     notRequired: 3
                     reviewed: 2
                     required: 9
-                  total: 1
+                  total: 4
                   closedExceptions:
                     byReviewStatus:
                       notRequired: 3
@@ -384789,6 +385036,7 @@ components:
                     byClosureType:
                       forceMatched: 1
                       accepted: 1
+                      closedBySuccessor: 1
                       cleared: 7
                   openExceptions:
                     byReviewStatus:
@@ -384801,10 +385049,10 @@ components:
                       partialCross: 7
                       break: 5
               review:
-                countReviewed: 4
-                countRequired: 5
+                countReviewed: 5
+                countRequired: 9
                 countNotRequired: 9
-                completionRatio: 9.369310271410669
+                completionRatio: 6.683562403749608
               runNumber: 6
               runAsAt: 2000-01-23T04:56:07.000+00:00
               datesReconciled:
@@ -385354,8 +385602,8 @@ components:
       additionalProperties: false
       description: Match result counts broken down by result type.
       example:
-        match: 6
-        cross: 7
+        match: 7
+        cross: 1
       properties:
         match:
           description: The number of Match results.
@@ -385377,10 +385625,10 @@ components:
           notRequired: 3
           reviewed: 2
           required: 9
-        total: 1
+        total: 6
         byResultType:
-          match: 6
-          cross: 7
+          match: 7
+          cross: 1
       properties:
         total:
           description: The total number of results in this category.
@@ -387308,6 +387556,25 @@ components:
         \ and exception axes, rule values and item-level detail."
       example:
         exception:
+          streakClosed: true
+          closedBy:
+            instanceId:
+              instanceIdType: instanceIdType
+              instanceIdValue: instanceIdValue
+            exceptionStatus: exceptionStatus
+            runNumber: 5
+            runAsAt: 2000-01-23T04:56:07.000+00:00
+            id: id
+            asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+            datesReconciled:
+              rightAsAt: 2000-01-23T04:56:07.000+00:00
+              leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              leftAsAt: 2000-01-23T04:56:07.000+00:00
+              rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+            firstRunSeen: 2
+            closureType: closureType
           asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
           asAtClosed: 2000-01-23T04:56:07.000+00:00
           closureType: closureType
@@ -387350,8 +387617,9 @@ components:
             coreRulesExcused:
             - coreRulesExcused
             - coreRulesExcused
-            groupNumber: 5
+            groupNumber: 7
           propagateUntil: 2000-01-23T04:56:07.000+00:00
+          closeStreak: true
           propagated: true
           adoptedBy:
             carriedForwardDuration: carriedForwardDuration
@@ -387359,7 +387627,7 @@ components:
               instanceIdType: instanceIdType
               instanceIdValue: instanceIdValue
             asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-            runNumber: 2
+            runNumber: 9
             runAsAt: 2000-01-23T04:56:07.000+00:00
           status: status
         links:
@@ -387413,7 +387681,7 @@ components:
               instanceIdType: instanceIdType
               instanceIdValue: instanceIdValue
             exceptionStatus: exceptionStatus
-            runNumber: 3
+            runNumber: 5
             runAsAt: 2000-01-23T04:56:07.000+00:00
             id: id
             asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -387433,7 +387701,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -387455,7 +387723,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -387477,7 +387745,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -387507,7 +387775,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -387608,7 +387876,7 @@ components:
             writebackSuggestions:
             - writebackType: writebackType
             - writebackType: writebackType
-          countLeft: 7
+          countLeft: 3
           right:
           - itemType: itemType
             ruleAndAttributeValues:
@@ -387622,7 +387890,7 @@ components:
             writebackSuggestions:
             - writebackType: writebackType
             - writebackType: writebackType
-          countRight: 9
+          countRight: 2
         properties:
           key:
             referenceData:
@@ -387838,7 +388106,7 @@ components:
           instanceIdType: instanceIdType
           instanceIdValue: instanceIdValue
         asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-        runNumber: 2
+        runNumber: 9
         runAsAt: 2000-01-23T04:56:07.000+00:00
       properties:
         instanceId:
@@ -387929,6 +388197,7 @@ components:
           byClosureType:
             forceMatched: 1
             accepted: 1
+            closedBySuccessor: 1
             cleared: 7
         openExceptions:
           byReviewStatus:
@@ -387945,16 +388214,16 @@ components:
             notRequired: 3
             reviewed: 2
             required: 9
-          total: 1
+          total: 6
           byResultType:
-            match: 6
-            cross: 7
+            match: 7
+            cross: 1
         adopted:
           byReviewStatus:
             notRequired: 3
             reviewed: 2
             required: 9
-          total: 1
+          total: 4
           closedExceptions:
             byReviewStatus:
               notRequired: 3
@@ -387964,6 +388233,7 @@ components:
             byClosureType:
               forceMatched: 1
               accepted: 1
+              closedBySuccessor: 1
               cleared: 7
           openExceptions:
             byReviewStatus:
@@ -388071,7 +388341,7 @@ components:
         coreRulesExcused:
         - coreRulesExcused
         - coreRulesExcused
-        groupNumber: 5
+        groupNumber: 7
       properties:
         groupNumber:
           description: "Server-allocated, monotonic group number, unique within the\
@@ -388096,6 +388366,7 @@ components:
       example:
         affirm: true
         propagateUntil: propagateUntil
+        closeStreak: true
         coreRulesExcused:
         - coreRulesExcused
         - coreRulesExcused
@@ -388127,6 +388398,13 @@ components:
           format: dateorcutlabel
           nullable: true
           type: string
+        closeStreak:
+          description: Close the open earlier members of the target's streak as ClosedBySuccessor
+            too. Allowed only with value Accept or ForceMatch. Defaults to false.
+            Recording the decision again reopens the members it closed. Affirming
+            closes any member that has become eligible since.
+          nullable: true
+          type: boolean
       type: object
     RecResultException:
       additionalProperties: false
@@ -388134,6 +388412,25 @@ components:
         \ result types\r\n(Break, PartialMatch, PartialCross); null for Match and\
         \ Cross."
       example:
+        streakClosed: true
+        closedBy:
+          instanceId:
+            instanceIdType: instanceIdType
+            instanceIdValue: instanceIdValue
+          exceptionStatus: exceptionStatus
+          runNumber: 5
+          runAsAt: 2000-01-23T04:56:07.000+00:00
+          id: id
+          asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+          datesReconciled:
+            rightAsAt: 2000-01-23T04:56:07.000+00:00
+            leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+            leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+            leftAsAt: 2000-01-23T04:56:07.000+00:00
+            rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+            rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+          firstRunSeen: 2
+          closureType: closureType
         asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
         asAtClosed: 2000-01-23T04:56:07.000+00:00
         closureType: closureType
@@ -388159,7 +388456,7 @@ components:
           type: string
         closureType:
           description: "How the exception was closed. Non-null only when status is\
-            \ Closed. Available values: Cleared, Accepted, ForceMatched."
+            \ Closed. Available values: Cleared, Accepted, ForceMatched, ClosedBySuccessor."
           nullable: true
           type: string
         asAtClosed:
@@ -388179,8 +388476,15 @@ components:
           type: string
         instanceNextAbsent:
           $ref: '#/components/schemas/RecInstanceNextAbsent'
+        streakClosed:
+          description: True while this result closes at least one earlier member of
+            its streak as ClosedBySuccessor.
+          type: boolean
+        closedBy:
+          $ref: '#/components/schemas/RecAgedResult'
       required:
       - status
+      - streakClosed
       type: object
     RecResultExternalIdentifiersItem:
       additionalProperties: false
@@ -388458,7 +388762,7 @@ components:
           writebackSuggestions:
           - writebackType: writebackType
           - writebackType: writebackType
-        countLeft: 7
+        countLeft: 3
         right:
         - itemType: itemType
           ruleAndAttributeValues:
@@ -388472,7 +388776,7 @@ components:
           writebackSuggestions:
           - writebackType: writebackType
           - writebackType: writebackType
-        countRight: 9
+        countRight: 2
       properties:
         countLeft:
           description: The number of items grouped on the left side.
@@ -388649,8 +388953,9 @@ components:
           coreRulesExcused:
           - coreRulesExcused
           - coreRulesExcused
-          groupNumber: 5
+          groupNumber: 7
         propagateUntil: 2000-01-23T04:56:07.000+00:00
+        closeStreak: true
         propagated: true
         adoptedBy:
           carriedForwardDuration: carriedForwardDuration
@@ -388658,7 +388963,7 @@ components:
             instanceIdType: instanceIdType
             instanceIdValue: instanceIdValue
           asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-          runNumber: 2
+          runNumber: 9
           runAsAt: 2000-01-23T04:56:07.000+00:00
         status: status
       properties:
@@ -388696,7 +389001,12 @@ components:
           type: boolean
         adoptedBy:
           $ref: '#/components/schemas/RecResultAdoptedBy'
+        closeStreak:
+          description: Whether the standing decision was recorded with closeStreak.
+            False after the decision is cleared and on a propagated decision.
+          type: boolean
       required:
+      - closeStreak
       - propagated
       - status
       type: object
@@ -388756,6 +389066,7 @@ components:
             byClosureType:
               forceMatched: 1
               accepted: 1
+              closedBySuccessor: 1
               cleared: 7
           openExceptions:
             byReviewStatus:
@@ -388772,16 +389083,16 @@ components:
               notRequired: 3
               reviewed: 2
               required: 9
-            total: 1
+            total: 6
             byResultType:
-              match: 6
-              cross: 7
+              match: 7
+              cross: 1
           adopted:
             byReviewStatus:
               notRequired: 3
               reviewed: 2
               required: 9
-            total: 1
+            total: 4
             closedExceptions:
               byReviewStatus:
                 notRequired: 3
@@ -388791,6 +389102,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -388803,10 +389115,10 @@ components:
                 partialCross: 7
                 break: 5
         review:
-          countReviewed: 4
-          countRequired: 5
+          countReviewed: 5
+          countRequired: 9
           countNotRequired: 9
-          completionRatio: 9.369310271410669
+          completionRatio: 6.683562403749608
         submissions:
         - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
           asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -388841,6 +389153,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -388857,16 +389170,16 @@ components:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 6
               byResultType:
-                match: 6
-                cross: 7
+                match: 7
+                cross: 1
             adopted:
               byReviewStatus:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 4
               closedExceptions:
                 byReviewStatus:
                   notRequired: 3
@@ -388876,6 +389189,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -388888,10 +389202,10 @@ components:
                   partialCross: 7
                   break: 5
           review:
-            countReviewed: 4
-            countRequired: 5
+            countReviewed: 5
+            countRequired: 9
             countNotRequired: 9
-            completionRatio: 9.369310271410669
+            completionRatio: 6.683562403749608
           submissions:
           - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
             asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -388946,6 +389260,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -388962,16 +389277,16 @@ components:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 6
               byResultType:
-                match: 6
-                cross: 7
+                match: 7
+                cross: 1
             adopted:
               byReviewStatus:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 4
               closedExceptions:
                 byReviewStatus:
                   notRequired: 3
@@ -388981,6 +389296,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -388993,10 +389309,10 @@ components:
                   partialCross: 7
                   break: 5
           review:
-            countReviewed: 4
-            countRequired: 5
+            countReviewed: 5
+            countRequired: 9
             countNotRequired: 9
-            completionRatio: 9.369310271410669
+            completionRatio: 6.683562403749608
           submissions:
           - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
             asAtSuperseded: 2000-01-23T04:56:07.000+00:00
@@ -389333,7 +389649,7 @@ components:
             instanceIdType: instanceIdType
             instanceIdValue: instanceIdValue
           exceptionStatus: exceptionStatus
-          runNumber: 3
+          runNumber: 5
           runAsAt: 2000-01-23T04:56:07.000+00:00
           id: id
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389353,7 +389669,7 @@ components:
               instanceIdType: instanceIdType
               instanceIdValue: instanceIdValue
             exceptionStatus: exceptionStatus
-            runNumber: 3
+            runNumber: 5
             runAsAt: 2000-01-23T04:56:07.000+00:00
             id: id
             asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389375,7 +389691,7 @@ components:
               instanceIdType: instanceIdType
               instanceIdValue: instanceIdValue
             exceptionStatus: exceptionStatus
-            runNumber: 3
+            runNumber: 5
             runAsAt: 2000-01-23T04:56:07.000+00:00
             id: id
             asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389397,7 +389713,7 @@ components:
               instanceIdType: instanceIdType
               instanceIdValue: instanceIdValue
             exceptionStatus: exceptionStatus
-            runNumber: 3
+            runNumber: 5
             runAsAt: 2000-01-23T04:56:07.000+00:00
             id: id
             asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389427,7 +389743,7 @@ components:
               instanceIdType: instanceIdType
               instanceIdValue: instanceIdValue
             exceptionStatus: exceptionStatus
-            runNumber: 3
+            runNumber: 5
             runAsAt: 2000-01-23T04:56:07.000+00:00
             id: id
             asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389492,7 +389808,7 @@ components:
             instanceIdType: instanceIdType
             instanceIdValue: instanceIdValue
           exceptionStatus: exceptionStatus
-          runNumber: 3
+          runNumber: 5
           runAsAt: 2000-01-23T04:56:07.000+00:00
           id: id
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389540,6 +389856,25 @@ components:
       example:
         result:
           exception:
+            streakClosed: true
+            closedBy:
+              instanceId:
+                instanceIdType: instanceIdType
+                instanceIdValue: instanceIdValue
+              exceptionStatus: exceptionStatus
+              runNumber: 5
+              runAsAt: 2000-01-23T04:56:07.000+00:00
+              id: id
+              asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
+              datesReconciled:
+                rightAsAt: 2000-01-23T04:56:07.000+00:00
+                leftEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                leftAsAt: 2000-01-23T04:56:07.000+00:00
+                rightEffectiveAt: 2000-01-23T04:56:07.000+00:00
+                rightActivitySinceEffectiveAt: 2000-01-23T04:56:07.000+00:00
+              firstRunSeen: 2
+              closureType: closureType
             asAtClosureInvalidated: 2000-01-23T04:56:07.000+00:00
             asAtClosed: 2000-01-23T04:56:07.000+00:00
             closureType: closureType
@@ -389582,8 +389917,9 @@ components:
               coreRulesExcused:
               - coreRulesExcused
               - coreRulesExcused
-              groupNumber: 5
+              groupNumber: 7
             propagateUntil: 2000-01-23T04:56:07.000+00:00
+            closeStreak: true
             propagated: true
             adoptedBy:
               carriedForwardDuration: carriedForwardDuration
@@ -389591,7 +389927,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               asAtInstantiated: 2000-01-23T04:56:07.000+00:00
-              runNumber: 2
+              runNumber: 9
               runAsAt: 2000-01-23T04:56:07.000+00:00
             status: status
           links:
@@ -389645,7 +389981,7 @@ components:
                 instanceIdType: instanceIdType
                 instanceIdValue: instanceIdValue
               exceptionStatus: exceptionStatus
-              runNumber: 3
+              runNumber: 5
               runAsAt: 2000-01-23T04:56:07.000+00:00
               id: id
               asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389665,7 +390001,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389687,7 +390023,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389709,7 +390045,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389739,7 +390075,7 @@ components:
                   instanceIdType: instanceIdType
                   instanceIdValue: instanceIdValue
                 exceptionStatus: exceptionStatus
-                runNumber: 3
+                runNumber: 5
                 runAsAt: 2000-01-23T04:56:07.000+00:00
                 id: id
                 asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389840,7 +390176,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countLeft: 7
+            countLeft: 3
             right:
             - itemType: itemType
               ruleAndAttributeValues:
@@ -389854,7 +390190,7 @@ components:
               writebackSuggestions:
               - writebackType: writebackType
               - writebackType: writebackType
-            countRight: 9
+            countRight: 2
           properties:
             key:
               referenceData:
@@ -389909,7 +390245,7 @@ components:
             instanceIdType: instanceIdType
             instanceIdValue: instanceIdValue
           exceptionStatus: exceptionStatus
-          runNumber: 3
+          runNumber: 5
           runAsAt: 2000-01-23T04:56:07.000+00:00
           id: id
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -389952,7 +390288,7 @@ components:
             instanceIdType: instanceIdType
             instanceIdValue: instanceIdValue
           exceptionStatus: exceptionStatus
-          runNumber: 3
+          runNumber: 5
           runAsAt: 2000-01-23T04:56:07.000+00:00
           id: id
           asAtFirstSeen: 2000-01-23T04:56:07.000+00:00
@@ -390076,10 +390412,10 @@ components:
       additionalProperties: false
       description: A summary of the per-result review state across the result set.
       example:
-        countReviewed: 4
-        countRequired: 5
+        countReviewed: 5
+        countRequired: 9
         countNotRequired: 9
-        completionRatio: 9.369310271410669
+        completionRatio: 6.683562403749608
       properties:
         countReviewed:
           description: The number of results with review status Reviewed.
@@ -390276,6 +390612,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -390292,16 +390629,16 @@ components:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 6
               byResultType:
-                match: 6
-                cross: 7
+                match: 7
+                cross: 1
             adopted:
               byReviewStatus:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 4
               closedExceptions:
                 byReviewStatus:
                   notRequired: 3
@@ -390311,6 +390648,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -390323,10 +390661,10 @@ components:
                   partialCross: 7
                   break: 5
           review:
-            countReviewed: 4
-            countRequired: 5
+            countReviewed: 5
+            countRequired: 9
             countNotRequired: 9
-            completionRatio: 9.369310271410669
+            completionRatio: 6.683562403749608
           runNumber: 6
           runAsAt: 2000-01-23T04:56:07.000+00:00
           datesReconciled:
@@ -390353,6 +390691,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -390369,16 +390708,16 @@ components:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 6
               byResultType:
-                match: 6
-                cross: 7
+                match: 7
+                cross: 1
             adopted:
               byReviewStatus:
                 notRequired: 3
                 reviewed: 2
                 required: 9
-              total: 1
+              total: 4
               closedExceptions:
                 byReviewStatus:
                   notRequired: 3
@@ -390388,6 +390727,7 @@ components:
                 byClosureType:
                   forceMatched: 1
                   accepted: 1
+                  closedBySuccessor: 1
                   cleared: 7
               openExceptions:
                 byReviewStatus:
@@ -390400,10 +390740,10 @@ components:
                   partialCross: 7
                   break: 5
           review:
-            countReviewed: 4
-            countRequired: 5
+            countReviewed: 5
+            countRequired: 9
             countNotRequired: 9
-            completionRatio: 9.369310271410669
+            completionRatio: 6.683562403749608
           runNumber: 6
           runAsAt: 2000-01-23T04:56:07.000+00:00
           datesReconciled:
@@ -390457,6 +390797,7 @@ components:
             byClosureType:
               forceMatched: 1
               accepted: 1
+              closedBySuccessor: 1
               cleared: 7
           openExceptions:
             byReviewStatus:
@@ -390473,16 +390814,16 @@ components:
               notRequired: 3
               reviewed: 2
               required: 9
-            total: 1
+            total: 6
             byResultType:
-              match: 6
-              cross: 7
+              match: 7
+              cross: 1
           adopted:
             byReviewStatus:
               notRequired: 3
               reviewed: 2
               required: 9
-            total: 1
+            total: 4
             closedExceptions:
               byReviewStatus:
                 notRequired: 3
@@ -390492,6 +390833,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -390504,10 +390846,10 @@ components:
                 partialCross: 7
                 break: 5
         review:
-          countReviewed: 4
-          countRequired: 5
+          countReviewed: 5
+          countRequired: 9
           countNotRequired: 9
-          completionRatio: 9.369310271410669
+          completionRatio: 6.683562403749608
         runNumber: 6
         runAsAt: 2000-01-23T04:56:07.000+00:00
         datesReconciled:
@@ -390621,6 +390963,7 @@ components:
             byClosureType:
               forceMatched: 1
               accepted: 1
+              closedBySuccessor: 1
               cleared: 7
           openExceptions:
             byReviewStatus:
@@ -390637,16 +390980,16 @@ components:
               notRequired: 3
               reviewed: 2
               required: 9
-            total: 1
+            total: 6
             byResultType:
-              match: 6
-              cross: 7
+              match: 7
+              cross: 1
           adopted:
             byReviewStatus:
               notRequired: 3
               reviewed: 2
               required: 9
-            total: 1
+            total: 4
             closedExceptions:
               byReviewStatus:
                 notRequired: 3
@@ -390656,6 +390999,7 @@ components:
               byClosureType:
                 forceMatched: 1
                 accepted: 1
+                closedBySuccessor: 1
                 cleared: 7
             openExceptions:
               byReviewStatus:
@@ -390668,10 +391012,10 @@ components:
                 partialCross: 7
                 break: 5
         review:
-          countReviewed: 4
-          countRequired: 5
+          countReviewed: 5
+          countRequired: 9
           countNotRequired: 9
-          completionRatio: 9.369310271410669
+          completionRatio: 6.683562403749608
         submissions:
         - asAtSubmitted: 2000-01-23T04:56:07.000+00:00
           asAtSuperseded: 2000-01-23T04:56:07.000+00:00

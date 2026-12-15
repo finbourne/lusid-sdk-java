@@ -61,6 +61,10 @@ public class RecExceptionCountByClosureType {
   @SerializedName(SERIALIZED_NAME_FORCE_MATCHED)
   private Integer forceMatched;
 
+  public static final String SERIALIZED_NAME_CLOSED_BY_SUCCESSOR = "closedBySuccessor";
+  @SerializedName(SERIALIZED_NAME_CLOSED_BY_SUCCESSOR)
+  private Integer closedBySuccessor;
+
   public RecExceptionCountByClosureType() {
   }
 
@@ -127,6 +131,27 @@ public class RecExceptionCountByClosureType {
   }
 
 
+  public RecExceptionCountByClosureType closedBySuccessor(Integer closedBySuccessor) {
+    
+    this.closedBySuccessor = closedBySuccessor;
+    return this;
+  }
+
+   /**
+   * The number of results closed because a later member of their streak was closed with closeStreak.
+   * @return closedBySuccessor
+  **/
+  @jakarta.annotation.Nonnull
+  public Integer getClosedBySuccessor() {
+    return closedBySuccessor;
+  }
+
+
+  public void setClosedBySuccessor(Integer closedBySuccessor) {
+    this.closedBySuccessor = closedBySuccessor;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -139,12 +164,13 @@ public class RecExceptionCountByClosureType {
     RecExceptionCountByClosureType recExceptionCountByClosureType = (RecExceptionCountByClosureType) o;
     return Objects.equals(this.cleared, recExceptionCountByClosureType.cleared) &&
         Objects.equals(this.accepted, recExceptionCountByClosureType.accepted) &&
-        Objects.equals(this.forceMatched, recExceptionCountByClosureType.forceMatched);
+        Objects.equals(this.forceMatched, recExceptionCountByClosureType.forceMatched) &&
+        Objects.equals(this.closedBySuccessor, recExceptionCountByClosureType.closedBySuccessor);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cleared, accepted, forceMatched);
+    return Objects.hash(cleared, accepted, forceMatched, closedBySuccessor);
   }
 
   @Override
@@ -154,6 +180,7 @@ public class RecExceptionCountByClosureType {
     sb.append("    cleared: ").append(toIndentedString(cleared)).append("\n");
     sb.append("    accepted: ").append(toIndentedString(accepted)).append("\n");
     sb.append("    forceMatched: ").append(toIndentedString(forceMatched)).append("\n");
+    sb.append("    closedBySuccessor: ").append(toIndentedString(closedBySuccessor)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -179,12 +206,14 @@ public class RecExceptionCountByClosureType {
     openapiFields.add("cleared");
     openapiFields.add("accepted");
     openapiFields.add("forceMatched");
+    openapiFields.add("closedBySuccessor");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("cleared");
     openapiRequiredFields.add("accepted");
     openapiRequiredFields.add("forceMatched");
+    openapiRequiredFields.add("closedBySuccessor");
   }
 
  /**

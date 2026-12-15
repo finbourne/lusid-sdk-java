@@ -68,6 +68,10 @@ public class RecResultDecisionUpdate {
   @SerializedName(SERIALIZED_NAME_PROPAGATE_UNTIL)
   private String propagateUntil;
 
+  public static final String SERIALIZED_NAME_CLOSE_STREAK = "closeStreak";
+  @SerializedName(SERIALIZED_NAME_CLOSE_STREAK)
+  private Boolean closeStreak;
+
   public RecResultDecisionUpdate() {
   }
 
@@ -163,6 +167,27 @@ public class RecResultDecisionUpdate {
   }
 
 
+  public RecResultDecisionUpdate closeStreak(Boolean closeStreak) {
+    
+    this.closeStreak = closeStreak;
+    return this;
+  }
+
+   /**
+   * Close the open earlier members of the target&#39;s streak as ClosedBySuccessor too. Allowed only with value Accept or ForceMatch. Defaults to false. Recording the decision again reopens the members it closed. Affirming closes any member that has become eligible since.
+   * @return closeStreak
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getCloseStreak() {
+    return closeStreak;
+  }
+
+
+  public void setCloseStreak(Boolean closeStreak) {
+    this.closeStreak = closeStreak;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -176,7 +201,8 @@ public class RecResultDecisionUpdate {
     return Objects.equals(this.value, recResultDecisionUpdate.value) &&
         Objects.equals(this.affirm, recResultDecisionUpdate.affirm) &&
         Objects.equals(this.coreRulesExcused, recResultDecisionUpdate.coreRulesExcused) &&
-        Objects.equals(this.propagateUntil, recResultDecisionUpdate.propagateUntil);
+        Objects.equals(this.propagateUntil, recResultDecisionUpdate.propagateUntil) &&
+        Objects.equals(this.closeStreak, recResultDecisionUpdate.closeStreak);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -185,7 +211,7 @@ public class RecResultDecisionUpdate {
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, affirm, coreRulesExcused, propagateUntil);
+    return Objects.hash(value, affirm, coreRulesExcused, propagateUntil, closeStreak);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -203,6 +229,7 @@ public class RecResultDecisionUpdate {
     sb.append("    affirm: ").append(toIndentedString(affirm)).append("\n");
     sb.append("    coreRulesExcused: ").append(toIndentedString(coreRulesExcused)).append("\n");
     sb.append("    propagateUntil: ").append(toIndentedString(propagateUntil)).append("\n");
+    sb.append("    closeStreak: ").append(toIndentedString(closeStreak)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -229,6 +256,7 @@ public class RecResultDecisionUpdate {
     openapiFields.add("affirm");
     openapiFields.add("coreRulesExcused");
     openapiFields.add("propagateUntil");
+    openapiFields.add("closeStreak");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
