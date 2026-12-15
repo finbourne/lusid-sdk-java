@@ -108,6 +108,10 @@ public class TransactionSettlementBucket {
   @SerializedName(SERIALIZED_NAME_CUSTODIAN_ACCOUNT_ID)
   private ResourceId custodianAccountId;
 
+  public static final String SERIALIZED_NAME_TOLERANCE_DIFFERENCE_UNITS = "toleranceDifferenceUnits";
+  @SerializedName(SERIALIZED_NAME_TOLERANCE_DIFFERENCE_UNITS)
+  private java.math.BigDecimal toleranceDifferenceUnits;
+
   public TransactionSettlementBucket() {
   }
 
@@ -400,6 +404,27 @@ public class TransactionSettlementBucket {
   }
 
 
+  public TransactionSettlementBucket toleranceDifferenceUnits(java.math.BigDecimal toleranceDifferenceUnits) {
+    
+    this.toleranceDifferenceUnits = toleranceDifferenceUnits;
+    return this;
+  }
+
+   /**
+   * Where an instruction within the portfolio&#39;s settlement tolerance closed the bucket, the cash that moved less the amount owed: negative for a shortfall on a receivable, positive for a shortfall on a payable. Otherwise zero.
+   * @return toleranceDifferenceUnits
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getToleranceDifferenceUnits() {
+    return toleranceDifferenceUnits;
+  }
+
+
+  public void setToleranceDifferenceUnits(java.math.BigDecimal toleranceDifferenceUnits) {
+    this.toleranceDifferenceUnits = toleranceDifferenceUnits;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -422,7 +447,8 @@ public class TransactionSettlementBucket {
         Objects.equals(this.status, transactionSettlementBucket.status) &&
         Objects.equals(this.settlementInstructions, transactionSettlementBucket.settlementInstructions) &&
         Objects.equals(this.movements, transactionSettlementBucket.movements) &&
-        Objects.equals(this.custodianAccountId, transactionSettlementBucket.custodianAccountId);
+        Objects.equals(this.custodianAccountId, transactionSettlementBucket.custodianAccountId) &&
+        (this.toleranceDifferenceUnits.compareTo(transactionSettlementBucket.getToleranceDifferenceUnits()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -431,7 +457,7 @@ public class TransactionSettlementBucket {
 
   @Override
   public int hashCode() {
-    return Objects.hash(settlementCategory, lusidInstrumentId, instrumentScope, contractualSettlementDate, contractedUnits, settledUnits, unsettledUnits, overdueUnits, configuredSettlement, status, settlementInstructions, movements, custodianAccountId);
+    return Objects.hash(settlementCategory, lusidInstrumentId, instrumentScope, contractualSettlementDate, contractedUnits, settledUnits, unsettledUnits, overdueUnits, configuredSettlement, status, settlementInstructions, movements, custodianAccountId, toleranceDifferenceUnits);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -458,6 +484,7 @@ public class TransactionSettlementBucket {
     sb.append("    settlementInstructions: ").append(toIndentedString(settlementInstructions)).append("\n");
     sb.append("    movements: ").append(toIndentedString(movements)).append("\n");
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
+    sb.append("    toleranceDifferenceUnits: ").append(toIndentedString(toleranceDifferenceUnits)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -493,6 +520,7 @@ public class TransactionSettlementBucket {
     openapiFields.add("settlementInstructions");
     openapiFields.add("movements");
     openapiFields.add("custodianAccountId");
+    openapiFields.add("toleranceDifferenceUnits");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

@@ -14,6 +14,7 @@ import java.util.Objects;
 import com.finbourne.lusid.model.PerpetualProperty;
 import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.SettlementInLieu;
+import com.finbourne.lusid.model.SettlementToleranceOutcome;
 import com.finbourne.lusid.model.Version;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -132,6 +133,10 @@ public class TransactionSettlementInstruction {
   public static final String SERIALIZED_NAME_APPLY_TOLERANCE = "applyTolerance";
   @SerializedName(SERIALIZED_NAME_APPLY_TOLERANCE)
   private Boolean applyTolerance;
+
+  public static final String SERIALIZED_NAME_TOLERANCE_OUTCOME = "toleranceOutcome";
+  @SerializedName(SERIALIZED_NAME_TOLERANCE_OUTCOME)
+  private SettlementToleranceOutcome toleranceOutcome;
 
   public TransactionSettlementInstruction() {
   }
@@ -559,6 +564,27 @@ public class TransactionSettlementInstruction {
   }
 
 
+  public TransactionSettlementInstruction toleranceOutcome(SettlementToleranceOutcome toleranceOutcome) {
+    
+    this.toleranceOutcome = toleranceOutcome;
+    return this;
+  }
+
+   /**
+   * Get toleranceOutcome
+   * @return toleranceOutcome
+  **/
+  @jakarta.annotation.Nullable
+  public SettlementToleranceOutcome getToleranceOutcome() {
+    return toleranceOutcome;
+  }
+
+
+  public void setToleranceOutcome(SettlementToleranceOutcome toleranceOutcome) {
+    this.toleranceOutcome = toleranceOutcome;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -587,7 +613,8 @@ public class TransactionSettlementInstruction {
         Objects.equals(this.properties, transactionSettlementInstruction.properties) &&
         Objects.equals(this.version, transactionSettlementInstruction.version) &&
         Objects.equals(this.problemCode, transactionSettlementInstruction.problemCode) &&
-        Objects.equals(this.applyTolerance, transactionSettlementInstruction.applyTolerance);
+        Objects.equals(this.applyTolerance, transactionSettlementInstruction.applyTolerance) &&
+        Objects.equals(this.toleranceOutcome, transactionSettlementInstruction.toleranceOutcome);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -596,7 +623,7 @@ public class TransactionSettlementInstruction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(settlementInstructionId, instructionType, actualSettlementDate, units, transactionId, settlementCategory, lusidInstrumentId, contractualSettlementDate, subHoldingKeyOverrides, custodianAccountOverride, instrumentIdentifiers, status, instructionToPortfolioRate, settlementInLieu, isActive, properties, version, problemCode, applyTolerance);
+    return Objects.hash(settlementInstructionId, instructionType, actualSettlementDate, units, transactionId, settlementCategory, lusidInstrumentId, contractualSettlementDate, subHoldingKeyOverrides, custodianAccountOverride, instrumentIdentifiers, status, instructionToPortfolioRate, settlementInLieu, isActive, properties, version, problemCode, applyTolerance, toleranceOutcome);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -629,6 +656,7 @@ public class TransactionSettlementInstruction {
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    problemCode: ").append(toIndentedString(problemCode)).append("\n");
     sb.append("    applyTolerance: ").append(toIndentedString(applyTolerance)).append("\n");
+    sb.append("    toleranceOutcome: ").append(toIndentedString(toleranceOutcome)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -670,6 +698,7 @@ public class TransactionSettlementInstruction {
     openapiFields.add("version");
     openapiFields.add("problemCode");
     openapiFields.add("applyTolerance");
+    openapiFields.add("toleranceOutcome");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -735,6 +764,10 @@ public class TransactionSettlementInstruction {
       }
       if ((jsonObj.get("problemCode") != null && !jsonObj.get("problemCode").isJsonNull()) && !jsonObj.get("problemCode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `problemCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("problemCode").toString()));
+      }
+      // validate the optional field `toleranceOutcome`
+      if (jsonObj.get("toleranceOutcome") != null && !jsonObj.get("toleranceOutcome").isJsonNull()) {
+        SettlementToleranceOutcome.validateJsonElement(jsonObj.get("toleranceOutcome"));
       }
   }
 

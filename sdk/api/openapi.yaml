@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11025
+  version: 0.11.11028
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -80230,6 +80230,153 @@ paths:
       tags:
       - Funds
       x-fbn-apistatus: EarlyAccess
+      x-accepts: application/json
+  /api/funds/{scope}/{code}/valuationpoints/{valuationPointCode}/$recalculateapportionmentfactors:
+    post:
+      description: "Values the open period after the Valuation Point at the latest\
+        \ asAt and takes each Share Class's opening NAV\r\nplus the dealing booked\
+        \ since, which gives the factors that withholding tax on a tax transparent\
+        \ Fund's income\r\nsplits by in that period. The factors are stored against\
+        \ the Valuation Point for the NAV Type as a new version;\r\nearlier versions\
+        \ are kept. Each NAV Type has its own factors. The Valuation Point must be\
+        \ the Fund's last Final\r\nValuation Point, and the Fund must apportion by\
+        \ prior NAV plus dealing. Recalculating does not change the\r\nValuation Point\
+        \ itself."
+      operationId: RecalculateApportionmentFactors
+      parameters:
+      - description: The scope of the Fund.
+        explode: false
+        in: path
+        name: scope
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: The code of the Fund. Together with the scope this uniquely identifies
+          the Fund.
+        explode: false
+        in: path
+        name: code
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: The code of the Fund's last Final Valuation Point.
+        explode: false
+        in: path
+        name: valuationPointCode
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: "When provided, recalculates the factors of the specified NAV\
+          \ Type, otherwise the Primary NAV Type will be used."
+        explode: true
+        in: query
+        name: navTypeCode
+        required: false
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              example:
+                version: 2
+                calculatedAsAt: 2024-04-02T09:00:00.0000000+00:00
+                nodes:
+                - apportionmentMethod: AllocationMethod/default/PriorAdjustedNav
+                  members:
+                  - shareClassShortCode: A
+                    openingNav: 1000000
+                    dealing: 1000000
+                    baseValue: 2000000
+                    factor: 0.4
+                  - shareClassShortCode: B
+                    openingNav: 3000000
+                    dealing: 0
+                    baseValue: 3000000
+                    factor: 0.6
+              schema:
+                $ref: '#/components/schemas/NextPeriodApportionment'
+            application/json:
+              example:
+                version: 2
+                calculatedAsAt: 2024-04-02T09:00:00.0000000+00:00
+                nodes:
+                - apportionmentMethod: AllocationMethod/default/PriorAdjustedNav
+                  members:
+                  - shareClassShortCode: A
+                    openingNav: 1000000
+                    dealing: 1000000
+                    baseValue: 2000000
+                    factor: 0.4
+                  - shareClassShortCode: B
+                    openingNav: 3000000
+                    dealing: 0
+                    baseValue: 3000000
+                    factor: 0.6
+              schema:
+                $ref: '#/components/schemas/NextPeriodApportionment'
+            text/json:
+              example:
+                version: 2
+                calculatedAsAt: 2024-04-02T09:00:00.0000000+00:00
+                nodes:
+                - apportionmentMethod: AllocationMethod/default/PriorAdjustedNav
+                  members:
+                  - shareClassShortCode: A
+                    openingNav: 1000000
+                    dealing: 1000000
+                    baseValue: 2000000
+                    factor: 0.4
+                  - shareClassShortCode: B
+                    openingNav: 3000000
+                    dealing: 0
+                    baseValue: 3000000
+                    factor: 0.6
+              schema:
+                $ref: '#/components/schemas/NextPeriodApportionment'
+          description: "The factors recalculated against the Valuation Point, as the\
+            \ version just stored"
+        "400":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+          description: The details of the input related failure
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidProblemDetails'
+          description: Error response
+      security:
+      - oauth2: []
+      summary: "[EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment\
+        \ factors for the period after the Fund's last Final Valuation Point."
+      tags:
+      - Funds
+      x-fbn-apistatus: Experimental
       x-accepts: application/json
   /api/fundstructures:
     get:
@@ -195103,6 +195250,7 @@ paths:
                     units: 1000
                     direction: 1
                     settlementMode: External
+                  toleranceDifferenceUnits: 0
                 - settlementCategory: CashSettlement
                   lusidInstrumentId: CCY_GBP
                   instrumentScope: default
@@ -195130,6 +195278,7 @@ paths:
                     units: 1000
                     direction: -1
                     settlementMode: External
+                  toleranceDifferenceUnits: 0
               schema:
                 $ref: '#/components/schemas/TransactionSettlementStatus'
             application/json:
@@ -195152,6 +195301,7 @@ paths:
                     units: 1000
                     direction: 1
                     settlementMode: External
+                  toleranceDifferenceUnits: 0
                 - settlementCategory: CashSettlement
                   lusidInstrumentId: CCY_GBP
                   instrumentScope: default
@@ -195179,6 +195329,7 @@ paths:
                     units: 1000
                     direction: -1
                     settlementMode: External
+                  toleranceDifferenceUnits: 0
               schema:
                 $ref: '#/components/schemas/TransactionSettlementStatus'
             text/json:
@@ -195201,6 +195352,7 @@ paths:
                     units: 1000
                     direction: 1
                     settlementMode: External
+                  toleranceDifferenceUnits: 0
                 - settlementCategory: CashSettlement
                   lusidInstrumentId: CCY_GBP
                   instrumentScope: default
@@ -195228,6 +195380,7 @@ paths:
                     units: 1000
                     direction: -1
                     settlementMode: External
+                  toleranceDifferenceUnits: 0
               schema:
                 $ref: '#/components/schemas/TransactionSettlementStatus'
           description: The Transaction Settlement Status for the requested transaction.
@@ -208344,6 +208497,36 @@ components:
             displayName: displayName
             isBackfilled: true
           previousValuationPointCode: previousValuationPointCode
+          nextPeriodApportionment:
+            nodes:
+            - apportionmentMethod: apportionmentMethod
+              members:
+              - dealing: 9.785002165136461
+                baseValue: 7.3718573971919445
+                shareClassShortCode: shareClassShortCode
+                openingNav: 3.2841216543560217
+                factor: 7.726998920545485
+              - dealing: 9.785002165136461
+                baseValue: 7.3718573971919445
+                shareClassShortCode: shareClassShortCode
+                openingNav: 3.2841216543560217
+                factor: 7.726998920545485
+              allocationGroupCode: allocationGroupCode
+            - apportionmentMethod: apportionmentMethod
+              members:
+              - dealing: 9.785002165136461
+                baseValue: 7.3718573971919445
+                shareClassShortCode: shareClassShortCode
+                openingNav: 3.2841216543560217
+                factor: 7.726998920545485
+              - dealing: 9.785002165136461
+                baseValue: 7.3718573971919445
+                shareClassShortCode: shareClassShortCode
+                openingNav: 3.2841216543560217
+                factor: 7.726998920545485
+              allocationGroupCode: allocationGroupCode
+            calculatedAsAt: 2000-01-23T04:56:07.000+00:00
+            version: 1
           valuationPointCode: valuationPointCode
           type: type
           shareClassData:
@@ -209384,6 +209567,36 @@ components:
             displayName: displayName
             isBackfilled: true
           previousValuationPointCode: previousValuationPointCode
+          nextPeriodApportionment:
+            nodes:
+            - apportionmentMethod: apportionmentMethod
+              members:
+              - dealing: 9.785002165136461
+                baseValue: 7.3718573971919445
+                shareClassShortCode: shareClassShortCode
+                openingNav: 3.2841216543560217
+                factor: 7.726998920545485
+              - dealing: 9.785002165136461
+                baseValue: 7.3718573971919445
+                shareClassShortCode: shareClassShortCode
+                openingNav: 3.2841216543560217
+                factor: 7.726998920545485
+              allocationGroupCode: allocationGroupCode
+            - apportionmentMethod: apportionmentMethod
+              members:
+              - dealing: 9.785002165136461
+                baseValue: 7.3718573971919445
+                shareClassShortCode: shareClassShortCode
+                openingNav: 3.2841216543560217
+                factor: 7.726998920545485
+              - dealing: 9.785002165136461
+                baseValue: 7.3718573971919445
+                shareClassShortCode: shareClassShortCode
+                openingNav: 3.2841216543560217
+                factor: 7.726998920545485
+              allocationGroupCode: allocationGroupCode
+            calculatedAsAt: 2000-01-23T04:56:07.000+00:00
+            version: 1
           valuationPointCode: valuationPointCode
           type: type
           shareClassData:
@@ -224780,6 +224993,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -228497,6 +228716,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -328935,6 +329160,145 @@ components:
       required:
       - instrumentIdentifiers
       type: object
+    NextPeriodApportionment:
+      additionalProperties: false
+      description: "The latest apportionment factors recalculated against a final\
+        \ valuation point, for the period after it."
+      example:
+        nodes:
+        - apportionmentMethod: apportionmentMethod
+          members:
+          - dealing: 9.785002165136461
+            baseValue: 7.3718573971919445
+            shareClassShortCode: shareClassShortCode
+            openingNav: 3.2841216543560217
+            factor: 7.726998920545485
+          - dealing: 9.785002165136461
+            baseValue: 7.3718573971919445
+            shareClassShortCode: shareClassShortCode
+            openingNav: 3.2841216543560217
+            factor: 7.726998920545485
+          allocationGroupCode: allocationGroupCode
+        - apportionmentMethod: apportionmentMethod
+          members:
+          - dealing: 9.785002165136461
+            baseValue: 7.3718573971919445
+            shareClassShortCode: shareClassShortCode
+            openingNav: 3.2841216543560217
+            factor: 7.726998920545485
+          - dealing: 9.785002165136461
+            baseValue: 7.3718573971919445
+            shareClassShortCode: shareClassShortCode
+            openingNav: 3.2841216543560217
+            factor: 7.726998920545485
+          allocationGroupCode: allocationGroupCode
+        calculatedAsAt: 2000-01-23T04:56:07.000+00:00
+        version: 1
+      properties:
+        version:
+          description: The version of the factors. Each recalculation against the
+            valuation point adds a version; earlier ones are kept.
+          format: int32
+          type: integer
+        calculatedAsAt:
+          description: The asAt the factors were recalculated at.
+          format: date-time
+          type: string
+        nodes:
+          description: "The factors for the fund, and for each allocation group the\
+            \ fund apportions within."
+          items:
+            $ref: '#/components/schemas/NextPeriodApportionmentNode'
+          type: array
+      required:
+      - calculatedAsAt
+      - nodes
+      - version
+      type: object
+    NextPeriodApportionmentMember:
+      additionalProperties: false
+      description: "One share class's factor, with the opening NAV and dealing it\
+        \ comes from where its method splits by them."
+      example:
+        dealing: 9.785002165136461
+        baseValue: 7.3718573971919445
+        shareClassShortCode: shareClassShortCode
+        openingNav: 3.2841216543560217
+        factor: 7.726998920545485
+      properties:
+        shareClassShortCode:
+          description: The short code of the share class.
+          minLength: 1
+          type: string
+        openingNav:
+          description: "The share class's NAV at the valuation point, which opens\
+            \ the next period. Absent where the method does not split by it."
+          format: double
+          nullable: true
+          type: number
+        dealing:
+          description: "The share class's net dealing booked in the next period when\
+            \ the factors were recalculated: subscriptions, redemptions, switches\
+            \ and distribution reinvestments. Absent where the method does not split\
+            \ by it."
+          format: double
+          nullable: true
+          type: number
+        baseValue:
+          description: "The value the factor is the share class's part of: for prior\
+            \ NAV plus dealing, the opening NAV plus the dealing. Absent for a method\
+            \ that sets the factor directly."
+          format: double
+          nullable: true
+          type: number
+        factor:
+          description: The share class's part of the next period's income for withholding
+            tax.
+          format: double
+          type: number
+      required:
+      - factor
+      - shareClassShortCode
+      type: object
+    NextPeriodApportionmentNode:
+      additionalProperties: false
+      description: "The factors for the fund, or for one allocation group within it,\
+        \ under its apportionment method."
+      example:
+        apportionmentMethod: apportionmentMethod
+        members:
+        - dealing: 9.785002165136461
+          baseValue: 7.3718573971919445
+          shareClassShortCode: shareClassShortCode
+          openingNav: 3.2841216543560217
+          factor: 7.726998920545485
+        - dealing: 9.785002165136461
+          baseValue: 7.3718573971919445
+          shareClassShortCode: shareClassShortCode
+          openingNav: 3.2841216543560217
+          factor: 7.726998920545485
+        allocationGroupCode: allocationGroupCode
+      properties:
+        allocationGroupCode:
+          description: The allocation group the factors split within. Absent for the
+            fund's own factors.
+          nullable: true
+          type: string
+        apportionmentMethod:
+          description: The property key of the apportionment method the factors were
+            calculated by. The fund's own factors are always prior NAV plus dealing.
+          minLength: 1
+          type: string
+        members:
+          description: "Each share class's factor, with the opening NAV and dealing\
+            \ it comes from where the method splits by them."
+          items:
+            $ref: '#/components/schemas/NextPeriodApportionmentMember'
+          type: array
+      required:
+      - apportionmentMethod
+      - members
+      type: object
     NextValueInSequenceResponse:
       additionalProperties: false
       example:
@@ -417897,6 +418261,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -417964,6 +418334,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -420946,7 +421322,7 @@ components:
             scope: scope
             portfolioEntityType: portfolioEntityType
           asAt: 2000-01-23T04:56:07.000+00:00
-          limit: 7
+          limit: 3
           startActivityDate: startActivityDate
           page: page
           endActivityDate: endActivityDate
@@ -420966,7 +421342,7 @@ components:
             scope: scope
             portfolioEntityType: portfolioEntityType
           asAt: 2000-01-23T04:56:07.000+00:00
-          limit: 7
+          limit: 3
           startActivityDate: startActivityDate
           page: page
           endActivityDate: endActivityDate
@@ -420986,7 +421362,7 @@ components:
             scope: scope
             portfolioEntityType: portfolioEntityType
           asAt: 2000-01-23T04:56:07.000+00:00
-          limit: 7
+          limit: 3
           startActivityDate: startActivityDate
           page: page
           endActivityDate: endActivityDate
@@ -421004,6 +421380,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -422201,6 +422583,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -429787,6 +430175,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -431100,7 +431494,7 @@ components:
           scope: scope
           portfolioEntityType: portfolioEntityType
         asAt: 2000-01-23T04:56:07.000+00:00
-        limit: 7
+        limit: 3
         startActivityDate: startActivityDate
         page: page
         endActivityDate: endActivityDate
@@ -431669,6 +432063,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -432907,6 +433307,53 @@ components:
         overdueUnits:
           format: double
           type: number
+      type: object
+    SettlementToleranceOutcome:
+      additionalProperties: false
+      description: How a settlement instruction compared with the settlement tolerance
+        in force on its leg.
+      example:
+        thresholdBasis: thresholdBasis
+        toleranceDifference: 7.061401241503109
+        reason: reason
+        thresholdAmount: 9.301444243932576
+        direction: direction
+      properties:
+        toleranceDifference:
+          description: "The instruction's amount less the leg's open balance before\
+            \ it, in the leg's settlement currency. For a strategy-tagged transaction,\
+            \ the whole instruction less the whole open balance."
+          format: double
+          type: number
+        direction:
+          description: "'Shortfall' when less cash moved than was owed, 'Excess' when\
+            \ more did. Empty when the difference is zero. Available values: Shortfall,\
+            \ Excess."
+          nullable: true
+          type: string
+        reason:
+          description: "'WithinTolerance' when the instruction closed the leg, exactly\
+            \ or within the tolerance, 'AboveTolerance' when the difference is above\
+            \ the tolerance and the leg stays open, 'NotApplied' when the instruction\
+            \ does not apply the tolerance, or 'ZeroTolerance' when the tolerance\
+            \ in force allows no difference. A strategy's part of an instruction that\
+            \ matches the whole but not its own leg, by rounding, reads 'NotApplied'\
+            \ or 'ZeroTolerance'. Available values: WithinTolerance, AboveTolerance,\
+            \ NotApplied, ZeroTolerance."
+          nullable: true
+          type: string
+        thresholdAmount:
+          description: "The largest difference the tolerance allows on the leg, in\
+            \ the leg's settlement currency. For a percentage, the percentage of the\
+            \ leg's full contractual amount. When both limits are set, the lower of\
+            \ the two."
+          format: double
+          type: number
+        thresholdBasis:
+          description: "The limit that binds, which is the lower of the two when both\
+            \ are set: 'Absolute' or 'Percentage'. Available values: Absolute, Percentage."
+          nullable: true
+          type: string
       type: object
     SetTransactionConfigurationAlias:
       additionalProperties: false
@@ -448421,6 +448868,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -448488,6 +448941,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -448570,6 +449029,7 @@ components:
         custodianAccountId:
           code: code
           scope: scope
+        toleranceDifferenceUnits: 7.061401241503109
         unsettledUnits: 1.4658129805029452
         lusidInstrumentId: lusidInstrumentId
         settledUnits: 6.027456183070403
@@ -448637,6 +449097,13 @@ components:
           type: array
         custodianAccountId:
           $ref: '#/components/schemas/ResourceId'
+        toleranceDifferenceUnits:
+          description: "Where an instruction within the portfolio's settlement tolerance\
+            \ closed the bucket, the cash that moved less the amount owed: negative\
+            \ for a shortfall on a receivable, positive for a shortfall on a payable.\
+            \ Otherwise zero."
+          format: double
+          type: number
       required:
       - instrumentScope
       - lusidInstrumentId
@@ -448650,6 +449117,12 @@ components:
           originalSettlementCurrency: originalSettlementCurrency
           amount: 2.3021358869347655
         settlementCategory: settlementCategory
+        toleranceOutcome:
+          thresholdBasis: thresholdBasis
+          toleranceDifference: 7.061401241503109
+          reason: reason
+          thresholdAmount: 9.301444243932576
+          direction: direction
         contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
         instrumentIdentifiers:
           key: instrumentIdentifiers
@@ -448809,6 +449282,8 @@ components:
           description: Whether the portfolio's settlement tolerance may be applied
             to this instruction. Defaults to true.
           type: boolean
+        toleranceOutcome:
+          $ref: '#/components/schemas/SettlementToleranceOutcome'
       required:
       - actualSettlementDate
       - instructionType
@@ -448867,6 +449342,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -448934,6 +449415,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -449016,6 +449503,7 @@ components:
           custodianAccountId:
             code: code
             scope: scope
+          toleranceDifferenceUnits: 7.061401241503109
           unsettledUnits: 1.4658129805029452
           lusidInstrumentId: lusidInstrumentId
           settledUnits: 6.027456183070403
@@ -449026,6 +449514,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -449093,6 +449587,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -449175,6 +449675,7 @@ components:
           custodianAccountId:
             code: code
             scope: scope
+          toleranceDifferenceUnits: 7.061401241503109
           unsettledUnits: 1.4658129805029452
           lusidInstrumentId: lusidInstrumentId
           settledUnits: 6.027456183070403
@@ -449184,6 +449685,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -449251,6 +449758,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -468959,6 +469472,36 @@ components:
           displayName: displayName
           isBackfilled: true
         previousValuationPointCode: previousValuationPointCode
+        nextPeriodApportionment:
+          nodes:
+          - apportionmentMethod: apportionmentMethod
+            members:
+            - dealing: 9.785002165136461
+              baseValue: 7.3718573971919445
+              shareClassShortCode: shareClassShortCode
+              openingNav: 3.2841216543560217
+              factor: 7.726998920545485
+            - dealing: 9.785002165136461
+              baseValue: 7.3718573971919445
+              shareClassShortCode: shareClassShortCode
+              openingNav: 3.2841216543560217
+              factor: 7.726998920545485
+            allocationGroupCode: allocationGroupCode
+          - apportionmentMethod: apportionmentMethod
+            members:
+            - dealing: 9.785002165136461
+              baseValue: 7.3718573971919445
+              shareClassShortCode: shareClassShortCode
+              openingNav: 3.2841216543560217
+              factor: 7.726998920545485
+            - dealing: 9.785002165136461
+              baseValue: 7.3718573971919445
+              shareClassShortCode: shareClassShortCode
+              openingNav: 3.2841216543560217
+              factor: 7.726998920545485
+            allocationGroupCode: allocationGroupCode
+          calculatedAsAt: 2000-01-23T04:56:07.000+00:00
+          version: 1
         valuationPointCode: valuationPointCode
         type: type
         shareClassData:
@@ -469809,6 +470352,8 @@ components:
             $ref: '#/components/schemas/DeemedDisposalSelection'
           nullable: true
           type: array
+        nextPeriodApportionment:
+          $ref: '#/components/schemas/NextPeriodApportionment'
         links:
           items:
             $ref: '#/components/schemas/Link'
@@ -485261,6 +485806,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -485328,6 +485879,12 @@ components:
             originalSettlementCurrency: originalSettlementCurrency
             amount: 2.3021358869347655
           settlementCategory: settlementCategory
+          toleranceOutcome:
+            thresholdBasis: thresholdBasis
+            toleranceDifference: 7.061401241503109
+            reason: reason
+            thresholdAmount: 9.301444243932576
+            direction: direction
           contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -485655,6 +486212,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers
@@ -486837,6 +487400,12 @@ components:
               originalSettlementCurrency: originalSettlementCurrency
               amount: 2.3021358869347655
             settlementCategory: settlementCategory
+            toleranceOutcome:
+              thresholdBasis: thresholdBasis
+              toleranceDifference: 7.061401241503109
+              reason: reason
+              thresholdAmount: 9.301444243932576
+              direction: direction
             contractualSettlementDate: 2000-01-23T04:56:07.000+00:00
             instrumentIdentifiers:
               key: instrumentIdentifiers

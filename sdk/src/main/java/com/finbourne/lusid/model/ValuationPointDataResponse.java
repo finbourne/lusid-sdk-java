@@ -18,6 +18,7 @@ import com.finbourne.lusid.model.DeemedDisposalSelection;
 import com.finbourne.lusid.model.FundDetails;
 import com.finbourne.lusid.model.FundValuationPointData;
 import com.finbourne.lusid.model.Link;
+import com.finbourne.lusid.model.NextPeriodApportionment;
 import com.finbourne.lusid.model.PartnerInterestShare;
 import com.finbourne.lusid.model.ShareClassData;
 import com.finbourne.lusid.model.StagedModificationsInfo;
@@ -131,6 +132,10 @@ public class ValuationPointDataResponse {
   public static final String SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS = "applyDeemedDisposals";
   @SerializedName(SERIALIZED_NAME_APPLY_DEEMED_DISPOSALS)
   private List<DeemedDisposalSelection> applyDeemedDisposals;
+
+  public static final String SERIALIZED_NAME_NEXT_PERIOD_APPORTIONMENT = "nextPeriodApportionment";
+  @SerializedName(SERIALIZED_NAME_NEXT_PERIOD_APPORTIONMENT)
+  private NextPeriodApportionment nextPeriodApportionment;
 
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
@@ -552,6 +557,27 @@ public class ValuationPointDataResponse {
   }
 
 
+  public ValuationPointDataResponse nextPeriodApportionment(NextPeriodApportionment nextPeriodApportionment) {
+    
+    this.nextPeriodApportionment = nextPeriodApportionment;
+    return this;
+  }
+
+   /**
+   * Get nextPeriodApportionment
+   * @return nextPeriodApportionment
+  **/
+  @jakarta.annotation.Nullable
+  public NextPeriodApportionment getNextPeriodApportionment() {
+    return nextPeriodApportionment;
+  }
+
+
+  public void setNextPeriodApportionment(NextPeriodApportionment nextPeriodApportionment) {
+    this.nextPeriodApportionment = nextPeriodApportionment;
+  }
+
+
   public ValuationPointDataResponse links(List<Link> links) {
     
     this.links = links;
@@ -608,6 +634,7 @@ public class ValuationPointDataResponse {
         Objects.equals(this.bucketSetSeeds, valuationPointDataResponse.bucketSetSeeds) &&
         Objects.equals(this.partnerInterestShares, valuationPointDataResponse.partnerInterestShares) &&
         Objects.equals(this.applyDeemedDisposals, valuationPointDataResponse.applyDeemedDisposals) &&
+        Objects.equals(this.nextPeriodApportionment, valuationPointDataResponse.nextPeriodApportionment) &&
         Objects.equals(this.links, valuationPointDataResponse.links);
   }
 
@@ -617,7 +644,7 @@ public class ValuationPointDataResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, type, status, fundDetails, fundValuationPointData, shareClassData, valuationPointCode, previousValuationPointCode, apportionmentResults, bucketSetResults, stagedModifications, isBackfilled, applyClearDown, diagnostics, bucketSetSeeds, partnerInterestShares, applyDeemedDisposals, links);
+    return Objects.hash(href, type, status, fundDetails, fundValuationPointData, shareClassData, valuationPointCode, previousValuationPointCode, apportionmentResults, bucketSetResults, stagedModifications, isBackfilled, applyClearDown, diagnostics, bucketSetSeeds, partnerInterestShares, applyDeemedDisposals, nextPeriodApportionment, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -648,6 +675,7 @@ public class ValuationPointDataResponse {
     sb.append("    bucketSetSeeds: ").append(toIndentedString(bucketSetSeeds)).append("\n");
     sb.append("    partnerInterestShares: ").append(toIndentedString(partnerInterestShares)).append("\n");
     sb.append("    applyDeemedDisposals: ").append(toIndentedString(applyDeemedDisposals)).append("\n");
+    sb.append("    nextPeriodApportionment: ").append(toIndentedString(nextPeriodApportionment)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -688,6 +716,7 @@ public class ValuationPointDataResponse {
     openapiFields.add("bucketSetSeeds");
     openapiFields.add("partnerInterestShares");
     openapiFields.add("applyDeemedDisposals");
+    openapiFields.add("nextPeriodApportionment");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -835,6 +864,10 @@ public class ValuationPointDataResponse {
             DeemedDisposalSelection.validateJsonElement(jsonArrayapplyDeemedDisposals.get(i));
           };
         }
+      }
+      // validate the optional field `nextPeriodApportionment`
+      if (jsonObj.get("nextPeriodApportionment") != null && !jsonObj.get("nextPeriodApportionment").isJsonNull()) {
+        NextPeriodApportionment.validateJsonElement(jsonObj.get("nextPeriodApportionment"));
       }
       if (jsonObj.get("links") != null && !jsonObj.get("links").isJsonNull()) {
         JsonArray jsonArraylinks = jsonObj.getAsJsonArray("links");
