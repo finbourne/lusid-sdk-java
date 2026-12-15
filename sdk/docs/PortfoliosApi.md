@@ -4,6 +4,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**batchUpsertHoldingEntitlements**](PortfoliosApi.md#batchUpsertHoldingEntitlements) | **POST** /api/portfolios/holdingentitlements/$batchUpsert | [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements |
 | [**batchUpsertPortfolioAccessMetadata**](PortfoliosApi.md#batchUpsertPortfolioAccessMetadata) | **PUT** /api/portfolios/metadata | [EARLY ACCESS] BatchUpsertPortfolioAccessMetadata: Upsert multiple Portfolio Access Metadata Rules to multiple Portfolios |
 | [**deleteHoldingEntitlement**](PortfoliosApi.md#deleteHoldingEntitlement) | **DELETE** /api/portfolios/{scope}/{code}/holdingentitlements/{holdingEntitlementId} | [EARLY ACCESS] DeleteHoldingEntitlement: [EARLY ACCESS] Delete Holding Entitlement |
 | [**deleteInstrumentEventInstruction**](PortfoliosApi.md#deleteInstrumentEventInstruction) | **DELETE** /api/portfolios/{scope}/{code}/instrumenteventinstructions/{instrumentEventInstructionId} | [EARLY ACCESS] DeleteInstrumentEventInstruction: Delete Instrument Event Instruction |
@@ -42,6 +43,99 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**upsertPortfolioProperties**](PortfoliosApi.md#upsertPortfolioProperties) | **POST** /api/portfolios/{scope}/{code}/properties | UpsertPortfolioProperties: Upsert portfolio properties |
 | [**upsertPortfolioReturns**](PortfoliosApi.md#upsertPortfolioReturns) | **POST** /api/portfolios/{scope}/{code}/returns/{returnScope}/{returnCode} | UpsertPortfolioReturns: Upsert Returns |
 
+
+
+## batchUpsertHoldingEntitlements
+
+> HoldingEntitlementsResponse batchUpsertHoldingEntitlements(requestBody, portfolioEffectiveAt)
+
+[EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
+
+Create or update holding entitlements across many portfolios in one request. Each item names its portfolio and carries one entitlement. A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing. An item that fails validation, or that names a portfolio that does not exist or that the caller cannot write to, fails on its own, and the response lists it with the reason. All the other items are written together or not at all: if the write fails, including because another request changed one of the portfolios at the same time, the request fails and no entitlement is stored. Note: it is important to check the response body for failures, as any failure of an item still returns a 200 status code. A request of more than 2000 entitlements, or naming more than 500 portfolios, is refused as a whole. An entitlement equal to the stored one is not written again, so the same request can be sent again.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.PortfoliosApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class PortfoliosApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // PortfoliosApi apiInstance = apiFactory.build(PortfoliosApi.class);
+
+        PortfoliosApi apiInstance = ApiFactoryBuilder.build(fileName).build(PortfoliosApi.class);
+        Map<String, PortfolioHoldingEntitlementRequest> requestBody = new HashMap(); // Map<String, PortfolioHoldingEntitlementRequest> | The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller's choosing.
+        String portfolioEffectiveAt = "portfolioEffectiveAt_example"; // String | The effective date at which the portfolios will be resolved. Defaults to current time if not specified.
+        try {
+            // uncomment the below to set overrides at the request level
+            // HoldingEntitlementsResponse result = apiInstance.batchUpsertHoldingEntitlements(requestBody, portfolioEffectiveAt).execute(opts);
+
+            HoldingEntitlementsResponse result = apiInstance.batchUpsertHoldingEntitlements(requestBody, portfolioEffectiveAt).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling PortfoliosApi#batchUpsertHoldingEntitlements");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **requestBody** | [**Map&lt;String, PortfolioHoldingEntitlementRequest&gt;**](PortfolioHoldingEntitlementRequest.md)| The entitlements to be upserted, each with its portfolio, keyed by a correlation id of the caller&#39;s choosing. | |
+| **portfolioEffectiveAt** | **String**| The effective date at which the portfolios will be resolved. Defaults to current time if not specified. | [optional] |
+
+### Return type
+
+[**HoldingEntitlementsResponse**](HoldingEntitlementsResponse.md)
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The newly inserted or updated holding entitlements, and the items that could not be |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 
 ## batchUpsertPortfolioAccessMetadata
@@ -3300,7 +3394,7 @@ public class PortfoliosApiExample {
 
 [EARLY ACCESS] UpsertHoldingEntitlements: [EARLY ACCESS] Upsert Holding Entitlements
 
-Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.
+Create or update holding entitlements on a portfolio. A holding entitlement states what one holding receives  under a corporate action, in the client&#39;s own figures, and is booked at its ex date.  A holding is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys for every sub-holding key of the portfolio and no other key. LUSID turns the key into the id of the holding, giving the holding an id where it has none, and stores the entitlement as if that id had been sent. LUSID does not check that the portfolio has the holding: an entitlement for an id or a key that names no holding is stored and books nothing.
 
 ### Example
 

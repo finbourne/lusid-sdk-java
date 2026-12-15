@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **dividendCurrency** | **String** | The payment currency for this CashElection. | [default to String]
 **paymentDate** | [**OffsetDateTime**](OffsetDateTime.md) | Optional option-level payment date. When set, it takes precedence over the event-level payment date; when omitted, the event-level payment date applies. | [optional] [default to OffsetDateTime]
 **rateBreakdown** | [**List&lt;RateBreakdownComponent&gt;**](RateBreakdownComponent.md) | Optional tax-characterised payout lines for this election (CashDividendEvent only). When absent or empty, the election produces a single standard payment. | [optional] [default to List<RateBreakdownComponent>]
+**instalments** | [**List&lt;CashDividendInstalment&gt;**](CashDividendInstalment.md) | Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election&#39;s dividendRate, the event&#39;s paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate. | [optional] [default to List<CashDividendInstalment>]
 
 ```java
 import com.finbourne.lusid.model.CashElection;
@@ -30,6 +31,7 @@ Boolean IsDefault = true;
 String DividendCurrency = "example DividendCurrency";
 @jakarta.annotation.Nullable OffsetDateTime PaymentDate = OffsetDateTime.now();
 @jakarta.annotation.Nullable List<RateBreakdownComponent> RateBreakdown = new List<RateBreakdownComponent>();
+@jakarta.annotation.Nullable List<CashDividendInstalment> Instalments = new List<CashDividendInstalment>();
 
 
 CashElection cashElectionInstance = new CashElection()
@@ -41,7 +43,8 @@ CashElection cashElectionInstance = new CashElection()
     .IsDefault(IsDefault)
     .DividendCurrency(DividendCurrency)
     .PaymentDate(PaymentDate)
-    .RateBreakdown(RateBreakdown);
+    .RateBreakdown(RateBreakdown)
+    .Instalments(Instalments);
 ```
 
 

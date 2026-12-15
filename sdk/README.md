@@ -666,6 +666,7 @@ Class | Method | HTTP request | Description
 *PortfolioGroupsApi* | [**updatePortfolioGroup**](docs/PortfolioGroupsApi.md#updateportfoliogroup) | **PUT** /api/portfoliogroups/{scope}/{code} | [EARLY ACCESS] UpdatePortfolioGroup: Update portfolio group
 *PortfolioGroupsApi* | [**upsertGroupProperties**](docs/PortfolioGroupsApi.md#upsertgroupproperties) | **POST** /api/portfoliogroups/{scope}/{code}/properties/$upsert | [EARLY ACCESS] UpsertGroupProperties: Upsert group properties
 *PortfolioGroupsApi* | [**upsertPortfolioGroupAccessMetadata**](docs/PortfolioGroupsApi.md#upsertportfoliogroupaccessmetadata) | **PUT** /api/portfoliogroups/{scope}/{code}/metadata/{metadataKey} | UpsertPortfolioGroupAccessMetadata: Upsert a Portfolio Group Access Metadata entry associated with a specific metadataKey. This creates or updates the data in LUSID.
+*PortfoliosApi* | [**batchUpsertHoldingEntitlements**](docs/PortfoliosApi.md#batchupsertholdingentitlements) | **POST** /api/portfolios/holdingentitlements/$batchUpsert | [EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch Upsert Holding Entitlements
 *PortfoliosApi* | [**batchUpsertPortfolioAccessMetadata**](docs/PortfoliosApi.md#batchupsertportfolioaccessmetadata) | **PUT** /api/portfolios/metadata | [EARLY ACCESS] BatchUpsertPortfolioAccessMetadata: Upsert multiple Portfolio Access Metadata Rules to multiple Portfolios
 *PortfoliosApi* | [**deleteHoldingEntitlement**](docs/PortfoliosApi.md#deleteholdingentitlement) | **DELETE** /api/portfolios/{scope}/{code}/holdingentitlements/{holdingEntitlementId} | [EARLY ACCESS] DeleteHoldingEntitlement: [EARLY ACCESS] Delete Holding Entitlement
 *PortfoliosApi* | [**deleteInstrumentEventInstruction**](docs/PortfoliosApi.md#deleteinstrumenteventinstruction) | **DELETE** /api/portfolios/{scope}/{code}/instrumenteventinstructions/{instrumentEventInstructionId} | [EARLY ACCESS] DeleteInstrumentEventInstruction: Delete Instrument Event Instruction
@@ -1334,6 +1335,7 @@ Class | Method | HTTP request | Description
  - [CashDependency](docs/CashDependency.md)
  - [CashDistributionFromNonEligibleSecuritiesSalesEvent](docs/CashDistributionFromNonEligibleSecuritiesSalesEvent.md)
  - [CashDividendEvent](docs/CashDividendEvent.md)
+ - [CashDividendInstalment](docs/CashDividendInstalment.md)
  - [CashElection](docs/CashElection.md)
  - [CashFlowDetail](docs/CashFlowDetail.md)
  - [CashFlowEvent](docs/CashFlowEvent.md)
@@ -2450,6 +2452,7 @@ Class | Method | HTTP request | Description
  - [PortfolioGroupSearchResult](docs/PortfolioGroupSearchResult.md)
  - [PortfolioHolding](docs/PortfolioHolding.md)
  - [PortfolioHoldingDataset](docs/PortfolioHoldingDataset.md)
+ - [PortfolioHoldingEntitlementRequest](docs/PortfolioHoldingEntitlementRequest.md)
  - [PortfolioHoldingResult](docs/PortfolioHoldingResult.md)
  - [PortfolioId](docs/PortfolioId.md)
  - [PortfolioIdComplianceParameter](docs/PortfolioIdComplianceParameter.md)

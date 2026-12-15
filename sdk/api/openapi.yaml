@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11035
+  version: 0.11.11039
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -36338,9 +36338,11 @@ paths:
       x-accepts: application/json
   /api/compositeportfolios/{scope}/{code}/constituents:
     post:
-      description: "Add a constituent to a composite portfolio. The constituent contributes\
-        \ its whole history, so it joins no\r\nlater than its own creation date, which\
-        \ is taken when no FromDate is supplied."
+      description: "Add a constituent to a composite portfolio from a date, or end\
+        \ a constituent's membership at a date. Supply\r\nFromDate, or neither date,\
+        \ to add the constituent from that date or from its creation date. Supply\
+        \ ToDate\r\nalone to end the constituent's open membership at that date. FromDate\
+        \ and ToDate must not be supplied\r\ntogether."
       operationId: ChangeCompositePortfolioMembership
       parameters:
       - description: The scope of the composite portfolio.
@@ -128329,6 +128331,432 @@ paths:
       x-fbn-apistatus: Experimental
       x-content-type: application/json-patch+json
       x-accepts: application/json
+  /api/portfolios/holdingentitlements/$batchUpsert:
+    post:
+      description: "Create or update holding entitlements across many portfolios in\
+        \ one request. Each item names its portfolio and carries one entitlement.\
+        \ A holding is named either by its HoldingId, or by its Currency and a value\
+        \ in SubHoldingKeys for every sub-holding key of the portfolio and no other\
+        \ key. LUSID turns the key into the id of the holding, giving the holding\
+        \ an id where it has none, and stores the entitlement as if that id had been\
+        \ sent. LUSID does not check that the portfolio has the holding: an entitlement\
+        \ for an id or a key that names no holding is stored and books nothing. An\
+        \ item that fails validation, or that names a portfolio that does not exist\
+        \ or that the caller cannot write to, fails on its own, and the response lists\
+        \ it with the reason. All the other items are written together or not at all:\
+        \ if the write fails, including because another request changed one of the\
+        \ portfolios at the same time, the request fails and no entitlement is stored.\
+        \ Note: it is important to check the response body for failures, as any failure\
+        \ of an item still returns a 200 status code. A request of more than 2000\
+        \ entitlements, or naming more than 500 portfolios, is refused as a whole.\
+        \ An entitlement equal to the stored one is not written again, so the same\
+        \ request can be sent again."
+      operationId: BatchUpsertHoldingEntitlements
+      parameters:
+      - description: The effective date at which the portfolios will be resolved.
+          Defaults to current time if not specified.
+        explode: true
+        in: query
+        name: portfolioEffectiveAt
+        required: false
+        schema:
+          format: dateorcutlabel
+          maxLength: 6000
+          minLength: 0
+          type: string
+        style: form
+      requestBody:
+        content:
+          application/json-patch+json:
+            example:
+              request:
+                portfolioId:
+                  scope: ExampleScope
+                  code: ExampleCode
+                holdingEntitlement:
+                  holdingEntitlementId: ExampleEntitlementId
+                  holdingId: 123456789
+                  instrumentScope: default
+                  instrumentId: LUID_00003D4X
+                  exDate: 2020-01-01T00:00:00.0000000+00:00
+                  paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                  description: Rights issue
+                  parentUnitsRetained: 1000
+                  legs:
+                  - legId: rights
+                    instrumentScope: default
+                    instrumentId: LUID_00003D4Y
+                    units: 250
+                    costFraction: 0.1
+                    treatment: CarryCost
+                  - legId: cash
+                    amount: 300
+                    settlementCurrency: GBP
+                    treatment: ReceiveDividendIncome
+              requestByKeys:
+                portfolioId:
+                  scope: ExampleScope
+                  code: ExampleCode
+                holdingEntitlement:
+                  holdingEntitlementId: ExampleEntitlementIdByKeys
+                  instrumentScope: default
+                  instrumentId: LUID_00003D4X
+                  exDate: 2020-01-01T00:00:00.0000000+00:00
+                  paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                  description: Final dividend
+                  legs:
+                  - legId: cash
+                    amount: 300
+                    settlementCurrency: GBP
+                    treatment: ReceiveDividendIncome
+                  subHoldingKeys:
+                    Transaction/strategies/quantsignal:
+                      key: Transaction/strategies/quantsignal
+                      value:
+                        labelValue: Momentum
+                  currency: GBP
+            schema:
+              additionalProperties:
+                $ref: '#/components/schemas/PortfolioHoldingEntitlementRequest'
+              type: object
+          application/json:
+            example:
+              request:
+                portfolioId:
+                  scope: ExampleScope
+                  code: ExampleCode
+                holdingEntitlement:
+                  holdingEntitlementId: ExampleEntitlementId
+                  holdingId: 123456789
+                  instrumentScope: default
+                  instrumentId: LUID_00003D4X
+                  exDate: 2020-01-01T00:00:00.0000000+00:00
+                  paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                  description: Rights issue
+                  parentUnitsRetained: 1000
+                  legs:
+                  - legId: rights
+                    instrumentScope: default
+                    instrumentId: LUID_00003D4Y
+                    units: 250
+                    costFraction: 0.1
+                    treatment: CarryCost
+                  - legId: cash
+                    amount: 300
+                    settlementCurrency: GBP
+                    treatment: ReceiveDividendIncome
+              requestByKeys:
+                portfolioId:
+                  scope: ExampleScope
+                  code: ExampleCode
+                holdingEntitlement:
+                  holdingEntitlementId: ExampleEntitlementIdByKeys
+                  instrumentScope: default
+                  instrumentId: LUID_00003D4X
+                  exDate: 2020-01-01T00:00:00.0000000+00:00
+                  paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                  description: Final dividend
+                  legs:
+                  - legId: cash
+                    amount: 300
+                    settlementCurrency: GBP
+                    treatment: ReceiveDividendIncome
+                  subHoldingKeys:
+                    Transaction/strategies/quantsignal:
+                      key: Transaction/strategies/quantsignal
+                      value:
+                        labelValue: Momentum
+                  currency: GBP
+            schema:
+              additionalProperties:
+                $ref: '#/components/schemas/PortfolioHoldingEntitlementRequest'
+              type: object
+          text/json:
+            example:
+              request:
+                portfolioId:
+                  scope: ExampleScope
+                  code: ExampleCode
+                holdingEntitlement:
+                  holdingEntitlementId: ExampleEntitlementId
+                  holdingId: 123456789
+                  instrumentScope: default
+                  instrumentId: LUID_00003D4X
+                  exDate: 2020-01-01T00:00:00.0000000+00:00
+                  paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                  description: Rights issue
+                  parentUnitsRetained: 1000
+                  legs:
+                  - legId: rights
+                    instrumentScope: default
+                    instrumentId: LUID_00003D4Y
+                    units: 250
+                    costFraction: 0.1
+                    treatment: CarryCost
+                  - legId: cash
+                    amount: 300
+                    settlementCurrency: GBP
+                    treatment: ReceiveDividendIncome
+              requestByKeys:
+                portfolioId:
+                  scope: ExampleScope
+                  code: ExampleCode
+                holdingEntitlement:
+                  holdingEntitlementId: ExampleEntitlementIdByKeys
+                  instrumentScope: default
+                  instrumentId: LUID_00003D4X
+                  exDate: 2020-01-01T00:00:00.0000000+00:00
+                  paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                  description: Final dividend
+                  legs:
+                  - legId: cash
+                    amount: 300
+                    settlementCurrency: GBP
+                    treatment: ReceiveDividendIncome
+                  subHoldingKeys:
+                    Transaction/strategies/quantsignal:
+                      key: Transaction/strategies/quantsignal
+                      value:
+                        labelValue: Momentum
+                  currency: GBP
+            schema:
+              additionalProperties:
+                $ref: '#/components/schemas/PortfolioHoldingEntitlementRequest'
+              type: object
+          application/*+json:
+            example:
+              request:
+                portfolioId:
+                  scope: ExampleScope
+                  code: ExampleCode
+                holdingEntitlement:
+                  holdingEntitlementId: ExampleEntitlementId
+                  holdingId: 123456789
+                  instrumentScope: default
+                  instrumentId: LUID_00003D4X
+                  exDate: 2020-01-01T00:00:00.0000000+00:00
+                  paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                  description: Rights issue
+                  parentUnitsRetained: 1000
+                  legs:
+                  - legId: rights
+                    instrumentScope: default
+                    instrumentId: LUID_00003D4Y
+                    units: 250
+                    costFraction: 0.1
+                    treatment: CarryCost
+                  - legId: cash
+                    amount: 300
+                    settlementCurrency: GBP
+                    treatment: ReceiveDividendIncome
+              requestByKeys:
+                portfolioId:
+                  scope: ExampleScope
+                  code: ExampleCode
+                holdingEntitlement:
+                  holdingEntitlementId: ExampleEntitlementIdByKeys
+                  instrumentScope: default
+                  instrumentId: LUID_00003D4X
+                  exDate: 2020-01-01T00:00:00.0000000+00:00
+                  paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                  description: Final dividend
+                  legs:
+                  - legId: cash
+                    amount: 300
+                    settlementCurrency: GBP
+                    treatment: ReceiveDividendIncome
+                  subHoldingKeys:
+                    Transaction/strategies/quantsignal:
+                      key: Transaction/strategies/quantsignal
+                      value:
+                        labelValue: Momentum
+                  currency: GBP
+            schema:
+              additionalProperties:
+                $ref: '#/components/schemas/PortfolioHoldingEntitlementRequest'
+              type: object
+        description: "The entitlements to be upserted, each with its portfolio, keyed\
+          \ by a correlation id of the caller's choosing."
+        required: true
+      responses:
+        "200":
+          content:
+            text/plain:
+              example:
+                values:
+                  success:
+                    holdingEntitlementId: ExampleEntitlementId
+                    portfolioId:
+                      scope: ExampleScope
+                      code: ExampleCode
+                    holdingId: 123456789
+                    instrumentScope: default
+                    instrumentId: LUID_00003D4X
+                    exDate: 2020-01-01T00:00:00.0000000+00:00
+                    paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                    recordDate: 2020-01-02T00:00:00.0000000+00:00
+                    description: Rights issue
+                    parentUnitsRetained: 1000
+                    transactionProperties: {}
+                    legs:
+                    - legId: rights
+                      instrumentScope: default
+                      instrumentId: LUID_00003D4Y
+                      units: 250
+                      costFraction: 0.1
+                      treatment: CarryCost
+                      transactionProperties: {}
+                    - legId: cash
+                      amount: 300
+                      settlementCurrency: GBP
+                      treatment: ReceiveDividendIncome
+                      transactionProperties: {}
+                    version:
+                      effectiveFrom: 2020-01-01T00:00:00.0000000+00:00
+                      asAtDate: 2020-01-01T00:00:00.0000000+00:00
+                      asAtCreated: 2020-01-01T00:00:00.0000000+00:00
+                      userIdCreated: UserId
+                      requestIdCreated: RequestId
+                      reasonCreated: ""
+                      asAtModified: 2020-01-01T00:00:00.0000000+00:00
+                      userIdModified: UserId
+                      requestIdModified: RequestId
+                      reasonModified: ""
+                      asAtVersionNumber: 1
+                      entityUniqueId: 41ad555a-7585-41b7-a057-af27c760e145
+                    href: http://www.example.com/
+                failed:
+                  failure:
+                    detail: Example Failure
+              schema:
+                $ref: '#/components/schemas/HoldingEntitlementsResponse'
+            application/json:
+              example:
+                values:
+                  success:
+                    holdingEntitlementId: ExampleEntitlementId
+                    portfolioId:
+                      scope: ExampleScope
+                      code: ExampleCode
+                    holdingId: 123456789
+                    instrumentScope: default
+                    instrumentId: LUID_00003D4X
+                    exDate: 2020-01-01T00:00:00.0000000+00:00
+                    paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                    recordDate: 2020-01-02T00:00:00.0000000+00:00
+                    description: Rights issue
+                    parentUnitsRetained: 1000
+                    transactionProperties: {}
+                    legs:
+                    - legId: rights
+                      instrumentScope: default
+                      instrumentId: LUID_00003D4Y
+                      units: 250
+                      costFraction: 0.1
+                      treatment: CarryCost
+                      transactionProperties: {}
+                    - legId: cash
+                      amount: 300
+                      settlementCurrency: GBP
+                      treatment: ReceiveDividendIncome
+                      transactionProperties: {}
+                    version:
+                      effectiveFrom: 2020-01-01T00:00:00.0000000+00:00
+                      asAtDate: 2020-01-01T00:00:00.0000000+00:00
+                      asAtCreated: 2020-01-01T00:00:00.0000000+00:00
+                      userIdCreated: UserId
+                      requestIdCreated: RequestId
+                      reasonCreated: ""
+                      asAtModified: 2020-01-01T00:00:00.0000000+00:00
+                      userIdModified: UserId
+                      requestIdModified: RequestId
+                      reasonModified: ""
+                      asAtVersionNumber: 1
+                      entityUniqueId: 41ad555a-7585-41b7-a057-af27c760e145
+                    href: http://www.example.com/
+                failed:
+                  failure:
+                    detail: Example Failure
+              schema:
+                $ref: '#/components/schemas/HoldingEntitlementsResponse'
+            text/json:
+              example:
+                values:
+                  success:
+                    holdingEntitlementId: ExampleEntitlementId
+                    portfolioId:
+                      scope: ExampleScope
+                      code: ExampleCode
+                    holdingId: 123456789
+                    instrumentScope: default
+                    instrumentId: LUID_00003D4X
+                    exDate: 2020-01-01T00:00:00.0000000+00:00
+                    paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                    recordDate: 2020-01-02T00:00:00.0000000+00:00
+                    description: Rights issue
+                    parentUnitsRetained: 1000
+                    transactionProperties: {}
+                    legs:
+                    - legId: rights
+                      instrumentScope: default
+                      instrumentId: LUID_00003D4Y
+                      units: 250
+                      costFraction: 0.1
+                      treatment: CarryCost
+                      transactionProperties: {}
+                    - legId: cash
+                      amount: 300
+                      settlementCurrency: GBP
+                      treatment: ReceiveDividendIncome
+                      transactionProperties: {}
+                    version:
+                      effectiveFrom: 2020-01-01T00:00:00.0000000+00:00
+                      asAtDate: 2020-01-01T00:00:00.0000000+00:00
+                      asAtCreated: 2020-01-01T00:00:00.0000000+00:00
+                      userIdCreated: UserId
+                      requestIdCreated: RequestId
+                      reasonCreated: ""
+                      asAtModified: 2020-01-01T00:00:00.0000000+00:00
+                      userIdModified: UserId
+                      requestIdModified: RequestId
+                      reasonModified: ""
+                      asAtVersionNumber: 1
+                      entityUniqueId: 41ad555a-7585-41b7-a057-af27c760e145
+                    href: http://www.example.com/
+                failed:
+                  failure:
+                    detail: Example Failure
+              schema:
+                $ref: '#/components/schemas/HoldingEntitlementsResponse'
+          description: "The newly inserted or updated holding entitlements, and the\
+            \ items that could not be"
+        "400":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+          description: The details of the input related failure
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidProblemDetails'
+          description: Error response
+      security:
+      - oauth2: []
+      summary: "[EARLY ACCESS] BatchUpsertHoldingEntitlements: [EARLY ACCESS] Batch\
+        \ Upsert Holding Entitlements"
+      tags:
+      - Portfolios
+      x-fbn-apistatus: EarlyAccess
+      x-content-type: application/json-patch+json
+      x-accepts: application/json
   /api/portfolios/mapping:
     get:
       description: Lists all mappings this user is entitled to see
@@ -130504,7 +130932,13 @@ paths:
     post:
       description: "Create or update holding entitlements on a portfolio. A holding\
         \ entitlement states what one holding receives\r\nunder a corporate action,\
-        \ in the client's own figures, and is booked at its ex date."
+        \ in the client's own figures, and is booked at its ex date.\r\nA holding\
+        \ is named either by its HoldingId, or by its Currency and a value in SubHoldingKeys\
+        \ for every sub-holding key of the portfolio and no other key. LUSID turns\
+        \ the key into the id of the holding, giving the holding an id where it has\
+        \ none, and stores the entitlement as if that id had been sent. LUSID does\
+        \ not check that the portfolio has the holding: an entitlement for an id or\
+        \ a key that names no holding is stored and books nothing."
       operationId: UpsertHoldingEntitlements
       parameters:
       - description: The scope of the portfolio.
@@ -130578,6 +131012,24 @@ paths:
                   amount: 300
                   settlementCurrency: GBP
                   treatment: ReceiveDividendIncome
+              requestByKeys:
+                holdingEntitlementId: ExampleEntitlementIdByKeys
+                instrumentScope: default
+                instrumentId: LUID_00003D4X
+                exDate: 2020-01-01T00:00:00.0000000+00:00
+                paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                description: Final dividend
+                legs:
+                - legId: cash
+                  amount: 300
+                  settlementCurrency: GBP
+                  treatment: ReceiveDividendIncome
+                subHoldingKeys:
+                  Transaction/strategies/quantsignal:
+                    key: Transaction/strategies/quantsignal
+                    value:
+                      labelValue: Momentum
+                currency: GBP
             schema:
               additionalProperties:
                 $ref: '#/components/schemas/HoldingEntitlementRequest'
@@ -130604,6 +131056,24 @@ paths:
                   amount: 300
                   settlementCurrency: GBP
                   treatment: ReceiveDividendIncome
+              requestByKeys:
+                holdingEntitlementId: ExampleEntitlementIdByKeys
+                instrumentScope: default
+                instrumentId: LUID_00003D4X
+                exDate: 2020-01-01T00:00:00.0000000+00:00
+                paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                description: Final dividend
+                legs:
+                - legId: cash
+                  amount: 300
+                  settlementCurrency: GBP
+                  treatment: ReceiveDividendIncome
+                subHoldingKeys:
+                  Transaction/strategies/quantsignal:
+                    key: Transaction/strategies/quantsignal
+                    value:
+                      labelValue: Momentum
+                currency: GBP
             schema:
               additionalProperties:
                 $ref: '#/components/schemas/HoldingEntitlementRequest'
@@ -130630,6 +131100,24 @@ paths:
                   amount: 300
                   settlementCurrency: GBP
                   treatment: ReceiveDividendIncome
+              requestByKeys:
+                holdingEntitlementId: ExampleEntitlementIdByKeys
+                instrumentScope: default
+                instrumentId: LUID_00003D4X
+                exDate: 2020-01-01T00:00:00.0000000+00:00
+                paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                description: Final dividend
+                legs:
+                - legId: cash
+                  amount: 300
+                  settlementCurrency: GBP
+                  treatment: ReceiveDividendIncome
+                subHoldingKeys:
+                  Transaction/strategies/quantsignal:
+                    key: Transaction/strategies/quantsignal
+                    value:
+                      labelValue: Momentum
+                currency: GBP
             schema:
               additionalProperties:
                 $ref: '#/components/schemas/HoldingEntitlementRequest'
@@ -130656,6 +131144,24 @@ paths:
                   amount: 300
                   settlementCurrency: GBP
                   treatment: ReceiveDividendIncome
+              requestByKeys:
+                holdingEntitlementId: ExampleEntitlementIdByKeys
+                instrumentScope: default
+                instrumentId: LUID_00003D4X
+                exDate: 2020-01-01T00:00:00.0000000+00:00
+                paymentDate: 2020-01-15T00:00:00.0000000+00:00
+                description: Final dividend
+                legs:
+                - legId: cash
+                  amount: 300
+                  settlementCurrency: GBP
+                  treatment: ReceiveDividendIncome
+                subHoldingKeys:
+                  Transaction/strategies/quantsignal:
+                    key: Transaction/strategies/quantsignal
+                    value:
+                      labelValue: Momentum
+                currency: GBP
             schema:
               additionalProperties:
                 $ref: '#/components/schemas/HoldingEntitlementRequest'
@@ -149152,7 +149658,7 @@ paths:
               allowPartialMatching: true
               supplementalAttributes:
               - attributeName: Custodian
-                leftFormula: "Properties[Custody/default/CustodianCode]"
+                leftFormula: "Properties[Holding/Custody/CustodianCode]"
                 rightFormula: custodian
               populateResultProperties:
               - propertyKey: RecResult/Recs/RemediationQueue
@@ -149214,7 +149720,7 @@ paths:
               allowPartialMatching: true
               supplementalAttributes:
               - attributeName: Custodian
-                leftFormula: "Properties[Custody/default/CustodianCode]"
+                leftFormula: "Properties[Holding/Custody/CustodianCode]"
                 rightFormula: custodian
               populateResultProperties:
               - propertyKey: RecResult/Recs/RemediationQueue
@@ -149276,7 +149782,7 @@ paths:
               allowPartialMatching: true
               supplementalAttributes:
               - attributeName: Custodian
-                leftFormula: "Properties[Custody/default/CustodianCode]"
+                leftFormula: "Properties[Holding/Custody/CustodianCode]"
                 rightFormula: custodian
               populateResultProperties:
               - propertyKey: RecResult/Recs/RemediationQueue
@@ -149338,7 +149844,7 @@ paths:
               allowPartialMatching: true
               supplementalAttributes:
               - attributeName: Custodian
-                leftFormula: "Properties[Custody/default/CustodianCode]"
+                leftFormula: "Properties[Holding/Custody/CustodianCode]"
                 rightFormula: custodian
               populateResultProperties:
               - propertyKey: RecResult/Recs/RemediationQueue
@@ -149408,7 +149914,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -149477,7 +149983,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -149546,7 +150052,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -149757,7 +150263,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -149826,7 +150332,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -149895,7 +150401,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -150015,7 +150521,7 @@ paths:
               allowPartialMatching: true
               supplementalAttributes:
               - attributeName: Custodian
-                leftFormula: "Properties[Custody/default/CustodianCode]"
+                leftFormula: "Properties[Holding/Custody/CustodianCode]"
                 rightFormula: custodian
               populateResultProperties:
               - propertyKey: RecResult/Recs/RemediationQueue
@@ -150074,7 +150580,7 @@ paths:
               allowPartialMatching: true
               supplementalAttributes:
               - attributeName: Custodian
-                leftFormula: "Properties[Custody/default/CustodianCode]"
+                leftFormula: "Properties[Holding/Custody/CustodianCode]"
                 rightFormula: custodian
               populateResultProperties:
               - propertyKey: RecResult/Recs/RemediationQueue
@@ -150133,7 +150639,7 @@ paths:
               allowPartialMatching: true
               supplementalAttributes:
               - attributeName: Custodian
-                leftFormula: "Properties[Custody/default/CustodianCode]"
+                leftFormula: "Properties[Holding/Custody/CustodianCode]"
                 rightFormula: custodian
               populateResultProperties:
               - propertyKey: RecResult/Recs/RemediationQueue
@@ -150192,7 +150698,7 @@ paths:
               allowPartialMatching: true
               supplementalAttributes:
               - attributeName: Custodian
-                leftFormula: "Properties[Custody/default/CustodianCode]"
+                leftFormula: "Properties[Holding/Custody/CustodianCode]"
                 rightFormula: custodian
               populateResultProperties:
               - propertyKey: RecResult/Recs/RemediationQueue
@@ -150262,7 +150768,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -150331,7 +150837,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -150400,7 +150906,7 @@ paths:
                 allowPartialMatching: true
                 supplementalAttributes:
                 - attributeName: Custodian
-                  leftFormula: "Properties[Custody/default/CustodianCode]"
+                  leftFormula: "Properties[Holding/Custody/CustodianCode]"
                   rightFormula: custodian
                 populateResultProperties:
                 - propertyKey: RecResult/Recs/RemediationQueue
@@ -243189,6 +243695,36 @@ components:
         - instrumentEventType
         type: object
       description: A cash distribution paid out to shareholders.
+    CashDividendInstalment:
+      additionalProperties: false
+      description: "One instalment of a CashElection on a CashDividendEvent: a part\
+        \ of the election's dividend rate that pays on\r\nits own date. An instalment\
+        \ whose payment date is not yet announced stays on the event and counts toward\
+        \ the\r\nelection's rate, but books nothing until the date is added."
+      properties:
+        instalmentKey:
+          description: "Identity of the instalment within its election, unique per\
+            \ election. Carried into the generated transaction id, so amending one\
+            \ instalment leaves the others' transactions unchanged."
+          maxLength: 64
+          minLength: 1
+          type: string
+        dividendRate:
+          description: "Per-unit amount of this instalment, in the parent election's\
+            \ dividend currency."
+          format: double
+          type: number
+        paymentDate:
+          description: "The date this instalment pays, on or after the event's exDate.\
+            \ Omit it while the date is not yet announced: the instalment then books\
+            \ nothing until the event is upserted again with the date."
+          format: date-time
+          nullable: true
+          type: string
+      required:
+      - dividendRate
+      - instalmentKey
+      type: object
     CashElection:
       additionalProperties: false
       description: Cash election for Events that result in a cash payment.
@@ -243236,6 +243772,19 @@ components:
             \ a single standard payment."
           items:
             $ref: '#/components/schemas/RateBreakdownComponent'
+          nullable: true
+          type: array
+        instalments:
+          description: "Optional instalments for this election (CashDividendEvent\
+            \ only). Each pays its part of the dividend rate on its own payment date,\
+            \ as its own transaction. The instalment rates must sum to the election's\
+            \ dividendRate, the event's paymentDate must be the latest instalment\
+            \ paymentDate, and at least one instalment must be dated. An instalment\
+            \ without a paymentDate books nothing until the date is added. When absent\
+            \ or empty, the election pays once on its payment date. Not combined with\
+            \ rateBreakdown or with an election-level paymentDate."
+          items:
+            $ref: '#/components/schemas/CashDividendInstalment'
           nullable: true
           type: array
       required:
@@ -245343,14 +245892,28 @@ components:
         portfolioId:
           code: code
           scope: scope
+        toDate: 2000-01-23T04:56:07.000+00:00
       properties:
         portfolioId:
           $ref: '#/components/schemas/ResourceId'
         fromDate:
-          description: "The effective date from which the constituent contributes\
-            \ to the composite portfolio. Defaults to the constituent's creation date,\
-            \ and must not be later than it, because a constituent contributes its\
-            \ whole history."
+          description: The effective date from which the constituent is a member of
+            the composite portfolio. Defaults to the constituent's creation date.
+            A date later than the constituent's creation date is accepted only when
+            the constituent has every sub-holding key of the composite portfolio.
+            The date must not be earlier than the end of an earlier membership of
+            the same constituent. Must not be supplied together with ToDate.
+          format: date-time
+          nullable: true
+          type: string
+        toDate:
+          description: "The effective date at which the constituent's open membership\
+            \ of the composite portfolio ends. When supplied, FromDate must not be\
+            \ supplied. The constituent is a member up to but not including this date,\
+            \ which must be later than the date the membership starts and later than\
+            \ the creation date of the composite portfolio. An end is accepted only\
+            \ when the constituent has every sub-holding key of the composite portfolio.\
+            \ When not supplied, the constituent is added."
           format: date-time
           nullable: true
           type: string
@@ -256542,10 +257105,10 @@ components:
         portfolioId:
           $ref: '#/components/schemas/ResourceId'
         fromDate:
-          description: "The effective date from which the constituent contributes\
-            \ to the composite portfolio. Defaults to the constituent's creation date,\
-            \ and must not be later than it, because a constituent contributes its\
-            \ whole history."
+          description: The effective date from which the constituent is a member of
+            the composite portfolio. Defaults to the constituent's creation date.
+            A date later than the constituent's creation date is accepted only when
+            the constituent has every sub-holding key of the composite portfolio.
           format: date-time
           nullable: true
           type: string
@@ -260035,7 +260598,7 @@ components:
           type: string
         constituents:
           description: The portfolios that the composite portfolio composes. At least
-            one is required. Each constituent contributes its whole history.
+            one is required.
           items:
             $ref: '#/components/schemas/CompositePortfolioConstituentRequest'
           maxItems: 1000
@@ -260045,7 +260608,8 @@ components:
           description: "The original creation date. Defaults to the earliest creation\
             \ date of the constituents if not specified, because the composite portfolio\
             \ cannot exist before the first of the portfolios it composes. A constituent\
-            \ created later contributes from its own creation date."
+            \ created later contributes from its own creation date unless its membership\
+            \ starts later."
           format: date-time
           nullable: true
           type: string
@@ -304420,6 +304984,22 @@ components:
       example:
         parentUnitsDelivered: 1.4658129805029452
         parentCostAdjustment: 5.962133916683182
+        subHoldingKeys:
+          key:
+            referenceData:
+              key:
+                stringValue: stringValue
+                numericValue: 6.027456183070403
+            value:
+              metricValue:
+                unit: unit
+                value: 0.8008281904610115
+              labelValue: labelValue
+              labelValueSet:
+                values:
+                - values
+                - values
+            key: key
         capitalAdjustmentSpread: capitalAdjustmentSpread
         instrumentScope: instrumentScope
         transactionProperties:
@@ -304500,6 +305080,7 @@ components:
           costFraction: 0.23021358869347652
         holdingEntitlementId: holdingEntitlementId
         recordDate: 2000-01-23T04:56:07.000+00:00
+        currency: currency
         paymentDate: 2000-01-23T04:56:07.000+00:00
         parentLotSelection: parentLotSelection
       properties:
@@ -304512,8 +305093,12 @@ components:
           type: string
         holdingId:
           description: "The id of the holding the entitlement is for, as the holdings\
-            \ endpoints report it"
+            \ endpoints report it. Give either this or the Currency and SubHoldingKeys\
+            \ of the holding, and not both. LUSID does not check that the portfolio\
+            \ has the holding: an entitlement for an id that names no holding is stored\
+            \ and books nothing"
           format: int64
+          nullable: true
           type: integer
         instrumentScope:
           description: The scope of the holding's instrument
@@ -304618,10 +305203,34 @@ components:
             $ref: '#/components/schemas/EntitlementLegRequest'
           nullable: true
           type: array
+        subHoldingKeys:
+          additionalProperties:
+            $ref: '#/components/schemas/PerpetualProperty'
+          description: "The value of each sub-holding key of the portfolio for the\
+            \ holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code},\
+            \ for example 'Transaction/strategies/quantsignal', in the same form as\
+            \ the sub-holding keys of a holding adjustment. A value must be given\
+            \ for every sub-holding key of the portfolio and for no other property;\
+            \ for a portfolio with no sub-holding keys, give none. The value must\
+            \ be a label or a number, written as the transactions of the holding state\
+            \ it. A holding whose transactions leave a sub-holding key unset cannot\
+            \ be named this way. Not allowed with a HoldingId. LUSID does not check\
+            \ that the portfolio has the holding: an entitlement for a holding that\
+            \ does not exist is stored and books nothing"
+          nullable: true
+          type: object
+        currency:
+          description: "The currency of the holding the entitlement is for, as an\
+            \ upper case ISO 4217 code such as USD. Required where no HoldingId is\
+            \ given, and not allowed with one. Together with the instrument and the\
+            \ SubHoldingKeys it names the holding. LUSID does not check that the portfolio\
+            \ has the holding: an entitlement for a holding that does not exist is\
+            \ stored and books nothing"
+          nullable: true
+          type: string
       required:
       - exDate
       - holdingEntitlementId
-      - holdingId
       - instrumentId
       - instrumentScope
       - paymentDate
@@ -372766,6 +373375,125 @@ components:
           description: Whether to expand holdings to their underlying tax lots. Defaults
             to false.
           type: boolean
+      type: object
+    PortfolioHoldingEntitlementRequest:
+      additionalProperties: false
+      description: "A holding entitlement to create or update, with the portfolio\
+        \ it belongs to."
+      example:
+        portfolioId:
+          code: code
+          scope: scope
+        holdingEntitlement:
+          parentUnitsDelivered: 1.4658129805029452
+          parentCostAdjustment: 5.962133916683182
+          subHoldingKeys:
+            key:
+              referenceData:
+                key:
+                  stringValue: stringValue
+                  numericValue: 6.027456183070403
+              value:
+                metricValue:
+                  unit: unit
+                  value: 0.8008281904610115
+                labelValue: labelValue
+                labelValueSet:
+                  values:
+                  - values
+                  - values
+              key: key
+          capitalAdjustmentSpread: capitalAdjustmentSpread
+          instrumentScope: instrumentScope
+          transactionProperties:
+            key:
+              referenceData:
+                key:
+                  stringValue: stringValue
+                  numericValue: 6.027456183070403
+              value:
+                metricValue:
+                  unit: unit
+                  value: 0.8008281904610115
+                labelValue: labelValue
+                labelValueSet:
+                  values:
+                  - values
+                  - values
+              key: key
+          instrumentId: instrumentId
+          announcementDate: 2000-01-23T04:56:07.000+00:00
+          description: description
+          childLotTreatment: childLotTreatment
+          parentUnitsRetained: 6.027456183070403
+          holdingId: 0
+          exDate: 2000-01-23T04:56:07.000+00:00
+          legs:
+          - treatment: treatment
+            cashPaid: 7.061401241503109
+            amount: 3.616076749251911
+            settlementCurrency: settlementCurrency
+            instrumentScope: instrumentScope
+            transactionProperties:
+              key:
+                referenceData:
+                  key:
+                    stringValue: stringValue
+                    numericValue: 6.027456183070403
+                value:
+                  metricValue:
+                    unit: unit
+                    value: 0.8008281904610115
+                  labelValue: labelValue
+                  labelValueSet:
+                    values:
+                    - values
+                    - values
+                key: key
+            instrumentId: instrumentId
+            price: 9.301444243932576
+            legId: legId
+            units: 5.637376656633329
+            costFraction: 0.23021358869347652
+          - treatment: treatment
+            cashPaid: 7.061401241503109
+            amount: 3.616076749251911
+            settlementCurrency: settlementCurrency
+            instrumentScope: instrumentScope
+            transactionProperties:
+              key:
+                referenceData:
+                  key:
+                    stringValue: stringValue
+                    numericValue: 6.027456183070403
+                value:
+                  metricValue:
+                    unit: unit
+                    value: 0.8008281904610115
+                  labelValue: labelValue
+                  labelValueSet:
+                    values:
+                    - values
+                    - values
+                key: key
+            instrumentId: instrumentId
+            price: 9.301444243932576
+            legId: legId
+            units: 5.637376656633329
+            costFraction: 0.23021358869347652
+          holdingEntitlementId: holdingEntitlementId
+          recordDate: 2000-01-23T04:56:07.000+00:00
+          currency: currency
+          paymentDate: 2000-01-23T04:56:07.000+00:00
+          parentLotSelection: parentLotSelection
+      properties:
+        portfolioId:
+          $ref: '#/components/schemas/ResourceId'
+        holdingEntitlement:
+          $ref: '#/components/schemas/HoldingEntitlementRequest'
+      required:
+      - holdingEntitlement
+      - portfolioId
       type: object
     PortfolioHoldingResult:
       additionalProperties: false

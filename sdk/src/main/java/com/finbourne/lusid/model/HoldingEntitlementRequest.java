@@ -125,6 +125,14 @@ public class HoldingEntitlementRequest {
   @SerializedName(SERIALIZED_NAME_LEGS)
   private List<EntitlementLegRequest> legs;
 
+  public static final String SERIALIZED_NAME_SUB_HOLDING_KEYS = "subHoldingKeys";
+  @SerializedName(SERIALIZED_NAME_SUB_HOLDING_KEYS)
+  private Map<String, PerpetualProperty> subHoldingKeys;
+
+  public static final String SERIALIZED_NAME_CURRENCY = "currency";
+  @SerializedName(SERIALIZED_NAME_CURRENCY)
+  private String currency;
+
   public HoldingEntitlementRequest() {
   }
 
@@ -156,10 +164,10 @@ public class HoldingEntitlementRequest {
   }
 
    /**
-   * The id of the holding the entitlement is for, as the holdings endpoints report it
+   * The id of the holding the entitlement is for, as the holdings endpoints report it. Give either this or the Currency and SubHoldingKeys of the holding, and not both. LUSID does not check that the portfolio has the holding: an entitlement for an id that names no holding is stored and books nothing
    * @return holdingId
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public Long getHoldingId() {
     return holdingId;
   }
@@ -501,6 +509,56 @@ public class HoldingEntitlementRequest {
   }
 
 
+  public HoldingEntitlementRequest subHoldingKeys(Map<String, PerpetualProperty> subHoldingKeys) {
+    
+    this.subHoldingKeys = subHoldingKeys;
+    return this;
+  }
+
+  public HoldingEntitlementRequest putSubHoldingKeysItem(String key, PerpetualProperty subHoldingKeysItem) {
+    if (this.subHoldingKeys == null) {
+      this.subHoldingKeys = new HashMap<>();
+    }
+    this.subHoldingKeys.put(key, subHoldingKeysItem);
+    return this;
+  }
+
+   /**
+   * The value of each sub-holding key of the portfolio for the holding the entitlement is for, identified by a key in the format {domain}/{scope}/{code}, for example &#39;Transaction/strategies/quantsignal&#39;, in the same form as the sub-holding keys of a holding adjustment. A value must be given for every sub-holding key of the portfolio and for no other property; for a portfolio with no sub-holding keys, give none. The value must be a label or a number, written as the transactions of the holding state it. A holding whose transactions leave a sub-holding key unset cannot be named this way. Not allowed with a HoldingId. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing
+   * @return subHoldingKeys
+  **/
+  @jakarta.annotation.Nullable
+  public Map<String, PerpetualProperty> getSubHoldingKeys() {
+    return subHoldingKeys;
+  }
+
+
+  public void setSubHoldingKeys(Map<String, PerpetualProperty> subHoldingKeys) {
+    this.subHoldingKeys = subHoldingKeys;
+  }
+
+
+  public HoldingEntitlementRequest currency(String currency) {
+    
+    this.currency = currency;
+    return this;
+  }
+
+   /**
+   * The currency of the holding the entitlement is for, as an upper case ISO 4217 code such as USD. Required where no HoldingId is given, and not allowed with one. Together with the instrument and the SubHoldingKeys it names the holding. LUSID does not check that the portfolio has the holding: an entitlement for a holding that does not exist is stored and books nothing
+   * @return currency
+  **/
+  @jakarta.annotation.Nullable
+  public String getCurrency() {
+    return currency;
+  }
+
+
+  public void setCurrency(String currency) {
+    this.currency = currency;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -527,7 +585,9 @@ public class HoldingEntitlementRequest {
         Objects.equals(this.childLotTreatment, holdingEntitlementRequest.childLotTreatment) &&
         Objects.equals(this.capitalAdjustmentSpread, holdingEntitlementRequest.capitalAdjustmentSpread) &&
         Objects.equals(this.transactionProperties, holdingEntitlementRequest.transactionProperties) &&
-        Objects.equals(this.legs, holdingEntitlementRequest.legs);
+        Objects.equals(this.legs, holdingEntitlementRequest.legs) &&
+        Objects.equals(this.subHoldingKeys, holdingEntitlementRequest.subHoldingKeys) &&
+        Objects.equals(this.currency, holdingEntitlementRequest.currency);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -536,7 +596,7 @@ public class HoldingEntitlementRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(holdingEntitlementId, holdingId, instrumentScope, instrumentId, exDate, paymentDate, announcementDate, recordDate, description, parentUnitsRetained, parentUnitsDelivered, parentCostAdjustment, parentLotSelection, childLotTreatment, capitalAdjustmentSpread, transactionProperties, legs);
+    return Objects.hash(holdingEntitlementId, holdingId, instrumentScope, instrumentId, exDate, paymentDate, announcementDate, recordDate, description, parentUnitsRetained, parentUnitsDelivered, parentCostAdjustment, parentLotSelection, childLotTreatment, capitalAdjustmentSpread, transactionProperties, legs, subHoldingKeys, currency);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -567,6 +627,8 @@ public class HoldingEntitlementRequest {
     sb.append("    capitalAdjustmentSpread: ").append(toIndentedString(capitalAdjustmentSpread)).append("\n");
     sb.append("    transactionProperties: ").append(toIndentedString(transactionProperties)).append("\n");
     sb.append("    legs: ").append(toIndentedString(legs)).append("\n");
+    sb.append("    subHoldingKeys: ").append(toIndentedString(subHoldingKeys)).append("\n");
+    sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -606,11 +668,12 @@ public class HoldingEntitlementRequest {
     openapiFields.add("capitalAdjustmentSpread");
     openapiFields.add("transactionProperties");
     openapiFields.add("legs");
+    openapiFields.add("subHoldingKeys");
+    openapiFields.add("currency");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("holdingEntitlementId");
-    openapiRequiredFields.add("holdingId");
     openapiRequiredFields.add("instrumentScope");
     openapiRequiredFields.add("instrumentId");
     openapiRequiredFields.add("exDate");
@@ -671,6 +734,9 @@ public class HoldingEntitlementRequest {
             EntitlementLegRequest.validateJsonElement(jsonArraylegs.get(i));
           };
         }
+      }
+      if ((jsonObj.get("currency") != null && !jsonObj.get("currency").isJsonNull()) && !jsonObj.get("currency").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `currency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("currency").toString()));
       }
   }
 

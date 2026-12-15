@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.CashDividendInstalment;
 import com.finbourne.lusid.model.RateBreakdownComponent;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -89,6 +90,10 @@ public class CashElection {
   public static final String SERIALIZED_NAME_RATE_BREAKDOWN = "rateBreakdown";
   @SerializedName(SERIALIZED_NAME_RATE_BREAKDOWN)
   private List<RateBreakdownComponent> rateBreakdown;
+
+  public static final String SERIALIZED_NAME_INSTALMENTS = "instalments";
+  @SerializedName(SERIALIZED_NAME_INSTALMENTS)
+  private List<CashDividendInstalment> instalments;
 
   public CashElection() {
   }
@@ -290,6 +295,35 @@ public class CashElection {
   }
 
 
+  public CashElection instalments(List<CashDividendInstalment> instalments) {
+    
+    this.instalments = instalments;
+    return this;
+  }
+
+  public CashElection addInstalmentsItem(CashDividendInstalment instalmentsItem) {
+    if (this.instalments == null) {
+      this.instalments = new ArrayList<>();
+    }
+    this.instalments.add(instalmentsItem);
+    return this;
+  }
+
+   /**
+   * Optional instalments for this election (CashDividendEvent only). Each pays its part of the dividend rate on its own payment date, as its own transaction. The instalment rates must sum to the election&#39;s dividendRate, the event&#39;s paymentDate must be the latest instalment paymentDate, and at least one instalment must be dated. An instalment without a paymentDate books nothing until the date is added. When absent or empty, the election pays once on its payment date. Not combined with rateBreakdown or with an election-level paymentDate.
+   * @return instalments
+  **/
+  @jakarta.annotation.Nullable
+  public List<CashDividendInstalment> getInstalments() {
+    return instalments;
+  }
+
+
+  public void setInstalments(List<CashDividendInstalment> instalments) {
+    this.instalments = instalments;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -308,7 +342,8 @@ public class CashElection {
         Objects.equals(this.isDefault, cashElection.isDefault) &&
         Objects.equals(this.dividendCurrency, cashElection.dividendCurrency) &&
         Objects.equals(this.paymentDate, cashElection.paymentDate) &&
-        Objects.equals(this.rateBreakdown, cashElection.rateBreakdown);
+        Objects.equals(this.rateBreakdown, cashElection.rateBreakdown) &&
+        Objects.equals(this.instalments, cashElection.instalments);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -317,7 +352,7 @@ public class CashElection {
 
   @Override
   public int hashCode() {
-    return Objects.hash(electionKey, exchangeRate, dividendRate, isChosen, isDeclared, isDefault, dividendCurrency, paymentDate, rateBreakdown);
+    return Objects.hash(electionKey, exchangeRate, dividendRate, isChosen, isDeclared, isDefault, dividendCurrency, paymentDate, rateBreakdown, instalments);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -340,6 +375,7 @@ public class CashElection {
     sb.append("    dividendCurrency: ").append(toIndentedString(dividendCurrency)).append("\n");
     sb.append("    paymentDate: ").append(toIndentedString(paymentDate)).append("\n");
     sb.append("    rateBreakdown: ").append(toIndentedString(rateBreakdown)).append("\n");
+    sb.append("    instalments: ").append(toIndentedString(instalments)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -371,6 +407,7 @@ public class CashElection {
     openapiFields.add("dividendCurrency");
     openapiFields.add("paymentDate");
     openapiFields.add("rateBreakdown");
+    openapiFields.add("instalments");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -415,6 +452,20 @@ public class CashElection {
           // validate the optional field `rateBreakdown` (array)
           for (int i = 0; i < jsonArrayrateBreakdown.size(); i++) {
             RateBreakdownComponent.validateJsonElement(jsonArrayrateBreakdown.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("instalments") != null && !jsonObj.get("instalments").isJsonNull()) {
+        JsonArray jsonArrayinstalments = jsonObj.getAsJsonArray("instalments");
+        if (jsonArrayinstalments != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("instalments").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `instalments` to be an array in the JSON string but got `%s`", jsonObj.get("instalments").toString()));
+          }
+
+          // validate the optional field `instalments` (array)
+          for (int i = 0; i < jsonArrayinstalments.size(); i++) {
+            CashDividendInstalment.validateJsonElement(jsonArrayinstalments.get(i));
           };
         }
       }

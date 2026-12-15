@@ -218,7 +218,7 @@ public class CreateCompositePortfolioRequest {
   }
 
    /**
-   * The portfolios that the composite portfolio composes. At least one is required. Each constituent contributes its whole history.
+   * The portfolios that the composite portfolio composes. At least one is required.
    * @return constituents
   **/
   @jakarta.annotation.Nonnull
@@ -239,7 +239,7 @@ public class CreateCompositePortfolioRequest {
   }
 
    /**
-   * The original creation date. Defaults to the earliest creation date of the constituents if not specified, because the composite portfolio cannot exist before the first of the portfolios it composes. A constituent created later contributes from its own creation date.
+   * The original creation date. Defaults to the earliest creation date of the constituents if not specified, because the composite portfolio cannot exist before the first of the portfolios it composes. A constituent created later contributes from its own creation date unless its membership starts later.
    * @return created
   **/
   @jakarta.annotation.Nullable

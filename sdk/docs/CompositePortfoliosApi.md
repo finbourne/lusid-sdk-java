@@ -15,7 +15,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 [EXPERIMENTAL] ChangeCompositePortfolioMembership: Change composite portfolio membership
 
-Add a constituent to a composite portfolio. The constituent contributes its whole history, so it joins no  later than its own creation date, which is taken when no FromDate is supplied.
+Add a constituent to a composite portfolio from a date, or end a constituent&#39;s membership at a date. Supply  FromDate, or neither date, to add the constituent from that date or from its creation date. Supply ToDate  alone to end the constituent&#39;s open membership at that date. FromDate and ToDate must not be supplied  together.
 
 ### Example
 
