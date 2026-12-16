@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **counterpartyId** | **String** | The identifier for the counterparty of the replacement transaction. | [optional] [default to String]
 **source** | **String** | The source of the replacement transaction. | [optional] [default to String]
 **custodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**cashCustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **precedesEvent** | **Boolean** | True when this replacement&#39;s trade date is earlier than the target instrument event&#39;s current effective date, which orphans the entry it belongs to. | [optional] [default to Boolean]
 
 ```java
@@ -41,6 +42,7 @@ CurrencyAndAmount TotalConsideration = new CurrencyAndAmount();
 @jakarta.annotation.Nullable String CounterpartyId = "example CounterpartyId";
 @jakarta.annotation.Nullable String Source = "example Source";
 ResourceId CustodianAccountId = new ResourceId();
+ResourceId CashCustodianAccountId = new ResourceId();
 @jakarta.annotation.Nullable Boolean PrecedesEvent = true;
 
 
@@ -59,6 +61,7 @@ OverrideDefinitionResponse overrideDefinitionResponseInstance = new OverrideDefi
     .CounterpartyId(CounterpartyId)
     .Source(Source)
     .CustodianAccountId(CustodianAccountId)
+    .CashCustodianAccountId(CashCustodianAccountId)
     .PrecedesEvent(PrecedesEvent);
 ```
 

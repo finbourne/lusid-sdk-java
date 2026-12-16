@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.QuoteMetadataFilter;
 import com.finbourne.lusid.model.SpreadCurveReference;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -194,6 +195,10 @@ public class MarketDataKeyRule {
   public static final String SERIALIZED_NAME_SPREAD_CURVES = "spreadCurves";
   @SerializedName(SERIALIZED_NAME_SPREAD_CURVES)
   private List<SpreadCurveReference> spreadCurves;
+
+  public static final String SERIALIZED_NAME_QUOTE_METADATA_FILTERS = "quoteMetadataFilters";
+  @SerializedName(SERIALIZED_NAME_QUOTE_METADATA_FILTERS)
+  private List<QuoteMetadataFilter> quoteMetadataFilters;
 
   public MarketDataKeyRule() {
   }
@@ -458,6 +463,35 @@ public class MarketDataKeyRule {
   }
 
 
+  public MarketDataKeyRule quoteMetadataFilters(List<QuoteMetadataFilter> quoteMetadataFilters) {
+    
+    this.quoteMetadataFilters = quoteMetadataFilters;
+    return this;
+  }
+
+  public MarketDataKeyRule addQuoteMetadataFiltersItem(QuoteMetadataFilter quoteMetadataFiltersItem) {
+    if (this.quoteMetadataFilters == null) {
+      this.quoteMetadataFilters = new ArrayList<>();
+    }
+    this.quoteMetadataFilters.add(quoteMetadataFiltersItem);
+    return this;
+  }
+
+   /**
+   * Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only  if that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.  A quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data  field configuration fails the rule for every dependency it would serve, and the next rule is tried.  Only valid on a rule whose Key starts with \&quot;Quote.\&quot; and whose SourceSystem is \&quot;Lusid\&quot;.  When the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe&#39;s rules carries  no filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset  in a recipe that must never use a quote that does not pass.
+   * @return quoteMetadataFilters
+  **/
+  @jakarta.annotation.Nullable
+  public List<QuoteMetadataFilter> getQuoteMetadataFilters() {
+    return quoteMetadataFilters;
+  }
+
+
+  public void setQuoteMetadataFilters(List<QuoteMetadataFilter> quoteMetadataFilters) {
+    this.quoteMetadataFilters = quoteMetadataFilters;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -479,7 +513,8 @@ public class MarketDataKeyRule {
         Objects.equals(this.mask, marketDataKeyRule.mask) &&
         Objects.equals(this.sourceSystem, marketDataKeyRule.sourceSystem) &&
         Objects.equals(this.fallThroughOnAccessDenied, marketDataKeyRule.fallThroughOnAccessDenied) &&
-        Objects.equals(this.spreadCurves, marketDataKeyRule.spreadCurves);
+        Objects.equals(this.spreadCurves, marketDataKeyRule.spreadCurves) &&
+        Objects.equals(this.quoteMetadataFilters, marketDataKeyRule.quoteMetadataFilters);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -488,7 +523,7 @@ public class MarketDataKeyRule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, sourceSystem, fallThroughOnAccessDenied, spreadCurves);
+    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, sourceSystem, fallThroughOnAccessDenied, spreadCurves, quoteMetadataFilters);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -514,6 +549,7 @@ public class MarketDataKeyRule {
     sb.append("    sourceSystem: ").append(toIndentedString(sourceSystem)).append("\n");
     sb.append("    fallThroughOnAccessDenied: ").append(toIndentedString(fallThroughOnAccessDenied)).append("\n");
     sb.append("    spreadCurves: ").append(toIndentedString(spreadCurves)).append("\n");
+    sb.append("    quoteMetadataFilters: ").append(toIndentedString(quoteMetadataFilters)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -548,6 +584,7 @@ public class MarketDataKeyRule {
     openapiFields.add("sourceSystem");
     openapiFields.add("fallThroughOnAccessDenied");
     openapiFields.add("spreadCurves");
+    openapiFields.add("quoteMetadataFilters");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -615,6 +652,20 @@ public class MarketDataKeyRule {
           // validate the optional field `spreadCurves` (array)
           for (int i = 0; i < jsonArrayspreadCurves.size(); i++) {
             SpreadCurveReference.validateJsonElement(jsonArrayspreadCurves.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("quoteMetadataFilters") != null && !jsonObj.get("quoteMetadataFilters").isJsonNull()) {
+        JsonArray jsonArrayquoteMetadataFilters = jsonObj.getAsJsonArray("quoteMetadataFilters");
+        if (jsonArrayquoteMetadataFilters != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("quoteMetadataFilters").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `quoteMetadataFilters` to be an array in the JSON string but got `%s`", jsonObj.get("quoteMetadataFilters").toString()));
+          }
+
+          // validate the optional field `quoteMetadataFilters` (array)
+          for (int i = 0; i < jsonArrayquoteMetadataFilters.size(); i++) {
+            QuoteMetadataFilter.validateJsonElement(jsonArrayquoteMetadataFilters.get(i));
           };
         }
       }

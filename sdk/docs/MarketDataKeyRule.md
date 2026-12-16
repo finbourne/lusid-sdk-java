@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **sourceSystem** | **String** | If set, this parameter will seek an external source of market data.  Optional and, if omitted, will default to \&quot;Lusid\&quot;.  This means that data will be retrieved from the LUSID Quote Store and LUSID Complex Market Data Store.     This can be set to \&quot;MarketDataOverrides\&quot; if Supplier is set to \&quot;Client\&quot;. | [optional] [default to String]
 **fallThroughOnAccessDenied** | **Boolean** | When a user attempts to use a rule to access data to which they are not entitled,  the rule will fail to resolve any market data.  By default, such an access denied failure will stop any further attempts to resolve market data.  This is so that differently entitled users always receive the same market data from market data resolution,  if they have sufficient entitlements to retrieve the required data.  If set to true, then an access denied failure will not stop further market data resolution,  and resolution will continue with the next specified MarketDataKeyRule.  Optional, and defaults to false. | [optional] [default to Boolean]
 **spreadCurves** | [**List&lt;SpreadCurveReference&gt;**](SpreadCurveReference.md) | The stored spread curves to add to the rates curve this rule selects, in order. Valuation and risk are  then computed on the sum, for the instruments this rule applies to.  Optional. It is only valid on a rule whose key selects a rates curve, i.e. a key that starts with \&quot;Rates.\&quot;.  If given it must name at least one spread curve. A single spread curve may be of any kind. More than one  can be added together only when each is a ZeroRate spread with Continuous compounding. | [optional] [default to List<SpreadCurveReference>]
+**quoteMetadataFilters** | [**List&lt;QuoteMetadataFilter&gt;**](QuoteMetadataFilter.md) | Optional filters on quote metadata, at most 5. When given, the rule uses the latest quote in its quote interval only  if that quote passes every filter; otherwise the rule has found no quote and the next rule is tried.  A quote with no value for a filtered field does not pass. A field that is not declared in the Quote market data  field configuration fails the rule for every dependency it would serve, and the next rule is tried.  Only valid on a rule whose Key starts with \&quot;Quote.\&quot; and whose SourceSystem is \&quot;Lusid\&quot;.  When the recipe sets Market.Options.DefaultScope, the default rule LUSID adds behind the recipe&#39;s rules carries  no filters, so it can serve a quote that a filtered rule on the same series rejected. Leave DefaultScope unset  in a recipe that must never use a quote that does not pass. | [optional] [default to List<QuoteMetadataFilter>]
 
 ```java
 import com.finbourne.lusid.model.MarketDataKeyRule;
@@ -36,6 +37,7 @@ String QuoteType = "example QuoteType";
 @jakarta.annotation.Nullable String SourceSystem = "example SourceSystem";
 Boolean FallThroughOnAccessDenied = true;
 @jakarta.annotation.Nullable List<SpreadCurveReference> SpreadCurves = new List<SpreadCurveReference>();
+@jakarta.annotation.Nullable List<QuoteMetadataFilter> QuoteMetadataFilters = new List<QuoteMetadataFilter>();
 
 
 MarketDataKeyRule marketDataKeyRuleInstance = new MarketDataKeyRule()
@@ -50,7 +52,8 @@ MarketDataKeyRule marketDataKeyRuleInstance = new MarketDataKeyRule()
     .Mask(Mask)
     .SourceSystem(SourceSystem)
     .FallThroughOnAccessDenied(FallThroughOnAccessDenied)
-    .SpreadCurves(SpreadCurves);
+    .SpreadCurves(SpreadCurves)
+    .QuoteMetadataFilters(QuoteMetadataFilters);
 ```
 
 

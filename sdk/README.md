@@ -2572,6 +2572,7 @@ Class | Method | HTTP request | Description
  - [QuoteDependency](docs/QuoteDependency.md)
  - [QuoteId](docs/QuoteId.md)
  - [QuoteInstrumentIdType](docs/QuoteInstrumentIdType.md)
+ - [QuoteMetadataFilter](docs/QuoteMetadataFilter.md)
  - [QuoteSeriesId](docs/QuoteSeriesId.md)
  - [QuoteType](docs/QuoteType.md)
  - [RankMarginCallRequest](docs/RankMarginCallRequest.md)

@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **counterpartyId** | **String** | The identifier for the counterparty of the replacement transaction. | [optional] [default to String]
 **source** | **String** | The source of the replacement transaction. | [optional] [default to String]
 **custodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**cashCustodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 
 ```java
 import com.finbourne.lusid.model.StoredOverrideDefinition;
@@ -40,6 +41,7 @@ CurrencyAndAmount TotalConsideration = new CurrencyAndAmount();
 @jakarta.annotation.Nullable String CounterpartyId = "example CounterpartyId";
 @jakarta.annotation.Nullable String Source = "example Source";
 ResourceId CustodianAccountId = new ResourceId();
+ResourceId CashCustodianAccountId = new ResourceId();
 
 
 StoredOverrideDefinition storedOverrideDefinitionInstance = new StoredOverrideDefinition()
@@ -56,7 +58,8 @@ StoredOverrideDefinition storedOverrideDefinitionInstance = new StoredOverrideDe
     .Properties(Properties)
     .CounterpartyId(CounterpartyId)
     .Source(Source)
-    .CustodianAccountId(CustodianAccountId);
+    .CustodianAccountId(CustodianAccountId)
+    .CashCustodianAccountId(CashCustodianAccountId);
 ```
 
 

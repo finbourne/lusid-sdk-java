@@ -112,6 +112,10 @@ public class StoredOverrideDefinition {
   @SerializedName(SERIALIZED_NAME_CUSTODIAN_ACCOUNT_ID)
   private ResourceId custodianAccountId;
 
+  public static final String SERIALIZED_NAME_CASH_CUSTODIAN_ACCOUNT_ID = "cashCustodianAccountId";
+  @SerializedName(SERIALIZED_NAME_CASH_CUSTODIAN_ACCOUNT_ID)
+  private ResourceId cashCustodianAccountId;
+
   public StoredOverrideDefinition() {
   }
 
@@ -425,6 +429,27 @@ public class StoredOverrideDefinition {
   }
 
 
+  public StoredOverrideDefinition cashCustodianAccountId(ResourceId cashCustodianAccountId) {
+    
+    this.cashCustodianAccountId = cashCustodianAccountId;
+    return this;
+  }
+
+   /**
+   * Get cashCustodianAccountId
+   * @return cashCustodianAccountId
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getCashCustodianAccountId() {
+    return cashCustodianAccountId;
+  }
+
+
+  public void setCashCustodianAccountId(ResourceId cashCustodianAccountId) {
+    this.cashCustodianAccountId = cashCustodianAccountId;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -448,7 +473,8 @@ public class StoredOverrideDefinition {
         Objects.equals(this.properties, storedOverrideDefinition.properties) &&
         Objects.equals(this.counterpartyId, storedOverrideDefinition.counterpartyId) &&
         Objects.equals(this.source, storedOverrideDefinition.source) &&
-        Objects.equals(this.custodianAccountId, storedOverrideDefinition.custodianAccountId);
+        Objects.equals(this.custodianAccountId, storedOverrideDefinition.custodianAccountId) &&
+        Objects.equals(this.cashCustodianAccountId, storedOverrideDefinition.cashCustodianAccountId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -457,7 +483,7 @@ public class StoredOverrideDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, type, instrumentIdentifiers, tradeDate, settlementDate, units, tradePrice, totalConsideration, exchangeRate, tradeCurrency, properties, counterpartyId, source, custodianAccountId);
+    return Objects.hash(transactionId, type, instrumentIdentifiers, tradeDate, settlementDate, units, tradePrice, totalConsideration, exchangeRate, tradeCurrency, properties, counterpartyId, source, custodianAccountId, cashCustodianAccountId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -485,6 +511,7 @@ public class StoredOverrideDefinition {
     sb.append("    counterpartyId: ").append(toIndentedString(counterpartyId)).append("\n");
     sb.append("    source: ").append(toIndentedString(source)).append("\n");
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
+    sb.append("    cashCustodianAccountId: ").append(toIndentedString(cashCustodianAccountId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -521,6 +548,7 @@ public class StoredOverrideDefinition {
     openapiFields.add("counterpartyId");
     openapiFields.add("source");
     openapiFields.add("custodianAccountId");
+    openapiFields.add("cashCustodianAccountId");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -571,6 +599,10 @@ public class StoredOverrideDefinition {
       // validate the optional field `custodianAccountId`
       if (jsonObj.get("custodianAccountId") != null && !jsonObj.get("custodianAccountId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("custodianAccountId"));
+      }
+      // validate the optional field `cashCustodianAccountId`
+      if (jsonObj.get("cashCustodianAccountId") != null && !jsonObj.get("cashCustodianAccountId").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("cashCustodianAccountId"));
       }
   }
 
