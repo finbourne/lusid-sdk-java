@@ -97,6 +97,10 @@ public class WithholdingTaxConfiguration {
   @SerializedName(SERIALIZED_NAME_OTHER_REVIEW_TEAMS)
   private List<String> otherReviewTeams;
 
+  public static final String SERIALIZED_NAME_DE_MINIMIS_CUT_OFF_DATASET = "deMinimisCutOffDataset";
+  @SerializedName(SERIALIZED_NAME_DE_MINIMIS_CUT_OFF_DATASET)
+  private ResourceId deMinimisCutOffDataset;
+
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
   private List<Link> links;
@@ -338,6 +342,27 @@ public class WithholdingTaxConfiguration {
   }
 
 
+  public WithholdingTaxConfiguration deMinimisCutOffDataset(ResourceId deMinimisCutOffDataset) {
+    
+    this.deMinimisCutOffDataset = deMinimisCutOffDataset;
+    return this;
+  }
+
+   /**
+   * Get deMinimisCutOffDataset
+   * @return deMinimisCutOffDataset
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getDeMinimisCutOffDataset() {
+    return deMinimisCutOffDataset;
+  }
+
+
+  public void setDeMinimisCutOffDataset(ResourceId deMinimisCutOffDataset) {
+    this.deMinimisCutOffDataset = deMinimisCutOffDataset;
+  }
+
+
   public WithholdingTaxConfiguration links(List<Link> links) {
     
     this.links = links;
@@ -387,6 +412,7 @@ public class WithholdingTaxConfiguration {
         Objects.equals(this.claimDeadlineDataset, withholdingTaxConfiguration.claimDeadlineDataset) &&
         Objects.equals(this.defaultReviewTeam, withholdingTaxConfiguration.defaultReviewTeam) &&
         Objects.equals(this.otherReviewTeams, withholdingTaxConfiguration.otherReviewTeams) &&
+        Objects.equals(this.deMinimisCutOffDataset, withholdingTaxConfiguration.deMinimisCutOffDataset) &&
         Objects.equals(this.links, withholdingTaxConfiguration.links);
   }
 
@@ -396,7 +422,7 @@ public class WithholdingTaxConfiguration {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams, links);
+    return Objects.hash(href, id, anomalyDataset, mainDataset, sourcePriority, valueSources, version, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams, deMinimisCutOffDataset, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -420,6 +446,7 @@ public class WithholdingTaxConfiguration {
     sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
     sb.append("    defaultReviewTeam: ").append(toIndentedString(defaultReviewTeam)).append("\n");
     sb.append("    otherReviewTeams: ").append(toIndentedString(otherReviewTeams)).append("\n");
+    sb.append("    deMinimisCutOffDataset: ").append(toIndentedString(deMinimisCutOffDataset)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -453,6 +480,7 @@ public class WithholdingTaxConfiguration {
     openapiFields.add("claimDeadlineDataset");
     openapiFields.add("defaultReviewTeam");
     openapiFields.add("otherReviewTeams");
+    openapiFields.add("deMinimisCutOffDataset");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)
@@ -523,6 +551,10 @@ public class WithholdingTaxConfiguration {
       // ensure the optional json data is an array if present
       if (jsonObj.get("otherReviewTeams") != null && !jsonObj.get("otherReviewTeams").isJsonNull() && !jsonObj.get("otherReviewTeams").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `otherReviewTeams` to be an array in the JSON string but got `%s`", jsonObj.get("otherReviewTeams").toString()));
+      }
+      // validate the optional field `deMinimisCutOffDataset`
+      if (jsonObj.get("deMinimisCutOffDataset") != null && !jsonObj.get("deMinimisCutOffDataset").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("deMinimisCutOffDataset"));
       }
       if (jsonObj.get("links") != null && !jsonObj.get("links").isJsonNull()) {
         JsonArray jsonArraylinks = jsonObj.getAsJsonArray("links");

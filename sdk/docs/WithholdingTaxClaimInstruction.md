@@ -13,6 +13,10 @@ Name | Type | Description | Notes
 **reasonCode** | **String** | The reason code of a write-off or of a confirmation of held cash. Null for a receipt. | [optional] [default to String]
 **paidCurrency** | **String** | The currency of the cash paid, for a receipt in another currency than the claim currency. Null otherwise. | [optional] [default to String]
 **paidAmount** | **java.math.BigDecimal** | The cash paid, in the paid currency, for a receipt in another currency than the claim currency. Null otherwise. | [optional] [default to java.math.BigDecimal]
+**custodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**appliedAmount** | **java.math.BigDecimal** | The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes. | [optional] [default to java.math.BigDecimal]
+**heldAmount** | **java.math.BigDecimal** | The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes. | [optional] [default to java.math.BigDecimal]
+**parts** | [**List&lt;WithholdingTaxClaimInstructionPart&gt;**](WithholdingTaxClaimInstructionPart.md) | The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null. | [default to List<WithholdingTaxClaimInstructionPart>]
 
 ```java
 import com.finbourne.lusid.model.WithholdingTaxClaimInstruction;
@@ -29,6 +33,10 @@ String Status = "example Status";
 @jakarta.annotation.Nullable String ReasonCode = "example ReasonCode";
 @jakarta.annotation.Nullable String PaidCurrency = "example PaidCurrency";
 @jakarta.annotation.Nullable java.math.BigDecimal PaidAmount = new java.math.BigDecimal("100.00");
+ResourceId CustodianAccountId = new ResourceId();
+@jakarta.annotation.Nullable java.math.BigDecimal AppliedAmount = new java.math.BigDecimal("100.00");
+@jakarta.annotation.Nullable java.math.BigDecimal HeldAmount = new java.math.BigDecimal("100.00");
+List<WithholdingTaxClaimInstructionPart> Parts = new List<WithholdingTaxClaimInstructionPart>();
 
 
 WithholdingTaxClaimInstruction withholdingTaxClaimInstructionInstance = new WithholdingTaxClaimInstruction()
@@ -40,7 +48,11 @@ WithholdingTaxClaimInstruction withholdingTaxClaimInstructionInstance = new With
     .ProblemCode(ProblemCode)
     .ReasonCode(ReasonCode)
     .PaidCurrency(PaidCurrency)
-    .PaidAmount(PaidAmount);
+    .PaidAmount(PaidAmount)
+    .CustodianAccountId(CustodianAccountId)
+    .AppliedAmount(AppliedAmount)
+    .HeldAmount(HeldAmount)
+    .Parts(Parts);
 ```
 
 

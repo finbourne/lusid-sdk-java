@@ -432,7 +432,7 @@ public class FundConfiguration {
   }
 
    /**
-   * The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection.
+   * The code of the bucket set definition within this fund configuration that is designated as the apportionment bucket set. Must reference a BucketSetDefinition code within the BucketSets collection. Required when the fund configuration has bucket sets.
    * @return apportionmentBucketSet
   **/
   @jakarta.annotation.Nullable

@@ -18,6 +18,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**getComplianceRuleResult**](ComplianceApi.md#getComplianceRuleResult) | **GET** /api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run. |
 | [**getComplianceRuleV3**](ComplianceApi.md#getComplianceRuleV3) | **GET** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule. |
 | [**getComplianceRunV3**](ComplianceApi.md#getComplianceRunV3) | **GET** /api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run. |
+| [**getComplianceRunV3RuleBreakdown**](ComplianceApi.md#getComplianceRunV3RuleBreakdown) | **GET** /api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown | [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run. |
 | [**getComplianceTemplate**](ComplianceApi.md#getComplianceTemplate) | **GET** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template. |
 | [**getComplianceV3PortfolioAssignment**](ComplianceApi.md#getComplianceV3PortfolioAssignment) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio. |
 | [**getDecoratedComplianceRunSummary**](ComplianceApi.md#getDecoratedComplianceRunSummary) | **GET** /api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run. |
@@ -1365,6 +1366,111 @@ public class ComplianceApiExample {
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | The saved V3 compliance run. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
+
+
+## getComplianceRunV3RuleBreakdown
+
+> ComplianceRunV3RuleBreakdown getComplianceRunV3RuleBreakdown(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded)
+
+[EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+
+Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.ComplianceApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class ComplianceApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // ComplianceApi apiInstance = apiFactory.build(ComplianceApi.class);
+
+        ComplianceApi apiInstance = ApiFactoryBuilder.build(fileName).build(ComplianceApi.class);
+        String runScope = "runScope_example"; // String | The run's scope.
+        String runCode = "runCode_example"; // String | The run's code.
+        String portfolioScope = "portfolioScope_example"; // String | The portfolio's scope.
+        String portfolioCode = "portfolioCode_example"; // String | The portfolio's code.
+        String ruleScope = "ruleScope_example"; // String | The rule's scope.
+        String ruleCode = "ruleCode_example"; // String | The rule's code.
+        String groupKey = "groupKey_example"; // String | Optional. Only this group, as the portfolio result's groupKey names it. Excluded items are then left out.
+        Boolean includeExcluded = true; // Boolean | Optional. Whether to include the items the rule left out. Default: true.
+        try {
+            // uncomment the below to set overrides at the request level
+            // ComplianceRunV3RuleBreakdown result = apiInstance.getComplianceRunV3RuleBreakdown(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded).execute(opts);
+
+            ComplianceRunV3RuleBreakdown result = apiInstance.getComplianceRunV3RuleBreakdown(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling ComplianceApi#getComplianceRunV3RuleBreakdown");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **runScope** | **String**| The run&#39;s scope. | |
+| **runCode** | **String**| The run&#39;s code. | |
+| **portfolioScope** | **String**| The portfolio&#39;s scope. | |
+| **portfolioCode** | **String**| The portfolio&#39;s code. | |
+| **ruleScope** | **String**| The rule&#39;s scope. | |
+| **ruleCode** | **String**| The rule&#39;s code. | |
+| **groupKey** | **String**| Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. | [optional] |
+| **includeExcluded** | **Boolean**| Optional. Whether to include the items the rule left out. Default: true. | [optional] |
+
+### Return type
+
+[**ComplianceRunV3RuleBreakdown**](ComplianceRunV3RuleBreakdown.md)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The breakdown of the rule for the portfolio in the run. |  -  |
 | **400** | The details of the input related failure |  -  |
 | **0** | Error response |  -  |
 

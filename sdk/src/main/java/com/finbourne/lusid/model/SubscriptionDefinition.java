@@ -122,6 +122,10 @@ public class SubscriptionDefinition {
   @SerializedName(SERIALIZED_NAME_TRANSACTION_PROPERTIES)
   private List<String> transactionProperties;
 
+  public static final String SERIALIZED_NAME_PERIOD_NOTIFICATIONS_TIMELINE_ID = "periodNotificationsTimelineId";
+  @SerializedName(SERIALIZED_NAME_PERIOD_NOTIFICATIONS_TIMELINE_ID)
+  private ResourceId periodNotificationsTimelineId;
+
   public SubscriptionDefinition() {
   }
 
@@ -508,6 +512,27 @@ public class SubscriptionDefinition {
   }
 
 
+  public SubscriptionDefinition periodNotificationsTimelineId(ResourceId periodNotificationsTimelineId) {
+    
+    this.periodNotificationsTimelineId = periodNotificationsTimelineId;
+    return this;
+  }
+
+   /**
+   * Get periodNotificationsTimelineId
+   * @return periodNotificationsTimelineId
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getPeriodNotificationsTimelineId() {
+    return periodNotificationsTimelineId;
+  }
+
+
+  public void setPeriodNotificationsTimelineId(ResourceId periodNotificationsTimelineId) {
+    this.periodNotificationsTimelineId = periodNotificationsTimelineId;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -534,7 +559,8 @@ public class SubscriptionDefinition {
         Objects.equals(this.effectiveForwardDays, subscriptionDefinition.effectiveForwardDays) &&
         Objects.equals(this.instrumentIdentifiers, subscriptionDefinition.instrumentIdentifiers) &&
         Objects.equals(this.reportCurrency, subscriptionDefinition.reportCurrency) &&
-        Objects.equals(this.transactionProperties, subscriptionDefinition.transactionProperties);
+        Objects.equals(this.transactionProperties, subscriptionDefinition.transactionProperties) &&
+        Objects.equals(this.periodNotificationsTimelineId, subscriptionDefinition.periodNotificationsTimelineId);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -543,7 +569,7 @@ public class SubscriptionDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, portfolioId, timelineId, timelineProperty, portfolioFilter, addressKeys, byTaxLots, subscriptionType, startEffectiveAt, endEffectiveAt, effectiveForwardDays, instrumentIdentifiers, reportCurrency, transactionProperties);
+    return Objects.hash(scope, code, displayName, description, portfolioId, timelineId, timelineProperty, portfolioFilter, addressKeys, byTaxLots, subscriptionType, startEffectiveAt, endEffectiveAt, effectiveForwardDays, instrumentIdentifiers, reportCurrency, transactionProperties, periodNotificationsTimelineId);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -574,6 +600,7 @@ public class SubscriptionDefinition {
     sb.append("    instrumentIdentifiers: ").append(toIndentedString(instrumentIdentifiers)).append("\n");
     sb.append("    reportCurrency: ").append(toIndentedString(reportCurrency)).append("\n");
     sb.append("    transactionProperties: ").append(toIndentedString(transactionProperties)).append("\n");
+    sb.append("    periodNotificationsTimelineId: ").append(toIndentedString(periodNotificationsTimelineId)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -613,6 +640,7 @@ public class SubscriptionDefinition {
     openapiFields.add("instrumentIdentifiers");
     openapiFields.add("reportCurrency");
     openapiFields.add("transactionProperties");
+    openapiFields.add("periodNotificationsTimelineId");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -683,6 +711,10 @@ public class SubscriptionDefinition {
       // ensure the optional json data is an array if present
       if (jsonObj.get("transactionProperties") != null && !jsonObj.get("transactionProperties").isJsonNull() && !jsonObj.get("transactionProperties").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `transactionProperties` to be an array in the JSON string but got `%s`", jsonObj.get("transactionProperties").toString()));
+      }
+      // validate the optional field `periodNotificationsTimelineId`
+      if (jsonObj.get("periodNotificationsTimelineId") != null && !jsonObj.get("periodNotificationsTimelineId").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("periodNotificationsTimelineId"));
       }
   }
 

@@ -38,6 +38,7 @@ QuoteType method = QuoteType.EFFECTIVEYIELD;
 QuoteType method = QuoteType.WEIGHTEDAVERAGECOUPON;
 QuoteType method = QuoteType.WEIGHTEDAVERAGEMATURITY;
 QuoteType method = QuoteType.CONSTANTPREPAYMENTRATE;
+QuoteType method = QuoteType.INTERESTPAID;
 ```
 
 

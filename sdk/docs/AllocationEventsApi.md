@@ -4,6 +4,7 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**batchReceiveAllocationEvent**](AllocationEventsApi.md#batchReceiveAllocationEvent) | **POST** /api/allocationevents/{scope}/{code}/receipts/$batch | [EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event. |
 | [**bookAllocationEvent**](AllocationEventsApi.md#bookAllocationEvent) | **POST** /api/allocationevents/{scope}/{code}/book | [EARLY ACCESS] BookAllocationEvent: Book an Allocation Event. |
 | [**createAllocationEvent**](AllocationEventsApi.md#createAllocationEvent) | **POST** /api/allocationevents/{scope} | [EARLY ACCESS] CreateAllocationEvent: Create an Allocation Event. |
 | [**deleteAllocationEvent**](AllocationEventsApi.md#deleteAllocationEvent) | **DELETE** /api/allocationevents/{scope}/{code} | [EARLY ACCESS] DeleteAllocationEvent: Delete an Allocation Event. |
@@ -21,6 +22,103 @@ All URIs are relative to *https://fbn-prd.lusid.com/api*
 | [**unbookAllocationEvent**](AllocationEventsApi.md#unbookAllocationEvent) | **POST** /api/allocationevents/{scope}/{code}/unbook | [EARLY ACCESS] UnbookAllocationEvent: Unbook an Allocation Event. |
 | [**upsertAllocationEvent**](AllocationEventsApi.md#upsertAllocationEvent) | **PUT** /api/allocationevents/{scope}/{code} | [EARLY ACCESS] UpsertAllocationEvent: Upsert an Allocation Event. |
 
+
+
+## batchReceiveAllocationEvent
+
+> AllocationEvent batchReceiveAllocationEvent(scope, code, allocationEventBatchReceiptRequest, effectiveAt)
+
+[EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
+
+Record cash received from several investors against one booked capital call, in one request. Each receipt is  judged as a receipt sent on its own is. Each carries a reference and is from a different investor record.  The receipts are all judged before any is recorded. They are then recorded a register and a receipt date at  a time, so where a later write is refused the receipts recorded before it stand and the rest are not  recorded. The same request sent again, under the same references, records what is left and records nothing  twice. A receipt that cures a defaulted receivable is refused here and is sent on its own.     Three answers can follow a write, and after each of them the same request is sent again, under the same  references. A 400 named ReceiptsOfOneRequestRecordedInPart says how many receipts are recorded, each whole,  and that the rest are not recorded at all. A 400 named ReceiptRecordedPostingsMissing says the receipts of  one register and date are recorded and their fund-side postings were not all written. A 409 named  AllocationEventWrittenSinceReadSendAgain says another request wrote the Allocation Event after this one read  it: the receipts of this request written before that stand, and no other is recorded. Every other refusal  is given before anything is written.
+
+### Example
+
+```java
+import com.finbourne.lusid.model.*;
+import com.finbourne.lusid.api.AllocationEventsApi;
+import com.finbourne.lusid.extensions.ApiConfigurationException;
+import com.finbourne.lusid.extensions.ApiFactoryBuilder;
+import com.finbourne.lusid.extensions.auth.FinbourneTokenException;
+
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.io.UnsupportedEncodingException;
+
+public class AllocationEventsApiExample {
+
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException, ApiConfigurationException, FinbourneTokenException {
+        String fileName = "secrets.json";
+        try(PrintWriter writer = new PrintWriter(fileName, "UTF-8")) {
+          writer.write("{" +
+            "\"api\": {" +
+            "    \"tokenUrl\": \"<your-token-url>\"," +
+            "    \"lusidUrl\": \"https://<your-domain>.lusid.com/api\"," +
+            "    \"username\": \"<your-username>\"," +
+            "    \"password\": \"<your-password>\"," +
+            "    \"clientId\": \"<your-client-id>\"," +
+            "    \"clientSecret\": \"<your-client-secret>\"" +
+            "  }" +
+            "}");
+        }
+
+        // uncomment the below to use configuration overrides
+        // ConfigurationOptions opts = new ConfigurationOptions();
+        // opts.setTotalTimeoutMs(2000);
+        
+        // uncomment the below to use an api factory with overrides
+        // ApiFactory apiFactory = ApiFactoryBuilder.build(fileName, opts);
+        // AllocationEventsApi apiInstance = apiFactory.build(AllocationEventsApi.class);
+
+        AllocationEventsApi apiInstance = ApiFactoryBuilder.build(fileName).build(AllocationEventsApi.class);
+        String scope = "scope_example"; // String | The scope of the Allocation Event.
+        String code = "code_example"; // String | The code of the Allocation Event. Together with the scope this uniquely identifies the Allocation Event.
+        AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest = new AllocationEventBatchReceiptRequest(); // AllocationEventBatchReceiptRequest | The receipts: the investor, amount, date and reference of each.
+        String effectiveAt = "effectiveAt_example"; // String | The effective datetime or cut label at which to read the Allocation Event receiving cash. The receipts are recorded on the version in force at that time, from that version's own effective date; the receipt postings are dated by the request. Defaults to the current LUSID system datetime if not specified.
+        try {
+            // uncomment the below to set overrides at the request level
+            // AllocationEvent result = apiInstance.batchReceiveAllocationEvent(scope, code, allocationEventBatchReceiptRequest, effectiveAt).execute(opts);
+
+            AllocationEvent result = apiInstance.batchReceiveAllocationEvent(scope, code, allocationEventBatchReceiptRequest, effectiveAt).execute();
+            System.out.println(result.toJson());
+        } catch (ApiException e) {
+            System.err.println("Exception when calling AllocationEventsApi#batchReceiveAllocationEvent");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **scope** | **String**| The scope of the Allocation Event. | |
+| **code** | **String**| The code of the Allocation Event. Together with the scope this uniquely identifies the Allocation Event. | |
+| **allocationEventBatchReceiptRequest** | [**AllocationEventBatchReceiptRequest**](AllocationEventBatchReceiptRequest.md)| The receipts: the investor, amount, date and reference of each. | |
+| **effectiveAt** | **String**| The effective datetime or cut label at which to read the Allocation Event receiving cash. The receipts are recorded on the version in force at that time, from that version&#39;s own effective date; the receipt postings are dated by the request. Defaults to the current LUSID system datetime if not specified. | [optional] |
+
+### Return type
+
+[**AllocationEvent**](AllocationEvent.md)
+
+### HTTP request headers
+
+- **Content-Type**: application/json-patch+json, application/json, text/json, application/*+json
+- **Accept**: text/plain, application/json, text/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | The Allocation Event with the receipts recorded. |  -  |
+| **400** | The details of the input related failure |  -  |
+| **0** | Error response |  -  |
+
+[Back to top](#) &#8226; [Back to API list](../README.md#documentation-for-api-endpoints) &#8226; [Back to Model list](../README.md#documentation-for-models) &#8226; [Back to README](../README.md)
 
 
 ## bookAllocationEvent

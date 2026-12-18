@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **portfolioId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **group** | **String** |  | [optional] [default to String]
 **type** | **String** | Available values: Warning, Failure. | [optional] [default to String]
+**breachedLimitLevels** | **List&lt;String&gt;** |  | [optional] [default to List<String>]
 **status** | **String** | Available values: Open, Resolved, Closed. | [optional] [default to String]
 **effectiveAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
 **asAt** | [**OffsetDateTime**](OffsetDateTime.md) |  | [optional] [default to OffsetDateTime]
@@ -34,6 +35,7 @@ ResourceId RuleId = new ResourceId();
 ResourceId PortfolioId = new ResourceId();
 @jakarta.annotation.Nullable String Group = "example Group";
 @jakarta.annotation.Nullable String Type = "example Type";
+@jakarta.annotation.Nullable List<String> BreachedLimitLevels = new List<String>();
 @jakarta.annotation.Nullable String Status = "example Status";
 OffsetDateTime EffectiveAt = OffsetDateTime.now();
 OffsetDateTime AsAt = OffsetDateTime.now();
@@ -54,6 +56,7 @@ ComplianceBreachV3Response complianceBreachV3ResponseInstance = new ComplianceBr
     .PortfolioId(PortfolioId)
     .Group(Group)
     .Type(Type)
+    .BreachedLimitLevels(BreachedLimitLevels)
     .Status(Status)
     .EffectiveAt(EffectiveAt)
     .AsAt(AsAt)

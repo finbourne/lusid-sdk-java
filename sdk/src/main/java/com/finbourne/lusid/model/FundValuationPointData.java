@@ -353,7 +353,7 @@ public class FundValuationPointData {
   }
 
    /**
-   * The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class held units, and a written-off residual no class remained to take (the fund&#39;s last class closed). The fund NAV carries it; the class NAVs do not.
+   * The fund-level P&amp;L no share class took, accumulated over valuation points: fund P&amp;L struck while no class had a share of the fund&#39;s capital and none was known to have closed last. Fund P&amp;L struck once every class has closed goes to the share classes last to close, not here. The fund NAV carries it; the class NAVs do not. A share class&#39;s closure residual is never part of it: a residual no class can take stays on its class.
    * @return unapportionedPnl
   **/
   @jakarta.annotation.Nullable

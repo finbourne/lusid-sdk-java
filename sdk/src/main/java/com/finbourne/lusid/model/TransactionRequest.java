@@ -243,10 +243,10 @@ public class TransactionRequest {
   }
 
    /**
-   * The settlement date of the transaction.
+   * The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation.
    * @return settlementDate
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public String getSettlementDate() {
     return settlementDate;
   }
@@ -717,7 +717,6 @@ public class TransactionRequest {
     openapiRequiredFields.add("type");
     openapiRequiredFields.add("instrumentIdentifiers");
     openapiRequiredFields.add("transactionDate");
-    openapiRequiredFields.add("settlementDate");
     openapiRequiredFields.add("units");
     openapiRequiredFields.add("totalConsideration");
   }
@@ -751,7 +750,7 @@ public class TransactionRequest {
       if (!jsonObj.get("transactionDate").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `transactionDate` to be a primitive type in the JSON string but got `%s`", jsonObj.get("transactionDate").toString()));
       }
-      if (!jsonObj.get("settlementDate").isJsonPrimitive()) {
+      if ((jsonObj.get("settlementDate") != null && !jsonObj.get("settlementDate").isJsonNull()) && !jsonObj.get("settlementDate").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `settlementDate` to be a primitive type in the JSON string but got `%s`", jsonObj.get("settlementDate").toString()));
       }
       // validate the optional field `transactionPrice`

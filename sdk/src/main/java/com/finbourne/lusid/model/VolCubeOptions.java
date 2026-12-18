@@ -55,6 +55,10 @@ public class VolCubeOptions extends MarketDataOptions {
   @SerializedName(SERIALIZED_NAME_DAY_COUNT_CONVENTION)
   private String dayCountConvention;
 
+  public static final String SERIALIZED_NAME_EXPIRY_INTERPOLATION = "expiryInterpolation";
+  @SerializedName(SERIALIZED_NAME_EXPIRY_INTERPOLATION)
+  private String expiryInterpolation;
+
   public VolCubeOptions() {
     // this.marketDataOptionsType = this.getClass().getSimpleName();
   }
@@ -80,6 +84,27 @@ public class VolCubeOptions extends MarketDataOptions {
   }
 
 
+  public VolCubeOptions expiryInterpolation(String expiryInterpolation) {
+    
+    this.expiryInterpolation = expiryInterpolation;
+    return this;
+  }
+
+   /**
+   * How a vol between two expiry pillars is read. LinearInVol (the default) interpolates the vol linearly in the  time to expiry. LinearInTotalVariance interpolates the total variance sigma^2 t linearly in it, t being the time  to expiry on DayCountConvention. Off the ends of the expiry axis the vol is held flat under either. The  underlying-tenor and strike axes are linear in vol under either. Supported values: LinearInVol,  LinearInTotalVariance. Default value: LinearInVol.
+   * @return expiryInterpolation
+  **/
+  @jakarta.annotation.Nullable
+  public String getExpiryInterpolation() {
+    return expiryInterpolation;
+  }
+
+
+  public void setExpiryInterpolation(String expiryInterpolation) {
+    this.expiryInterpolation = expiryInterpolation;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -91,6 +116,7 @@ public class VolCubeOptions extends MarketDataOptions {
     }
     VolCubeOptions volCubeOptions = (VolCubeOptions) o;
     return Objects.equals(this.dayCountConvention, volCubeOptions.dayCountConvention) &&
+        Objects.equals(this.expiryInterpolation, volCubeOptions.expiryInterpolation) &&
         super.equals(o);
   }
 
@@ -100,7 +126,7 @@ public class VolCubeOptions extends MarketDataOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dayCountConvention, super.hashCode());
+    return Objects.hash(dayCountConvention, expiryInterpolation, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -116,6 +142,7 @@ public class VolCubeOptions extends MarketDataOptions {
     sb.append("class VolCubeOptions {\n");
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     sb.append("    dayCountConvention: ").append(toIndentedString(dayCountConvention)).append("\n");
+    sb.append("    expiryInterpolation: ").append(toIndentedString(expiryInterpolation)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -140,6 +167,7 @@ public class VolCubeOptions extends MarketDataOptions {
     openapiFields = new HashSet<String>();
     openapiFields.add("marketDataOptionsType");
     openapiFields.add("dayCountConvention");
+    openapiFields.add("expiryInterpolation");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

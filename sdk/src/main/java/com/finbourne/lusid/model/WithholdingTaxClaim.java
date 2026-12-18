@@ -15,6 +15,7 @@ import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.WithholdingTaxClaimFutureBooking;
 import com.finbourne.lusid.model.WithholdingTaxClaimInstruction;
 import com.finbourne.lusid.model.WithholdingTaxClaimPart;
+import com.finbourne.lusid.model.WithholdingTaxClaimYearEnd;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -164,6 +165,18 @@ public class WithholdingTaxClaim {
   public static final String SERIALIZED_NAME_INSTRUCTIONS = "instructions";
   @SerializedName(SERIALIZED_NAME_INSTRUCTIONS)
   private List<WithholdingTaxClaimInstruction> instructions = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_CORRECTED_UP_BY = "correctedUpBy";
+  @SerializedName(SERIALIZED_NAME_CORRECTED_UP_BY)
+  private java.math.BigDecimal correctedUpBy;
+
+  public static final String SERIALIZED_NAME_OVERRECEIVED_BY = "overreceivedBy";
+  @SerializedName(SERIALIZED_NAME_OVERRECEIVED_BY)
+  private java.math.BigDecimal overreceivedBy;
+
+  public static final String SERIALIZED_NAME_YEAR_END = "yearEnd";
+  @SerializedName(SERIALIZED_NAME_YEAR_END)
+  private WithholdingTaxClaimYearEnd yearEnd;
 
   public WithholdingTaxClaim() {
   }
@@ -674,7 +687,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
+   * The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
    * @return flags
   **/
   @jakarta.annotation.Nullable
@@ -761,7 +774,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The receipts, write-offs and confirmations of held cash that name the claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.
+   * The receipts, write-offs and confirmations of held cash that LUSID applied to the claim, and those that name the claim and that LUSID applied to no claim, dated up to the effective datetime of the list, in date order. Each one shows what LUSID did with it. Empty when the claim has none.
    * @return instructions
   **/
   @jakarta.annotation.Nonnull
@@ -772,6 +785,69 @@ public class WithholdingTaxClaim {
 
   public void setInstructions(List<WithholdingTaxClaimInstruction> instructions) {
     this.instructions = instructions;
+  }
+
+
+  public WithholdingTaxClaim correctedUpBy(java.math.BigDecimal correctedUpBy) {
+    
+    this.correctedUpBy = correctedUpBy;
+    return this;
+  }
+
+   /**
+   * The amount by which a correction raised the claim after a write-off or a receipt that covers all its parts, in the claim currency: the claim amount now, less the claim amount that LUSID recorded on that booking. The booking with the latest settlement date decides, so a later booking that records the corrected claim clears it. It shows while the claim owes money and owes no more than that rise. For a claim of one part it is the amount of the part. It has no value when no such booking shows a rise.
+   * @return correctedUpBy
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getCorrectedUpBy() {
+    return correctedUpBy;
+  }
+
+
+  public void setCorrectedUpBy(java.math.BigDecimal correctedUpBy) {
+    this.correctedUpBy = correctedUpBy;
+  }
+
+
+  public WithholdingTaxClaim overreceivedBy(java.math.BigDecimal overreceivedBy) {
+    
+    this.overreceivedBy = overreceivedBy;
+    return this;
+  }
+
+   /**
+   * The part of the held cash of the claim that a correction caused, in the claim currency, with the sign of the claim amount: the amount by which the claim is now below the claim amount that LUSID recorded on a receipt that covers all its parts, up to the held cash. For a claim of one part it is the amount of the part. It has no value when no correction caused held cash.
+   * @return overreceivedBy
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getOverreceivedBy() {
+    return overreceivedBy;
+  }
+
+
+  public void setOverreceivedBy(java.math.BigDecimal overreceivedBy) {
+    this.overreceivedBy = overreceivedBy;
+  }
+
+
+  public WithholdingTaxClaim yearEnd(WithholdingTaxClaimYearEnd yearEnd) {
+    
+    this.yearEnd = yearEnd;
+    return this;
+  }
+
+   /**
+   * Get yearEnd
+   * @return yearEnd
+  **/
+  @jakarta.annotation.Nullable
+  public WithholdingTaxClaimYearEnd getYearEnd() {
+    return yearEnd;
+  }
+
+
+  public void setYearEnd(WithholdingTaxClaimYearEnd yearEnd) {
+    this.yearEnd = yearEnd;
   }
 
 
@@ -811,7 +887,10 @@ public class WithholdingTaxClaim {
         Objects.equals(this.flags, withholdingTaxClaim.flags) &&
         Objects.equals(this.parts, withholdingTaxClaim.parts) &&
         Objects.equals(this.futureBookings, withholdingTaxClaim.futureBookings) &&
-        Objects.equals(this.instructions, withholdingTaxClaim.instructions);
+        Objects.equals(this.instructions, withholdingTaxClaim.instructions) &&
+        (this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0) &&
+        (this.overreceivedBy.compareTo(withholdingTaxClaim.getOverreceivedBy()) == 0) &&
+        Objects.equals(this.yearEnd, withholdingTaxClaim.yearEnd);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -820,7 +899,7 @@ public class WithholdingTaxClaim {
 
   @Override
   public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, custodianAccountId, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, held, windfall, taxMarket, deadline, noDeadlineReason, flags, parts, futureBookings, instructions);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, custodianAccountId, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, held, windfall, taxMarket, deadline, noDeadlineReason, flags, parts, futureBookings, instructions, correctedUpBy, overreceivedBy, yearEnd);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -861,6 +940,9 @@ public class WithholdingTaxClaim {
     sb.append("    parts: ").append(toIndentedString(parts)).append("\n");
     sb.append("    futureBookings: ").append(toIndentedString(futureBookings)).append("\n");
     sb.append("    instructions: ").append(toIndentedString(instructions)).append("\n");
+    sb.append("    correctedUpBy: ").append(toIndentedString(correctedUpBy)).append("\n");
+    sb.append("    overreceivedBy: ").append(toIndentedString(overreceivedBy)).append("\n");
+    sb.append("    yearEnd: ").append(toIndentedString(yearEnd)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -910,6 +992,9 @@ public class WithholdingTaxClaim {
     openapiFields.add("parts");
     openapiFields.add("futureBookings");
     openapiFields.add("instructions");
+    openapiFields.add("correctedUpBy");
+    openapiFields.add("overreceivedBy");
+    openapiFields.add("yearEnd");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -1023,6 +1108,10 @@ public class WithholdingTaxClaim {
       for (int i = 0; i < jsonArrayinstructions.size(); i++) {
         WithholdingTaxClaimInstruction.validateJsonElement(jsonArrayinstructions.get(i));
       };
+      // validate the optional field `yearEnd`
+      if (jsonObj.get("yearEnd") != null && !jsonObj.get("yearEnd").isJsonNull()) {
+        WithholdingTaxClaimYearEnd.validateJsonElement(jsonObj.get("yearEnd"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

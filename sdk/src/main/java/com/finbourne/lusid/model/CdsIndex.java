@@ -19,6 +19,7 @@ import com.finbourne.lusid.model.FlowConventionName;
 import com.finbourne.lusid.model.IndexConvention;
 import com.finbourne.lusid.model.LusidInstrument;
 import com.finbourne.lusid.model.TimeZoneConventions;
+import com.finbourne.lusid.model.TradingConventions;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -118,6 +119,10 @@ public class CdsIndex extends LusidInstrument {
   public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
   @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
   private TimeZoneConventions timeZoneConventions;
+
+  public static final String SERIALIZED_NAME_TRADING_CONVENTIONS = "tradingConventions";
+  @SerializedName(SERIALIZED_NAME_TRADING_CONVENTIONS)
+  private TradingConventions tradingConventions;
 
   public CdsIndex() {
     // this.instrumentType = this.getClass().getSimpleName();
@@ -433,6 +438,27 @@ public class CdsIndex extends LusidInstrument {
   }
 
 
+  public CdsIndex tradingConventions(TradingConventions tradingConventions) {
+    
+    this.tradingConventions = tradingConventions;
+    return this;
+  }
+
+   /**
+   * Get tradingConventions
+   * @return tradingConventions
+  **/
+  @jakarta.annotation.Nullable
+  public TradingConventions getTradingConventions() {
+    return tradingConventions;
+  }
+
+
+  public void setTradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -457,6 +483,7 @@ public class CdsIndex extends LusidInstrument {
         Objects.equals(this.indexConventionName, cdsIndex.indexConventionName) &&
         Objects.equals(this.additionalPayments, cdsIndex.additionalPayments) &&
         Objects.equals(this.timeZoneConventions, cdsIndex.timeZoneConventions) &&
+        Objects.equals(this.tradingConventions, cdsIndex.tradingConventions) &&
         super.equals(o);
   }
 
@@ -466,7 +493,7 @@ public class CdsIndex extends LusidInstrument {
 
   @Override
   public int hashCode() {
-    return Objects.hash(startDate, maturityDate, flowConventions, couponRate, identifiers, basket, conventionName, notional, isNonStandard, protectionDetailSpecification, indexConvention, indexConventionName, additionalPayments, timeZoneConventions, super.hashCode());
+    return Objects.hash(startDate, maturityDate, flowConventions, couponRate, identifiers, basket, conventionName, notional, isNonStandard, protectionDetailSpecification, indexConvention, indexConventionName, additionalPayments, timeZoneConventions, tradingConventions, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -495,6 +522,7 @@ public class CdsIndex extends LusidInstrument {
     sb.append("    indexConventionName: ").append(toIndentedString(indexConventionName)).append("\n");
     sb.append("    additionalPayments: ").append(toIndentedString(additionalPayments)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
+    sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -532,6 +560,7 @@ public class CdsIndex extends LusidInstrument {
     openapiFields.add("indexConventionName");
     openapiFields.add("additionalPayments");
     openapiFields.add("timeZoneConventions");
+    openapiFields.add("tradingConventions");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

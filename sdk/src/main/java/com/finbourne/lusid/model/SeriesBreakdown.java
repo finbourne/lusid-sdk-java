@@ -151,7 +151,7 @@ public class SeriesBreakdown {
   }
 
    /**
-   * The series NAV per unit in the share class currency, rounded as the share class unit price is. May be absent: a series with no units in issue has no NAV per unit.
+   * The series NAV per unit in the share class currency, rounded as the share class unit price is. Absent when the series or its share class has no units in issue.
    * @return navPerUnit
   **/
   @jakarta.annotation.Nullable

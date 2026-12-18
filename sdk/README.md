@@ -47,6 +47,7 @@ Class | Method | HTTP request | Description
 *AggregationApi* | [**getQueryableKeysForMetrics**](docs/AggregationApi.md#getqueryablekeysformetrics) | **POST** /api/aggregation/$queryablekeys | [EARLY ACCESS] GetQueryableKeysForMetrics: Query the queryable keys behind a given set of valuation metrics.
 *AggregationApi* | [**getValuation**](docs/AggregationApi.md#getvaluation) | **POST** /api/aggregation/$valuation | GetValuation: Perform valuation for a list of portfolios and/or portfolio groups
 *AggregationApi* | [**getValuationOfWeightedInstruments**](docs/AggregationApi.md#getvaluationofweightedinstruments) | **POST** /api/aggregation/$valuationinlined | GetValuationOfWeightedInstruments: Perform valuation for an inlined portfolio
+*AllocationEventsApi* | [**batchReceiveAllocationEvent**](docs/AllocationEventsApi.md#batchreceiveallocationevent) | **POST** /api/allocationevents/{scope}/{code}/receipts/$batch | [EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
 *AllocationEventsApi* | [**bookAllocationEvent**](docs/AllocationEventsApi.md#bookallocationevent) | **POST** /api/allocationevents/{scope}/{code}/book | [EARLY ACCESS] BookAllocationEvent: Book an Allocation Event.
 *AllocationEventsApi* | [**createAllocationEvent**](docs/AllocationEventsApi.md#createallocationevent) | **POST** /api/allocationevents/{scope} | [EARLY ACCESS] CreateAllocationEvent: Create an Allocation Event.
 *AllocationEventsApi* | [**deleteAllocationEvent**](docs/AllocationEventsApi.md#deleteallocationevent) | **DELETE** /api/allocationevents/{scope}/{code} | [EARLY ACCESS] DeleteAllocationEvent: Delete an Allocation Event.
@@ -198,6 +199,7 @@ Class | Method | HTTP request | Description
 *ComplianceApi* | [**getComplianceRuleResult**](docs/ComplianceApi.md#getcomplianceruleresult) | **GET** /api/compliance/runs/summary/{runScope}/{runCode}/{ruleScope}/{ruleCode} | [EARLY ACCESS] GetComplianceRuleResult: Get detailed results for a specific rule within a compliance run.
 *ComplianceApi* | [**getComplianceRuleV3**](docs/ComplianceApi.md#getcompliancerulev3) | **GET** /api/compliance/v3/rules/{scope}/{code} | [EXPERIMENTAL] GetComplianceRuleV3: [EXPERIMENTAL] Get a V3 compliance rule.
 *ComplianceApi* | [**getComplianceRunV3**](docs/ComplianceApi.md#getcompliancerunv3) | **GET** /api/compliance/v3/runs/{scope}/{code} | [EXPERIMENTAL] GetComplianceRunV3: [EXPERIMENTAL] Get a saved V3 compliance run.
+*ComplianceApi* | [**getComplianceRunV3RuleBreakdown**](docs/ComplianceApi.md#getcompliancerunv3rulebreakdown) | **GET** /api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown | [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
 *ComplianceApi* | [**getComplianceTemplate**](docs/ComplianceApi.md#getcompliancetemplate) | **GET** /api/compliance/templates/{scope}/{code} | [EARLY ACCESS] GetComplianceTemplate: Get the requested compliance template.
 *ComplianceApi* | [**getComplianceV3PortfolioAssignment**](docs/ComplianceApi.md#getcompliancev3portfolioassignment) | **GET** /api/compliance/v3/portfolioassignments/{portfolioScope}/{portfolioCode} | [EXPERIMENTAL] GetComplianceV3PortfolioAssignment: [EXPERIMENTAL] Get the V3 compliance rules attached to a portfolio.
 *ComplianceApi* | [**getDecoratedComplianceRunSummary**](docs/ComplianceApi.md#getdecoratedcompliancerunsummary) | **GET** /api/compliance/runs/summary/{scope}/{code}/$decorate | [EARLY ACCESS] GetDecoratedComplianceRunSummary: Get decorated summary results for a specific compliance run.
@@ -423,11 +425,14 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**getTaxDeemedDisposals**](docs/FundsApi.md#gettaxdeemeddisposals) | **GET** /api/funds/{scope}/{code}/tax/deemed-disposals | [EARLY ACCESS] GetTaxDeemedDisposals: [EARLY ACCESS] GetTaxDeemedDisposals: List the deemed disposals of a Fund or company.
 *FundsApi* | [**getTaxFundReconciliation**](docs/FundsApi.md#gettaxfundreconciliation) | **GET** /api/funds/{scope}/{code}/tax/fund-reconciliation | [EARLY ACCESS] GetTaxFundReconciliation: [EARLY ACCESS] GetTaxFundReconciliation: Reconcile a company's tax figures to its member funds.
 *FundsApi* | [**getTaxFundReconciliationHolding**](docs/FundsApi.md#gettaxfundreconciliationholding) | **GET** /api/funds/{scope}/{code}/tax/fund-reconciliation/holdings/{holdingId} | [EARLY ACCESS] GetTaxFundReconciliationHolding: [EARLY ACCESS] GetTaxFundReconciliationHolding: Drill into one holding of the company-to-funds reconciliation.
+*FundsApi* | [**getTaxLateChangeImpact**](docs/FundsApi.md#gettaxlatechangeimpact) | **GET** /api/funds/{scope}/{code}/tax/late-changes/impact | [EARLY ACCESS] GetTaxLateChangeImpact: [EARLY ACCESS] GetTaxLateChangeImpact: Get the impact of the changes made to a tax period after its tax return went Final.
 *FundsApi* | [**getTaxLedgerReconciliation**](docs/FundsApi.md#gettaxledgerreconciliation) | **GET** /api/funds/{scope}/{code}/tax/ledger-reconciliation | [EARLY ACCESS] GetTaxLedgerReconciliation: [EARLY ACCESS] GetTaxLedgerReconciliation: Reconcile the tax figures of a Fund or company to its ledger.
 *FundsApi* | [**getTaxLedgerReconciliationHolding**](docs/FundsApi.md#gettaxledgerreconciliationholding) | **GET** /api/funds/{scope}/{code}/tax/ledger-reconciliation/holdings/{holdingId} | [EARLY ACCESS] GetTaxLedgerReconciliationHolding: [EARLY ACCESS] GetTaxLedgerReconciliationHolding: Drill into one holding of the tax-to-ledger reconciliation.
 *FundsApi* | [**getTaxProvision**](docs/FundsApi.md#gettaxprovision) | **GET** /api/funds/{scope}/{code}/tax/provision | [EARLY ACCESS] GetTaxProvision: [EARLY ACCESS] GetTaxProvision: Get the deferred-tax provision of a Valuation Point.
 *FundsApi* | [**getTaxReturn**](docs/FundsApi.md#gettaxreturn) | **GET** /api/funds/{scope}/{code}/tax/return | [EARLY ACCESS] GetTaxReturn: [EARLY ACCESS] GetTaxReturn: Get the year-end tax return of a Fund or company.
 *FundsApi* | [**getTaxSyncStatus**](docs/FundsApi.md#gettaxsyncstatus) | **GET** /api/funds/{scope}/{code}/tax/sync | [EARLY ACCESS] GetTaxSyncStatus: [EARLY ACCESS] GetTaxSyncStatus: Get the tax sync position of each portfolio in a Fund.
+*FundsApi* | [**getTaxTakeOnReconciliation**](docs/FundsApi.md#gettaxtakeonreconciliation) | **GET** /api/funds/{scope}/{code}/tax/take-on/reconciliation | [EARLY ACCESS] GetTaxTakeOnReconciliation: [EARLY ACCESS] GetTaxTakeOnReconciliation: Reconcile the chargeable gains take-on of a Fund or company.
+*FundsApi* | [**getTaxTakeOnReconciliationCheck**](docs/FundsApi.md#gettaxtakeonreconciliationcheck) | **GET** /api/funds/{scope}/{code}/tax/take-on/reconciliation/checks/{checkId} | [EARLY ACCESS] GetTaxTakeOnReconciliationCheck: [EARLY ACCESS] GetTaxTakeOnReconciliationCheck: Drill into one check of the take-on reconciliation.
 *FundsApi* | [**getValuationForFund**](docs/FundsApi.md#getvaluationforfund) | **POST** /api/funds/{scope}/{code}/$valuation | [EARLY ACCESS] GetValuationForFund: Perform valuation for a Fund.
 *FundsApi* | [**getValuationPointData**](docs/FundsApi.md#getvaluationpointdata) | **POST** /api/funds/{scope}/{code}/valuationpoints/$query | [EARLY ACCESS] GetValuationPointData: Get Valuation Point Data for a Fund.
 *FundsApi* | [**getValuationPointJournalEntryLines**](docs/FundsApi.md#getvaluationpointjournalentrylines) | **POST** /api/funds/{scope}/{code}/valuationpoints/journalentrylines/$query | [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.
@@ -445,10 +450,14 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**listNavActivityAdjustments**](docs/FundsApi.md#listnavactivityadjustments) | **GET** /api/funds/{scope}/{code}/navAdjustment | [EARLY ACCESS] ListNavActivityAdjustments: List NAV adjustment activities applied to a valuation point
 *FundsApi* | [**listPartnerCapitalAccounts**](docs/FundsApi.md#listpartnercapitalaccounts) | **GET** /api/funds/{scope}/{code}/capitalaccounts | [EARLY ACCESS] ListPartnerCapitalAccounts: [EARLY ACCESS] ListPartnerCapitalAccounts: List the capital account statements of a fund's partners.
 *FundsApi* | [**listPartnerStatements**](docs/FundsApi.md#listpartnerstatements) | **GET** /api/funds/{scope}/{code}/partners/{investorRecordId}/statements | [EARLY ACCESS] ListPartnerStatements: [EXPERIMENTAL] ListPartnerStatements: List the statements produced for a partner.
+*FundsApi* | [**listTaxChanges**](docs/FundsApi.md#listtaxchanges) | **GET** /api/funds/{scope}/{code}/tax/changes | [EARLY ACCESS] ListTaxChanges: [EARLY ACCESS] ListTaxChanges: List what changed in the tax records of a Fund between two asAt times.
+*FundsApi* | [**listTaxClients**](docs/FundsApi.md#listtaxclients) | **GET** /api/tax/clients | [EARLY ACCESS] ListTaxClients: [EARLY ACCESS] ListTaxClients: List the clients of the tax area.
 *FundsApi* | [**listTaxCostRecords**](docs/FundsApi.md#listtaxcostrecords) | **GET** /api/funds/{scope}/{code}/taxcostrecords | [EXPERIMENTAL] ListTaxCostRecords: [EXPERIMENTAL] ListTaxCostRecords: List Tax Cost Records for a specified Fund.
 *FundsApi* | [**listTaxExceptions**](docs/FundsApi.md#listtaxexceptions) | **GET** /api/funds/{scope}/{code}/tax/exceptions | [EARLY ACCESS] ListTaxExceptions: [EARLY ACCESS] ListTaxExceptions: List the open tax exceptions of a Fund.
 *FundsApi* | [**listTaxExceptionsAcrossFunds**](docs/FundsApi.md#listtaxexceptionsacrossfunds) | **GET** /api/tax/exceptions | [EARLY ACCESS] ListTaxExceptionsAcrossFunds: [EARLY ACCESS] ListTaxExceptionsAcrossFunds: List the open tax exceptions across every Fund.
+*FundsApi* | [**listTaxLateChanges**](docs/FundsApi.md#listtaxlatechanges) | **GET** /api/funds/{scope}/{code}/tax/late-changes | [EARLY ACCESS] ListTaxLateChanges: [EARLY ACCESS] ListTaxLateChanges: List the items of a tax period that changed after its tax return went Final.
 *FundsApi* | [**listTaxProvisions**](docs/FundsApi.md#listtaxprovisions) | **GET** /api/funds/{scope}/{code}/tax/provisions | [EARLY ACCESS] ListTaxProvisions: [EARLY ACCESS] ListTaxProvisions: List the deferred-tax provisions of a Fund.
+*FundsApi* | [**listTaxTakeOnRecords**](docs/FundsApi.md#listtaxtakeonrecords) | **GET** /api/funds/{scope}/{code}/tax/take-on/records | [EARLY ACCESS] ListTaxTakeOnRecords: [EARLY ACCESS] ListTaxTakeOnRecords: List the chargeable gains take-on of a Fund or company as it was loaded.
 *FundsApi* | [**listValuationPointComplexMarketData**](docs/FundsApi.md#listvaluationpointcomplexmarketdata) | **POST** /api/funds/{scope}/{code}/valuationpoints/complexmarketdata/$query | [EARLY ACCESS] ListValuationPointComplexMarketData: List the Complex Market Data for the given Fund and Valuation Point.
 *FundsApi* | [**listValuationPointInstruments**](docs/FundsApi.md#listvaluationpointinstruments) | **GET** /api/funds/{scope}/{code}/valuationpoints/instruments/$query | [EARLY ACCESS] ListValuationPointInstruments: List Instruments inside a valuation point
 *FundsApi* | [**listValuationPointOverview**](docs/FundsApi.md#listvaluationpointoverview) | **GET** /api/funds/{scope}/{code}/valuationPointOverview | [EARLY ACCESS] ListValuationPointOverview: List Valuation Points Overview for a given Fund.
@@ -1103,6 +1112,7 @@ Class | Method | HTTP request | Description
  - [AllocationEvent](docs/AllocationEvent.md)
  - [AllocationEventBasisDiagnostics](docs/AllocationEventBasisDiagnostics.md)
  - [AllocationEventBasisWarning](docs/AllocationEventBasisWarning.md)
+ - [AllocationEventBatchReceiptRequest](docs/AllocationEventBatchReceiptRequest.md)
  - [AllocationEventBookRequest](docs/AllocationEventBookRequest.md)
  - [AllocationEventBookingError](docs/AllocationEventBookingError.md)
  - [AllocationEventBookingWarning](docs/AllocationEventBookingWarning.md)
@@ -1449,8 +1459,9 @@ Class | Method | HTTP request | Description
  - [ComplianceRuleUpsertResponse](docs/ComplianceRuleUpsertResponse.md)
  - [ComplianceRuleV3Check](docs/ComplianceRuleV3Check.md)
  - [ComplianceRuleV3CheckBound](docs/ComplianceRuleV3CheckBound.md)
+ - [ComplianceRuleV3CheckLimit](docs/ComplianceRuleV3CheckLimit.md)
  - [ComplianceRuleV3ComputedFilter](docs/ComplianceRuleV3ComputedFilter.md)
- - [ComplianceRuleV3DecimalBound](docs/ComplianceRuleV3DecimalBound.md)
+ - [ComplianceRuleV3ComputedFilterCheck](docs/ComplianceRuleV3ComputedFilterCheck.md)
  - [ComplianceRuleV3DescribeResponse](docs/ComplianceRuleV3DescribeResponse.md)
  - [ComplianceRuleV3FilterNode](docs/ComplianceRuleV3FilterNode.md)
  - [ComplianceRuleV3Measure](docs/ComplianceRuleV3Measure.md)
@@ -1458,12 +1469,18 @@ Class | Method | HTTP request | Description
  - [ComplianceRunConfiguration](docs/ComplianceRunConfiguration.md)
  - [ComplianceRunInfo](docs/ComplianceRunInfo.md)
  - [ComplianceRunInfoV2](docs/ComplianceRunInfoV2.md)
+ - [ComplianceRunV3BreakdownAdvancedFilterGroup](docs/ComplianceRunV3BreakdownAdvancedFilterGroup.md)
+ - [ComplianceRunV3BreakdownExcludedItem](docs/ComplianceRunV3BreakdownExcludedItem.md)
+ - [ComplianceRunV3BreakdownGroup](docs/ComplianceRunV3BreakdownGroup.md)
+ - [ComplianceRunV3BreakdownItem](docs/ComplianceRunV3BreakdownItem.md)
+ - [ComplianceRunV3BreakdownLimit](docs/ComplianceRunV3BreakdownLimit.md)
  - [ComplianceRunV3Info](docs/ComplianceRunV3Info.md)
  - [ComplianceRunV3MissingDataItem](docs/ComplianceRunV3MissingDataItem.md)
  - [ComplianceRunV3PortfolioGroupResult](docs/ComplianceRunV3PortfolioGroupResult.md)
  - [ComplianceRunV3PortfolioOutcome](docs/ComplianceRunV3PortfolioOutcome.md)
  - [ComplianceRunV3PortfolioResultInfo](docs/ComplianceRunV3PortfolioResultInfo.md)
  - [ComplianceRunV3PortfolioRuleResult](docs/ComplianceRunV3PortfolioRuleResult.md)
+ - [ComplianceRunV3RuleBreakdown](docs/ComplianceRunV3RuleBreakdown.md)
  - [ComplianceStep](docs/ComplianceStep.md)
  - [ComplianceStepRequest](docs/ComplianceStepRequest.md)
  - [ComplianceStepType](docs/ComplianceStepType.md)
@@ -2354,6 +2371,7 @@ Class | Method | HTTP request | Description
  - [PagedResourceListOfStagedModification](docs/PagedResourceListOfStagedModification.md)
  - [PagedResourceListOfStagedModificationsRequestedChangeInterval](docs/PagedResourceListOfStagedModificationsRequestedChangeInterval.md)
  - [PagedResourceListOfStagingRuleSet](docs/PagedResourceListOfStagingRuleSet.md)
+ - [PagedResourceListOfTaxChange](docs/PagedResourceListOfTaxChange.md)
  - [PagedResourceListOfTaxCostRecord](docs/PagedResourceListOfTaxCostRecord.md)
  - [PagedResourceListOfTimeline](docs/PagedResourceListOfTimeline.md)
  - [PagedResourceListOfTransactionTemplate](docs/PagedResourceListOfTransactionTemplate.md)
@@ -2618,6 +2636,7 @@ Class | Method | HTTP request | Description
  - [RecInstanceSummary](docs/RecInstanceSummary.md)
  - [RecLinkedBy](docs/RecLinkedBy.md)
  - [RecLinkedResult](docs/RecLinkedResult.md)
+ - [RecLinkedResultInstance](docs/RecLinkedResultInstance.md)
  - [RecMatchCountByResultType](docs/RecMatchCountByResultType.md)
  - [RecMatchCounts](docs/RecMatchCounts.md)
  - [RecOpenExceptionCounts](docs/RecOpenExceptionCounts.md)
@@ -2641,6 +2660,7 @@ Class | Method | HTTP request | Description
  - [RecResultRelationalDataItem](docs/RecResultRelationalDataItem.md)
  - [RecResultResourceIdItem](docs/RecResultResourceIdItem.md)
  - [RecResultReview](docs/RecResultReview.md)
+ - [RecResultReviewingInstance](docs/RecResultReviewingInstance.md)
  - [RecResultSet](docs/RecResultSet.md)
  - [RecResultSetApprovalDecisionRequest](docs/RecResultSetApprovalDecisionRequest.md)
  - [RecResultSettlementActivityItem](docs/RecResultSettlementActivityItem.md)
@@ -2811,9 +2831,11 @@ Class | Method | HTTP request | Description
  - [ResourceListOfString](docs/ResourceListOfString.md)
  - [ResourceListOfTaxClassification](docs/ResourceListOfTaxClassification.md)
  - [ResourceListOfTaxClassificationExceptionRecord](docs/ResourceListOfTaxClassificationExceptionRecord.md)
+ - [ResourceListOfTaxClient](docs/ResourceListOfTaxClient.md)
  - [ResourceListOfTaxExceptionItem](docs/ResourceListOfTaxExceptionItem.md)
  - [ResourceListOfTaxProvision](docs/ResourceListOfTaxProvision.md)
  - [ResourceListOfTaxRuleSet](docs/ResourceListOfTaxRuleSet.md)
+ - [ResourceListOfTaxTakeOnLoadedRecord](docs/ResourceListOfTaxTakeOnLoadedRecord.md)
  - [ResourceListOfTransaction](docs/ResourceListOfTransaction.md)
  - [ResourceListOfTransactionFeeType](docs/ResourceListOfTransactionFeeType.md)
  - [ResourceListOfTransactionSettlementInstruction](docs/ResourceListOfTransactionSettlementInstruction.md)
@@ -2930,6 +2952,7 @@ Class | Method | HTTP request | Description
  - [SettlementInstructionWithTransaction](docs/SettlementInstructionWithTransaction.md)
  - [SettlementProblem](docs/SettlementProblem.md)
  - [SettlementSchedule](docs/SettlementSchedule.md)
+ - [SettlementToleranceInForce](docs/SettlementToleranceInForce.md)
  - [SettlementToleranceOutcome](docs/SettlementToleranceOutcome.md)
  - [ShareClass](docs/ShareClass.md)
  - [ShareClassAmount](docs/ShareClassAmount.md)
@@ -3023,6 +3046,9 @@ Class | Method | HTTP request | Description
  - [TargetTaxLot](docs/TargetTaxLot.md)
  - [TargetTaxLotRequest](docs/TargetTaxLotRequest.md)
  - [TaxAccountingPeriod](docs/TaxAccountingPeriod.md)
+ - [TaxChange](docs/TaxChange.md)
+ - [TaxChangeCause](docs/TaxChangeCause.md)
+ - [TaxChangeField](docs/TaxChangeField.md)
  - [TaxClassification](docs/TaxClassification.md)
  - [TaxClassificationDecisionStep](docs/TaxClassificationDecisionStep.md)
  - [TaxClassificationDetail](docs/TaxClassificationDetail.md)
@@ -3030,6 +3056,7 @@ Class | Method | HTTP request | Description
  - [TaxClassificationExceptionRecord](docs/TaxClassificationExceptionRecord.md)
  - [TaxClassificationFieldVersion](docs/TaxClassificationFieldVersion.md)
  - [TaxClassificationInputs](docs/TaxClassificationInputs.md)
+ - [TaxClient](docs/TaxClient.md)
  - [TaxCostRecord](docs/TaxCostRecord.md)
  - [TaxCostRecordRequest](docs/TaxCostRecordRequest.md)
  - [TaxDeemedDisposalResponse](docs/TaxDeemedDisposalResponse.md)
@@ -3039,6 +3066,13 @@ Class | Method | HTTP request | Description
  - [TaxFundReconciliationHoldingResponse](docs/TaxFundReconciliationHoldingResponse.md)
  - [TaxFundReconciliationProxyRow](docs/TaxFundReconciliationProxyRow.md)
  - [TaxFundReconciliationResponse](docs/TaxFundReconciliationResponse.md)
+ - [TaxLateChangeAcknowledgement](docs/TaxLateChangeAcknowledgement.md)
+ - [TaxLateChangeCorrectionLine](docs/TaxLateChangeCorrectionLine.md)
+ - [TaxLateChangeCorrections](docs/TaxLateChangeCorrections.md)
+ - [TaxLateChangeFigure](docs/TaxLateChangeFigure.md)
+ - [TaxLateChangeImpact](docs/TaxLateChangeImpact.md)
+ - [TaxLateChangeItemCount](docs/TaxLateChangeItemCount.md)
+ - [TaxLateTransaction](docs/TaxLateTransaction.md)
  - [TaxLedgerReconciliationHoldingResponse](docs/TaxLedgerReconciliationHoldingResponse.md)
  - [TaxLedgerReconciliationResponse](docs/TaxLedgerReconciliationResponse.md)
  - [TaxPortfolioSyncStatus](docs/TaxPortfolioSyncStatus.md)
@@ -3058,6 +3092,12 @@ Class | Method | HTTP request | Description
  - [TaxRule](docs/TaxRule.md)
  - [TaxRuleSet](docs/TaxRuleSet.md)
  - [TaxSyncStatus](docs/TaxSyncStatus.md)
+ - [TaxTakeOnCheckRecordRow](docs/TaxTakeOnCheckRecordRow.md)
+ - [TaxTakeOnCheckResponse](docs/TaxTakeOnCheckResponse.md)
+ - [TaxTakeOnCheckRow](docs/TaxTakeOnCheckRow.md)
+ - [TaxTakeOnCheckSummary](docs/TaxTakeOnCheckSummary.md)
+ - [TaxTakeOnLoadedRecord](docs/TaxTakeOnLoadedRecord.md)
+ - [TaxTakeOnReconciliationResponse](docs/TaxTakeOnReconciliationResponse.md)
  - [TemplateField](docs/TemplateField.md)
  - [TenderEvent](docs/TenderEvent.md)
  - [TenderOfferElection](docs/TenderOfferElection.md)
@@ -3349,7 +3389,9 @@ Class | Method | HTTP request | Description
  - [WithholdingTaxClaimDeadline](docs/WithholdingTaxClaimDeadline.md)
  - [WithholdingTaxClaimFutureBooking](docs/WithholdingTaxClaimFutureBooking.md)
  - [WithholdingTaxClaimInstruction](docs/WithholdingTaxClaimInstruction.md)
+ - [WithholdingTaxClaimInstructionPart](docs/WithholdingTaxClaimInstructionPart.md)
  - [WithholdingTaxClaimPart](docs/WithholdingTaxClaimPart.md)
+ - [WithholdingTaxClaimYearEnd](docs/WithholdingTaxClaimYearEnd.md)
  - [WithholdingTaxConfiguration](docs/WithholdingTaxConfiguration.md)
  - [WithholdingTaxDataset](docs/WithholdingTaxDataset.md)
  - [WithholdingTaxDatasetDefinitions](docs/WithholdingTaxDatasetDefinitions.md)

@@ -51,7 +51,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * Event representing the substitution of collateral on a repurchase agreement booked as a FlexibleRepo.  One or more outgoing collateral instruments are returned by the Buyer and replaced by one or more incoming  collateral instruments provided by the Seller, without closing or modifying the repo itself.  The outgoing instruments are held on the repo until the settlement date and the incoming instruments from it,  in the units given on each CollateralIn entry. Optional flags allow deferral of the manufactured and cash  payments to repo maturity, and payment of the repo interest accrued to the entitlement date.  Specific to a FlexibleRepo instrument.
+ * Event representing the substitution of collateral on a repurchase agreement booked as a FlexibleRepo.  One or more outgoing collateral instruments are returned by the Buyer and replaced by one or more incoming  collateral instruments provided by the Seller, without closing or modifying the repo itself.  The outgoing instruments are held on the repo until the settlement date and the incoming instruments from it,  in the units given on each CollateralIn entry or, with AdjustCollateralUnits true, in the units of equal dirty  market value on the settlement date. Optional flags allow deferral of the manufactured and cash  payments to repo maturity, and payment of the repo interest accrued to the entitlement date.  Specific to a FlexibleRepo instrument.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
@@ -193,7 +193,7 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
   }
 
    /**
-   * The collateral instruments being added to the repo. Must contain at least one entry.
+   * The collateral instruments being added to the repo. Must contain at least one entry. With AdjustCollateralUnits  true, one entry when CollateralOut is omitted, otherwise one per CollateralOut entry, paired in list order.
    * @return collateralIn
   **/
   @jakarta.annotation.Nonnull
@@ -256,7 +256,7 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
   }
 
    /**
-   * Required property.  Must be false: the incoming collateral units are taken from the Amount on each CollateralIn entry.  Sizing the incoming units so that their market value matches the outgoing collateral (true) is not yet supported.
+   * Required property.  If true, the units of each incoming instrument are calculated automatically on the settlement date so that  its dirty market value equals that of the outgoing instrument it replaces, and no residual cash payment is  made; the Amount on each CollateralIn entry must be omitted and is populated with the calculated units, which  are not rounded. If false, the incoming instruments are held in the units given on each CollateralIn entry and  the residual cash payment settles the difference in value.
    * @return adjustCollateralUnits
   **/
   @jakarta.annotation.Nonnull
@@ -340,7 +340,7 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
   }
 
    /**
-   * The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data. A supplied amount must be given when the event is first upserted: a stored  event cannot be amended.
+   * The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data. A supplied amount must be given when the event is first upserted: a stored  event cannot be amended. Must be omitted when AdjustCollateralUnits is true: no residual cash is paid.
    * @return cashPaymentAmount
   **/
   @jakarta.annotation.Nullable
@@ -361,7 +361,7 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
   }
 
    /**
-   * The currency of CashPaymentAmount. Must be the repo currency. Required when CashPaymentAmount is supplied;  otherwise optional, and resolved internally to the repo currency alongside the amount.
+   * The currency of CashPaymentAmount. Must be the repo currency. Required when CashPaymentAmount is supplied;  otherwise optional, and resolved internally to the repo currency alongside the amount. Must be omitted when  AdjustCollateralUnits is true.
    * @return cashPaymentCurrency
   **/
   @jakarta.annotation.Nullable

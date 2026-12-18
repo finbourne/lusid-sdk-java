@@ -24,7 +24,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -100,6 +102,10 @@ public class OrderGraphBlock {
   public static final String SERIALIZED_NAME_LATEST_ACTIVITY_DATE = "latestActivityDate";
   @SerializedName(SERIALIZED_NAME_LATEST_ACTIVITY_DATE)
   private OffsetDateTime latestActivityDate;
+
+  public static final String SERIALIZED_NAME_DERIVED_STATE_EXPLANATIONS = "derivedStateExplanations";
+  @SerializedName(SERIALIZED_NAME_DERIVED_STATE_EXPLANATIONS)
+  private List<String> derivedStateExplanations;
 
   public OrderGraphBlock() {
   }
@@ -335,6 +341,35 @@ public class OrderGraphBlock {
   }
 
 
+  public OrderGraphBlock derivedStateExplanations(List<String> derivedStateExplanations) {
+    
+    this.derivedStateExplanations = derivedStateExplanations;
+    return this;
+  }
+
+  public OrderGraphBlock addDerivedStateExplanationsItem(String derivedStateExplanationsItem) {
+    if (this.derivedStateExplanations == null) {
+      this.derivedStateExplanations = new ArrayList<>();
+    }
+    this.derivedStateExplanations.add(derivedStateExplanationsItem);
+    return this;
+  }
+
+   /**
+   * Why the block&#39;s derived state is Inconsistent. Null when it is not.
+   * @return derivedStateExplanations
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getDerivedStateExplanations() {
+    return derivedStateExplanations;
+  }
+
+
+  public void setDerivedStateExplanations(List<String> derivedStateExplanations) {
+    this.derivedStateExplanations = derivedStateExplanations;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -355,7 +390,8 @@ public class OrderGraphBlock {
         Objects.equals(this.derivedComplianceState, orderGraphBlock.derivedComplianceState) &&
         Objects.equals(this.derivedApprovalState, orderGraphBlock.derivedApprovalState) &&
         Objects.equals(this.derivedDirection, orderGraphBlock.derivedDirection) &&
-        Objects.equals(this.latestActivityDate, orderGraphBlock.latestActivityDate);
+        Objects.equals(this.latestActivityDate, orderGraphBlock.latestActivityDate) &&
+        Objects.equals(this.derivedStateExplanations, orderGraphBlock.derivedStateExplanations);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -364,7 +400,7 @@ public class OrderGraphBlock {
 
   @Override
   public int hashCode() {
-    return Objects.hash(block, ordered, placed, executed, allocated, booked, derivedState, derivedComplianceState, derivedApprovalState, derivedDirection, latestActivityDate);
+    return Objects.hash(block, ordered, placed, executed, allocated, booked, derivedState, derivedComplianceState, derivedApprovalState, derivedDirection, latestActivityDate, derivedStateExplanations);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -389,6 +425,7 @@ public class OrderGraphBlock {
     sb.append("    derivedApprovalState: ").append(toIndentedString(derivedApprovalState)).append("\n");
     sb.append("    derivedDirection: ").append(toIndentedString(derivedDirection)).append("\n");
     sb.append("    latestActivityDate: ").append(toIndentedString(latestActivityDate)).append("\n");
+    sb.append("    derivedStateExplanations: ").append(toIndentedString(derivedStateExplanations)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -422,6 +459,7 @@ public class OrderGraphBlock {
     openapiFields.add("derivedApprovalState");
     openapiFields.add("derivedDirection");
     openapiFields.add("latestActivityDate");
+    openapiFields.add("derivedStateExplanations");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -476,6 +514,10 @@ public class OrderGraphBlock {
       }
       if (!jsonObj.get("derivedApprovalState").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `derivedApprovalState` to be a primitive type in the JSON string but got `%s`", jsonObj.get("derivedApprovalState").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("derivedStateExplanations") != null && !jsonObj.get("derivedStateExplanations").isJsonNull() && !jsonObj.get("derivedStateExplanations").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `derivedStateExplanations` to be an array in the JSON string but got `%s`", jsonObj.get("derivedStateExplanations").toString()));
       }
   }
 

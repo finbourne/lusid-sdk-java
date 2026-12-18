@@ -69,6 +69,10 @@ public class QueryWithholdingTaxClaimsRequest {
   @SerializedName(SERIALIZED_NAME_EFFECTIVE_AT)
   private String effectiveAt;
 
+  public static final String SERIALIZED_NAME_INCLUDE_YEAR_END = "includeYearEnd";
+  @SerializedName(SERIALIZED_NAME_INCLUDE_YEAR_END)
+  private Boolean includeYearEnd;
+
   public QueryWithholdingTaxClaimsRequest() {
   }
 
@@ -164,6 +168,27 @@ public class QueryWithholdingTaxClaimsRequest {
   }
 
 
+  public QueryWithholdingTaxClaimsRequest includeYearEnd(Boolean includeYearEnd) {
+    
+    this.includeYearEnd = includeYearEnd;
+    return this;
+  }
+
+   /**
+   * Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end a second time, so ask for it only when it is shown. Defaults to false.
+   * @return includeYearEnd
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getIncludeYearEnd() {
+    return includeYearEnd;
+  }
+
+
+  public void setIncludeYearEnd(Boolean includeYearEnd) {
+    this.includeYearEnd = includeYearEnd;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -177,7 +202,8 @@ public class QueryWithholdingTaxClaimsRequest {
     return Objects.equals(this.portfolioEntityIds, queryWithholdingTaxClaimsRequest.portfolioEntityIds) &&
         Objects.equals(this.tradeDateFrom, queryWithholdingTaxClaimsRequest.tradeDateFrom) &&
         Objects.equals(this.tradeDateTo, queryWithholdingTaxClaimsRequest.tradeDateTo) &&
-        Objects.equals(this.effectiveAt, queryWithholdingTaxClaimsRequest.effectiveAt);
+        Objects.equals(this.effectiveAt, queryWithholdingTaxClaimsRequest.effectiveAt) &&
+        Objects.equals(this.includeYearEnd, queryWithholdingTaxClaimsRequest.includeYearEnd);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -186,7 +212,7 @@ public class QueryWithholdingTaxClaimsRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(portfolioEntityIds, tradeDateFrom, tradeDateTo, effectiveAt);
+    return Objects.hash(portfolioEntityIds, tradeDateFrom, tradeDateTo, effectiveAt, includeYearEnd);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -204,6 +230,7 @@ public class QueryWithholdingTaxClaimsRequest {
     sb.append("    tradeDateFrom: ").append(toIndentedString(tradeDateFrom)).append("\n");
     sb.append("    tradeDateTo: ").append(toIndentedString(tradeDateTo)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
+    sb.append("    includeYearEnd: ").append(toIndentedString(includeYearEnd)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -230,6 +257,7 @@ public class QueryWithholdingTaxClaimsRequest {
     openapiFields.add("tradeDateFrom");
     openapiFields.add("tradeDateTo");
     openapiFields.add("effectiveAt");
+    openapiFields.add("includeYearEnd");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

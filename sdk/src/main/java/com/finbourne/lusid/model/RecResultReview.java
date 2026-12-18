@@ -13,6 +13,7 @@ package com.finbourne.lusid.model;
 import java.util.Objects;
 import com.finbourne.lusid.model.RecResultAdoptedBy;
 import com.finbourne.lusid.model.RecResultDecisionGroup;
+import com.finbourne.lusid.model.RecResultReviewingInstance;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -84,6 +85,10 @@ public class RecResultReview {
   public static final String SERIALIZED_NAME_CLOSE_STREAK = "closeStreak";
   @SerializedName(SERIALIZED_NAME_CLOSE_STREAK)
   private Boolean closeStreak;
+
+  public static final String SERIALIZED_NAME_REVIEWING_INSTANCE = "reviewingInstance";
+  @SerializedName(SERIALIZED_NAME_REVIEWING_INSTANCE)
+  private RecResultReviewingInstance reviewingInstance;
 
   public RecResultReview() {
   }
@@ -242,7 +247,7 @@ public class RecResultReview {
   }
 
    /**
-   * Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision.
+   * Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable.
    * @return closeStreak
   **/
   @jakarta.annotation.Nonnull
@@ -253,6 +258,27 @@ public class RecResultReview {
 
   public void setCloseStreak(Boolean closeStreak) {
     this.closeStreak = closeStreak;
+  }
+
+
+  public RecResultReview reviewingInstance(RecResultReviewingInstance reviewingInstance) {
+    
+    this.reviewingInstance = reviewingInstance;
+    return this;
+  }
+
+   /**
+   * Get reviewingInstance
+   * @return reviewingInstance
+  **/
+  @jakarta.annotation.Nonnull
+  public RecResultReviewingInstance getReviewingInstance() {
+    return reviewingInstance;
+  }
+
+
+  public void setReviewingInstance(RecResultReviewingInstance reviewingInstance) {
+    this.reviewingInstance = reviewingInstance;
   }
 
 
@@ -273,7 +299,8 @@ public class RecResultReview {
         Objects.equals(this.propagateUntil, recResultReview.propagateUntil) &&
         Objects.equals(this.propagated, recResultReview.propagated) &&
         Objects.equals(this.adoptedBy, recResultReview.adoptedBy) &&
-        Objects.equals(this.closeStreak, recResultReview.closeStreak);
+        Objects.equals(this.closeStreak, recResultReview.closeStreak) &&
+        Objects.equals(this.reviewingInstance, recResultReview.reviewingInstance);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -282,7 +309,7 @@ public class RecResultReview {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated, adoptedBy, closeStreak);
+    return Objects.hash(status, decision, decisionGroup, asAtDecided, propagateUntil, propagated, adoptedBy, closeStreak, reviewingInstance);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -304,6 +331,7 @@ public class RecResultReview {
     sb.append("    propagated: ").append(toIndentedString(propagated)).append("\n");
     sb.append("    adoptedBy: ").append(toIndentedString(adoptedBy)).append("\n");
     sb.append("    closeStreak: ").append(toIndentedString(closeStreak)).append("\n");
+    sb.append("    reviewingInstance: ").append(toIndentedString(reviewingInstance)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -334,12 +362,14 @@ public class RecResultReview {
     openapiFields.add("propagated");
     openapiFields.add("adoptedBy");
     openapiFields.add("closeStreak");
+    openapiFields.add("reviewingInstance");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("status");
     openapiRequiredFields.add("propagated");
     openapiRequiredFields.add("closeStreak");
+    openapiRequiredFields.add("reviewingInstance");
   }
 
  /**
@@ -376,6 +406,8 @@ public class RecResultReview {
       if (jsonObj.get("adoptedBy") != null && !jsonObj.get("adoptedBy").isJsonNull()) {
         RecResultAdoptedBy.validateJsonElement(jsonObj.get("adoptedBy"));
       }
+      // validate the required field `reviewingInstance`
+      RecResultReviewingInstance.validateJsonElement(jsonObj.get("reviewingInstance"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

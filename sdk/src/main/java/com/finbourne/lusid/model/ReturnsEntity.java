@@ -194,7 +194,7 @@ public class ReturnsEntity {
   }
 
    /**
-   * The calendar that picks the business days Volatility is measured over, named by its code among the standard holiday calendars or as scope/code. The return of a day that is not a business day is linked into the next business day. When unset, the business days are Monday to Friday. The calendar does not change the daily returns: there is a row for every calendar day whatever the calendar. A portfolio group uses the calendar of its own Returns entity, the one the request names.
+   * The calendar that picks the business days Volatility is measured over, named by its code among the standard holiday calendars or as scope/code. The return of a day that is not a business day is linked into the next business day. When unset, the business days are Monday to Friday. It is also the calendar FX rates and prices are read with, which matters where a recipe rule looks back in business days. For those reads it must be in the recipe&#39;s calendar scope, which is the standard holiday calendars when the recipe names none. There is a row for every calendar day whatever the calendar. A portfolio group uses the calendar of its own Returns entity, the one the request names.
    * @return businessCalendar
   **/
   @jakarta.annotation.Nullable

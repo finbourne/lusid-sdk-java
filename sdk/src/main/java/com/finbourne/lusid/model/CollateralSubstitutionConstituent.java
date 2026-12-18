@@ -94,7 +94,7 @@ public class CollateralSubstitutionConstituent {
   }
 
    /**
-   * If AmountType is set to Units, this field represents the number of units of the instrument being transferred.  If AmountType is set to Percentage, this field represents the percentage of the repoed units of the instrument being transferred.  Required for outgoing collateral. For incoming collateral it is required when AdjustCollateralUnits is false;  the instrument is then held in the units given, so its AmountType must be Units.
+   * If AmountType is set to Units, this field represents the number of units of the instrument being transferred.  If AmountType is set to Percentage, this field represents the percentage of the repoed units of the instrument being transferred.  Required for outgoing collateral. For incoming collateral it is required when AdjustCollateralUnits is false,  when the instrument is held in the units given and its AmountType must be Units; it must be omitted when  AdjustCollateralUnits is true, and is then filled in with the units calculated automatically from market  value when the event is read on or after its settlement date, and null before it.
    * @return amount
   **/
   @jakarta.annotation.Nullable

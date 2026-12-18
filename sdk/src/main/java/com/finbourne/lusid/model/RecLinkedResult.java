@@ -11,7 +11,9 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecInstanceId;
 import com.finbourne.lusid.model.RecLinkedBy;
+import com.finbourne.lusid.model.RecLinkedResultInstance;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -46,7 +48,7 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * A rec result of a different rec type in the same rec instance whose items share an identifier with this  result&#39;s items, and the keys that established the link. Links are symmetric: the linked result carries one back.
+ * A rec result of a different rec type whose items share an identifier with this result&#39;s items, the keys that  established the link, and the instance whose run established it. Links are symmetric: the linked result carries  one back with the same linkedInInstance.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class RecLinkedResult {
@@ -62,6 +64,14 @@ public class RecLinkedResult {
   @SerializedName(SERIALIZED_NAME_LINKED_BY)
   private RecLinkedBy linkedBy;
 
+  public static final String SERIALIZED_NAME_INSTANCE = "instance";
+  @SerializedName(SERIALIZED_NAME_INSTANCE)
+  private RecLinkedResultInstance instance;
+
+  public static final String SERIALIZED_NAME_LINKED_IN_INSTANCE = "linkedInInstance";
+  @SerializedName(SERIALIZED_NAME_LINKED_IN_INSTANCE)
+  private RecInstanceId linkedInInstance;
+
   public RecLinkedResult() {
   }
 
@@ -72,7 +82,7 @@ public class RecLinkedResult {
   }
 
    /**
-   * The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the instance.
+   * The id of the linked result, as carried in that result&#39;s own id field, e.g. &#39;CashHolding-break-3&#39;. Unique within the linked result&#39;s own instance.
    * @return id
   **/
   @jakarta.annotation.Nonnull
@@ -128,6 +138,48 @@ public class RecLinkedResult {
   }
 
 
+  public RecLinkedResult instance(RecLinkedResultInstance instance) {
+    
+    this.instance = instance;
+    return this;
+  }
+
+   /**
+   * Get instance
+   * @return instance
+  **/
+  @jakarta.annotation.Nonnull
+  public RecLinkedResultInstance getInstance() {
+    return instance;
+  }
+
+
+  public void setInstance(RecLinkedResultInstance instance) {
+    this.instance = instance;
+  }
+
+
+  public RecLinkedResult linkedInInstance(RecInstanceId linkedInInstance) {
+    
+    this.linkedInInstance = linkedInInstance;
+    return this;
+  }
+
+   /**
+   * Get linkedInInstance
+   * @return linkedInInstance
+  **/
+  @jakarta.annotation.Nonnull
+  public RecInstanceId getLinkedInInstance() {
+    return linkedInInstance;
+  }
+
+
+  public void setLinkedInInstance(RecInstanceId linkedInInstance) {
+    this.linkedInInstance = linkedInInstance;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -140,12 +192,14 @@ public class RecLinkedResult {
     RecLinkedResult recLinkedResult = (RecLinkedResult) o;
     return Objects.equals(this.id, recLinkedResult.id) &&
         Objects.equals(this.recType, recLinkedResult.recType) &&
-        Objects.equals(this.linkedBy, recLinkedResult.linkedBy);
+        Objects.equals(this.linkedBy, recLinkedResult.linkedBy) &&
+        Objects.equals(this.instance, recLinkedResult.instance) &&
+        Objects.equals(this.linkedInInstance, recLinkedResult.linkedInInstance);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, recType, linkedBy);
+    return Objects.hash(id, recType, linkedBy, instance, linkedInInstance);
   }
 
   @Override
@@ -155,6 +209,8 @@ public class RecLinkedResult {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    recType: ").append(toIndentedString(recType)).append("\n");
     sb.append("    linkedBy: ").append(toIndentedString(linkedBy)).append("\n");
+    sb.append("    instance: ").append(toIndentedString(instance)).append("\n");
+    sb.append("    linkedInInstance: ").append(toIndentedString(linkedInInstance)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -180,12 +236,16 @@ public class RecLinkedResult {
     openapiFields.add("id");
     openapiFields.add("recType");
     openapiFields.add("linkedBy");
+    openapiFields.add("instance");
+    openapiFields.add("linkedInInstance");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("id");
     openapiRequiredFields.add("recType");
     openapiRequiredFields.add("linkedBy");
+    openapiRequiredFields.add("instance");
+    openapiRequiredFields.add("linkedInInstance");
   }
 
  /**
@@ -216,6 +276,10 @@ public class RecLinkedResult {
       }
       // validate the required field `linkedBy`
       RecLinkedBy.validateJsonElement(jsonObj.get("linkedBy"));
+      // validate the required field `instance`
+      RecLinkedResultInstance.validateJsonElement(jsonObj.get("instance"));
+      // validate the required field `linkedInInstance`
+      RecInstanceId.validateJsonElement(jsonObj.get("linkedInInstance"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

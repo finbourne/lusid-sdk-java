@@ -153,7 +153,7 @@ public class BatchReviewRecResultRequest {
   }
 
    /**
-   * The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more.
+   * The instance&#39;s own rec results targeted by this batch item, which may be empty when adoptedResults names the targets. Exactly one target across both, except FixAsGroup/ForceMatch which require two or more. A decision on a result that a later instance has adopted is refused here; name it in adoptedResults of an item for that instance.
    * @return recResultIds
   **/
   @jakarta.annotation.Nonnull

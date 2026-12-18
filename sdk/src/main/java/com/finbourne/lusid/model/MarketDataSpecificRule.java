@@ -69,7 +69,7 @@ public class MarketDataSpecificRule {
   private String dataScope;
 
   /**
-   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate.
+   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate, InterestPaid.
    */
   @JsonAdapter(QuoteTypeEnum.Adapter.class)
   public enum QuoteTypeEnum {
@@ -121,7 +121,9 @@ public class MarketDataSpecificRule {
     
     WEIGHTEDAVERAGEMATURITY("WeightedAverageMaturity"),
     
-    CONSTANTPREPAYMENTRATE("ConstantPrepaymentRate");
+    CONSTANTPREPAYMENTRATE("ConstantPrepaymentRate"),
+    
+    INTERESTPAID("InterestPaid");
 
     private String value;
 
@@ -205,6 +207,10 @@ public class MarketDataSpecificRule {
   @SerializedName(SERIALIZED_NAME_QUOTE_METADATA_FILTERS)
   private List<QuoteMetadataFilter> quoteMetadataFilters;
 
+  public static final String SERIALIZED_NAME_DATA_SCOPE_PROPERTY_KEY = "dataScopePropertyKey";
+  @SerializedName(SERIALIZED_NAME_DATA_SCOPE_PROPERTY_KEY)
+  private String dataScopePropertyKey;
+
   public MarketDataSpecificRule() {
   }
 
@@ -278,7 +284,7 @@ public class MarketDataSpecificRule {
   }
 
    /**
-   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate.
+   * Available values: Price, Spread, Rate, LogNormalVol, NormalVol, ParSpread, IsdaSpread, Upfront, Index, Ratio, Delta, PoolFactor, InflationAssumption, DirtyPrice, PrincipalWriteOff, InterestDeferred, InterestShortfall, ConstituentWeightFactor, ForwardPrice, DiscountFactor, PrincipalDistributed, EffectiveYield, WeightedAverageCoupon, WeightedAverageMaturity, ConstantPrepaymentRate, InterestPaid.
    * @return quoteType
   **/
   @jakarta.annotation.Nonnull
@@ -518,6 +524,27 @@ public class MarketDataSpecificRule {
   }
 
 
+  public MarketDataSpecificRule dataScopePropertyKey(String dataScopePropertyKey) {
+    
+    this.dataScopePropertyKey = dataScopePropertyKey;
+    return this;
+  }
+
+   /**
+   * Optional. The key of a Portfolio-domain property (for example \&quot;Portfolio/Model_Office/Client_Supplied_Prices_Scope\&quot;)  whose value on the portfolio holding the instrument is read as the data scope in place of DataScope. The value  is read as it stands at the valuation&#39;s effective date and as-at. When the portfolio has no value for the  property, or the holding has no portfolio, the rule reads DataScope as written. A value that is not a valid  scope name fails the portfolio&#39;s valuation rather than falling back to DataScope or to a later rule. Only the  data scope can come from a property: every other field of the rule is literal. The property definition does  not have to exist when the recipe is upserted.
+   * @return dataScopePropertyKey
+  **/
+  @jakarta.annotation.Nullable
+  public String getDataScopePropertyKey() {
+    return dataScopePropertyKey;
+  }
+
+
+  public void setDataScopePropertyKey(String dataScopePropertyKey) {
+    this.dataScopePropertyKey = dataScopePropertyKey;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -541,7 +568,8 @@ public class MarketDataSpecificRule {
         Objects.equals(this.sourceSystem, marketDataSpecificRule.sourceSystem) &&
         Objects.equals(this.fallThroughOnAccessDenied, marketDataSpecificRule.fallThroughOnAccessDenied) &&
         Objects.equals(this.spreadCurves, marketDataSpecificRule.spreadCurves) &&
-        Objects.equals(this.quoteMetadataFilters, marketDataSpecificRule.quoteMetadataFilters);
+        Objects.equals(this.quoteMetadataFilters, marketDataSpecificRule.quoteMetadataFilters) &&
+        Objects.equals(this.dataScopePropertyKey, marketDataSpecificRule.dataScopePropertyKey);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -550,7 +578,7 @@ public class MarketDataSpecificRule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, dependencySourceFilter, sourceSystem, fallThroughOnAccessDenied, spreadCurves, quoteMetadataFilters);
+    return Objects.hash(key, supplier, dataScope, quoteType, field, quoteInterval, asAt, priceSource, mask, dependencySourceFilter, sourceSystem, fallThroughOnAccessDenied, spreadCurves, quoteMetadataFilters, dataScopePropertyKey);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -578,6 +606,7 @@ public class MarketDataSpecificRule {
     sb.append("    fallThroughOnAccessDenied: ").append(toIndentedString(fallThroughOnAccessDenied)).append("\n");
     sb.append("    spreadCurves: ").append(toIndentedString(spreadCurves)).append("\n");
     sb.append("    quoteMetadataFilters: ").append(toIndentedString(quoteMetadataFilters)).append("\n");
+    sb.append("    dataScopePropertyKey: ").append(toIndentedString(dataScopePropertyKey)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -614,6 +643,7 @@ public class MarketDataSpecificRule {
     openapiFields.add("fallThroughOnAccessDenied");
     openapiFields.add("spreadCurves");
     openapiFields.add("quoteMetadataFilters");
+    openapiFields.add("dataScopePropertyKey");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -701,6 +731,9 @@ public class MarketDataSpecificRule {
             QuoteMetadataFilter.validateJsonElement(jsonArrayquoteMetadataFilters.get(i));
           };
         }
+      }
+      if ((jsonObj.get("dataScopePropertyKey") != null && !jsonObj.get("dataScopePropertyKey").isJsonNull()) && !jsonObj.get("dataScopePropertyKey").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `dataScopePropertyKey` to be a primitive type in the JSON string but got `%s`", jsonObj.get("dataScopePropertyKey").toString()));
       }
   }
 

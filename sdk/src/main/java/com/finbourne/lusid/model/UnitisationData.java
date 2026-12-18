@@ -113,7 +113,7 @@ public class UnitisationData {
   }
 
    /**
-   * The price of one unit of the share class at a valuation point. May be absent: a share class with no units in issue has no unit price.
+   * The price of one unit of the share class at a valuation point. Absent when the share class has no units in issue.
    * @return unitPrice
   **/
   @jakarta.annotation.Nullable
@@ -239,7 +239,7 @@ public class UnitisationData {
   }
 
    /**
-   * The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent on a valuation point stored before this figure was.
+   * The price of one unit of the share class at a valuation point before the share class&#39;s price rounding is applied, in the share class&#39;s currency: the share class&#39;s NAV in the fund&#39;s currency, divided by the share class to fund FX rate and by the shares in issue. Absent when the share class has no units in issue, and on a valuation point stored before this figure was.
    * @return unroundedUnitPrice
   **/
   @jakarta.annotation.Nullable

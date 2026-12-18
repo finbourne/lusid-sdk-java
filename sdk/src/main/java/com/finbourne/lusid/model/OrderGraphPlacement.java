@@ -23,7 +23,9 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -87,6 +89,10 @@ public class OrderGraphPlacement {
   public static final String SERIALIZED_NAME_CALCULATED_AVERAGE_PRICE = "calculatedAveragePrice";
   @SerializedName(SERIALIZED_NAME_CALCULATED_AVERAGE_PRICE)
   private java.math.BigDecimal calculatedAveragePrice;
+
+  public static final String SERIALIZED_NAME_DERIVED_STATE_EXPLANATIONS = "derivedStateExplanations";
+  @SerializedName(SERIALIZED_NAME_DERIVED_STATE_EXPLANATIONS)
+  private List<String> derivedStateExplanations;
 
   public OrderGraphPlacement() {
   }
@@ -259,6 +265,35 @@ public class OrderGraphPlacement {
   }
 
 
+  public OrderGraphPlacement derivedStateExplanations(List<String> derivedStateExplanations) {
+    
+    this.derivedStateExplanations = derivedStateExplanations;
+    return this;
+  }
+
+  public OrderGraphPlacement addDerivedStateExplanationsItem(String derivedStateExplanationsItem) {
+    if (this.derivedStateExplanations == null) {
+      this.derivedStateExplanations = new ArrayList<>();
+    }
+    this.derivedStateExplanations.add(derivedStateExplanationsItem);
+    return this;
+  }
+
+   /**
+   * Why the placement&#39;s derived state is Inconsistent. Null when it is not.
+   * @return derivedStateExplanations
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getDerivedStateExplanations() {
+    return derivedStateExplanations;
+  }
+
+
+  public void setDerivedStateExplanations(List<String> derivedStateExplanations) {
+    this.derivedStateExplanations = derivedStateExplanations;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -276,7 +311,8 @@ public class OrderGraphPlacement {
         Objects.equals(this.executed, orderGraphPlacement.executed) &&
         Objects.equals(this.allocated, orderGraphPlacement.allocated) &&
         Objects.equals(this.derivedState, orderGraphPlacement.derivedState) &&
-        (this.calculatedAveragePrice.compareTo(orderGraphPlacement.getCalculatedAveragePrice()) == 0);
+        (this.calculatedAveragePrice.compareTo(orderGraphPlacement.getCalculatedAveragePrice()) == 0) &&
+        Objects.equals(this.derivedStateExplanations, orderGraphPlacement.derivedStateExplanations);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -285,7 +321,7 @@ public class OrderGraphPlacement {
 
   @Override
   public int hashCode() {
-    return Objects.hash(placement, blockId, ordered, placed, executed, allocated, derivedState, calculatedAveragePrice);
+    return Objects.hash(placement, blockId, ordered, placed, executed, allocated, derivedState, calculatedAveragePrice, derivedStateExplanations);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -307,6 +343,7 @@ public class OrderGraphPlacement {
     sb.append("    allocated: ").append(toIndentedString(allocated)).append("\n");
     sb.append("    derivedState: ").append(toIndentedString(derivedState)).append("\n");
     sb.append("    calculatedAveragePrice: ").append(toIndentedString(calculatedAveragePrice)).append("\n");
+    sb.append("    derivedStateExplanations: ").append(toIndentedString(derivedStateExplanations)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -337,6 +374,7 @@ public class OrderGraphPlacement {
     openapiFields.add("allocated");
     openapiFields.add("derivedState");
     openapiFields.add("calculatedAveragePrice");
+    openapiFields.add("derivedStateExplanations");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -383,6 +421,10 @@ public class OrderGraphPlacement {
       OrderGraphPlacementAllocationSynopsis.validateJsonElement(jsonObj.get("allocated"));
       if (!jsonObj.get("derivedState").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `derivedState` to be a primitive type in the JSON string but got `%s`", jsonObj.get("derivedState").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("derivedStateExplanations") != null && !jsonObj.get("derivedStateExplanations").isJsonNull() && !jsonObj.get("derivedStateExplanations").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `derivedStateExplanations` to be an array in the JSON string but got `%s`", jsonObj.get("derivedStateExplanations").toString()));
       }
   }
 

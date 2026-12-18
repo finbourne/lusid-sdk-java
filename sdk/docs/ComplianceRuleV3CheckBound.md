@@ -1,13 +1,14 @@
 # com.finbourne.lusid.model.ComplianceRuleV3CheckBound
-A single bound of a check: a hard limit that must hold, plus an optional soft limit that raises a  warning without failing the rule.
+A single bound of a check: at most one failure limit (hard or soft) and at most one warning limit (hard or soft),  and at least one limit. Breaching a failure limit fails the group and breaching only a warning limit warns it.  Hard and soft do not change the outcome: they tag the breach.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**hard** | [**ComplianceRuleV3DecimalBound**](ComplianceRuleV3DecimalBound.md) |  | [default to ComplianceRuleV3DecimalBound]
-**soft** | [**ComplianceRuleV3DecimalBound**](ComplianceRuleV3DecimalBound.md) |  | [optional] [default to ComplianceRuleV3DecimalBound]
-**hardProperty** | **String** |  | [optional] [default to String]
+**hardFailure** | [**ComplianceRuleV3CheckLimit**](ComplianceRuleV3CheckLimit.md) |  | [optional] [default to ComplianceRuleV3CheckLimit]
+**softFailure** | [**ComplianceRuleV3CheckLimit**](ComplianceRuleV3CheckLimit.md) |  | [optional] [default to ComplianceRuleV3CheckLimit]
+**hardWarning** | [**ComplianceRuleV3CheckLimit**](ComplianceRuleV3CheckLimit.md) |  | [optional] [default to ComplianceRuleV3CheckLimit]
+**softWarning** | [**ComplianceRuleV3CheckLimit**](ComplianceRuleV3CheckLimit.md) |  | [optional] [default to ComplianceRuleV3CheckLimit]
 
 ```java
 import com.finbourne.lusid.model.ComplianceRuleV3CheckBound;
@@ -15,15 +16,17 @@ import java.util.*;
 import java.lang.System;
 import java.net.URI;
 
-ComplianceRuleV3DecimalBound Hard = new ComplianceRuleV3DecimalBound();
-ComplianceRuleV3DecimalBound Soft = new ComplianceRuleV3DecimalBound();
-@jakarta.annotation.Nullable String HardProperty = "example HardProperty";
+ComplianceRuleV3CheckLimit HardFailure = new ComplianceRuleV3CheckLimit();
+ComplianceRuleV3CheckLimit SoftFailure = new ComplianceRuleV3CheckLimit();
+ComplianceRuleV3CheckLimit HardWarning = new ComplianceRuleV3CheckLimit();
+ComplianceRuleV3CheckLimit SoftWarning = new ComplianceRuleV3CheckLimit();
 
 
 ComplianceRuleV3CheckBound complianceRuleV3CheckBoundInstance = new ComplianceRuleV3CheckBound()
-    .Hard(Hard)
-    .Soft(Soft)
-    .HardProperty(HardProperty);
+    .HardFailure(HardFailure)
+    .SoftFailure(SoftFailure)
+    .HardWarning(HardWarning)
+    .SoftWarning(SoftWarning);
 ```
 
 

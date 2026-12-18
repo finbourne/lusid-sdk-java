@@ -11,12 +11,14 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecInstanceId;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.Arrays;
 
 import com.google.gson.Gson;
@@ -45,60 +47,60 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * A check bound value paired with whether a value landing exactly on it satisfies the check.
+ * The instance whose review a result is in, or was last in: the instance in review.adoptedBy when the result is adopted, otherwise the result&#39;s own instance.  Always populated. It does not change when that instance locks.  List everything in an instance&#39;s review, its own results and those it adopted, by review.reviewingInstance.instanceId.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
-public class ComplianceRuleV3DecimalBound {
-  public static final String SERIALIZED_NAME_VALUE = "value";
-  @SerializedName(SERIALIZED_NAME_VALUE)
-  private java.math.BigDecimal value;
+public class RecResultReviewingInstance {
+  public static final String SERIALIZED_NAME_INSTANCE_ID = "instanceId";
+  @SerializedName(SERIALIZED_NAME_INSTANCE_ID)
+  private RecInstanceId instanceId;
 
-  public static final String SERIALIZED_NAME_INCLUSIVE = "inclusive";
-  @SerializedName(SERIALIZED_NAME_INCLUSIVE)
-  private Boolean inclusive;
+  public static final String SERIALIZED_NAME_AS_AT_INSTANTIATED = "asAtInstantiated";
+  @SerializedName(SERIALIZED_NAME_AS_AT_INSTANTIATED)
+  private OffsetDateTime asAtInstantiated;
 
-  public ComplianceRuleV3DecimalBound() {
+  public RecResultReviewingInstance() {
   }
 
-  public ComplianceRuleV3DecimalBound value(java.math.BigDecimal value) {
+  public RecResultReviewingInstance instanceId(RecInstanceId instanceId) {
     
-    this.value = value;
+    this.instanceId = instanceId;
     return this;
   }
 
    /**
-   * Get value
-   * @return value
+   * Get instanceId
+   * @return instanceId
   **/
   @jakarta.annotation.Nonnull
-  public java.math.BigDecimal getValue() {
-    return value;
+  public RecInstanceId getInstanceId() {
+    return instanceId;
   }
 
 
-  public void setValue(java.math.BigDecimal value) {
-    this.value = value;
+  public void setInstanceId(RecInstanceId instanceId) {
+    this.instanceId = instanceId;
   }
 
 
-  public ComplianceRuleV3DecimalBound inclusive(Boolean inclusive) {
+  public RecResultReviewingInstance asAtInstantiated(OffsetDateTime asAtInstantiated) {
     
-    this.inclusive = inclusive;
+    this.asAtInstantiated = asAtInstantiated;
     return this;
   }
 
    /**
-   * Get inclusive
-   * @return inclusive
+   * The asAtInstantiated of that instance. Filterable and sortable.
+   * @return asAtInstantiated
   **/
   @jakarta.annotation.Nonnull
-  public Boolean getInclusive() {
-    return inclusive;
+  public OffsetDateTime getAsAtInstantiated() {
+    return asAtInstantiated;
   }
 
 
-  public void setInclusive(Boolean inclusive) {
-    this.inclusive = inclusive;
+  public void setAsAtInstantiated(OffsetDateTime asAtInstantiated) {
+    this.asAtInstantiated = asAtInstantiated;
   }
 
 
@@ -111,22 +113,22 @@ public class ComplianceRuleV3DecimalBound {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ComplianceRuleV3DecimalBound complianceRuleV3DecimalBound = (ComplianceRuleV3DecimalBound) o;
-    return (this.value.compareTo(complianceRuleV3DecimalBound.getValue()) == 0) &&
-        Objects.equals(this.inclusive, complianceRuleV3DecimalBound.inclusive);
+    RecResultReviewingInstance recResultReviewingInstance = (RecResultReviewingInstance) o;
+    return Objects.equals(this.instanceId, recResultReviewingInstance.instanceId) &&
+        Objects.equals(this.asAtInstantiated, recResultReviewingInstance.asAtInstantiated);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(value, inclusive);
+    return Objects.hash(instanceId, asAtInstantiated);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ComplianceRuleV3DecimalBound {\n");
-    sb.append("    value: ").append(toIndentedString(value)).append("\n");
-    sb.append("    inclusive: ").append(toIndentedString(inclusive)).append("\n");
+    sb.append("class RecResultReviewingInstance {\n");
+    sb.append("    instanceId: ").append(toIndentedString(instanceId)).append("\n");
+    sb.append("    asAtInstantiated: ").append(toIndentedString(asAtInstantiated)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -149,57 +151,59 @@ public class ComplianceRuleV3DecimalBound {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("value");
-    openapiFields.add("inclusive");
+    openapiFields.add("instanceId");
+    openapiFields.add("asAtInstantiated");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("value");
-    openapiRequiredFields.add("inclusive");
+    openapiRequiredFields.add("instanceId");
+    openapiRequiredFields.add("asAtInstantiated");
   }
 
  /**
   * Validates the JSON Element and throws an exception if issues found
   *
   * @param jsonElement JSON Element
-  * @throws IOException if the JSON Element is invalid with respect to ComplianceRuleV3DecimalBound
+  * @throws IOException if the JSON Element is invalid with respect to RecResultReviewingInstance
   */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!ComplianceRuleV3DecimalBound.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format("The required field(s) %s in ComplianceRuleV3DecimalBound is not found in the empty JSON string", ComplianceRuleV3DecimalBound.openapiRequiredFields.toString()));
+        if (!RecResultReviewingInstance.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format("The required field(s) %s in RecResultReviewingInstance is not found in the empty JSON string", RecResultReviewingInstance.openapiRequiredFields.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : ComplianceRuleV3DecimalBound.openapiRequiredFields) {
+      for (String requiredField : RecResultReviewingInstance.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the required field `instanceId`
+      RecInstanceId.validateJsonElement(jsonObj.get("instanceId"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ComplianceRuleV3DecimalBound.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'ComplianceRuleV3DecimalBound' and its subtypes
+       if (!RecResultReviewingInstance.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'RecResultReviewingInstance' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<ComplianceRuleV3DecimalBound> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(ComplianceRuleV3DecimalBound.class));
+       final TypeAdapter<RecResultReviewingInstance> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(RecResultReviewingInstance.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<ComplianceRuleV3DecimalBound>() {
+       return (TypeAdapter<T>) new TypeAdapter<RecResultReviewingInstance>() {
            @Override
-           public void write(JsonWriter out, ComplianceRuleV3DecimalBound value) throws IOException {
+           public void write(JsonWriter out, RecResultReviewingInstance value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public ComplianceRuleV3DecimalBound read(JsonReader in) throws IOException {
+           public RecResultReviewingInstance read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -210,18 +214,18 @@ public class ComplianceRuleV3DecimalBound {
   }
 
  /**
-  * Create an instance of ComplianceRuleV3DecimalBound given an JSON string
+  * Create an instance of RecResultReviewingInstance given an JSON string
   *
   * @param jsonString JSON string
-  * @return An instance of ComplianceRuleV3DecimalBound
-  * @throws IOException if the JSON string is invalid with respect to ComplianceRuleV3DecimalBound
+  * @return An instance of RecResultReviewingInstance
+  * @throws IOException if the JSON string is invalid with respect to RecResultReviewingInstance
   */
-  public static ComplianceRuleV3DecimalBound fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, ComplianceRuleV3DecimalBound.class);
+  public static RecResultReviewingInstance fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, RecResultReviewingInstance.class);
   }
 
  /**
-  * Convert an instance of ComplianceRuleV3DecimalBound to an JSON string
+  * Convert an instance of RecResultReviewingInstance to an JSON string
   *
   * @return JSON string
   */

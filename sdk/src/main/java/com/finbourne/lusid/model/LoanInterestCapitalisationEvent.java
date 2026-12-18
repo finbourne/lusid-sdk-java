@@ -23,6 +23,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -72,7 +73,7 @@ public class LoanInterestCapitalisationEvent extends InstrumentEvent {
 
   public static final String SERIALIZED_NAME_LAPSE_ELECTIONS = "lapseElections";
   @SerializedName(SERIALIZED_NAME_LAPSE_ELECTIONS)
-  private List<LapseElection> lapseElections = new ArrayList<>();
+  private List<LapseElection> lapseElections;
 
   public LoanInterestCapitalisationEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
@@ -85,7 +86,7 @@ public class LoanInterestCapitalisationEvent extends InstrumentEvent {
   }
 
    /**
-   * Date that the capitalisation is effective. Capitalisation has no cash to settle, so nothing can lag  the accrual it capitalises and this is the ex-date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+   * Not used by LUSID, no need to populate. Capitalisation has no cash to settle, so it takes effect on the  ExDate and nothing lags it. Any value supplied is accepted and ignored.
    * @return paymentDate
   **/
   @jakarta.annotation.Nullable
@@ -106,7 +107,7 @@ public class LoanInterestCapitalisationEvent extends InstrumentEvent {
   }
 
    /**
-   * Date that the in-kind accrued interest is calculated up until.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
+   * Date that the in-kind accrued interest is calculated up until, and the date the capitalisation takes effect.  On a contract whose PikSchedule is electable the event is instead the issuer&#39;s election for the interest period  containing this date: the whole period is capitalised at the Fraction at the period end, a date on a period boundary  belonging to the period ending there, and the elected share enters PV and Accrued from this date.  This is a required field, unless otherwise supplied via \&quot;EventDateStamps\&quot; in  the instrument event upsert request.
    * @return exDate
   **/
   @jakarta.annotation.Nullable
@@ -177,10 +178,10 @@ public class LoanInterestCapitalisationEvent extends InstrumentEvent {
   }
 
    /**
-   * Election for controlling whether the interest is capitalised automatically or not.  Exactly one election must be provided.
+   * Not read. A capitalisation is the borrower&#39;s act on the whole contract, so no holder can lapse its share  and no election is taken. Accepted, with any number of entries or none, so events already loaded still parse.
    * @return lapseElections
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public List<LapseElection> getLapseElections() {
     return lapseElections;
   }
@@ -209,9 +210,20 @@ public class LoanInterestCapitalisationEvent extends InstrumentEvent {
         super.equals(o);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
     return Objects.hash(paymentDate, exDate, currency, fraction, lapseElections, super.hashCode());
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -256,7 +268,6 @@ public class LoanInterestCapitalisationEvent extends InstrumentEvent {
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("currency");
-    openapiRequiredFields.add("lapseElections");
     openapiRequiredFields.add("instrumentEventType");
   }
 

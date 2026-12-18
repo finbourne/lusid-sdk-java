@@ -11,6 +11,8 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.ResourceId;
+import com.finbourne.lusid.model.WithholdingTaxClaimInstructionPart;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -18,7 +20,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -86,6 +90,22 @@ public class WithholdingTaxClaimInstruction {
   public static final String SERIALIZED_NAME_PAID_AMOUNT = "paidAmount";
   @SerializedName(SERIALIZED_NAME_PAID_AMOUNT)
   private java.math.BigDecimal paidAmount;
+
+  public static final String SERIALIZED_NAME_CUSTODIAN_ACCOUNT_ID = "custodianAccountId";
+  @SerializedName(SERIALIZED_NAME_CUSTODIAN_ACCOUNT_ID)
+  private ResourceId custodianAccountId;
+
+  public static final String SERIALIZED_NAME_APPLIED_AMOUNT = "appliedAmount";
+  @SerializedName(SERIALIZED_NAME_APPLIED_AMOUNT)
+  private java.math.BigDecimal appliedAmount;
+
+  public static final String SERIALIZED_NAME_HELD_AMOUNT = "heldAmount";
+  @SerializedName(SERIALIZED_NAME_HELD_AMOUNT)
+  private java.math.BigDecimal heldAmount;
+
+  public static final String SERIALIZED_NAME_PARTS = "parts";
+  @SerializedName(SERIALIZED_NAME_PARTS)
+  private List<WithholdingTaxClaimInstructionPart> parts = new ArrayList<>();
 
   public WithholdingTaxClaimInstruction() {
   }
@@ -279,6 +299,98 @@ public class WithholdingTaxClaimInstruction {
   }
 
 
+  public WithholdingTaxClaimInstruction custodianAccountId(ResourceId custodianAccountId) {
+    
+    this.custodianAccountId = custodianAccountId;
+    return this;
+  }
+
+   /**
+   * Get custodianAccountId
+   * @return custodianAccountId
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getCustodianAccountId() {
+    return custodianAccountId;
+  }
+
+
+  public void setCustodianAccountId(ResourceId custodianAccountId) {
+    this.custodianAccountId = custodianAccountId;
+  }
+
+
+  public WithholdingTaxClaimInstruction appliedAmount(java.math.BigDecimal appliedAmount) {
+    
+    this.appliedAmount = appliedAmount;
+    return this;
+  }
+
+   /**
+   * The amount of the instruction that LUSID applied to the claim, in the claim currency, with the sign of the claim amount. A receipt applies in full: what the claim cannot take of it is held, and is also in the held amount. A write-off applies no more than the claim owed, and a confirmation of held cash no more than the claim held. An instruction that names more than one claim shows on each claim the amount that LUSID applied to that claim. Zero when the instruction is not Applied. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.
+   * @return appliedAmount
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAppliedAmount() {
+    return appliedAmount;
+  }
+
+
+  public void setAppliedAmount(java.math.BigDecimal appliedAmount) {
+    this.appliedAmount = appliedAmount;
+  }
+
+
+  public WithholdingTaxClaimInstruction heldAmount(java.math.BigDecimal heldAmount) {
+    
+    this.heldAmount = heldAmount;
+    return this;
+  }
+
+   /**
+   * The part of the applied amount that the claim holds beyond its amount, in the claim currency: the part of a receipt for more than the claim owed. The applied amount less the held amount is what a receipt settled of the claim. A confirmation of held cash takes cash that is already in the held amount of a receipt, and does not lower it. Zero when the claim holds none of it. Null when LUSID has no record of the amount, or shared a receipt between a claim owed to the portfolio and a claim that it owes.
+   * @return heldAmount
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getHeldAmount() {
+    return heldAmount;
+  }
+
+
+  public void setHeldAmount(java.math.BigDecimal heldAmount) {
+    this.heldAmount = heldAmount;
+  }
+
+
+  public WithholdingTaxClaimInstruction parts(List<WithholdingTaxClaimInstructionPart> parts) {
+    
+    this.parts = parts;
+    return this;
+  }
+
+  public WithholdingTaxClaimInstruction addPartsItem(WithholdingTaxClaimInstructionPart partsItem) {
+    if (this.parts == null) {
+      this.parts = new ArrayList<>();
+    }
+    this.parts.add(partsItem);
+    return this;
+  }
+
+   /**
+   * The applied and the held amount of the instruction on each part of the claim. A part on which the instruction has neither amount has no entry. Empty when the applied amount and the held amount are zero or null.
+   * @return parts
+  **/
+  @jakarta.annotation.Nonnull
+  public List<WithholdingTaxClaimInstructionPart> getParts() {
+    return parts;
+  }
+
+
+  public void setParts(List<WithholdingTaxClaimInstructionPart> parts) {
+    this.parts = parts;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -297,7 +409,11 @@ public class WithholdingTaxClaimInstruction {
         Objects.equals(this.problemCode, withholdingTaxClaimInstruction.problemCode) &&
         Objects.equals(this.reasonCode, withholdingTaxClaimInstruction.reasonCode) &&
         Objects.equals(this.paidCurrency, withholdingTaxClaimInstruction.paidCurrency) &&
-        (this.paidAmount.compareTo(withholdingTaxClaimInstruction.getPaidAmount()) == 0);
+        (this.paidAmount.compareTo(withholdingTaxClaimInstruction.getPaidAmount()) == 0) &&
+        Objects.equals(this.custodianAccountId, withholdingTaxClaimInstruction.custodianAccountId) &&
+        (this.appliedAmount.compareTo(withholdingTaxClaimInstruction.getAppliedAmount()) == 0) &&
+        (this.heldAmount.compareTo(withholdingTaxClaimInstruction.getHeldAmount()) == 0) &&
+        Objects.equals(this.parts, withholdingTaxClaimInstruction.parts);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -306,7 +422,7 @@ public class WithholdingTaxClaimInstruction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instructionId, kind, amount, date, status, problemCode, reasonCode, paidCurrency, paidAmount);
+    return Objects.hash(instructionId, kind, amount, date, status, problemCode, reasonCode, paidCurrency, paidAmount, custodianAccountId, appliedAmount, heldAmount, parts);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -329,6 +445,10 @@ public class WithholdingTaxClaimInstruction {
     sb.append("    reasonCode: ").append(toIndentedString(reasonCode)).append("\n");
     sb.append("    paidCurrency: ").append(toIndentedString(paidCurrency)).append("\n");
     sb.append("    paidAmount: ").append(toIndentedString(paidAmount)).append("\n");
+    sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
+    sb.append("    appliedAmount: ").append(toIndentedString(appliedAmount)).append("\n");
+    sb.append("    heldAmount: ").append(toIndentedString(heldAmount)).append("\n");
+    sb.append("    parts: ").append(toIndentedString(parts)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -360,6 +480,10 @@ public class WithholdingTaxClaimInstruction {
     openapiFields.add("reasonCode");
     openapiFields.add("paidCurrency");
     openapiFields.add("paidAmount");
+    openapiFields.add("custodianAccountId");
+    openapiFields.add("appliedAmount");
+    openapiFields.add("heldAmount");
+    openapiFields.add("parts");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -367,6 +491,7 @@ public class WithholdingTaxClaimInstruction {
     openapiRequiredFields.add("kind");
     openapiRequiredFields.add("date");
     openapiRequiredFields.add("status");
+    openapiRequiredFields.add("parts");
   }
 
  /**
@@ -407,6 +532,20 @@ public class WithholdingTaxClaimInstruction {
       if ((jsonObj.get("paidCurrency") != null && !jsonObj.get("paidCurrency").isJsonNull()) && !jsonObj.get("paidCurrency").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `paidCurrency` to be a primitive type in the JSON string but got `%s`", jsonObj.get("paidCurrency").toString()));
       }
+      // validate the optional field `custodianAccountId`
+      if (jsonObj.get("custodianAccountId") != null && !jsonObj.get("custodianAccountId").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("custodianAccountId"));
+      }
+      // ensure the json data is an array
+      if (!jsonObj.get("parts").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `parts` to be an array in the JSON string but got `%s`", jsonObj.get("parts").toString()));
+      }
+
+      JsonArray jsonArrayparts = jsonObj.getAsJsonArray("parts");
+      // validate the required field `parts` (array)
+      for (int i = 0; i < jsonArrayparts.size(); i++) {
+        WithholdingTaxClaimInstructionPart.validateJsonElement(jsonArrayparts.get(i));
+      };
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

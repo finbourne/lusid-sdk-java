@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **asAtInstantiated** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt datetime at which the instance was first created. | [default to OffsetDateTime]
 **status** | **String** | The instance-level lifecycle rollup. Available values: Running, Failures, ReviewAndApproval, AllApproved, Locked. | [default to String]
 **asAtLocked** | [**OffsetDateTime**](OffsetDateTime.md) | The wall-clock time the lock action was performed. Null when the instance has not been locked. | [optional] [default to OffsetDateTime]
+**currentUserCapabilities** | [**Map&lt;String, RecCapability&gt;**](RecCapability.md) | The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again. | [default to Map<String, RecCapability>]
 
 ```java
 import com.finbourne.lusid.model.RecInstanceSummary;
@@ -24,6 +25,7 @@ String RecDefinitionDisplayName = "example RecDefinitionDisplayName";
 OffsetDateTime AsAtInstantiated = OffsetDateTime.now();
 String Status = "example Status";
 @jakarta.annotation.Nullable OffsetDateTime AsAtLocked = OffsetDateTime.now();
+Map<String, RecCapability> CurrentUserCapabilities = new Map<String, RecCapability>();
 
 
 RecInstanceSummary recInstanceSummaryInstance = new RecInstanceSummary()
@@ -32,7 +34,8 @@ RecInstanceSummary recInstanceSummaryInstance = new RecInstanceSummary()
     .RecDefinitionDisplayName(RecDefinitionDisplayName)
     .AsAtInstantiated(AsAtInstantiated)
     .Status(Status)
-    .AsAtLocked(AsAtLocked);
+    .AsAtLocked(AsAtLocked)
+    .CurrentUserCapabilities(CurrentUserCapabilities);
 ```
 
 

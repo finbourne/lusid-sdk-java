@@ -71,6 +71,22 @@ public class AmortisationRule {
   @SerializedName(SERIALIZED_NAME_HORIZON)
   private AmortisationHorizon horizon;
 
+  public static final String SERIALIZED_NAME_AMORTISATION_START_OFFSET_DAYS = "amortisationStartOffsetDays";
+  @SerializedName(SERIALIZED_NAME_AMORTISATION_START_OFFSET_DAYS)
+  private Integer amortisationStartOffsetDays;
+
+  public static final String SERIALIZED_NAME_PREMIUM_AMORTISATION_METHOD = "premiumAmortisationMethod";
+  @SerializedName(SERIALIZED_NAME_PREMIUM_AMORTISATION_METHOD)
+  private String premiumAmortisationMethod;
+
+  public static final String SERIALIZED_NAME_APPLY_DE_MINIMIS_TEST = "applyDeMinimisTest";
+  @SerializedName(SERIALIZED_NAME_APPLY_DE_MINIMIS_TEST)
+  private Boolean applyDeMinimisTest;
+
+  public static final String SERIALIZED_NAME_DE_MINIMIS_RATE = "deMinimisRate";
+  @SerializedName(SERIALIZED_NAME_DE_MINIMIS_RATE)
+  private java.math.BigDecimal deMinimisRate;
+
   public AmortisationRule() {
   }
 
@@ -179,6 +195,92 @@ public class AmortisationRule {
   }
 
 
+  public AmortisationRule amortisationStartOffsetDays(Integer amortisationStartOffsetDays) {
+    
+    this.amortisationStartOffsetDays = amortisationStartOffsetDays;
+    return this;
+  }
+
+   /**
+   * The number of calendar days after a tax lot&#39;s settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. Only the start moves: a sale still amortises up to its own settlement date. The offset applies to tax lots opened while the rule applies.
+   * minimum: 0
+   * maximum: 30
+   * @return amortisationStartOffsetDays
+  **/
+  @jakarta.annotation.Nullable
+  public Integer getAmortisationStartOffsetDays() {
+    return amortisationStartOffsetDays;
+  }
+
+
+  public void setAmortisationStartOffsetDays(Integer amortisationStartOffsetDays) {
+    this.amortisationStartOffsetDays = amortisationStartOffsetDays;
+  }
+
+
+  public AmortisationRule premiumAmortisationMethod(String premiumAmortisationMethod) {
+    
+    this.premiumAmortisationMethod = premiumAmortisationMethod;
+    return this;
+  }
+
+   /**
+   * The amortisation method for the tax lots this rule applies to that are held at a premium (cost per unit above par), in place of the amortisation method, which then applies to the rest. A lot bought at par counts with the rest. If not supplied, every tax lot uses the amortisation method. The two methods must both start from the trade date or both start from the settlement date, unless one of them is NoAmortisation. Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate, EffectiveYieldSettlementDate.
+   * @return premiumAmortisationMethod
+  **/
+  @jakarta.annotation.Nullable
+  public String getPremiumAmortisationMethod() {
+    return premiumAmortisationMethod;
+  }
+
+
+  public void setPremiumAmortisationMethod(String premiumAmortisationMethod) {
+    this.premiumAmortisationMethod = premiumAmortisationMethod;
+  }
+
+
+  public AmortisationRule applyDeMinimisTest(Boolean applyDeMinimisTest) {
+    
+    this.applyDeMinimisTest = applyDeMinimisTest;
+    return this;
+  }
+
+   /**
+   * Whether each tax lot opened while this rule applies is tested for a de minimis market discount. A lot bought below par has a de minimis discount where the discount is smaller than the de minimis rate, times the par, times the complete years from the lot&#39;s purchase to the bond&#39;s maturity. Such a lot is treated as having no discount and does not amortise for as long as it is held. The years are counted from the trade date, or from the settlement date under an amortisation method that starts from the settlement date, and a part year is ignored. The test is made once, when the lot is opened, and its result is returned by the valuation key Holding/Diagnostics/Amortisation/DeMinimisStatus. A lot pooled under the average cost accounting method is tested again each time a purchase is added to it. The test is made on bonds and complex bonds with no original issue discount; a lot of a bond issued at a discount is not tested and amortises as usual. Defaults to false if not specified. It can only be set with an amortisation method other than NoAmortisation.
+   * @return applyDeMinimisTest
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getApplyDeMinimisTest() {
+    return applyDeMinimisTest;
+  }
+
+
+  public void setApplyDeMinimisTest(Boolean applyDeMinimisTest) {
+    this.applyDeMinimisTest = applyDeMinimisTest;
+  }
+
+
+  public AmortisationRule deMinimisRate(java.math.BigDecimal deMinimisRate) {
+    
+    this.deMinimisRate = deMinimisRate;
+    return this;
+  }
+
+   /**
+   * The rate of the de minimis test, as a share of par for each complete year to maturity. For example, 0.0025 is a quarter of one per cent a year. It can only be set where applyDeMinimisTest is true, when it defaults to 0.0025 if not specified, and must be between 0 and 0.01.
+   * @return deMinimisRate
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getDeMinimisRate() {
+    return deMinimisRate;
+  }
+
+
+  public void setDeMinimisRate(java.math.BigDecimal deMinimisRate) {
+    this.deMinimisRate = deMinimisRate;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -193,7 +295,11 @@ public class AmortisationRule {
         Objects.equals(this.description, amortisationRule.description) &&
         Objects.equals(this.filter, amortisationRule.filter) &&
         Objects.equals(this.amortisationMethod, amortisationRule.amortisationMethod) &&
-        Objects.equals(this.horizon, amortisationRule.horizon);
+        Objects.equals(this.horizon, amortisationRule.horizon) &&
+        Objects.equals(this.amortisationStartOffsetDays, amortisationRule.amortisationStartOffsetDays) &&
+        Objects.equals(this.premiumAmortisationMethod, amortisationRule.premiumAmortisationMethod) &&
+        Objects.equals(this.applyDeMinimisTest, amortisationRule.applyDeMinimisTest) &&
+        (this.deMinimisRate.compareTo(amortisationRule.getDeMinimisRate()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -202,7 +308,7 @@ public class AmortisationRule {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, description, filter, amortisationMethod, horizon);
+    return Objects.hash(name, description, filter, amortisationMethod, horizon, amortisationStartOffsetDays, premiumAmortisationMethod, applyDeMinimisTest, deMinimisRate);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -221,6 +327,10 @@ public class AmortisationRule {
     sb.append("    filter: ").append(toIndentedString(filter)).append("\n");
     sb.append("    amortisationMethod: ").append(toIndentedString(amortisationMethod)).append("\n");
     sb.append("    horizon: ").append(toIndentedString(horizon)).append("\n");
+    sb.append("    amortisationStartOffsetDays: ").append(toIndentedString(amortisationStartOffsetDays)).append("\n");
+    sb.append("    premiumAmortisationMethod: ").append(toIndentedString(premiumAmortisationMethod)).append("\n");
+    sb.append("    applyDeMinimisTest: ").append(toIndentedString(applyDeMinimisTest)).append("\n");
+    sb.append("    deMinimisRate: ").append(toIndentedString(deMinimisRate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -248,6 +358,10 @@ public class AmortisationRule {
     openapiFields.add("filter");
     openapiFields.add("amortisationMethod");
     openapiFields.add("horizon");
+    openapiFields.add("amortisationStartOffsetDays");
+    openapiFields.add("premiumAmortisationMethod");
+    openapiFields.add("applyDeMinimisTest");
+    openapiFields.add("deMinimisRate");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -291,6 +405,9 @@ public class AmortisationRule {
       // validate the optional field `horizon`
       if (jsonObj.get("horizon") != null && !jsonObj.get("horizon").isJsonNull()) {
         AmortisationHorizon.validateJsonElement(jsonObj.get("horizon"));
+      }
+      if ((jsonObj.get("premiumAmortisationMethod") != null && !jsonObj.get("premiumAmortisationMethod").isJsonNull()) && !jsonObj.get("premiumAmortisationMethod").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `premiumAmortisationMethod` to be a primitive type in the JSON string but got `%s`", jsonObj.get("premiumAmortisationMethod").toString()));
       }
   }
 

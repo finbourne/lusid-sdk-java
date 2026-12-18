@@ -66,6 +66,7 @@ import com.finbourne.lusid.model.PagedResourceListOfFee;
 import com.finbourne.lusid.model.PagedResourceListOfFund;
 import com.finbourne.lusid.model.PagedResourceListOfFundCalendarEntries;
 import com.finbourne.lusid.model.PagedResourceListOfFundCalendarEntry;
+import com.finbourne.lusid.model.PagedResourceListOfTaxChange;
 import com.finbourne.lusid.model.PagedResourceListOfTaxCostRecord;
 import com.finbourne.lusid.model.PagedResourceListOfValuationPointInstrument;
 import com.finbourne.lusid.model.PagedResourceListOfValuationPointOverview;
@@ -86,8 +87,10 @@ import com.finbourne.lusid.model.ResourceListOfFundTaxExceptionItem;
 import com.finbourne.lusid.model.ResourceListOfNavActivityAdjustmentResponse;
 import com.finbourne.lusid.model.ResourceListOfPartnerStatement;
 import com.finbourne.lusid.model.ResourceListOfSeries;
+import com.finbourne.lusid.model.ResourceListOfTaxClient;
 import com.finbourne.lusid.model.ResourceListOfTaxExceptionItem;
 import com.finbourne.lusid.model.ResourceListOfTaxProvision;
+import com.finbourne.lusid.model.ResourceListOfTaxTakeOnLoadedRecord;
 import com.finbourne.lusid.model.ResourceListWithWarningsOfFundPartner;
 import com.finbourne.lusid.model.ResourceListWithWarningsOfPartnerCapitalAccount;
 import com.finbourne.lusid.model.RevertValuationPointDataRequest;
@@ -106,12 +109,15 @@ import com.finbourne.lusid.model.TaxDeemedDisposalResponse;
 import com.finbourne.lusid.model.TaxDeemedDisposalsResponse;
 import com.finbourne.lusid.model.TaxFundReconciliationHoldingResponse;
 import com.finbourne.lusid.model.TaxFundReconciliationResponse;
+import com.finbourne.lusid.model.TaxLateChangeImpact;
 import com.finbourne.lusid.model.TaxLedgerReconciliationHoldingResponse;
 import com.finbourne.lusid.model.TaxLedgerReconciliationResponse;
 import com.finbourne.lusid.model.TaxProvision;
 import com.finbourne.lusid.model.TaxReturnResponse;
 import com.finbourne.lusid.model.TaxReturnTransitionRequest;
 import com.finbourne.lusid.model.TaxSyncStatus;
+import com.finbourne.lusid.model.TaxTakeOnCheckResponse;
+import com.finbourne.lusid.model.TaxTakeOnReconciliationResponse;
 import com.finbourne.lusid.model.UpdateValuationPointRequest;
 import com.finbourne.lusid.model.UpsertExternalDealingEstimatesRequest;
 import com.finbourne.lusid.model.UpsertExternalDealingEstimatesResponse;
@@ -13876,6 +13882,292 @@ public class FundsApi {
     public APIgetTaxFundReconciliationHoldingRequest getTaxFundReconciliationHolding(String scope, String code, String holdingId) {
         return new APIgetTaxFundReconciliationHoldingRequest(scope, code, holdingId);
     }
+    private okhttp3.Call getTaxLateChangeImpactCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, final ApiCallback _callback) throws ApiException {
+        return getTaxLateChangeImpactCall(scope, code, effectiveAt, asAt, taxPeriod,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call getTaxLateChangeImpactCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/late-changes/impact"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (taxPeriod != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("taxPeriod", taxPeriod));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTaxLateChangeImpactValidateBeforeCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getTaxLateChangeImpact(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getTaxLateChangeImpact(Async)");
+        }
+
+        return getTaxLateChangeImpactCall(scope, code, effectiveAt, asAt, taxPeriod, _callback, opts);
+
+    }
+
+
+    private ApiResponse<TaxLateChangeImpact> getTaxLateChangeImpactWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod) throws ApiException {
+        okhttp3.Call localVarCall = getTaxLateChangeImpactValidateBeforeCall(scope, code, effectiveAt, asAt, taxPeriod, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxLateChangeImpact>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<TaxLateChangeImpact> getTaxLateChangeImpactWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getTaxLateChangeImpactValidateBeforeCall(scope, code, effectiveAt, asAt, taxPeriod, null, opts);
+        Type localVarReturnType = new TypeToken<TaxLateChangeImpact>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTaxLateChangeImpactAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, final ApiCallback<TaxLateChangeImpact> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTaxLateChangeImpactValidateBeforeCall(scope, code, effectiveAt, asAt, taxPeriod, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxLateChangeImpact>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call getTaxLateChangeImpactAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, final ApiCallback<TaxLateChangeImpact> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = getTaxLateChangeImpactValidateBeforeCall(scope, code, effectiveAt, asAt, taxPeriod, _callback, opts);
+        Type localVarReturnType = new TypeToken<TaxLateChangeImpact>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTaxLateChangeImpactRequest {
+        private final String scope;
+        private final String code;
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+        private String taxPeriod;
+
+        private APIgetTaxLateChangeImpactRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label that selects the tax period. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIgetTaxLateChangeImpactRequest
+         */
+        public APIgetTaxLateChangeImpactRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the tax records as they stand. Defaults to the latest version if not specified. (optional)
+         * @return APIgetTaxLateChangeImpactRequest
+         */
+        public APIgetTaxLateChangeImpactRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set taxPeriod
+         * @param taxPeriod An optional tax period label, a calendar year as four digits, that overrides the period selected by effectiveAt. (optional)
+         * @return APIgetTaxLateChangeImpactRequest
+         */
+        public APIgetTaxLateChangeImpactRequest taxPeriod(String taxPeriod) {
+            this.taxPeriod = taxPeriod;
+            return this;
+        }
+
+        /**
+         * Build call for getTaxLateChangeImpact
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxLateChangeImpactCall(scope, code, effectiveAt, asAt, taxPeriod, _callback);
+        }
+
+        /**
+         * Execute getTaxLateChangeImpact request
+         * @return TaxLateChangeImpact
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxLateChangeImpact execute() throws ApiException {
+            ApiResponse<TaxLateChangeImpact> localVarResp = getTaxLateChangeImpactWithHttpInfo(scope, code, effectiveAt, asAt, taxPeriod);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxLateChangeImpact request. Use any specified configuration options to override any other configuration for this request only.
+         * @return TaxLateChangeImpact
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxLateChangeImpact execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<TaxLateChangeImpact> localVarResp = getTaxLateChangeImpactWithHttpInfo(scope, code, effectiveAt, asAt, taxPeriod, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxLateChangeImpact request with HTTP info returned
+         * @return ApiResponse&lt;TaxLateChangeImpact&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxLateChangeImpact> executeWithHttpInfo() throws ApiException {
+            return getTaxLateChangeImpactWithHttpInfo(scope, code, effectiveAt, asAt, taxPeriod);
+        }
+
+        /**
+         * Execute getTaxLateChangeImpact request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;TaxLateChangeImpact&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxLateChangeImpact> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getTaxLateChangeImpactWithHttpInfo(scope, code, effectiveAt, asAt, taxPeriod, opts);
+        }
+
+        /**
+         * Execute getTaxLateChangeImpact request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxLateChangeImpact> _callback) throws ApiException {
+            return getTaxLateChangeImpactAsync(scope, code, effectiveAt, asAt, taxPeriod, _callback);
+        }
+
+        /**
+         * Execute getTaxLateChangeImpact request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxLateChangeImpact> _callback, ConfigurationOptions opts) throws ApiException {
+            return getTaxLateChangeImpactAsync(scope, code, effectiveAt, asAt, taxPeriod, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] GetTaxLateChangeImpact: [EARLY ACCESS] GetTaxLateChangeImpact: Get the impact of the changes made to a tax period after its tax return went Final.
+     * A late change is a transaction dated on or before the end of a tax period that is booked, amended or cancelled after the period&#39;s tax return went Final. This compares the tax records of the period as they stood when the return went Final with how they stand at asAt, and returns the return&#39;s headline figures before and after, the number of changed items at each level, the late transactions and instrument events behind the difference, and the reversal and true-up lines the ledger of the Tax NAV type has posted for them. The impactDigest identifies the late changes found, and stays the same at any later asAt until the period&#39;s records change again. A return that is not Final has no late changes: its status is returned with finalAsAt absent and everything else empty. The late transactions are those of the Fund&#39;s own portfolios. The return of a company also moves with a late transaction of one of its member funds, which shows in the figures and the changed items but is not listed. Where the provisions of more than 12 valuation points would have to be computed again they are left out of the comparison and provisionsCompared is false. A read that finds more than 2,000 changed items is refused. The correction lines are read from the ledger up to the time of the request, so the Fund must be able to be valued at that time.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIgetTaxLateChangeImpactRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The impact of the late changes to the tax period. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTaxLateChangeImpactRequest getTaxLateChangeImpact(String scope, String code) {
+        return new APIgetTaxLateChangeImpactRequest(scope, code);
+    }
     private okhttp3.Call getTaxLedgerReconciliationCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, final ApiCallback _callback) throws ApiException {
         return getTaxLedgerReconciliationCall(scope, code, effectiveAt, asAt, taxPeriod,  _callback, new ConfigurationOptions());
     }
@@ -15281,6 +15573,557 @@ public class FundsApi {
      */
     public APIgetTaxSyncStatusRequest getTaxSyncStatus(String scope, String code) {
         return new APIgetTaxSyncStatusRequest(scope, code);
+    }
+    private okhttp3.Call getTaxTakeOnReconciliationCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getTaxTakeOnReconciliationCall(scope, code, effectiveAt, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call getTaxTakeOnReconciliationCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/take-on/reconciliation"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTaxTakeOnReconciliationValidateBeforeCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getTaxTakeOnReconciliation(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getTaxTakeOnReconciliation(Async)");
+        }
+
+        return getTaxTakeOnReconciliationCall(scope, code, effectiveAt, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<TaxTakeOnReconciliationResponse> getTaxTakeOnReconciliationWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = getTaxTakeOnReconciliationValidateBeforeCall(scope, code, effectiveAt, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnReconciliationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<TaxTakeOnReconciliationResponse> getTaxTakeOnReconciliationWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getTaxTakeOnReconciliationValidateBeforeCall(scope, code, effectiveAt, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnReconciliationResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTaxTakeOnReconciliationAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback<TaxTakeOnReconciliationResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTaxTakeOnReconciliationValidateBeforeCall(scope, code, effectiveAt, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnReconciliationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call getTaxTakeOnReconciliationAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback<TaxTakeOnReconciliationResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = getTaxTakeOnReconciliationValidateBeforeCall(scope, code, effectiveAt, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnReconciliationResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTaxTakeOnReconciliationRequest {
+        private final String scope;
+        private final String code;
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+
+        private APIgetTaxTakeOnReconciliationRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label of the take-on date. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIgetTaxTakeOnReconciliationRequest
+         */
+        public APIgetTaxTakeOnReconciliationRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the reconciliation. Defaults to returning the latest version if not specified. (optional)
+         * @return APIgetTaxTakeOnReconciliationRequest
+         */
+        public APIgetTaxTakeOnReconciliationRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getTaxTakeOnReconciliation
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on reconciliation. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxTakeOnReconciliationCall(scope, code, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliation request
+         * @return TaxTakeOnReconciliationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on reconciliation. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnReconciliationResponse execute() throws ApiException {
+            ApiResponse<TaxTakeOnReconciliationResponse> localVarResp = getTaxTakeOnReconciliationWithHttpInfo(scope, code, effectiveAt, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliation request. Use any specified configuration options to override any other configuration for this request only.
+         * @return TaxTakeOnReconciliationResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on reconciliation. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnReconciliationResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<TaxTakeOnReconciliationResponse> localVarResp = getTaxTakeOnReconciliationWithHttpInfo(scope, code, effectiveAt, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliation request with HTTP info returned
+         * @return ApiResponse&lt;TaxTakeOnReconciliationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on reconciliation. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnReconciliationResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxTakeOnReconciliationWithHttpInfo(scope, code, effectiveAt, asAt);
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliation request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;TaxTakeOnReconciliationResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on reconciliation. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnReconciliationResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getTaxTakeOnReconciliationWithHttpInfo(scope, code, effectiveAt, asAt, opts);
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliation request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on reconciliation. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnReconciliationResponse> _callback) throws ApiException {
+            return getTaxTakeOnReconciliationAsync(scope, code, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliation request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on reconciliation. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnReconciliationResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return getTaxTakeOnReconciliationAsync(scope, code, effectiveAt, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] GetTaxTakeOnReconciliation: [EARLY ACCESS] GetTaxTakeOnReconciliation: Reconcile the chargeable gains take-on of a Fund or company.
+     * Compares what LUSID holds against the take-on as it was loaded, one row for each check: the position of each holding, the position rolled forward to the take-on date by the trades booked since, the units of each pool across the funds of a company, and the units, cost, indexed cost and indexation date of each pool record and of each addition to a 1982 holding. Each row carries both figures, their difference, the tolerance and a status.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIgetTaxTakeOnReconciliationRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The take-on reconciliation. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTaxTakeOnReconciliationRequest getTaxTakeOnReconciliation(String scope, String code) {
+        return new APIgetTaxTakeOnReconciliationRequest(scope, code);
+    }
+    private okhttp3.Call getTaxTakeOnReconciliationCheckCall(String scope, String code, String checkId, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getTaxTakeOnReconciliationCheckCall(scope, code, checkId, effectiveAt, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call getTaxTakeOnReconciliationCheckCall(String scope, String code, String checkId, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/take-on/reconciliation/checks/{checkId}"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()))
+            .replace("{" + "checkId" + "}", localVarApiClient.escapeString(checkId.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTaxTakeOnReconciliationCheckValidateBeforeCall(String scope, String code, String checkId, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getTaxTakeOnReconciliationCheck(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getTaxTakeOnReconciliationCheck(Async)");
+        }
+
+        // verify the required parameter 'checkId' is set
+        if (checkId == null) {
+            throw new ApiException("Missing the required parameter 'checkId' when calling getTaxTakeOnReconciliationCheck(Async)");
+        }
+
+        return getTaxTakeOnReconciliationCheckCall(scope, code, checkId, effectiveAt, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<TaxTakeOnCheckResponse> getTaxTakeOnReconciliationCheckWithHttpInfo(String scope, String code, String checkId, String effectiveAt, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = getTaxTakeOnReconciliationCheckValidateBeforeCall(scope, code, checkId, effectiveAt, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnCheckResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<TaxTakeOnCheckResponse> getTaxTakeOnReconciliationCheckWithHttpInfo(String scope, String code, String checkId, String effectiveAt, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getTaxTakeOnReconciliationCheckValidateBeforeCall(scope, code, checkId, effectiveAt, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnCheckResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTaxTakeOnReconciliationCheckAsync(String scope, String code, String checkId, String effectiveAt, OffsetDateTime asAt, final ApiCallback<TaxTakeOnCheckResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTaxTakeOnReconciliationCheckValidateBeforeCall(scope, code, checkId, effectiveAt, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnCheckResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call getTaxTakeOnReconciliationCheckAsync(String scope, String code, String checkId, String effectiveAt, OffsetDateTime asAt, final ApiCallback<TaxTakeOnCheckResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = getTaxTakeOnReconciliationCheckValidateBeforeCall(scope, code, checkId, effectiveAt, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnCheckResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTaxTakeOnReconciliationCheckRequest {
+        private final String scope;
+        private final String code;
+        private final String checkId;
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+
+        private APIgetTaxTakeOnReconciliationCheckRequest(String scope, String code, String checkId) {
+            this.scope = scope;
+            this.code = code;
+            this.checkId = checkId;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label of the take-on date. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIgetTaxTakeOnReconciliationCheckRequest
+         */
+        public APIgetTaxTakeOnReconciliationCheckRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the reconciliation. Defaults to returning the latest version if not specified. (optional)
+         * @return APIgetTaxTakeOnReconciliationCheckRequest
+         */
+        public APIgetTaxTakeOnReconciliationCheckRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getTaxTakeOnReconciliationCheck
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The check and the records behind it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxTakeOnReconciliationCheckCall(scope, code, checkId, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliationCheck request
+         * @return TaxTakeOnCheckResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The check and the records behind it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnCheckResponse execute() throws ApiException {
+            ApiResponse<TaxTakeOnCheckResponse> localVarResp = getTaxTakeOnReconciliationCheckWithHttpInfo(scope, code, checkId, effectiveAt, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliationCheck request. Use any specified configuration options to override any other configuration for this request only.
+         * @return TaxTakeOnCheckResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The check and the records behind it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnCheckResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<TaxTakeOnCheckResponse> localVarResp = getTaxTakeOnReconciliationCheckWithHttpInfo(scope, code, checkId, effectiveAt, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliationCheck request with HTTP info returned
+         * @return ApiResponse&lt;TaxTakeOnCheckResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The check and the records behind it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnCheckResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxTakeOnReconciliationCheckWithHttpInfo(scope, code, checkId, effectiveAt, asAt);
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliationCheck request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;TaxTakeOnCheckResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The check and the records behind it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnCheckResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getTaxTakeOnReconciliationCheckWithHttpInfo(scope, code, checkId, effectiveAt, asAt, opts);
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliationCheck request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The check and the records behind it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnCheckResponse> _callback) throws ApiException {
+            return getTaxTakeOnReconciliationCheckAsync(scope, code, checkId, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getTaxTakeOnReconciliationCheck request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The check and the records behind it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnCheckResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return getTaxTakeOnReconciliationCheckAsync(scope, code, checkId, effectiveAt, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] GetTaxTakeOnReconciliationCheck: [EARLY ACCESS] GetTaxTakeOnReconciliationCheck: Drill into one check of the take-on reconciliation.
+     * Returns one check of the take-on reconciliation with the records behind each side: the loaded lots, additions and window trades that make up the expected figure, and the LUSID tax lots, additions and holdings that make up the actual figure.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param checkId The identifier of the check to drill into, as returned by the parent reconciliation. (required)
+     * @return APIgetTaxTakeOnReconciliationCheckRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The check and the records behind it. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTaxTakeOnReconciliationCheckRequest getTaxTakeOnReconciliationCheck(String scope, String code, String checkId) {
+        return new APIgetTaxTakeOnReconciliationCheckRequest(scope, code, checkId);
     }
     private okhttp3.Call getValuationForFundCall(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest, final ApiCallback _callback) throws ApiException {
         return getValuationForFundCall(scope, code, navTypeCode, auditMode, fundValuationRequest,  _callback, new ConfigurationOptions());
@@ -20921,6 +21764,632 @@ public class FundsApi {
     public APIlistPartnerStatementsRequest listPartnerStatements(String scope, String code, String investorRecordId) {
         return new APIlistPartnerStatementsRequest(scope, code, investorRecordId);
     }
+    private okhttp3.Call listTaxChangesCall(String scope, String code, OffsetDateTime fromAsAt, OffsetDateTime toAsAt, String effectiveAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback _callback) throws ApiException {
+        return listTaxChangesCall(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call listTaxChangesCall(String scope, String code, OffsetDateTime fromAsAt, OffsetDateTime toAsAt, String effectiveAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/changes"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (fromAsAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("fromAsAt", fromAsAt));
+        }
+
+        if (toAsAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("toAsAt", toAsAt));
+        }
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (taxPeriod != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("taxPeriod", taxPeriod));
+        }
+
+        if (level != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("level", level));
+        }
+
+        if (cause != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cause", cause));
+        }
+
+        if (itemId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("itemId", itemId));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listTaxChangesValidateBeforeCall(String scope, String code, OffsetDateTime fromAsAt, OffsetDateTime toAsAt, String effectiveAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling listTaxChanges(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling listTaxChanges(Async)");
+        }
+
+        // verify the required parameter 'fromAsAt' is set
+        if (fromAsAt == null) {
+            throw new ApiException("Missing the required parameter 'fromAsAt' when calling listTaxChanges(Async)");
+        }
+
+        return listTaxChangesCall(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, _callback, opts);
+
+    }
+
+
+    private ApiResponse<PagedResourceListOfTaxChange> listTaxChangesWithHttpInfo(String scope, String code, OffsetDateTime fromAsAt, OffsetDateTime toAsAt, String effectiveAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page) throws ApiException {
+        okhttp3.Call localVarCall = listTaxChangesValidateBeforeCall(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfTaxChange>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<PagedResourceListOfTaxChange> listTaxChangesWithHttpInfo(String scope, String code, OffsetDateTime fromAsAt, OffsetDateTime toAsAt, String effectiveAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listTaxChangesValidateBeforeCall(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, null, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfTaxChange>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listTaxChangesAsync(String scope, String code, OffsetDateTime fromAsAt, OffsetDateTime toAsAt, String effectiveAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback<PagedResourceListOfTaxChange> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxChangesValidateBeforeCall(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfTaxChange>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call listTaxChangesAsync(String scope, String code, OffsetDateTime fromAsAt, OffsetDateTime toAsAt, String effectiveAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback<PagedResourceListOfTaxChange> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxChangesValidateBeforeCall(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, _callback, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfTaxChange>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTaxChangesRequest {
+        private final String scope;
+        private final String code;
+        private final OffsetDateTime fromAsAt;
+        private OffsetDateTime toAsAt;
+        private String effectiveAt;
+        private String taxPeriod;
+        private String level;
+        private String cause;
+        private String itemId;
+        private Integer limit;
+        private String page;
+
+        private APIlistTaxChangesRequest(String scope, String code, OffsetDateTime fromAsAt) {
+            this.scope = scope;
+            this.code = code;
+            this.fromAsAt = fromAsAt;
+        }
+
+        /**
+         * Set toAsAt
+         * @param toAsAt The later asAt datetime: the version of the tax records to compare to. Defaults to the latest version if not specified. (optional)
+         * @return APIlistTaxChangesRequest
+         */
+        public APIlistTaxChangesRequest toAsAt(OffsetDateTime toAsAt) {
+            this.toAsAt = toAsAt;
+            return this;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label that selects the tax period. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIlistTaxChangesRequest
+         */
+        public APIlistTaxChangesRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set taxPeriod
+         * @param taxPeriod An optional tax period label, a calendar year as four digits, that overrides the period selected by effectiveAt. (optional)
+         * @return APIlistTaxChangesRequest
+         */
+        public APIlistTaxChangesRequest taxPeriod(String taxPeriod) {
+            this.taxPeriod = taxPeriod;
+            return this;
+        }
+
+        /**
+         * Set level
+         * @param level Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification. (optional)
+         * @return APIlistTaxChangesRequest
+         */
+        public APIlistTaxChangesRequest level(String level) {
+            this.level = level;
+            return this;
+        }
+
+        /**
+         * Set cause
+         * @param cause Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, or Unattributed for the rows with no cause. (optional)
+         * @return APIlistTaxChangesRequest
+         */
+        public APIlistTaxChangesRequest cause(String cause) {
+            this.cause = cause;
+            return this;
+        }
+
+        /**
+         * Set itemId
+         * @param itemId Return only the row of the item with this id, as given by a row&#39;s itemId. (optional)
+         * @return APIlistTaxChangesRequest
+         */
+        public APIlistTaxChangesRequest itemId(String itemId) {
+            this.itemId = itemId;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. At most 500. (optional)
+         * @return APIlistTaxChangesRequest
+         */
+        public APIlistTaxChangesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing changes; this value is returned from the previous call. If a pagination token is provided, the fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause and itemId fields must not have changed since the original request. (optional)
+         * @return APIlistTaxChangesRequest
+         */
+        public APIlistTaxChangesRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Build call for listTaxChanges
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The changes to the tax records of the requested Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTaxChangesCall(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, _callback);
+        }
+
+        /**
+         * Execute listTaxChanges request
+         * @return PagedResourceListOfTaxChange
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The changes to the tax records of the requested Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfTaxChange execute() throws ApiException {
+            ApiResponse<PagedResourceListOfTaxChange> localVarResp = listTaxChangesWithHttpInfo(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxChanges request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfTaxChange
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The changes to the tax records of the requested Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfTaxChange execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfTaxChange> localVarResp = listTaxChangesWithHttpInfo(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxChanges request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfTaxChange&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The changes to the tax records of the requested Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfTaxChange> executeWithHttpInfo() throws ApiException {
+            return listTaxChangesWithHttpInfo(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page);
+        }
+
+        /**
+         * Execute listTaxChanges request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfTaxChange&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The changes to the tax records of the requested Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfTaxChange> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listTaxChangesWithHttpInfo(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, opts);
+        }
+
+        /**
+         * Execute listTaxChanges request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The changes to the tax records of the requested Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfTaxChange> _callback) throws ApiException {
+            return listTaxChangesAsync(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, _callback);
+        }
+
+        /**
+         * Execute listTaxChanges request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The changes to the tax records of the requested Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfTaxChange> _callback, ConfigurationOptions opts) throws ApiException {
+            return listTaxChangesAsync(scope, code, fromAsAt, toAsAt, effectiveAt, taxPeriod, level, cause, itemId, limit, page, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ListTaxChanges: [EARLY ACCESS] ListTaxChanges: List what changed in the tax records of a Fund between two asAt times.
+     * Compares the tax records of one tax period as they stood at fromAsAt with how they stand at toAsAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. Each row carries the item&#39;s figures at both asAt times, the tax period and whether its return was Final at toAsAt, and the changes written between the two asAt times that explain it. Where no cause can be attributed the causes are empty, and where several changes explain a row all of them are returned. Pass level and itemId to compare one item. A Fund outside the UK chargeable gains regime has no rows. The two asAt times may be at most 31 days apart, and a read that finds more than 2,000 changed items is refused: narrow it with level, cause or itemId. A read is also refused where the provisions of more than 12 valuation points may have changed between the two asAt times and are not approved, since each of those is computed again from the Fund&#39;s records: bring the two asAt times closer together, or pass a level other than Provision. An instrument event is read only where the Fund holds or has traded its instrument. An event on an instrument held only through holdings adjustments and no longer held at the period end is not read, nor is an event a corporate action source inherits from another source: neither is named as a cause, and a provision changed only by one is not listed.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param fromAsAt The earlier asAt datetime: the version of the tax records to compare from. (required)
+     * @return APIlistTaxChangesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The changes to the tax records of the requested Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistTaxChangesRequest listTaxChanges(String scope, String code, OffsetDateTime fromAsAt) {
+        return new APIlistTaxChangesRequest(scope, code, fromAsAt);
+    }
+    private okhttp3.Call listTaxClientsCall(String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return listTaxClientsCall(effectiveAt, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call listTaxClientsCall(String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/tax/clients";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listTaxClientsValidateBeforeCall(String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return listTaxClientsCall(effectiveAt, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ResourceListOfTaxClient> listTaxClientsWithHttpInfo(String effectiveAt, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = listTaxClientsValidateBeforeCall(effectiveAt, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfTaxClient>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ResourceListOfTaxClient> listTaxClientsWithHttpInfo(String effectiveAt, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listTaxClientsValidateBeforeCall(effectiveAt, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfTaxClient>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listTaxClientsAsync(String effectiveAt, OffsetDateTime asAt, final ApiCallback<ResourceListOfTaxClient> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxClientsValidateBeforeCall(effectiveAt, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfTaxClient>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call listTaxClientsAsync(String effectiveAt, OffsetDateTime asAt, final ApiCallback<ResourceListOfTaxClient> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxClientsValidateBeforeCall(effectiveAt, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfTaxClient>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTaxClientsRequest {
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+
+        private APIlistTaxClientsRequest() {
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label at which to read the Funds and the fund structures. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIlistTaxClientsRequest
+         */
+        public APIlistTaxClientsRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the Funds and the fund structures. Defaults to returning the latest version if not specified. (optional)
+         * @return APIlistTaxClientsRequest
+         */
+        public APIlistTaxClientsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for listTaxClients
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The clients of the tax area the caller can see. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTaxClientsCall(effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute listTaxClients request
+         * @return ResourceListOfTaxClient
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The clients of the tax area the caller can see. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfTaxClient execute() throws ApiException {
+            ApiResponse<ResourceListOfTaxClient> localVarResp = listTaxClientsWithHttpInfo(effectiveAt, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxClients request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ResourceListOfTaxClient
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The clients of the tax area the caller can see. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfTaxClient execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListOfTaxClient> localVarResp = listTaxClientsWithHttpInfo(effectiveAt, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxClients request with HTTP info returned
+         * @return ApiResponse&lt;ResourceListOfTaxClient&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The clients of the tax area the caller can see. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfTaxClient> executeWithHttpInfo() throws ApiException {
+            return listTaxClientsWithHttpInfo(effectiveAt, asAt);
+        }
+
+        /**
+         * Execute listTaxClients request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ResourceListOfTaxClient&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The clients of the tax area the caller can see. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfTaxClient> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listTaxClientsWithHttpInfo(effectiveAt, asAt, opts);
+        }
+
+        /**
+         * Execute listTaxClients request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The clients of the tax area the caller can see. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfTaxClient> _callback) throws ApiException {
+            return listTaxClientsAsync(effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute listTaxClients request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The clients of the tax area the caller can see. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfTaxClient> _callback, ConfigurationOptions opts) throws ApiException {
+            return listTaxClientsAsync(effectiveAt, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ListTaxClients: [EARLY ACCESS] ListTaxClients: List the clients of the tax area.
+     * Lists the clients the caller can choose between on the tax pages. A client is a company: a Fund that holds  member Funds in a fund structure and is inside the UK chargeable gains regime. Each is identified by the scope  and code of its own Fund, which is the client ListTaxExceptionsAcrossFunds reports on a row, and carries the  member Funds it holds. Only companies and member Funds the caller is entitled to read are returned, ordered by  scope and code. The list is empty when there is none.
+     * @return APIlistTaxClientsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The clients of the tax area the caller can see. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistTaxClientsRequest listTaxClients() {
+        return new APIlistTaxClientsRequest();
+    }
     private okhttp3.Call listTaxCostRecordsCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, final ApiCallback _callback) throws ApiException {
         return listTaxCostRecordsCall(scope, code, effectiveAt, asAt, page, limit, filter, sortBy,  _callback, new ConfigurationOptions());
     }
@@ -21523,11 +22992,11 @@ public class FundsApi {
     public APIlistTaxExceptionsRequest listTaxExceptions(String scope, String code) {
         return new APIlistTaxExceptionsRequest(scope, code);
     }
-    private okhttp3.Call listTaxExceptionsAcrossFundsCall(String effectiveAt, OffsetDateTime asAt, String rootCause, final ApiCallback _callback) throws ApiException {
-        return listTaxExceptionsAcrossFundsCall(effectiveAt, asAt, rootCause,  _callback, new ConfigurationOptions());
+    private okhttp3.Call listTaxExceptionsAcrossFundsCall(String effectiveAt, OffsetDateTime asAt, String rootCause, String clientScope, String clientCode, final ApiCallback _callback) throws ApiException {
+        return listTaxExceptionsAcrossFundsCall(effectiveAt, asAt, rootCause, clientScope, clientCode,  _callback, new ConfigurationOptions());
     }
 
-    private okhttp3.Call listTaxExceptionsAcrossFundsCall(String effectiveAt, OffsetDateTime asAt, String rootCause, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call listTaxExceptionsAcrossFundsCall(String effectiveAt, OffsetDateTime asAt, String rootCause, String clientScope, String clientCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -21564,6 +23033,14 @@ public class FundsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("rootCause", rootCause));
         }
 
+        if (clientScope != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("clientScope", clientScope));
+        }
+
+        if (clientCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("clientCode", clientCode));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -21586,35 +23063,35 @@ public class FundsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call listTaxExceptionsAcrossFundsValidateBeforeCall(String effectiveAt, OffsetDateTime asAt, String rootCause, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
-        return listTaxExceptionsAcrossFundsCall(effectiveAt, asAt, rootCause, _callback, opts);
+    private okhttp3.Call listTaxExceptionsAcrossFundsValidateBeforeCall(String effectiveAt, OffsetDateTime asAt, String rootCause, String clientScope, String clientCode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        return listTaxExceptionsAcrossFundsCall(effectiveAt, asAt, rootCause, clientScope, clientCode, _callback, opts);
 
     }
 
 
-    private ApiResponse<ResourceListOfFundTaxExceptionItem> listTaxExceptionsAcrossFundsWithHttpInfo(String effectiveAt, OffsetDateTime asAt, String rootCause) throws ApiException {
-        okhttp3.Call localVarCall = listTaxExceptionsAcrossFundsValidateBeforeCall(effectiveAt, asAt, rootCause, null, new ConfigurationOptions());
+    private ApiResponse<ResourceListOfFundTaxExceptionItem> listTaxExceptionsAcrossFundsWithHttpInfo(String effectiveAt, OffsetDateTime asAt, String rootCause, String clientScope, String clientCode) throws ApiException {
+        okhttp3.Call localVarCall = listTaxExceptionsAcrossFundsValidateBeforeCall(effectiveAt, asAt, rootCause, clientScope, clientCode, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<ResourceListOfFundTaxExceptionItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private ApiResponse<ResourceListOfFundTaxExceptionItem> listTaxExceptionsAcrossFundsWithHttpInfo(String effectiveAt, OffsetDateTime asAt, String rootCause, ConfigurationOptions opts) throws ApiException {
-        okhttp3.Call localVarCall = listTaxExceptionsAcrossFundsValidateBeforeCall(effectiveAt, asAt, rootCause, null, opts);
+    private ApiResponse<ResourceListOfFundTaxExceptionItem> listTaxExceptionsAcrossFundsWithHttpInfo(String effectiveAt, OffsetDateTime asAt, String rootCause, String clientScope, String clientCode, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listTaxExceptionsAcrossFundsValidateBeforeCall(effectiveAt, asAt, rootCause, clientScope, clientCode, null, opts);
         Type localVarReturnType = new TypeToken<ResourceListOfFundTaxExceptionItem>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call listTaxExceptionsAcrossFundsAsync(String effectiveAt, OffsetDateTime asAt, String rootCause, final ApiCallback<ResourceListOfFundTaxExceptionItem> _callback) throws ApiException {
+    private okhttp3.Call listTaxExceptionsAcrossFundsAsync(String effectiveAt, OffsetDateTime asAt, String rootCause, String clientScope, String clientCode, final ApiCallback<ResourceListOfFundTaxExceptionItem> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = listTaxExceptionsAcrossFundsValidateBeforeCall(effectiveAt, asAt, rootCause, _callback, new ConfigurationOptions());
+        okhttp3.Call localVarCall = listTaxExceptionsAcrossFundsValidateBeforeCall(effectiveAt, asAt, rootCause, clientScope, clientCode, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<ResourceListOfFundTaxExceptionItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 
-    private okhttp3.Call listTaxExceptionsAcrossFundsAsync(String effectiveAt, OffsetDateTime asAt, String rootCause, final ApiCallback<ResourceListOfFundTaxExceptionItem> _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call listTaxExceptionsAcrossFundsAsync(String effectiveAt, OffsetDateTime asAt, String rootCause, String clientScope, String clientCode, final ApiCallback<ResourceListOfFundTaxExceptionItem> _callback, ConfigurationOptions opts) throws ApiException {
 
-        okhttp3.Call localVarCall = listTaxExceptionsAcrossFundsValidateBeforeCall(effectiveAt, asAt, rootCause, _callback, opts);
+        okhttp3.Call localVarCall = listTaxExceptionsAcrossFundsValidateBeforeCall(effectiveAt, asAt, rootCause, clientScope, clientCode, _callback, opts);
         Type localVarReturnType = new TypeToken<ResourceListOfFundTaxExceptionItem>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -21624,6 +23101,8 @@ public class FundsApi {
         private String effectiveAt;
         private OffsetDateTime asAt;
         private String rootCause;
+        private String clientScope;
+        private String clientCode;
 
         private APIlistTaxExceptionsAcrossFundsRequest() {
         }
@@ -21659,6 +23138,26 @@ public class FundsApi {
         }
 
         /**
+         * Set clientScope
+         * @param clientScope Optionally, the scope of the client to restrict the exceptions to, as ListTaxClients identifies it. Supply it together with the clientCode. Defaults to all clients. (optional)
+         * @return APIlistTaxExceptionsAcrossFundsRequest
+         */
+        public APIlistTaxExceptionsAcrossFundsRequest clientScope(String clientScope) {
+            this.clientScope = clientScope;
+            return this;
+        }
+
+        /**
+         * Set clientCode
+         * @param clientCode Optionally, the code of the client to restrict the exceptions to, as ListTaxClients identifies it. Supply it together with the clientScope. Defaults to all clients. (optional)
+         * @return APIlistTaxExceptionsAcrossFundsRequest
+         */
+        public APIlistTaxExceptionsAcrossFundsRequest clientCode(String clientCode) {
+            this.clientCode = clientCode;
+            return this;
+        }
+
+        /**
          * Build call for listTaxExceptionsAcrossFunds
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -21672,7 +23171,7 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return listTaxExceptionsAcrossFundsCall(effectiveAt, asAt, rootCause, _callback);
+            return listTaxExceptionsAcrossFundsCall(effectiveAt, asAt, rootCause, clientScope, clientCode, _callback);
         }
 
         /**
@@ -21688,7 +23187,7 @@ public class FundsApi {
          </table>
          */
         public ResourceListOfFundTaxExceptionItem execute() throws ApiException {
-            ApiResponse<ResourceListOfFundTaxExceptionItem> localVarResp = listTaxExceptionsAcrossFundsWithHttpInfo(effectiveAt, asAt, rootCause);
+            ApiResponse<ResourceListOfFundTaxExceptionItem> localVarResp = listTaxExceptionsAcrossFundsWithHttpInfo(effectiveAt, asAt, rootCause, clientScope, clientCode);
             return localVarResp.getData();
         }
 
@@ -21705,7 +23204,7 @@ public class FundsApi {
          </table>
          */
         public ResourceListOfFundTaxExceptionItem execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<ResourceListOfFundTaxExceptionItem> localVarResp = listTaxExceptionsAcrossFundsWithHttpInfo(effectiveAt, asAt, rootCause, opts);
+            ApiResponse<ResourceListOfFundTaxExceptionItem> localVarResp = listTaxExceptionsAcrossFundsWithHttpInfo(effectiveAt, asAt, rootCause, clientScope, clientCode, opts);
             return localVarResp.getData();
         }
 
@@ -21722,7 +23221,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ResourceListOfFundTaxExceptionItem> executeWithHttpInfo() throws ApiException {
-            return listTaxExceptionsAcrossFundsWithHttpInfo(effectiveAt, asAt, rootCause);
+            return listTaxExceptionsAcrossFundsWithHttpInfo(effectiveAt, asAt, rootCause, clientScope, clientCode);
         }
 
         /**
@@ -21738,7 +23237,7 @@ public class FundsApi {
          </table>
          */
         public ApiResponse<ResourceListOfFundTaxExceptionItem> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return listTaxExceptionsAcrossFundsWithHttpInfo(effectiveAt, asAt, rootCause, opts);
+            return listTaxExceptionsAcrossFundsWithHttpInfo(effectiveAt, asAt, rootCause, clientScope, clientCode, opts);
         }
 
         /**
@@ -21755,7 +23254,7 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfFundTaxExceptionItem> _callback) throws ApiException {
-            return listTaxExceptionsAcrossFundsAsync(effectiveAt, asAt, rootCause, _callback);
+            return listTaxExceptionsAcrossFundsAsync(effectiveAt, asAt, rootCause, clientScope, clientCode, _callback);
         }
 
         /**
@@ -21772,13 +23271,13 @@ public class FundsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfFundTaxExceptionItem> _callback, ConfigurationOptions opts) throws ApiException {
-            return listTaxExceptionsAcrossFundsAsync(effectiveAt, asAt, rootCause, _callback, opts);
+            return listTaxExceptionsAcrossFundsAsync(effectiveAt, asAt, rootCause, clientScope, clientCode, _callback, opts);
         }
     }
 
     /**
      * [EARLY ACCESS] ListTaxExceptionsAcrossFunds: [EARLY ACCESS] ListTaxExceptionsAcrossFunds: List the open tax exceptions across every Fund.
-     * Lists the conditions blocking, or casting doubt on, the tax computation of every Fund the caller can see, each  row carrying the Fund and, where known, the owning entity. Rows are ordered by tax at stake descending with  unknown amounts last. Funds outside the UK chargeable gains regime contribute no rows.
+     * Lists the conditions blocking, or casting doubt on, the tax computation of every Fund the caller can see, each  row carrying the Fund and, where known, the client that owns it, identified as ListTaxClients identifies it.  Rows are ordered by tax at stake descending with unknown amounts last. Funds outside the UK chargeable gains  regime contribute no rows. Restricting the exceptions to a client keeps those of the company itself and of the  member Funds that carry it as their client.
      * @return APIlistTaxExceptionsAcrossFundsRequest
      * @http.response.details
      <table summary="Response Details" border="1">
@@ -21790,6 +23289,367 @@ public class FundsApi {
      */
     public APIlistTaxExceptionsAcrossFundsRequest listTaxExceptionsAcrossFunds() {
         return new APIlistTaxExceptionsAcrossFundsRequest();
+    }
+    private okhttp3.Call listTaxLateChangesCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback _callback) throws ApiException {
+        return listTaxLateChangesCall(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call listTaxLateChangesCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/late-changes"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (taxPeriod != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("taxPeriod", taxPeriod));
+        }
+
+        if (level != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("level", level));
+        }
+
+        if (cause != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("cause", cause));
+        }
+
+        if (itemId != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("itemId", itemId));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listTaxLateChangesValidateBeforeCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling listTaxLateChanges(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling listTaxLateChanges(Async)");
+        }
+
+        return listTaxLateChangesCall(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, _callback, opts);
+
+    }
+
+
+    private ApiResponse<PagedResourceListOfTaxChange> listTaxLateChangesWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page) throws ApiException {
+        okhttp3.Call localVarCall = listTaxLateChangesValidateBeforeCall(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfTaxChange>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<PagedResourceListOfTaxChange> listTaxLateChangesWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listTaxLateChangesValidateBeforeCall(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, null, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfTaxChange>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listTaxLateChangesAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback<PagedResourceListOfTaxChange> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxLateChangesValidateBeforeCall(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfTaxChange>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call listTaxLateChangesAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, String taxPeriod, String level, String cause, String itemId, Integer limit, String page, final ApiCallback<PagedResourceListOfTaxChange> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxLateChangesValidateBeforeCall(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, _callback, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfTaxChange>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTaxLateChangesRequest {
+        private final String scope;
+        private final String code;
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+        private String taxPeriod;
+        private String level;
+        private String cause;
+        private String itemId;
+        private Integer limit;
+        private String page;
+
+        private APIlistTaxLateChangesRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label that selects the tax period. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIlistTaxLateChangesRequest
+         */
+        public APIlistTaxLateChangesRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the tax records as they stand. Defaults to the latest version if not specified. (optional)
+         * @return APIlistTaxLateChangesRequest
+         */
+        public APIlistTaxLateChangesRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set taxPeriod
+         * @param taxPeriod An optional tax period label, a calendar year as four digits, that overrides the period selected by effectiveAt. (optional)
+         * @return APIlistTaxLateChangesRequest
+         */
+        public APIlistTaxLateChangesRequest taxPeriod(String taxPeriod) {
+            this.taxPeriod = taxPeriod;
+            return this;
+        }
+
+        /**
+         * Set level
+         * @param level Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification. (optional)
+         * @return APIlistTaxLateChangesRequest
+         */
+        public APIlistTaxLateChangesRequest level(String level) {
+            this.level = level;
+            return this;
+        }
+
+        /**
+         * Set cause
+         * @param cause Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, or Unattributed for the rows with no cause. (optional)
+         * @return APIlistTaxLateChangesRequest
+         */
+        public APIlistTaxLateChangesRequest cause(String cause) {
+            this.cause = cause;
+            return this;
+        }
+
+        /**
+         * Set itemId
+         * @param itemId Return only the row of the item with this id, as given by a row&#39;s itemId. (optional)
+         * @return APIlistTaxLateChangesRequest
+         */
+        public APIlistTaxLateChangesRequest itemId(String itemId) {
+            this.itemId = itemId;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. At most 500. (optional)
+         * @return APIlistTaxLateChangesRequest
+         */
+        public APIlistTaxLateChangesRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing late changes; this value is returned from the previous call. If a pagination token is provided, the effectiveAt, asAt, taxPeriod, level, cause and itemId fields must not have changed since the original request. (optional)
+         * @return APIlistTaxLateChangesRequest
+         */
+        public APIlistTaxLateChangesRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Build call for listTaxLateChanges
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The items of the tax period that changed after its tax return went Final. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTaxLateChangesCall(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, _callback);
+        }
+
+        /**
+         * Execute listTaxLateChanges request
+         * @return PagedResourceListOfTaxChange
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The items of the tax period that changed after its tax return went Final. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfTaxChange execute() throws ApiException {
+            ApiResponse<PagedResourceListOfTaxChange> localVarResp = listTaxLateChangesWithHttpInfo(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxLateChanges request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfTaxChange
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The items of the tax period that changed after its tax return went Final. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfTaxChange execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfTaxChange> localVarResp = listTaxLateChangesWithHttpInfo(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxLateChanges request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfTaxChange&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The items of the tax period that changed after its tax return went Final. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfTaxChange> executeWithHttpInfo() throws ApiException {
+            return listTaxLateChangesWithHttpInfo(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page);
+        }
+
+        /**
+         * Execute listTaxLateChanges request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfTaxChange&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The items of the tax period that changed after its tax return went Final. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfTaxChange> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listTaxLateChangesWithHttpInfo(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, opts);
+        }
+
+        /**
+         * Execute listTaxLateChanges request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The items of the tax period that changed after its tax return went Final. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfTaxChange> _callback) throws ApiException {
+            return listTaxLateChangesAsync(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, _callback);
+        }
+
+        /**
+         * Execute listTaxLateChanges request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The items of the tax period that changed after its tax return went Final. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfTaxChange> _callback, ConfigurationOptions opts) throws ApiException {
+            return listTaxLateChangesAsync(scope, code, effectiveAt, asAt, taxPeriod, level, cause, itemId, limit, page, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ListTaxLateChanges: [EARLY ACCESS] ListTaxLateChanges: List the items of a tax period that changed after its tax return went Final.
+     * Compares the tax records of one tax period as they stood when its return went Final with how they stand at asAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. These are the items the impact of GetTaxLateChangeImpact counts, with each item&#39;s figures before and after and the changes that explain it. A return that is not Final has no rows. Where the provisions of more than 12 valuation points would have to be computed again they are left out of the comparison. A read that finds more than 2,000 items after the filters are applied is refused: narrow it with level, cause or itemId.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIlistTaxLateChangesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The items of the tax period that changed after its tax return went Final. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistTaxLateChangesRequest listTaxLateChanges(String scope, String code) {
+        return new APIlistTaxLateChangesRequest(scope, code);
     }
     private okhttp3.Call listTaxProvisionsCall(String scope, String code, OffsetDateTime fromEffectiveAt, OffsetDateTime toEffectiveAt, OffsetDateTime asAt, String navTypeCode, final ApiCallback _callback) throws ApiException {
         return listTaxProvisionsCall(scope, code, fromEffectiveAt, toEffectiveAt, asAt, navTypeCode,  _callback, new ConfigurationOptions());
@@ -22091,6 +23951,277 @@ public class FundsApi {
      */
     public APIlistTaxProvisionsRequest listTaxProvisions(String scope, String code) {
         return new APIlistTaxProvisionsRequest(scope, code);
+    }
+    private okhttp3.Call listTaxTakeOnRecordsCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return listTaxTakeOnRecordsCall(scope, code, effectiveAt, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call listTaxTakeOnRecordsCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/take-on/records"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listTaxTakeOnRecordsValidateBeforeCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling listTaxTakeOnRecords(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling listTaxTakeOnRecords(Async)");
+        }
+
+        return listTaxTakeOnRecordsCall(scope, code, effectiveAt, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ResourceListOfTaxTakeOnLoadedRecord> listTaxTakeOnRecordsWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = listTaxTakeOnRecordsValidateBeforeCall(scope, code, effectiveAt, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfTaxTakeOnLoadedRecord>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ResourceListOfTaxTakeOnLoadedRecord> listTaxTakeOnRecordsWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listTaxTakeOnRecordsValidateBeforeCall(scope, code, effectiveAt, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfTaxTakeOnLoadedRecord>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listTaxTakeOnRecordsAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback<ResourceListOfTaxTakeOnLoadedRecord> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxTakeOnRecordsValidateBeforeCall(scope, code, effectiveAt, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfTaxTakeOnLoadedRecord>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call listTaxTakeOnRecordsAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback<ResourceListOfTaxTakeOnLoadedRecord> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = listTaxTakeOnRecordsValidateBeforeCall(scope, code, effectiveAt, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfTaxTakeOnLoadedRecord>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistTaxTakeOnRecordsRequest {
+        private final String scope;
+        private final String code;
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+
+        private APIlistTaxTakeOnRecordsRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label of the take-on date. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIlistTaxTakeOnRecordsRequest
+         */
+        public APIlistTaxTakeOnRecordsRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the records. Defaults to returning the latest version if not specified. (optional)
+         * @return APIlistTaxTakeOnRecordsRequest
+         */
+        public APIlistTaxTakeOnRecordsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for listTaxTakeOnRecords
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on records as loaded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listTaxTakeOnRecordsCall(scope, code, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute listTaxTakeOnRecords request
+         * @return ResourceListOfTaxTakeOnLoadedRecord
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on records as loaded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfTaxTakeOnLoadedRecord execute() throws ApiException {
+            ApiResponse<ResourceListOfTaxTakeOnLoadedRecord> localVarResp = listTaxTakeOnRecordsWithHttpInfo(scope, code, effectiveAt, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxTakeOnRecords request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ResourceListOfTaxTakeOnLoadedRecord
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on records as loaded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfTaxTakeOnLoadedRecord execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListOfTaxTakeOnLoadedRecord> localVarResp = listTaxTakeOnRecordsWithHttpInfo(scope, code, effectiveAt, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listTaxTakeOnRecords request with HTTP info returned
+         * @return ApiResponse&lt;ResourceListOfTaxTakeOnLoadedRecord&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on records as loaded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfTaxTakeOnLoadedRecord> executeWithHttpInfo() throws ApiException {
+            return listTaxTakeOnRecordsWithHttpInfo(scope, code, effectiveAt, asAt);
+        }
+
+        /**
+         * Execute listTaxTakeOnRecords request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ResourceListOfTaxTakeOnLoadedRecord&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on records as loaded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfTaxTakeOnLoadedRecord> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listTaxTakeOnRecordsWithHttpInfo(scope, code, effectiveAt, asAt, opts);
+        }
+
+        /**
+         * Execute listTaxTakeOnRecords request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on records as loaded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfTaxTakeOnLoadedRecord> _callback) throws ApiException {
+            return listTaxTakeOnRecordsAsync(scope, code, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute listTaxTakeOnRecords request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The take-on records as loaded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfTaxTakeOnLoadedRecord> _callback, ConfigurationOptions opts) throws ApiException {
+            return listTaxTakeOnRecordsAsync(scope, code, effectiveAt, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ListTaxTakeOnRecords: [EARLY ACCESS] ListTaxTakeOnRecords: List the chargeable gains take-on of a Fund or company as it was loaded.
+     * Returns the tax lots, and the additions to 1982 holdings, of the latest take-on loaded for each instrument on or before the take-on date, as they were loaded. These are the expected side of the take-on reconciliation.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIlistTaxTakeOnRecordsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The take-on records as loaded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistTaxTakeOnRecordsRequest listTaxTakeOnRecords(String scope, String code) {
+        return new APIlistTaxTakeOnRecordsRequest(scope, code);
     }
     private okhttp3.Call listValuationPointComplexMarketDataCall(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters, OffsetDateTime asAt, Integer limit, String page, String navTypeCode, String timeZone, final ApiCallback _callback) throws ApiException {
         return listValuationPointComplexMarketDataCall(scope, code, valuationPointDataQueryParameters, asAt, limit, page, navTypeCode, timeZone,  _callback, new ConfigurationOptions());

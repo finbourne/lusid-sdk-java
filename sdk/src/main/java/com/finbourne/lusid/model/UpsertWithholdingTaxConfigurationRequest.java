@@ -82,6 +82,10 @@ public class UpsertWithholdingTaxConfigurationRequest {
   @SerializedName(SERIALIZED_NAME_OTHER_REVIEW_TEAMS)
   private List<String> otherReviewTeams;
 
+  public static final String SERIALIZED_NAME_DE_MINIMIS_CUT_OFF_DATASET = "deMinimisCutOffDataset";
+  @SerializedName(SERIALIZED_NAME_DE_MINIMIS_CUT_OFF_DATASET)
+  private ResourceId deMinimisCutOffDataset;
+
   public UpsertWithholdingTaxConfigurationRequest() {
   }
 
@@ -256,6 +260,27 @@ public class UpsertWithholdingTaxConfigurationRequest {
   }
 
 
+  public UpsertWithholdingTaxConfigurationRequest deMinimisCutOffDataset(ResourceId deMinimisCutOffDataset) {
+    
+    this.deMinimisCutOffDataset = deMinimisCutOffDataset;
+    return this;
+  }
+
+   /**
+   * Get deMinimisCutOffDataset
+   * @return deMinimisCutOffDataset
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getDeMinimisCutOffDataset() {
+    return deMinimisCutOffDataset;
+  }
+
+
+  public void setDeMinimisCutOffDataset(ResourceId deMinimisCutOffDataset) {
+    this.deMinimisCutOffDataset = deMinimisCutOffDataset;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -272,7 +297,8 @@ public class UpsertWithholdingTaxConfigurationRequest {
         Objects.equals(this.valueSources, upsertWithholdingTaxConfigurationRequest.valueSources) &&
         Objects.equals(this.claimDeadlineDataset, upsertWithholdingTaxConfigurationRequest.claimDeadlineDataset) &&
         Objects.equals(this.defaultReviewTeam, upsertWithholdingTaxConfigurationRequest.defaultReviewTeam) &&
-        Objects.equals(this.otherReviewTeams, upsertWithholdingTaxConfigurationRequest.otherReviewTeams);
+        Objects.equals(this.otherReviewTeams, upsertWithholdingTaxConfigurationRequest.otherReviewTeams) &&
+        Objects.equals(this.deMinimisCutOffDataset, upsertWithholdingTaxConfigurationRequest.deMinimisCutOffDataset);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -281,7 +307,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(anomalyDataset, mainDataset, sourcePriority, valueSources, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams);
+    return Objects.hash(anomalyDataset, mainDataset, sourcePriority, valueSources, claimDeadlineDataset, defaultReviewTeam, otherReviewTeams, deMinimisCutOffDataset);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -302,6 +328,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
     sb.append("    claimDeadlineDataset: ").append(toIndentedString(claimDeadlineDataset)).append("\n");
     sb.append("    defaultReviewTeam: ").append(toIndentedString(defaultReviewTeam)).append("\n");
     sb.append("    otherReviewTeams: ").append(toIndentedString(otherReviewTeams)).append("\n");
+    sb.append("    deMinimisCutOffDataset: ").append(toIndentedString(deMinimisCutOffDataset)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -331,6 +358,7 @@ public class UpsertWithholdingTaxConfigurationRequest {
     openapiFields.add("claimDeadlineDataset");
     openapiFields.add("defaultReviewTeam");
     openapiFields.add("otherReviewTeams");
+    openapiFields.add("deMinimisCutOffDataset");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -390,6 +418,10 @@ public class UpsertWithholdingTaxConfigurationRequest {
       // ensure the optional json data is an array if present
       if (jsonObj.get("otherReviewTeams") != null && !jsonObj.get("otherReviewTeams").isJsonNull() && !jsonObj.get("otherReviewTeams").isJsonArray()) {
         throw new IllegalArgumentException(String.format("Expected the field `otherReviewTeams` to be an array in the JSON string but got `%s`", jsonObj.get("otherReviewTeams").toString()));
+      }
+      // validate the optional field `deMinimisCutOffDataset`
+      if (jsonObj.get("deMinimisCutOffDataset") != null && !jsonObj.get("deMinimisCutOffDataset").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("deMinimisCutOffDataset"));
       }
   }
 

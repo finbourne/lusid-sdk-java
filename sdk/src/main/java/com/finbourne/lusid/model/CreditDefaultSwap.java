@@ -18,6 +18,7 @@ import com.finbourne.lusid.model.FlowConventionName;
 import com.finbourne.lusid.model.IndexConvention;
 import com.finbourne.lusid.model.LusidInstrument;
 import com.finbourne.lusid.model.TimeZoneConventions;
+import com.finbourne.lusid.model.TradingConventions;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -111,6 +112,10 @@ public class CreditDefaultSwap extends LusidInstrument {
   public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
   @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
   private TimeZoneConventions timeZoneConventions;
+
+  public static final String SERIALIZED_NAME_TRADING_CONVENTIONS = "tradingConventions";
+  @SerializedName(SERIALIZED_NAME_TRADING_CONVENTIONS)
+  private TradingConventions tradingConventions;
 
   public CreditDefaultSwap() {
     // this.instrumentType = this.getClass().getSimpleName();
@@ -397,6 +402,27 @@ public class CreditDefaultSwap extends LusidInstrument {
   }
 
 
+  public CreditDefaultSwap tradingConventions(TradingConventions tradingConventions) {
+    
+    this.tradingConventions = tradingConventions;
+    return this;
+  }
+
+   /**
+   * Get tradingConventions
+   * @return tradingConventions
+  **/
+  @jakarta.annotation.Nullable
+  public TradingConventions getTradingConventions() {
+    return tradingConventions;
+  }
+
+
+  public void setTradingConventions(TradingConventions tradingConventions) {
+    this.tradingConventions = tradingConventions;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -420,6 +446,7 @@ public class CreditDefaultSwap extends LusidInstrument {
         Objects.equals(this.protectionDetailSpecification, creditDefaultSwap.protectionDetailSpecification) &&
         Objects.equals(this.additionalPayments, creditDefaultSwap.additionalPayments) &&
         Objects.equals(this.timeZoneConventions, creditDefaultSwap.timeZoneConventions) &&
+        Objects.equals(this.tradingConventions, creditDefaultSwap.tradingConventions) &&
         super.equals(o);
   }
 
@@ -429,7 +456,7 @@ public class CreditDefaultSwap extends LusidInstrument {
 
   @Override
   public int hashCode() {
-    return Objects.hash(ticker, startDate, maturityDate, flowConventions, couponRate, conventionName, notional, isNonStandard, indexConvention, indexConventionName, protectionDetailSpecification, additionalPayments, timeZoneConventions, super.hashCode());
+    return Objects.hash(ticker, startDate, maturityDate, flowConventions, couponRate, conventionName, notional, isNonStandard, indexConvention, indexConventionName, protectionDetailSpecification, additionalPayments, timeZoneConventions, tradingConventions, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -457,6 +484,7 @@ public class CreditDefaultSwap extends LusidInstrument {
     sb.append("    protectionDetailSpecification: ").append(toIndentedString(protectionDetailSpecification)).append("\n");
     sb.append("    additionalPayments: ").append(toIndentedString(additionalPayments)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
+    sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -493,6 +521,7 @@ public class CreditDefaultSwap extends LusidInstrument {
     openapiFields.add("protectionDetailSpecification");
     openapiFields.add("additionalPayments");
     openapiFields.add("timeZoneConventions");
+    openapiFields.add("tradingConventions");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

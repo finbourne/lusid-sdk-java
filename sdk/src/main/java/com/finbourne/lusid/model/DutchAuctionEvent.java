@@ -124,7 +124,7 @@ public class DutchAuctionEvent extends InstrumentEvent {
 
   public static final String SERIALIZED_NAME_PRORATION_RATE = "prorationRate";
   @SerializedName(SERIALIZED_NAME_PRORATION_RATE)
-  private java.math.BigDecimal prorationRate;
+  private java.math.BigDecimal prorationRate = java.math.BigDecimal.valueOf(1d);
 
   public static final String SERIALIZED_NAME_NEW_INSTRUMENT = "newInstrument";
   @SerializedName(SERIALIZED_NAME_NEW_INSTRUMENT)
@@ -536,10 +536,10 @@ public class DutchAuctionEvent extends InstrumentEvent {
   }
 
    /**
-   * Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1].
+   * Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. Defaults to 1.
    * @return prorationRate
   **/
-  @jakarta.annotation.Nonnull
+  @jakarta.annotation.Nullable
   public java.math.BigDecimal getProrationRate() {
     return prorationRate;
   }
@@ -883,7 +883,6 @@ public class DutchAuctionEvent extends InstrumentEvent {
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("lapseElections");
-    openapiRequiredFields.add("prorationRate");
     openapiRequiredFields.add("instrumentEventType");
   }
 

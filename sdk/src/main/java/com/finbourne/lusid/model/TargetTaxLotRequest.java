@@ -109,6 +109,18 @@ public class TargetTaxLotRequest {
   @SerializedName(SERIALIZED_NAME_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY)
   private java.math.BigDecimal variationMarginAccruedPortfolioCcy;
 
+  public static final String SERIALIZED_NAME_BALANCE = "balance";
+  @SerializedName(SERIALIZED_NAME_BALANCE)
+  private java.math.BigDecimal balance;
+
+  public static final String SERIALIZED_NAME_ACCRUED_INTEREST = "accruedInterest";
+  @SerializedName(SERIALIZED_NAME_ACCRUED_INTEREST)
+  private java.math.BigDecimal accruedInterest;
+
+  public static final String SERIALIZED_NAME_SUPPLIED_EFFECTIVE_YIELD = "suppliedEffectiveYield";
+  @SerializedName(SERIALIZED_NAME_SUPPLIED_EFFECTIVE_YIELD)
+  private java.math.BigDecimal suppliedEffectiveYield;
+
   public TargetTaxLotRequest() {
   }
 
@@ -406,6 +418,69 @@ public class TargetTaxLotRequest {
   }
 
 
+  public TargetTaxLotRequest balance(java.math.BigDecimal balance) {
+    
+    this.balance = balance;
+    return this;
+  }
+
+   /**
+   * The balance of the tax-lot in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the balance of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored.
+   * @return balance
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getBalance() {
+    return balance;
+  }
+
+
+  public void setBalance(java.math.BigDecimal balance) {
+    this.balance = balance;
+  }
+
+
+  public TargetTaxLotRequest accruedInterest(java.math.BigDecimal accruedInterest) {
+    
+    this.accruedInterest = accruedInterest;
+    return this;
+  }
+
+   /**
+   * The accrued interest of the tax-lot at the start of the effective date, in the settlement currency. Only used for a position in a FlexibleDeposit or a standalone FlexibleLoan, where the accrued interest of the tax-lot is set, or adjusted, to this value. If populated for any other instrument, the value is ignored.
+   * @return accruedInterest
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAccruedInterest() {
+    return accruedInterest;
+  }
+
+
+  public void setAccruedInterest(java.math.BigDecimal accruedInterest) {
+    this.accruedInterest = accruedInterest;
+  }
+
+
+  public TargetTaxLotRequest suppliedEffectiveYield(java.math.BigDecimal suppliedEffectiveYield) {
+    
+    this.suppliedEffectiveYield = suppliedEffectiveYield;
+    return this;
+  }
+
+   /**
+   * The effective yield of the tax-lot, as an annual rate compounded on the bond&#39;s coupon frequency, for example 0.05 for 5%. If supplied, the tax-lot&#39;s cost is amortised at this yield from the adjustment date forward, in place of the yield LUSID solves, and any balance the yield leaves is recognised on the date the amortisation runs to; if not supplied, a tax-lot that already has a supplied effective yield keeps it. A yield supplied before a call or put date the tax-lot is amortised to ends with that date, after which the cost is amortised at the yield LUSID solves unless a yield is supplied on or after that date; a yield supplied on or after that date, whether or not its value has changed, is used from the day after it is supplied towards the next call, put or maturity. A valuation on the date of an adjustment that carries a yield reports no amortisation diagnostics for the tax-lot, because the tax-lot is stated on that date; this shows on a call or put date where the yield is restated, on the date a corrected yield arrives and on a take-on date.
+   * @return suppliedEffectiveYield
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getSuppliedEffectiveYield() {
+    return suppliedEffectiveYield;
+  }
+
+
+  public void setSuppliedEffectiveYield(java.math.BigDecimal suppliedEffectiveYield) {
+    this.suppliedEffectiveYield = suppliedEffectiveYield;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -429,7 +504,10 @@ public class TargetTaxLotRequest {
         (this.currentFace.compareTo(targetTaxLotRequest.getCurrentFace()) == 0) &&
         Objects.equals(this.chargeableGainsTakeOn, targetTaxLotRequest.chargeableGainsTakeOn) &&
         (this.variationMarginAccrued.compareTo(targetTaxLotRequest.getVariationMarginAccrued()) == 0) &&
-        (this.variationMarginAccruedPortfolioCcy.compareTo(targetTaxLotRequest.getVariationMarginAccruedPortfolioCcy()) == 0);
+        (this.variationMarginAccruedPortfolioCcy.compareTo(targetTaxLotRequest.getVariationMarginAccruedPortfolioCcy()) == 0) &&
+        (this.balance.compareTo(targetTaxLotRequest.getBalance()) == 0) &&
+        (this.accruedInterest.compareTo(targetTaxLotRequest.getAccruedInterest()) == 0) &&
+        (this.suppliedEffectiveYield.compareTo(targetTaxLotRequest.getSuppliedEffectiveYield()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -438,7 +516,7 @@ public class TargetTaxLotRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy);
+    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy, balance, accruedInterest, suppliedEffectiveYield);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -466,6 +544,9 @@ public class TargetTaxLotRequest {
     sb.append("    chargeableGainsTakeOn: ").append(toIndentedString(chargeableGainsTakeOn)).append("\n");
     sb.append("    variationMarginAccrued: ").append(toIndentedString(variationMarginAccrued)).append("\n");
     sb.append("    variationMarginAccruedPortfolioCcy: ").append(toIndentedString(variationMarginAccruedPortfolioCcy)).append("\n");
+    sb.append("    balance: ").append(toIndentedString(balance)).append("\n");
+    sb.append("    accruedInterest: ").append(toIndentedString(accruedInterest)).append("\n");
+    sb.append("    suppliedEffectiveYield: ").append(toIndentedString(suppliedEffectiveYield)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -502,6 +583,9 @@ public class TargetTaxLotRequest {
     openapiFields.add("chargeableGainsTakeOn");
     openapiFields.add("variationMarginAccrued");
     openapiFields.add("variationMarginAccruedPortfolioCcy");
+    openapiFields.add("balance");
+    openapiFields.add("accruedInterest");
+    openapiFields.add("suppliedEffectiveYield");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

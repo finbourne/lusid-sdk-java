@@ -11,7 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
-import com.finbourne.lusid.model.ComplianceRuleV3DecimalBound;
+import com.finbourne.lusid.model.ComplianceRuleV3CheckLimit;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -19,7 +19,6 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -47,85 +46,110 @@ import java.util.Set;
 import com.finbourne.lusid.JSON;
 
 /**
- * A single bound of a check: a hard limit that must hold, plus an optional soft limit that raises a  warning without failing the rule.
+ * A single bound of a check: at most one failure limit (hard or soft) and at most one warning limit (hard or soft),  and at least one limit. Breaching a failure limit fails the group and breaching only a warning limit warns it.  Hard and soft do not change the outcome: they tag the breach.
  */
 @jakarta.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen")
 public class ComplianceRuleV3CheckBound {
-  public static final String SERIALIZED_NAME_HARD = "hard";
-  @SerializedName(SERIALIZED_NAME_HARD)
-  private ComplianceRuleV3DecimalBound hard;
+  public static final String SERIALIZED_NAME_HARD_FAILURE = "hardFailure";
+  @SerializedName(SERIALIZED_NAME_HARD_FAILURE)
+  private ComplianceRuleV3CheckLimit hardFailure;
 
-  public static final String SERIALIZED_NAME_SOFT = "soft";
-  @SerializedName(SERIALIZED_NAME_SOFT)
-  private ComplianceRuleV3DecimalBound soft;
+  public static final String SERIALIZED_NAME_SOFT_FAILURE = "softFailure";
+  @SerializedName(SERIALIZED_NAME_SOFT_FAILURE)
+  private ComplianceRuleV3CheckLimit softFailure;
 
-  public static final String SERIALIZED_NAME_HARD_PROPERTY = "hardProperty";
-  @SerializedName(SERIALIZED_NAME_HARD_PROPERTY)
-  private String hardProperty;
+  public static final String SERIALIZED_NAME_HARD_WARNING = "hardWarning";
+  @SerializedName(SERIALIZED_NAME_HARD_WARNING)
+  private ComplianceRuleV3CheckLimit hardWarning;
+
+  public static final String SERIALIZED_NAME_SOFT_WARNING = "softWarning";
+  @SerializedName(SERIALIZED_NAME_SOFT_WARNING)
+  private ComplianceRuleV3CheckLimit softWarning;
 
   public ComplianceRuleV3CheckBound() {
   }
 
-  public ComplianceRuleV3CheckBound hard(ComplianceRuleV3DecimalBound hard) {
+  public ComplianceRuleV3CheckBound hardFailure(ComplianceRuleV3CheckLimit hardFailure) {
     
-    this.hard = hard;
+    this.hardFailure = hardFailure;
     return this;
   }
 
    /**
-   * Get hard
-   * @return hard
-  **/
-  @jakarta.annotation.Nonnull
-  public ComplianceRuleV3DecimalBound getHard() {
-    return hard;
-  }
-
-
-  public void setHard(ComplianceRuleV3DecimalBound hard) {
-    this.hard = hard;
-  }
-
-
-  public ComplianceRuleV3CheckBound soft(ComplianceRuleV3DecimalBound soft) {
-    
-    this.soft = soft;
-    return this;
-  }
-
-   /**
-   * Get soft
-   * @return soft
+   * Get hardFailure
+   * @return hardFailure
   **/
   @jakarta.annotation.Nullable
-  public ComplianceRuleV3DecimalBound getSoft() {
-    return soft;
+  public ComplianceRuleV3CheckLimit getHardFailure() {
+    return hardFailure;
   }
 
 
-  public void setSoft(ComplianceRuleV3DecimalBound soft) {
-    this.soft = soft;
+  public void setHardFailure(ComplianceRuleV3CheckLimit hardFailure) {
+    this.hardFailure = hardFailure;
   }
 
 
-  public ComplianceRuleV3CheckBound hardProperty(String hardProperty) {
+  public ComplianceRuleV3CheckBound softFailure(ComplianceRuleV3CheckLimit softFailure) {
     
-    this.hardProperty = hardProperty;
+    this.softFailure = softFailure;
     return this;
   }
 
    /**
-   * Get hardProperty
-   * @return hardProperty
+   * Get softFailure
+   * @return softFailure
   **/
   @jakarta.annotation.Nullable
-  public String getHardProperty() {
-    return hardProperty;
+  public ComplianceRuleV3CheckLimit getSoftFailure() {
+    return softFailure;
   }
 
 
-  public void setHardProperty(String hardProperty) {
-    this.hardProperty = hardProperty;
+  public void setSoftFailure(ComplianceRuleV3CheckLimit softFailure) {
+    this.softFailure = softFailure;
+  }
+
+
+  public ComplianceRuleV3CheckBound hardWarning(ComplianceRuleV3CheckLimit hardWarning) {
+    
+    this.hardWarning = hardWarning;
+    return this;
+  }
+
+   /**
+   * Get hardWarning
+   * @return hardWarning
+  **/
+  @jakarta.annotation.Nullable
+  public ComplianceRuleV3CheckLimit getHardWarning() {
+    return hardWarning;
+  }
+
+
+  public void setHardWarning(ComplianceRuleV3CheckLimit hardWarning) {
+    this.hardWarning = hardWarning;
+  }
+
+
+  public ComplianceRuleV3CheckBound softWarning(ComplianceRuleV3CheckLimit softWarning) {
+    
+    this.softWarning = softWarning;
+    return this;
+  }
+
+   /**
+   * Get softWarning
+   * @return softWarning
+  **/
+  @jakarta.annotation.Nullable
+  public ComplianceRuleV3CheckLimit getSoftWarning() {
+    return softWarning;
+  }
+
+
+  public void setSoftWarning(ComplianceRuleV3CheckLimit softWarning) {
+    this.softWarning = softWarning;
   }
 
 
@@ -139,34 +163,25 @@ public class ComplianceRuleV3CheckBound {
       return false;
     }
     ComplianceRuleV3CheckBound complianceRuleV3CheckBound = (ComplianceRuleV3CheckBound) o;
-    return Objects.equals(this.hard, complianceRuleV3CheckBound.hard) &&
-        Objects.equals(this.soft, complianceRuleV3CheckBound.soft) &&
-        Objects.equals(this.hardProperty, complianceRuleV3CheckBound.hardProperty);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    return Objects.equals(this.hardFailure, complianceRuleV3CheckBound.hardFailure) &&
+        Objects.equals(this.softFailure, complianceRuleV3CheckBound.softFailure) &&
+        Objects.equals(this.hardWarning, complianceRuleV3CheckBound.hardWarning) &&
+        Objects.equals(this.softWarning, complianceRuleV3CheckBound.softWarning);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(hard, soft, hardProperty);
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(hardFailure, softFailure, hardWarning, softWarning);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ComplianceRuleV3CheckBound {\n");
-    sb.append("    hard: ").append(toIndentedString(hard)).append("\n");
-    sb.append("    soft: ").append(toIndentedString(soft)).append("\n");
-    sb.append("    hardProperty: ").append(toIndentedString(hardProperty)).append("\n");
+    sb.append("    hardFailure: ").append(toIndentedString(hardFailure)).append("\n");
+    sb.append("    softFailure: ").append(toIndentedString(softFailure)).append("\n");
+    sb.append("    hardWarning: ").append(toIndentedString(hardWarning)).append("\n");
+    sb.append("    softWarning: ").append(toIndentedString(softWarning)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -189,13 +204,13 @@ public class ComplianceRuleV3CheckBound {
   static {
     // a set of all properties/fields (JSON key names)
     openapiFields = new HashSet<String>();
-    openapiFields.add("hard");
-    openapiFields.add("soft");
-    openapiFields.add("hardProperty");
+    openapiFields.add("hardFailure");
+    openapiFields.add("softFailure");
+    openapiFields.add("hardWarning");
+    openapiFields.add("softWarning");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
-    openapiRequiredFields.add("hard");
   }
 
  /**
@@ -210,22 +225,22 @@ public class ComplianceRuleV3CheckBound {
           throw new IllegalArgumentException(String.format("The required field(s) %s in ComplianceRuleV3CheckBound is not found in the empty JSON string", ComplianceRuleV3CheckBound.openapiRequiredFields.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : ComplianceRuleV3CheckBound.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format("The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `hard`
-      ComplianceRuleV3DecimalBound.validateJsonElement(jsonObj.get("hard"));
-      // validate the optional field `soft`
-      if (jsonObj.get("soft") != null && !jsonObj.get("soft").isJsonNull()) {
-        ComplianceRuleV3DecimalBound.validateJsonElement(jsonObj.get("soft"));
+      // validate the optional field `hardFailure`
+      if (jsonObj.get("hardFailure") != null && !jsonObj.get("hardFailure").isJsonNull()) {
+        ComplianceRuleV3CheckLimit.validateJsonElement(jsonObj.get("hardFailure"));
       }
-      if ((jsonObj.get("hardProperty") != null && !jsonObj.get("hardProperty").isJsonNull()) && !jsonObj.get("hardProperty").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format("Expected the field `hardProperty` to be a primitive type in the JSON string but got `%s`", jsonObj.get("hardProperty").toString()));
+      // validate the optional field `softFailure`
+      if (jsonObj.get("softFailure") != null && !jsonObj.get("softFailure").isJsonNull()) {
+        ComplianceRuleV3CheckLimit.validateJsonElement(jsonObj.get("softFailure"));
+      }
+      // validate the optional field `hardWarning`
+      if (jsonObj.get("hardWarning") != null && !jsonObj.get("hardWarning").isJsonNull()) {
+        ComplianceRuleV3CheckLimit.validateJsonElement(jsonObj.get("hardWarning"));
+      }
+      // validate the optional field `softWarning`
+      if (jsonObj.get("softWarning") != null && !jsonObj.get("softWarning").isJsonNull()) {
+        ComplianceRuleV3CheckLimit.validateJsonElement(jsonObj.get("softWarning"));
       }
   }
 

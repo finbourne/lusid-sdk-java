@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **recordDate** | [**OffsetDateTime**](OffsetDateTime.md) | The record date of the event. Optional and not required by AMI-SeCo for DTCH  (the event is instruction-driven via QINS, not record-date-driven). | [optional] [default to OffsetDateTime]
 **announcementDate** | [**OffsetDateTime**](OffsetDateTime.md) | Public announcement date of the auction. Optional. | [optional] [default to OffsetDateTime]
 **targetQuantity** | **java.math.BigDecimal** | Total quantity of securities sought by the issuer or acquirer. Optional. | [optional] [default to java.math.BigDecimal]
-**prorationRate** | **java.math.BigDecimal** | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. | [default to java.math.BigDecimal]
+**prorationRate** | **java.math.BigDecimal** | Proportional adjustment applied to the security and cash legs on all paths.  Must be in (0, 1]. Defaults to 1. | [optional] [default to java.math.BigDecimal]
 **newInstrument** | [**NewInstrument**](NewInstrument.md) |  | [optional] [default to NewInstrument]
 **fractionalUnitsCashPrice** | **java.math.BigDecimal** | Cash-in-lieu price per fractional unit on the SECU and CASE paths.  Null indicates round-down disposition of fractional remainders.  Distinct from the CASE path&#39;s main cash settlement (which lives on CashAndSecurityOfferElection). | [optional] [default to java.math.BigDecimal]
 **fractionalUnitsCashCurrency** | **String** | Currency of the cash-in-lieu paid on fractional remainders on the SECU and CASE paths.  Required when FractionalUnitsCashPrice is non-null. | [optional] [default to String]

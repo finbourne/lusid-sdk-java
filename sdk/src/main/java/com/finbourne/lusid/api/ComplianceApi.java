@@ -39,6 +39,7 @@ import com.finbourne.lusid.model.ComplianceRunConfiguration;
 import com.finbourne.lusid.model.ComplianceRunInfoV2;
 import com.finbourne.lusid.model.ComplianceRunV3Info;
 import com.finbourne.lusid.model.ComplianceRunV3PortfolioResultInfo;
+import com.finbourne.lusid.model.ComplianceRunV3RuleBreakdown;
 import com.finbourne.lusid.model.ComplianceTemplate;
 import com.finbourne.lusid.model.ComplianceV3PortfolioAssignmentResponse;
 import com.finbourne.lusid.model.ComplianceV3ResolvedPortfolioRulesResponse;
@@ -3637,6 +3638,313 @@ public class ComplianceApi {
      */
     public APIgetComplianceRunV3Request getComplianceRunV3(String scope, String code) {
         return new APIgetComplianceRunV3Request(scope, code);
+    }
+    private okhttp3.Call getComplianceRunV3RuleBreakdownCall(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode, String groupKey, Boolean includeExcluded, final ApiCallback _callback) throws ApiException {
+        return getComplianceRunV3RuleBreakdownCall(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call getComplianceRunV3RuleBreakdownCall(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode, String groupKey, Boolean includeExcluded, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/compliance/v3/runs/{runScope}/{runCode}/portfolioresults/{portfolioScope}/{portfolioCode}/rules/{ruleScope}/{ruleCode}/breakdown"
+            .replace("{" + "runScope" + "}", localVarApiClient.escapeString(runScope.toString()))
+            .replace("{" + "runCode" + "}", localVarApiClient.escapeString(runCode.toString()))
+            .replace("{" + "portfolioScope" + "}", localVarApiClient.escapeString(portfolioScope.toString()))
+            .replace("{" + "portfolioCode" + "}", localVarApiClient.escapeString(portfolioCode.toString()))
+            .replace("{" + "ruleScope" + "}", localVarApiClient.escapeString(ruleScope.toString()))
+            .replace("{" + "ruleCode" + "}", localVarApiClient.escapeString(ruleCode.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (groupKey != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("groupKey", groupKey));
+        }
+
+        if (includeExcluded != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("includeExcluded", includeExcluded));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getComplianceRunV3RuleBreakdownValidateBeforeCall(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode, String groupKey, Boolean includeExcluded, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'runScope' is set
+        if (runScope == null) {
+            throw new ApiException("Missing the required parameter 'runScope' when calling getComplianceRunV3RuleBreakdown(Async)");
+        }
+
+        // verify the required parameter 'runCode' is set
+        if (runCode == null) {
+            throw new ApiException("Missing the required parameter 'runCode' when calling getComplianceRunV3RuleBreakdown(Async)");
+        }
+
+        // verify the required parameter 'portfolioScope' is set
+        if (portfolioScope == null) {
+            throw new ApiException("Missing the required parameter 'portfolioScope' when calling getComplianceRunV3RuleBreakdown(Async)");
+        }
+
+        // verify the required parameter 'portfolioCode' is set
+        if (portfolioCode == null) {
+            throw new ApiException("Missing the required parameter 'portfolioCode' when calling getComplianceRunV3RuleBreakdown(Async)");
+        }
+
+        // verify the required parameter 'ruleScope' is set
+        if (ruleScope == null) {
+            throw new ApiException("Missing the required parameter 'ruleScope' when calling getComplianceRunV3RuleBreakdown(Async)");
+        }
+
+        // verify the required parameter 'ruleCode' is set
+        if (ruleCode == null) {
+            throw new ApiException("Missing the required parameter 'ruleCode' when calling getComplianceRunV3RuleBreakdown(Async)");
+        }
+
+        return getComplianceRunV3RuleBreakdownCall(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ComplianceRunV3RuleBreakdown> getComplianceRunV3RuleBreakdownWithHttpInfo(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode, String groupKey, Boolean includeExcluded) throws ApiException {
+        okhttp3.Call localVarCall = getComplianceRunV3RuleBreakdownValidateBeforeCall(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceRunV3RuleBreakdown>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ComplianceRunV3RuleBreakdown> getComplianceRunV3RuleBreakdownWithHttpInfo(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode, String groupKey, Boolean includeExcluded, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getComplianceRunV3RuleBreakdownValidateBeforeCall(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, null, opts);
+        Type localVarReturnType = new TypeToken<ComplianceRunV3RuleBreakdown>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getComplianceRunV3RuleBreakdownAsync(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode, String groupKey, Boolean includeExcluded, final ApiCallback<ComplianceRunV3RuleBreakdown> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getComplianceRunV3RuleBreakdownValidateBeforeCall(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ComplianceRunV3RuleBreakdown>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call getComplianceRunV3RuleBreakdownAsync(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode, String groupKey, Boolean includeExcluded, final ApiCallback<ComplianceRunV3RuleBreakdown> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = getComplianceRunV3RuleBreakdownValidateBeforeCall(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, _callback, opts);
+        Type localVarReturnType = new TypeToken<ComplianceRunV3RuleBreakdown>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetComplianceRunV3RuleBreakdownRequest {
+        private final String runScope;
+        private final String runCode;
+        private final String portfolioScope;
+        private final String portfolioCode;
+        private final String ruleScope;
+        private final String ruleCode;
+        private String groupKey;
+        private Boolean includeExcluded;
+
+        private APIgetComplianceRunV3RuleBreakdownRequest(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode) {
+            this.runScope = runScope;
+            this.runCode = runCode;
+            this.portfolioScope = portfolioScope;
+            this.portfolioCode = portfolioCode;
+            this.ruleScope = ruleScope;
+            this.ruleCode = ruleCode;
+        }
+
+        /**
+         * Set groupKey
+         * @param groupKey Optional. Only this group, as the portfolio result&#39;s groupKey names it. Excluded items are then left out. (optional)
+         * @return APIgetComplianceRunV3RuleBreakdownRequest
+         */
+        public APIgetComplianceRunV3RuleBreakdownRequest groupKey(String groupKey) {
+            this.groupKey = groupKey;
+            return this;
+        }
+
+        /**
+         * Set includeExcluded
+         * @param includeExcluded Optional. Whether to include the items the rule left out. Default: true. (optional)
+         * @return APIgetComplianceRunV3RuleBreakdownRequest
+         */
+        public APIgetComplianceRunV3RuleBreakdownRequest includeExcluded(Boolean includeExcluded) {
+            this.includeExcluded = includeExcluded;
+            return this;
+        }
+
+        /**
+         * Build call for getComplianceRunV3RuleBreakdown
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breakdown of the rule for the portfolio in the run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getComplianceRunV3RuleBreakdownCall(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, _callback);
+        }
+
+        /**
+         * Execute getComplianceRunV3RuleBreakdown request
+         * @return ComplianceRunV3RuleBreakdown
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breakdown of the rule for the portfolio in the run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3RuleBreakdown execute() throws ApiException {
+            ApiResponse<ComplianceRunV3RuleBreakdown> localVarResp = getComplianceRunV3RuleBreakdownWithHttpInfo(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceRunV3RuleBreakdown request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ComplianceRunV3RuleBreakdown
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breakdown of the rule for the portfolio in the run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ComplianceRunV3RuleBreakdown execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ComplianceRunV3RuleBreakdown> localVarResp = getComplianceRunV3RuleBreakdownWithHttpInfo(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getComplianceRunV3RuleBreakdown request with HTTP info returned
+         * @return ApiResponse&lt;ComplianceRunV3RuleBreakdown&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breakdown of the rule for the portfolio in the run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3RuleBreakdown> executeWithHttpInfo() throws ApiException {
+            return getComplianceRunV3RuleBreakdownWithHttpInfo(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded);
+        }
+
+        /**
+         * Execute getComplianceRunV3RuleBreakdown request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ComplianceRunV3RuleBreakdown&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breakdown of the rule for the portfolio in the run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ComplianceRunV3RuleBreakdown> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getComplianceRunV3RuleBreakdownWithHttpInfo(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, opts);
+        }
+
+        /**
+         * Execute getComplianceRunV3RuleBreakdown request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breakdown of the rule for the portfolio in the run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3RuleBreakdown> _callback) throws ApiException {
+            return getComplianceRunV3RuleBreakdownAsync(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, _callback);
+        }
+
+        /**
+         * Execute getComplianceRunV3RuleBreakdown request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The breakdown of the rule for the portfolio in the run. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ComplianceRunV3RuleBreakdown> _callback, ConfigurationOptions opts) throws ApiException {
+            return getComplianceRunV3RuleBreakdownAsync(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode, groupKey, includeExcluded, _callback, opts);
+        }
+    }
+
+    /**
+     * [EXPERIMENTAL] GetComplianceRunV3RuleBreakdown: [EXPERIMENTAL] Get the breakdown of a V3 compliance rule for a portfolio in a run.
+     * Use this endpoint to see what one rule did for one portfolio in a run: each group with its value, its limits and  the items in it, what each item contributed, and each item the rule left out and why. Every group and item has a  plain-English sentence explaining it. Supply groupKey to see one group only, and includeExcluded&#x3D;false to leave  out the excluded items. A run saved before breakdowns were recorded, or a portfolio that errored, has no  breakdown. The caller must be entitled to read the portfolio, its result, the rule and the properties the rule read.
+     * @param runScope The run&#39;s scope. (required)
+     * @param runCode The run&#39;s code. (required)
+     * @param portfolioScope The portfolio&#39;s scope. (required)
+     * @param portfolioCode The portfolio&#39;s code. (required)
+     * @param ruleScope The rule&#39;s scope. (required)
+     * @param ruleCode The rule&#39;s code. (required)
+     * @return APIgetComplianceRunV3RuleBreakdownRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The breakdown of the rule for the portfolio in the run. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetComplianceRunV3RuleBreakdownRequest getComplianceRunV3RuleBreakdown(String runScope, String runCode, String portfolioScope, String portfolioCode, String ruleScope, String ruleCode) {
+        return new APIgetComplianceRunV3RuleBreakdownRequest(runScope, runCode, portfolioScope, portfolioCode, ruleScope, ruleCode);
     }
     private okhttp3.Call getComplianceTemplateCall(String scope, String code, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
         return getComplianceTemplateCall(scope, code, asAt,  _callback, new ConfigurationOptions());

@@ -11,7 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
-import com.finbourne.lusid.model.ComplianceRuleV3Check;
+import com.finbourne.lusid.model.ComplianceRuleV3ComputedFilterCheck;
 import com.finbourne.lusid.model.ComplianceRuleV3Measure;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -64,7 +64,7 @@ public class ComplianceRuleV3ComputedFilter {
 
   public static final String SERIALIZED_NAME_CHECK = "check";
   @SerializedName(SERIALIZED_NAME_CHECK)
-  private ComplianceRuleV3Check check;
+  private ComplianceRuleV3ComputedFilterCheck check;
 
   public static final String SERIALIZED_NAME_SELECT_OUTSIDE_BOUNDS = "selectOutsideBounds";
   @SerializedName(SERIALIZED_NAME_SELECT_OUTSIDE_BOUNDS)
@@ -123,7 +123,7 @@ public class ComplianceRuleV3ComputedFilter {
   }
 
 
-  public ComplianceRuleV3ComputedFilter check(ComplianceRuleV3Check check) {
+  public ComplianceRuleV3ComputedFilter check(ComplianceRuleV3ComputedFilterCheck check) {
     
     this.check = check;
     return this;
@@ -134,12 +134,12 @@ public class ComplianceRuleV3ComputedFilter {
    * @return check
   **/
   @jakarta.annotation.Nonnull
-  public ComplianceRuleV3Check getCheck() {
+  public ComplianceRuleV3ComputedFilterCheck getCheck() {
     return check;
   }
 
 
-  public void setCheck(ComplianceRuleV3Check check) {
+  public void setCheck(ComplianceRuleV3ComputedFilterCheck check) {
     this.check = check;
   }
 
@@ -265,7 +265,7 @@ public class ComplianceRuleV3ComputedFilter {
       // validate the required field `measure`
       ComplianceRuleV3Measure.validateJsonElement(jsonObj.get("measure"));
       // validate the required field `check`
-      ComplianceRuleV3Check.validateJsonElement(jsonObj.get("check"));
+      ComplianceRuleV3ComputedFilterCheck.validateJsonElement(jsonObj.get("check"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

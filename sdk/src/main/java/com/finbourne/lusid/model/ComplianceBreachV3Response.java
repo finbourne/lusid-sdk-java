@@ -80,6 +80,10 @@ public class ComplianceBreachV3Response {
   @SerializedName(SERIALIZED_NAME_TYPE)
   private String type;
 
+  public static final String SERIALIZED_NAME_BREACHED_LIMIT_LEVELS = "breachedLimitLevels";
+  @SerializedName(SERIALIZED_NAME_BREACHED_LIMIT_LEVELS)
+  private List<String> breachedLimitLevels;
+
   public static final String SERIALIZED_NAME_STATUS = "status";
   @SerializedName(SERIALIZED_NAME_STATUS)
   private String status;
@@ -233,6 +237,35 @@ public class ComplianceBreachV3Response {
 
   public void setType(String type) {
     this.type = type;
+  }
+
+
+  public ComplianceBreachV3Response breachedLimitLevels(List<String> breachedLimitLevels) {
+    
+    this.breachedLimitLevels = breachedLimitLevels;
+    return this;
+  }
+
+  public ComplianceBreachV3Response addBreachedLimitLevelsItem(String breachedLimitLevelsItem) {
+    if (this.breachedLimitLevels == null) {
+      this.breachedLimitLevels = new ArrayList<>();
+    }
+    this.breachedLimitLevels.add(breachedLimitLevelsItem);
+    return this;
+  }
+
+   /**
+   * Get breachedLimitLevels
+   * @return breachedLimitLevels
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getBreachedLimitLevels() {
+    return breachedLimitLevels;
+  }
+
+
+  public void setBreachedLimitLevels(List<String> breachedLimitLevels) {
+    this.breachedLimitLevels = breachedLimitLevels;
   }
 
 
@@ -527,6 +560,7 @@ public class ComplianceBreachV3Response {
         Objects.equals(this.portfolioId, complianceBreachV3Response.portfolioId) &&
         Objects.equals(this.group, complianceBreachV3Response.group) &&
         Objects.equals(this.type, complianceBreachV3Response.type) &&
+        Objects.equals(this.breachedLimitLevels, complianceBreachV3Response.breachedLimitLevels) &&
         Objects.equals(this.status, complianceBreachV3Response.status) &&
         Objects.equals(this.effectiveAt, complianceBreachV3Response.effectiveAt) &&
         Objects.equals(this.asAt, complianceBreachV3Response.asAt) &&
@@ -547,7 +581,7 @@ public class ComplianceBreachV3Response {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, ruleId, portfolioId, group, type, status, effectiveAt, asAt, runs, closedAt, closeReason, description, workflowTaskDefinitionId, workflowTaskId, properties, version, links);
+    return Objects.hash(id, ruleId, portfolioId, group, type, breachedLimitLevels, status, effectiveAt, asAt, runs, closedAt, closeReason, description, workflowTaskDefinitionId, workflowTaskId, properties, version, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -566,6 +600,7 @@ public class ComplianceBreachV3Response {
     sb.append("    portfolioId: ").append(toIndentedString(portfolioId)).append("\n");
     sb.append("    group: ").append(toIndentedString(group)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
+    sb.append("    breachedLimitLevels: ").append(toIndentedString(breachedLimitLevels)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    effectiveAt: ").append(toIndentedString(effectiveAt)).append("\n");
     sb.append("    asAt: ").append(toIndentedString(asAt)).append("\n");
@@ -605,6 +640,7 @@ public class ComplianceBreachV3Response {
     openapiFields.add("portfolioId");
     openapiFields.add("group");
     openapiFields.add("type");
+    openapiFields.add("breachedLimitLevels");
     openapiFields.add("status");
     openapiFields.add("effectiveAt");
     openapiFields.add("asAt");
@@ -652,6 +688,10 @@ public class ComplianceBreachV3Response {
       }
       if ((jsonObj.get("type") != null && !jsonObj.get("type").isJsonNull()) && !jsonObj.get("type").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `type` to be a primitive type in the JSON string but got `%s`", jsonObj.get("type").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("breachedLimitLevels") != null && !jsonObj.get("breachedLimitLevels").isJsonNull() && !jsonObj.get("breachedLimitLevels").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `breachedLimitLevels` to be an array in the JSON string but got `%s`", jsonObj.get("breachedLimitLevels").toString()));
       }
       if ((jsonObj.get("status") != null && !jsonObj.get("status").isJsonNull()) && !jsonObj.get("status").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `status` to be a primitive type in the JSON string but got `%s`", jsonObj.get("status").toString()));

@@ -12,7 +12,8 @@ Name | Type | Description | Notes
 **propagateUntil** | [**OffsetDateTime**](OffsetDateTime.md) | The propagation date given with the decision, or null if none was given. Filterable and sortable. A null sorts last in either direction. | [optional] [default to OffsetDateTime]
 **propagated** | **Boolean** | Whether the decision was propagated from the previous instance rather than recorded by a person. Filterable and sortable. | [default to Boolean]
 **adoptedBy** | [**RecResultAdoptedBy**](RecResultAdoptedBy.md) |  | [optional] [default to RecResultAdoptedBy]
-**closeStreak** | **Boolean** | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. | [default to Boolean]
+**closeStreak** | **Boolean** | Whether the standing decision was recorded with closeStreak. False after the decision is cleared and on a propagated decision. Filterable and sortable. | [default to Boolean]
+**reviewingInstance** | [**RecResultReviewingInstance**](RecResultReviewingInstance.md) |  | [default to RecResultReviewingInstance]
 
 ```java
 import com.finbourne.lusid.model.RecResultReview;
@@ -28,6 +29,7 @@ RecResultDecisionGroup DecisionGroup = new RecResultDecisionGroup();
 Boolean Propagated = true;
 RecResultAdoptedBy AdoptedBy = new RecResultAdoptedBy();
 Boolean CloseStreak = true;
+RecResultReviewingInstance ReviewingInstance = new RecResultReviewingInstance();
 
 
 RecResultReview recResultReviewInstance = new RecResultReview()
@@ -38,7 +40,8 @@ RecResultReview recResultReviewInstance = new RecResultReview()
     .PropagateUntil(PropagateUntil)
     .Propagated(Propagated)
     .AdoptedBy(AdoptedBy)
-    .CloseStreak(CloseStreak);
+    .CloseStreak(CloseStreak)
+    .ReviewingInstance(ReviewingInstance);
 ```
 
 

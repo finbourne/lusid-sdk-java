@@ -18,6 +18,7 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -60,6 +61,10 @@ public class ProcessingGroupNavPoints {
   public static final String SERIALIZED_NAME_VALUES = "values";
   @SerializedName(SERIALIZED_NAME_VALUES)
   private List<ProcessingGroupNavPoint> values;
+
+  public static final String SERIALIZED_NAME_RUNS_FROM = "runsFrom";
+  @SerializedName(SERIALIZED_NAME_RUNS_FROM)
+  private OffsetDateTime runsFrom;
 
   public ProcessingGroupNavPoints() {
   }
@@ -114,6 +119,27 @@ public class ProcessingGroupNavPoints {
   }
 
 
+  public ProcessingGroupNavPoints runsFrom(OffsetDateTime runsFrom) {
+    
+    this.runsFrom = runsFrom;
+    return this;
+  }
+
+   /**
+   * The instant the Processing Group runs from: when it was created, or when its schedule, time zone, date exceptions, extra NAV points, member overrides, fund list, list exception filter, workflow or run-as user last changed. A scheduled run starts no NAV point before it. The read still returns earlier NAV points, which can be started by hand.
+   * @return runsFrom
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getRunsFrom() {
+    return runsFrom;
+  }
+
+
+  public void setRunsFrom(OffsetDateTime runsFrom) {
+    this.runsFrom = runsFrom;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -125,7 +151,8 @@ public class ProcessingGroupNavPoints {
     }
     ProcessingGroupNavPoints processingGroupNavPoints = (ProcessingGroupNavPoints) o;
     return Objects.equals(this.processingGroupId, processingGroupNavPoints.processingGroupId) &&
-        Objects.equals(this.values, processingGroupNavPoints.values);
+        Objects.equals(this.values, processingGroupNavPoints.values) &&
+        Objects.equals(this.runsFrom, processingGroupNavPoints.runsFrom);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -134,7 +161,7 @@ public class ProcessingGroupNavPoints {
 
   @Override
   public int hashCode() {
-    return Objects.hash(processingGroupId, values);
+    return Objects.hash(processingGroupId, values, runsFrom);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -150,6 +177,7 @@ public class ProcessingGroupNavPoints {
     sb.append("class ProcessingGroupNavPoints {\n");
     sb.append("    processingGroupId: ").append(toIndentedString(processingGroupId)).append("\n");
     sb.append("    values: ").append(toIndentedString(values)).append("\n");
+    sb.append("    runsFrom: ").append(toIndentedString(runsFrom)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -174,6 +202,7 @@ public class ProcessingGroupNavPoints {
     openapiFields = new HashSet<String>();
     openapiFields.add("processingGroupId");
     openapiFields.add("values");
+    openapiFields.add("runsFrom");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

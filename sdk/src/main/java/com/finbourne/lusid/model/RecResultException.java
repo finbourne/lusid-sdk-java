@@ -196,7 +196,7 @@ public class RecResultException {
   }
 
    /**
-   * True while this result closes at least one earlier member of its streak as ClosedBySuccessor.
+   * True while this result closes at least one earlier member of its streak as ClosedBySuccessor. Filterable and sortable.
    * @return streakClosed
   **/
   @jakarta.annotation.Nonnull

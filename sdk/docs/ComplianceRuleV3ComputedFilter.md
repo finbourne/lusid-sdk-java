@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **groupBy** | **List&lt;String&gt;** |  | [optional] [default to List<String>]
 **measure** | [**ComplianceRuleV3Measure**](ComplianceRuleV3Measure.md) |  | [default to ComplianceRuleV3Measure]
-**check** | [**ComplianceRuleV3Check**](ComplianceRuleV3Check.md) |  | [default to ComplianceRuleV3Check]
+**check** | [**ComplianceRuleV3ComputedFilterCheck**](ComplianceRuleV3ComputedFilterCheck.md) |  | [default to ComplianceRuleV3ComputedFilterCheck]
 **selectOutsideBounds** | **Boolean** |  | [optional] [default to Boolean]
 
 ```java
@@ -18,7 +18,7 @@ import java.net.URI;
 
 @jakarta.annotation.Nullable List<String> GroupBy = new List<String>();
 ComplianceRuleV3Measure Measure = new ComplianceRuleV3Measure();
-ComplianceRuleV3Check Check = new ComplianceRuleV3Check();
+ComplianceRuleV3ComputedFilterCheck Check = new ComplianceRuleV3ComputedFilterCheck();
 Boolean SelectOutsideBounds = true;
 
 

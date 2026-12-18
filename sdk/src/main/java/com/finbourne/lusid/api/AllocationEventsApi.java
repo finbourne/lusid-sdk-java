@@ -26,6 +26,7 @@ import java.io.IOException;
 
 
 import com.finbourne.lusid.model.AllocationEvent;
+import com.finbourne.lusid.model.AllocationEventBatchReceiptRequest;
 import com.finbourne.lusid.model.AllocationEventBookRequest;
 import com.finbourne.lusid.model.AllocationEventReallocateRequest;
 import com.finbourne.lusid.model.AllocationEventReceiptRequest;
@@ -88,6 +89,274 @@ public class AllocationEventsApi {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    private okhttp3.Call batchReceiveAllocationEventCall(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, String effectiveAt, final ApiCallback _callback) throws ApiException {
+        return batchReceiveAllocationEventCall(scope, code, allocationEventBatchReceiptRequest, effectiveAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call batchReceiveAllocationEventCall(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, String effectiveAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = allocationEventBatchReceiptRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/allocationevents/{scope}/{code}/receipts/$batch"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call batchReceiveAllocationEventValidateBeforeCall(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, String effectiveAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling batchReceiveAllocationEvent(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling batchReceiveAllocationEvent(Async)");
+        }
+
+        // verify the required parameter 'allocationEventBatchReceiptRequest' is set
+        if (allocationEventBatchReceiptRequest == null) {
+            throw new ApiException("Missing the required parameter 'allocationEventBatchReceiptRequest' when calling batchReceiveAllocationEvent(Async)");
+        }
+
+        return batchReceiveAllocationEventCall(scope, code, allocationEventBatchReceiptRequest, effectiveAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<AllocationEvent> batchReceiveAllocationEventWithHttpInfo(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, String effectiveAt) throws ApiException {
+        okhttp3.Call localVarCall = batchReceiveAllocationEventValidateBeforeCall(scope, code, allocationEventBatchReceiptRequest, effectiveAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<AllocationEvent>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<AllocationEvent> batchReceiveAllocationEventWithHttpInfo(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, String effectiveAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = batchReceiveAllocationEventValidateBeforeCall(scope, code, allocationEventBatchReceiptRequest, effectiveAt, null, opts);
+        Type localVarReturnType = new TypeToken<AllocationEvent>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call batchReceiveAllocationEventAsync(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, String effectiveAt, final ApiCallback<AllocationEvent> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = batchReceiveAllocationEventValidateBeforeCall(scope, code, allocationEventBatchReceiptRequest, effectiveAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<AllocationEvent>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call batchReceiveAllocationEventAsync(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest, String effectiveAt, final ApiCallback<AllocationEvent> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = batchReceiveAllocationEventValidateBeforeCall(scope, code, allocationEventBatchReceiptRequest, effectiveAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<AllocationEvent>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIbatchReceiveAllocationEventRequest {
+        private final String scope;
+        private final String code;
+        private final AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest;
+        private String effectiveAt;
+
+        private APIbatchReceiveAllocationEventRequest(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.allocationEventBatchReceiptRequest = allocationEventBatchReceiptRequest;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label at which to read the Allocation Event receiving cash. The receipts are recorded on the version in force at that time, from that version&#39;s own effective date; the receipt postings are dated by the request. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIbatchReceiveAllocationEventRequest
+         */
+        public APIbatchReceiveAllocationEventRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Build call for batchReceiveAllocationEvent
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Allocation Event with the receipts recorded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return batchReceiveAllocationEventCall(scope, code, allocationEventBatchReceiptRequest, effectiveAt, _callback);
+        }
+
+        /**
+         * Execute batchReceiveAllocationEvent request
+         * @return AllocationEvent
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Allocation Event with the receipts recorded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public AllocationEvent execute() throws ApiException {
+            ApiResponse<AllocationEvent> localVarResp = batchReceiveAllocationEventWithHttpInfo(scope, code, allocationEventBatchReceiptRequest, effectiveAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchReceiveAllocationEvent request. Use any specified configuration options to override any other configuration for this request only.
+         * @return AllocationEvent
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Allocation Event with the receipts recorded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public AllocationEvent execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<AllocationEvent> localVarResp = batchReceiveAllocationEventWithHttpInfo(scope, code, allocationEventBatchReceiptRequest, effectiveAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute batchReceiveAllocationEvent request with HTTP info returned
+         * @return ApiResponse&lt;AllocationEvent&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Allocation Event with the receipts recorded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AllocationEvent> executeWithHttpInfo() throws ApiException {
+            return batchReceiveAllocationEventWithHttpInfo(scope, code, allocationEventBatchReceiptRequest, effectiveAt);
+        }
+
+        /**
+         * Execute batchReceiveAllocationEvent request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;AllocationEvent&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Allocation Event with the receipts recorded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<AllocationEvent> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return batchReceiveAllocationEventWithHttpInfo(scope, code, allocationEventBatchReceiptRequest, effectiveAt, opts);
+        }
+
+        /**
+         * Execute batchReceiveAllocationEvent request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Allocation Event with the receipts recorded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AllocationEvent> _callback) throws ApiException {
+            return batchReceiveAllocationEventAsync(scope, code, allocationEventBatchReceiptRequest, effectiveAt, _callback);
+        }
+
+        /**
+         * Execute batchReceiveAllocationEvent request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The Allocation Event with the receipts recorded. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<AllocationEvent> _callback, ConfigurationOptions opts) throws ApiException {
+            return batchReceiveAllocationEventAsync(scope, code, allocationEventBatchReceiptRequest, effectiveAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] BatchReceiveAllocationEvent: Record several receipts against an Allocation Event.
+     * Record cash received from several investors against one booked capital call, in one request. Each receipt is  judged as a receipt sent on its own is. Each carries a reference and is from a different investor record.  The receipts are all judged before any is recorded. They are then recorded a register and a receipt date at  a time, so where a later write is refused the receipts recorded before it stand and the rest are not  recorded. The same request sent again, under the same references, records what is left and records nothing  twice. A receipt that cures a defaulted receivable is refused here and is sent on its own.     Three answers can follow a write, and after each of them the same request is sent again, under the same  references. A 400 named ReceiptsOfOneRequestRecordedInPart says how many receipts are recorded, each whole,  and that the rest are not recorded at all. A 400 named ReceiptRecordedPostingsMissing says the receipts of  one register and date are recorded and their fund-side postings were not all written. A 409 named  AllocationEventWrittenSinceReadSendAgain says another request wrote the Allocation Event after this one read  it: the receipts of this request written before that stand, and no other is recorded. Every other refusal  is given before anything is written.
+     * @param scope The scope of the Allocation Event. (required)
+     * @param code The code of the Allocation Event. Together with the scope this uniquely identifies the Allocation Event. (required)
+     * @param allocationEventBatchReceiptRequest The receipts: the investor, amount, date and reference of each. (required)
+     * @return APIbatchReceiveAllocationEventRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The Allocation Event with the receipts recorded. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIbatchReceiveAllocationEventRequest batchReceiveAllocationEvent(String scope, String code, AllocationEventBatchReceiptRequest allocationEventBatchReceiptRequest) {
+        return new APIbatchReceiveAllocationEventRequest(scope, code, allocationEventBatchReceiptRequest);
+    }
     private okhttp3.Call bookAllocationEventCall(String scope, String code, AllocationEventBookRequest allocationEventBookRequest, String effectiveAt, final ApiCallback _callback) throws ApiException {
         return bookAllocationEventCall(scope, code, allocationEventBookRequest, effectiveAt,  _callback, new ConfigurationOptions());
     }

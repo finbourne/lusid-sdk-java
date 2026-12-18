@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **type** | **String** | The type of the transaction, for example &#39;Buy&#39; or &#39;Sell&#39;. The transaction type must have been pre-configured using the System Configuration API. If not, this operation will succeed but you are not able to calculate holdings for the portfolio that include this transaction. | [default to String]
 **instrumentIdentifiers** | **Map&lt;String, String&gt;** | A set of instrument identifiers that can resolve the transaction to a unique instrument. | [default to Map<String, String>]
 **transactionDate** | **String** | The date of the transaction. | [default to String]
-**settlementDate** | **String** | The settlement date of the transaction. | [default to String]
+**settlementDate** | **String** | The settlement date of the transaction. Required, except on PreviewTransaction, which calculates a missing settlement date from the instrument&#39;s settlement cycle when the transaction type has a Txn:SettlementDate calculation. | [optional] [default to String]
 **units** | **java.math.BigDecimal** | The number of units of the transacted instrument. | [default to java.math.BigDecimal]
 **transactionPrice** | [**TransactionPrice**](TransactionPrice.md) |  | [optional] [default to TransactionPrice]
 **totalConsideration** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [default to CurrencyAndAmount]
@@ -35,7 +35,7 @@ String TransactionId = "example TransactionId";
 String Type = "example Type";
 Map<String, String> InstrumentIdentifiers = new Map<String, String>();
 String TransactionDate = "example TransactionDate";
-String SettlementDate = "example SettlementDate";
+@jakarta.annotation.Nullable String SettlementDate = "example SettlementDate";
 java.math.BigDecimal Units = new java.math.BigDecimal("100.00");
 TransactionPrice TransactionPrice = new TransactionPrice();
 CurrencyAndAmount TotalConsideration = new CurrencyAndAmount();

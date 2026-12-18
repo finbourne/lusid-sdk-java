@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.RecCapability;
 import com.finbourne.lusid.model.RecInstanceId;
 import com.finbourne.lusid.model.ResourceId;
 import com.google.gson.TypeAdapter;
@@ -21,6 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.time.OffsetDateTime;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -76,6 +79,10 @@ public class RecInstanceSummary {
   public static final String SERIALIZED_NAME_AS_AT_LOCKED = "asAtLocked";
   @SerializedName(SERIALIZED_NAME_AS_AT_LOCKED)
   private OffsetDateTime asAtLocked;
+
+  public static final String SERIALIZED_NAME_CURRENT_USER_CAPABILITIES = "currentUserCapabilities";
+  @SerializedName(SERIALIZED_NAME_CURRENT_USER_CAPABILITIES)
+  private Map<String, RecCapability> currentUserCapabilities = new HashMap<>();
 
   public RecInstanceSummary() {
   }
@@ -206,6 +213,35 @@ public class RecInstanceSummary {
   }
 
 
+  public RecInstanceSummary currentUserCapabilities(Map<String, RecCapability> currentUserCapabilities) {
+    
+    this.currentUserCapabilities = currentUserCapabilities;
+    return this;
+  }
+
+  public RecInstanceSummary putCurrentUserCapabilitiesItem(String key, RecCapability currentUserCapabilitiesItem) {
+    if (this.currentUserCapabilities == null) {
+      this.currentUserCapabilities = new HashMap<>();
+    }
+    this.currentUserCapabilities.put(key, currentUserCapabilitiesItem);
+    return this;
+  }
+
+   /**
+   * The lifecycle transitions that the calling user can try on the instance, keyed by name: reRun, lock and unlock. Every key is always present. Evaluated for the calling user at the asAt of the response, so it cannot be filtered or sorted on. The transition endpoint checks the gates again.
+   * @return currentUserCapabilities
+  **/
+  @jakarta.annotation.Nonnull
+  public Map<String, RecCapability> getCurrentUserCapabilities() {
+    return currentUserCapabilities;
+  }
+
+
+  public void setCurrentUserCapabilities(Map<String, RecCapability> currentUserCapabilities) {
+    this.currentUserCapabilities = currentUserCapabilities;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -221,7 +257,8 @@ public class RecInstanceSummary {
         Objects.equals(this.recDefinitionDisplayName, recInstanceSummary.recDefinitionDisplayName) &&
         Objects.equals(this.asAtInstantiated, recInstanceSummary.asAtInstantiated) &&
         Objects.equals(this.status, recInstanceSummary.status) &&
-        Objects.equals(this.asAtLocked, recInstanceSummary.asAtLocked);
+        Objects.equals(this.asAtLocked, recInstanceSummary.asAtLocked) &&
+        Objects.equals(this.currentUserCapabilities, recInstanceSummary.currentUserCapabilities);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -230,7 +267,7 @@ public class RecInstanceSummary {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, recDefinitionId, recDefinitionDisplayName, asAtInstantiated, status, asAtLocked);
+    return Objects.hash(id, recDefinitionId, recDefinitionDisplayName, asAtInstantiated, status, asAtLocked, currentUserCapabilities);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -250,6 +287,7 @@ public class RecInstanceSummary {
     sb.append("    asAtInstantiated: ").append(toIndentedString(asAtInstantiated)).append("\n");
     sb.append("    status: ").append(toIndentedString(status)).append("\n");
     sb.append("    asAtLocked: ").append(toIndentedString(asAtLocked)).append("\n");
+    sb.append("    currentUserCapabilities: ").append(toIndentedString(currentUserCapabilities)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -278,6 +316,7 @@ public class RecInstanceSummary {
     openapiFields.add("asAtInstantiated");
     openapiFields.add("status");
     openapiFields.add("asAtLocked");
+    openapiFields.add("currentUserCapabilities");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -286,6 +325,7 @@ public class RecInstanceSummary {
     openapiRequiredFields.add("recDefinitionDisplayName");
     openapiRequiredFields.add("asAtInstantiated");
     openapiRequiredFields.add("status");
+    openapiRequiredFields.add("currentUserCapabilities");
   }
 
  /**

@@ -12,6 +12,7 @@ package com.finbourne.lusid.model;
 
 import java.util.Objects;
 import com.finbourne.lusid.model.ResourceId;
+import com.finbourne.lusid.model.SettlementToleranceInForce;
 import com.finbourne.lusid.model.TransactionSettlementInstruction;
 import com.finbourne.lusid.model.TransactionSettlementMovement;
 import com.google.gson.TypeAdapter;
@@ -111,6 +112,10 @@ public class TransactionSettlementBucket {
   public static final String SERIALIZED_NAME_TOLERANCE_DIFFERENCE_UNITS = "toleranceDifferenceUnits";
   @SerializedName(SERIALIZED_NAME_TOLERANCE_DIFFERENCE_UNITS)
   private java.math.BigDecimal toleranceDifferenceUnits;
+
+  public static final String SERIALIZED_NAME_TOLERANCE_IN_FORCE = "toleranceInForce";
+  @SerializedName(SERIALIZED_NAME_TOLERANCE_IN_FORCE)
+  private SettlementToleranceInForce toleranceInForce;
 
   public TransactionSettlementBucket() {
   }
@@ -425,6 +430,27 @@ public class TransactionSettlementBucket {
   }
 
 
+  public TransactionSettlementBucket toleranceInForce(SettlementToleranceInForce toleranceInForce) {
+    
+    this.toleranceInForce = toleranceInForce;
+    return this;
+  }
+
+   /**
+   * Get toleranceInForce
+   * @return toleranceInForce
+  **/
+  @jakarta.annotation.Nullable
+  public SettlementToleranceInForce getToleranceInForce() {
+    return toleranceInForce;
+  }
+
+
+  public void setToleranceInForce(SettlementToleranceInForce toleranceInForce) {
+    this.toleranceInForce = toleranceInForce;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -448,7 +474,8 @@ public class TransactionSettlementBucket {
         Objects.equals(this.settlementInstructions, transactionSettlementBucket.settlementInstructions) &&
         Objects.equals(this.movements, transactionSettlementBucket.movements) &&
         Objects.equals(this.custodianAccountId, transactionSettlementBucket.custodianAccountId) &&
-        (this.toleranceDifferenceUnits.compareTo(transactionSettlementBucket.getToleranceDifferenceUnits()) == 0);
+        (this.toleranceDifferenceUnits.compareTo(transactionSettlementBucket.getToleranceDifferenceUnits()) == 0) &&
+        Objects.equals(this.toleranceInForce, transactionSettlementBucket.toleranceInForce);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -457,7 +484,7 @@ public class TransactionSettlementBucket {
 
   @Override
   public int hashCode() {
-    return Objects.hash(settlementCategory, lusidInstrumentId, instrumentScope, contractualSettlementDate, contractedUnits, settledUnits, unsettledUnits, overdueUnits, configuredSettlement, status, settlementInstructions, movements, custodianAccountId, toleranceDifferenceUnits);
+    return Objects.hash(settlementCategory, lusidInstrumentId, instrumentScope, contractualSettlementDate, contractedUnits, settledUnits, unsettledUnits, overdueUnits, configuredSettlement, status, settlementInstructions, movements, custodianAccountId, toleranceDifferenceUnits, toleranceInForce);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -485,6 +512,7 @@ public class TransactionSettlementBucket {
     sb.append("    movements: ").append(toIndentedString(movements)).append("\n");
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
     sb.append("    toleranceDifferenceUnits: ").append(toIndentedString(toleranceDifferenceUnits)).append("\n");
+    sb.append("    toleranceInForce: ").append(toIndentedString(toleranceInForce)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -521,6 +549,7 @@ public class TransactionSettlementBucket {
     openapiFields.add("movements");
     openapiFields.add("custodianAccountId");
     openapiFields.add("toleranceDifferenceUnits");
+    openapiFields.add("toleranceInForce");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -596,6 +625,10 @@ public class TransactionSettlementBucket {
       // validate the optional field `custodianAccountId`
       if (jsonObj.get("custodianAccountId") != null && !jsonObj.get("custodianAccountId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("custodianAccountId"));
+      }
+      // validate the optional field `toleranceInForce`
+      if (jsonObj.get("toleranceInForce") != null && !jsonObj.get("toleranceInForce").isJsonNull()) {
+        SettlementToleranceInForce.validateJsonElement(jsonObj.get("toleranceInForce"));
       }
   }
 

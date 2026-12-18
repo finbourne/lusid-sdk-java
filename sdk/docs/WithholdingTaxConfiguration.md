@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **claimDeadlineDataset** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **defaultReviewTeam** | **String** | The team that owns a new withholding tax reclaim review. Optional. A team is a label of at most 64 characters. It starts with a letter or a digit, and after that it has only letters, digits, single spaces and the characters &amp; . _ - ( ). A letter or a digit can carry combining marks, such as an accent written as a separate mark. A name cannot end with a space, and characters above U+FFFF are not accepted. | [optional] [default to String]
 **otherReviewTeams** | **List&lt;String&gt;** | The other teams that a withholding tax reclaim review can be assigned to. Optional, and at most 50. Each name keeps the rules of the default review team&#39;s name. They need a default review team, and no team may appear twice across the two, whatever the case of its letters or the form of its accents. | [optional] [default to List<String>]
+**deMinimisCutOffDataset** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -32,6 +33,7 @@ Version Version = new Version();
 ResourceId ClaimDeadlineDataset = new ResourceId();
 @jakarta.annotation.Nullable String DefaultReviewTeam = "example DefaultReviewTeam";
 @jakarta.annotation.Nullable List<String> OtherReviewTeams = new List<String>();
+ResourceId DeMinimisCutOffDataset = new ResourceId();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -46,6 +48,7 @@ WithholdingTaxConfiguration withholdingTaxConfigurationInstance = new Withholdin
     .ClaimDeadlineDataset(ClaimDeadlineDataset)
     .DefaultReviewTeam(DefaultReviewTeam)
     .OtherReviewTeams(OtherReviewTeams)
+    .DeMinimisCutOffDataset(DeMinimisCutOffDataset)
     .Links(Links);
 ```
 
