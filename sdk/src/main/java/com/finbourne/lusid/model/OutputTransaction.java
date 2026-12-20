@@ -11,6 +11,8 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.AmortisationRecognition;
+import com.finbourne.lusid.model.AmortisationTakeOnTrueUp;
 import com.finbourne.lusid.model.CurrencyAndAmount;
 import com.finbourne.lusid.model.CustodianAccount;
 import com.finbourne.lusid.model.CustodianEntry;
@@ -26,6 +28,7 @@ import com.finbourne.lusid.model.TransactionEntityLink;
 import com.finbourne.lusid.model.TransactionPrice;
 import com.finbourne.lusid.model.TransactionSettlementSummary;
 import com.finbourne.lusid.model.TransactionTypeDetails;
+import com.finbourne.lusid.model.UnresolvedCustodianAccountType;
 import com.finbourne.lusid.model.Version;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -306,6 +309,10 @@ public class OutputTransaction {
   @SerializedName(SERIALIZED_NAME_UNRESOLVED_CUSTODIAN_ACCOUNTS)
   private List<CustodianEntry> unresolvedCustodianAccounts;
 
+  public static final String SERIALIZED_NAME_UNRESOLVED_CUSTODIAN_ACCOUNT_TYPES = "unresolvedCustodianAccountTypes";
+  @SerializedName(SERIALIZED_NAME_UNRESOLVED_CUSTODIAN_ACCOUNT_TYPES)
+  private List<UnresolvedCustodianAccountType> unresolvedCustodianAccountTypes;
+
   public static final String SERIALIZED_NAME_IS_EXCLUDED = "isExcluded";
   @SerializedName(SERIALIZED_NAME_IS_EXCLUDED)
   private Boolean isExcluded;
@@ -321,6 +328,14 @@ public class OutputTransaction {
   public static final String SERIALIZED_NAME_SETTLED_TO_PORTFOLIO_RATE = "settledToPortfolioRate";
   @SerializedName(SERIALIZED_NAME_SETTLED_TO_PORTFOLIO_RATE)
   private java.math.BigDecimal settledToPortfolioRate;
+
+  public static final String SERIALIZED_NAME_AMORTISATION_RECOGNITION = "amortisationRecognition";
+  @SerializedName(SERIALIZED_NAME_AMORTISATION_RECOGNITION)
+  private AmortisationRecognition amortisationRecognition;
+
+  public static final String SERIALIZED_NAME_AMORTISATION_TAKE_ON_TRUE_UP = "amortisationTakeOnTrueUp";
+  @SerializedName(SERIALIZED_NAME_AMORTISATION_TAKE_ON_TRUE_UP)
+  private AmortisationTakeOnTrueUp amortisationTakeOnTrueUp;
 
   public OutputTransaction() {
   }
@@ -1313,6 +1328,35 @@ public class OutputTransaction {
   }
 
 
+  public OutputTransaction unresolvedCustodianAccountTypes(List<UnresolvedCustodianAccountType> unresolvedCustodianAccountTypes) {
+    
+    this.unresolvedCustodianAccountTypes = unresolvedCustodianAccountTypes;
+    return this;
+  }
+
+  public OutputTransaction addUnresolvedCustodianAccountTypesItem(UnresolvedCustodianAccountType unresolvedCustodianAccountTypesItem) {
+    if (this.unresolvedCustodianAccountTypes == null) {
+      this.unresolvedCustodianAccountTypes = new ArrayList<>();
+    }
+    this.unresolvedCustodianAccountTypes.add(unresolvedCustodianAccountTypesItem);
+    return this;
+  }
+
+   /**
+   * The account type and account selector of each movement on the Transaction that has an account type and resolved no Custodian Account. Such a movement is booked under no Custodian Account.
+   * @return unresolvedCustodianAccountTypes
+  **/
+  @jakarta.annotation.Nullable
+  public List<UnresolvedCustodianAccountType> getUnresolvedCustodianAccountTypes() {
+    return unresolvedCustodianAccountTypes;
+  }
+
+
+  public void setUnresolvedCustodianAccountTypes(List<UnresolvedCustodianAccountType> unresolvedCustodianAccountTypes) {
+    this.unresolvedCustodianAccountTypes = unresolvedCustodianAccountTypes;
+  }
+
+
   public OutputTransaction isExcluded(Boolean isExcluded) {
     
     this.isExcluded = isExcluded;
@@ -1405,6 +1449,48 @@ public class OutputTransaction {
   }
 
 
+  public OutputTransaction amortisationRecognition(AmortisationRecognition amortisationRecognition) {
+    
+    this.amortisationRecognition = amortisationRecognition;
+    return this;
+  }
+
+   /**
+   * Get amortisationRecognition
+   * @return amortisationRecognition
+  **/
+  @jakarta.annotation.Nullable
+  public AmortisationRecognition getAmortisationRecognition() {
+    return amortisationRecognition;
+  }
+
+
+  public void setAmortisationRecognition(AmortisationRecognition amortisationRecognition) {
+    this.amortisationRecognition = amortisationRecognition;
+  }
+
+
+  public OutputTransaction amortisationTakeOnTrueUp(AmortisationTakeOnTrueUp amortisationTakeOnTrueUp) {
+    
+    this.amortisationTakeOnTrueUp = amortisationTakeOnTrueUp;
+    return this;
+  }
+
+   /**
+   * Get amortisationTakeOnTrueUp
+   * @return amortisationTakeOnTrueUp
+  **/
+  @jakarta.annotation.Nullable
+  public AmortisationTakeOnTrueUp getAmortisationTakeOnTrueUp() {
+    return amortisationTakeOnTrueUp;
+  }
+
+
+  public void setAmortisationTakeOnTrueUp(AmortisationTakeOnTrueUp amortisationTakeOnTrueUp) {
+    this.amortisationTakeOnTrueUp = amortisationTakeOnTrueUp;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -1459,10 +1545,13 @@ public class OutputTransaction {
         Objects.equals(this.custodianEntries, outputTransaction.custodianEntries) &&
         Objects.equals(this.resolvedCustodianAccounts, outputTransaction.resolvedCustodianAccounts) &&
         Objects.equals(this.unresolvedCustodianAccounts, outputTransaction.unresolvedCustodianAccounts) &&
+        Objects.equals(this.unresolvedCustodianAccountTypes, outputTransaction.unresolvedCustodianAccountTypes) &&
         Objects.equals(this.isExcluded, outputTransaction.isExcluded) &&
         Objects.equals(this.entityLinks, outputTransaction.entityLinks) &&
         Objects.equals(this.sourcePortfolioId, outputTransaction.sourcePortfolioId) &&
-        (this.settledToPortfolioRate.compareTo(outputTransaction.getSettledToPortfolioRate()) == 0);
+        (this.settledToPortfolioRate.compareTo(outputTransaction.getSettledToPortfolioRate()) == 0) &&
+        Objects.equals(this.amortisationRecognition, outputTransaction.amortisationRecognition) &&
+        Objects.equals(this.amortisationTakeOnTrueUp, outputTransaction.amortisationTakeOnTrueUp);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -1471,7 +1560,7 @@ public class OutputTransaction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(transactionId, type, description, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionAmount, transactionPrice, totalConsideration, exchangeRate, transactionToPortfolioRate, transactionCurrency, properties, counterpartyId, source, transactionStatus, entryDateTime, cancelDateTime, realisedGainLoss, holdingIds, sourceType, sourceInstrumentEventId, sourceHoldingEntitlementId, custodianAccount, transactionGroupId, resolvedTransactionTypeDetails, grossTransactionAmount, otcConfirmation, orderId, allocationId, accountingDate, economics, dataModelMembership, sequence, sequencePriority, settlementSummary, version, stagedModifications, custodianEntries, resolvedCustodianAccounts, unresolvedCustodianAccounts, isExcluded, entityLinks, sourcePortfolioId, settledToPortfolioRate);
+    return Objects.hash(transactionId, type, description, instrumentIdentifiers, instrumentScope, instrumentUid, transactionDate, settlementDate, units, transactionAmount, transactionPrice, totalConsideration, exchangeRate, transactionToPortfolioRate, transactionCurrency, properties, counterpartyId, source, transactionStatus, entryDateTime, cancelDateTime, realisedGainLoss, holdingIds, sourceType, sourceInstrumentEventId, sourceHoldingEntitlementId, custodianAccount, transactionGroupId, resolvedTransactionTypeDetails, grossTransactionAmount, otcConfirmation, orderId, allocationId, accountingDate, economics, dataModelMembership, sequence, sequencePriority, settlementSummary, version, stagedModifications, custodianEntries, resolvedCustodianAccounts, unresolvedCustodianAccounts, unresolvedCustodianAccountTypes, isExcluded, entityLinks, sourcePortfolioId, settledToPortfolioRate, amortisationRecognition, amortisationTakeOnTrueUp);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1529,10 +1618,13 @@ public class OutputTransaction {
     sb.append("    custodianEntries: ").append(toIndentedString(custodianEntries)).append("\n");
     sb.append("    resolvedCustodianAccounts: ").append(toIndentedString(resolvedCustodianAccounts)).append("\n");
     sb.append("    unresolvedCustodianAccounts: ").append(toIndentedString(unresolvedCustodianAccounts)).append("\n");
+    sb.append("    unresolvedCustodianAccountTypes: ").append(toIndentedString(unresolvedCustodianAccountTypes)).append("\n");
     sb.append("    isExcluded: ").append(toIndentedString(isExcluded)).append("\n");
     sb.append("    entityLinks: ").append(toIndentedString(entityLinks)).append("\n");
     sb.append("    sourcePortfolioId: ").append(toIndentedString(sourcePortfolioId)).append("\n");
     sb.append("    settledToPortfolioRate: ").append(toIndentedString(settledToPortfolioRate)).append("\n");
+    sb.append("    amortisationRecognition: ").append(toIndentedString(amortisationRecognition)).append("\n");
+    sb.append("    amortisationTakeOnTrueUp: ").append(toIndentedString(amortisationTakeOnTrueUp)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1599,10 +1691,13 @@ public class OutputTransaction {
     openapiFields.add("custodianEntries");
     openapiFields.add("resolvedCustodianAccounts");
     openapiFields.add("unresolvedCustodianAccounts");
+    openapiFields.add("unresolvedCustodianAccountTypes");
     openapiFields.add("isExcluded");
     openapiFields.add("entityLinks");
     openapiFields.add("sourcePortfolioId");
     openapiFields.add("settledToPortfolioRate");
+    openapiFields.add("amortisationRecognition");
+    openapiFields.add("amortisationTakeOnTrueUp");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -1791,6 +1886,20 @@ public class OutputTransaction {
           };
         }
       }
+      if (jsonObj.get("unresolvedCustodianAccountTypes") != null && !jsonObj.get("unresolvedCustodianAccountTypes").isJsonNull()) {
+        JsonArray jsonArrayunresolvedCustodianAccountTypes = jsonObj.getAsJsonArray("unresolvedCustodianAccountTypes");
+        if (jsonArrayunresolvedCustodianAccountTypes != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("unresolvedCustodianAccountTypes").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `unresolvedCustodianAccountTypes` to be an array in the JSON string but got `%s`", jsonObj.get("unresolvedCustodianAccountTypes").toString()));
+          }
+
+          // validate the optional field `unresolvedCustodianAccountTypes` (array)
+          for (int i = 0; i < jsonArrayunresolvedCustodianAccountTypes.size(); i++) {
+            UnresolvedCustodianAccountType.validateJsonElement(jsonArrayunresolvedCustodianAccountTypes.get(i));
+          };
+        }
+      }
       if (jsonObj.get("entityLinks") != null && !jsonObj.get("entityLinks").isJsonNull()) {
         JsonArray jsonArrayentityLinks = jsonObj.getAsJsonArray("entityLinks");
         if (jsonArrayentityLinks != null) {
@@ -1808,6 +1917,14 @@ public class OutputTransaction {
       // validate the optional field `sourcePortfolioId`
       if (jsonObj.get("sourcePortfolioId") != null && !jsonObj.get("sourcePortfolioId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("sourcePortfolioId"));
+      }
+      // validate the optional field `amortisationRecognition`
+      if (jsonObj.get("amortisationRecognition") != null && !jsonObj.get("amortisationRecognition").isJsonNull()) {
+        AmortisationRecognition.validateJsonElement(jsonObj.get("amortisationRecognition"));
+      }
+      // validate the optional field `amortisationTakeOnTrueUp`
+      if (jsonObj.get("amortisationTakeOnTrueUp") != null && !jsonObj.get("amortisationTakeOnTrueUp").isJsonNull()) {
+        AmortisationTakeOnTrueUp.validateJsonElement(jsonObj.get("amortisationTakeOnTrueUp"));
       }
   }
 

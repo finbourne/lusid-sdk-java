@@ -312,6 +312,10 @@ public class Portfolio {
   @SerializedName(SERIALIZED_NAME_CHARGEABLE_GAINS_REGIME)
   private String chargeableGainsRegime;
 
+  public static final String SERIALIZED_NAME_LOSS_DEFERRAL_REGIME = "lossDeferralRegime";
+  @SerializedName(SERIALIZED_NAME_LOSS_DEFERRAL_REGIME)
+  private String lossDeferralRegime;
+
   public static final String SERIALIZED_NAME_AMORTISATION_HORIZON = "amortisationHorizon";
   @SerializedName(SERIALIZED_NAME_AMORTISATION_HORIZON)
   private AmortisationHorizon amortisationHorizon;
@@ -972,6 +976,27 @@ public class Portfolio {
   }
 
 
+  public Portfolio lossDeferralRegime(String lossDeferralRegime) {
+    
+    this.lossDeferralRegime = lossDeferralRegime;
+    return this;
+  }
+
+   /**
+   * The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio&#39;s accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales.
+   * @return lossDeferralRegime
+  **/
+  @jakarta.annotation.Nullable
+  public String getLossDeferralRegime() {
+    return lossDeferralRegime;
+  }
+
+
+  public void setLossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+  }
+
+
   public Portfolio amortisationHorizon(AmortisationHorizon amortisationHorizon) {
     
     this.amortisationHorizon = amortisationHorizon;
@@ -1103,6 +1128,7 @@ public class Portfolio {
         Objects.equals(this.fractionalUnitsTrueUpConfiguration, portfolio.fractionalUnitsTrueUpConfiguration) &&
         Objects.equals(this.holdingsFungibility, portfolio.holdingsFungibility) &&
         Objects.equals(this.chargeableGainsRegime, portfolio.chargeableGainsRegime) &&
+        Objects.equals(this.lossDeferralRegime, portfolio.lossDeferralRegime) &&
         Objects.equals(this.amortisationHorizon, portfolio.amortisationHorizon) &&
         Objects.equals(this.whtParameters, portfolio.whtParameters) &&
         Objects.equals(this.timeZoneConventions, portfolio.timeZoneConventions) &&
@@ -1115,7 +1141,7 @@ public class Portfolio {
 
   @Override
   public int hashCode() {
-    return Objects.hash(href, id, type, displayName, description, created, enablementDate, parentPortfolioId, parentPortfolioIds, version, stagedModifications, isDerived, baseCurrency, properties, relationships, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, amortisationHorizon, whtParameters, timeZoneConventions, links);
+    return Objects.hash(href, id, type, displayName, description, created, enablementDate, parentPortfolioId, parentPortfolioIds, version, stagedModifications, isDerived, baseCurrency, properties, relationships, instrumentScopes, accountingMethod, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, lossDeferralRegime, amortisationHorizon, whtParameters, timeZoneConventions, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1158,6 +1184,7 @@ public class Portfolio {
     sb.append("    fractionalUnitsTrueUpConfiguration: ").append(toIndentedString(fractionalUnitsTrueUpConfiguration)).append("\n");
     sb.append("    holdingsFungibility: ").append(toIndentedString(holdingsFungibility)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
+    sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
@@ -1213,6 +1240,7 @@ public class Portfolio {
     openapiFields.add("fractionalUnitsTrueUpConfiguration");
     openapiFields.add("holdingsFungibility");
     openapiFields.add("chargeableGainsRegime");
+    openapiFields.add("lossDeferralRegime");
     openapiFields.add("amortisationHorizon");
     openapiFields.add("whtParameters");
     openapiFields.add("timeZoneConventions");
@@ -1349,6 +1377,9 @@ public class Portfolio {
       }
       if ((jsonObj.get("chargeableGainsRegime") != null && !jsonObj.get("chargeableGainsRegime").isJsonNull()) && !jsonObj.get("chargeableGainsRegime").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `chargeableGainsRegime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("chargeableGainsRegime").toString()));
+      }
+      if ((jsonObj.get("lossDeferralRegime") != null && !jsonObj.get("lossDeferralRegime").isJsonNull()) && !jsonObj.get("lossDeferralRegime").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `lossDeferralRegime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lossDeferralRegime").toString()));
       }
       // validate the optional field `amortisationHorizon`
       if (jsonObj.get("amortisationHorizon") != null && !jsonObj.get("amortisationHorizon").isJsonNull()) {

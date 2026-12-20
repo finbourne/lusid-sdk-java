@@ -97,6 +97,10 @@ public class SettlementInstructionQuery {
   @SerializedName(SERIALIZED_NAME_CLOSED_PERIOD_ID)
   private String closedPeriodId;
 
+  public static final String SERIALIZED_NAME_SORT_BY = "sortBy";
+  @SerializedName(SERIALIZED_NAME_SORT_BY)
+  private List<String> sortBy;
+
   public SettlementInstructionQuery() {
   }
 
@@ -347,6 +351,35 @@ public class SettlementInstructionQuery {
   }
 
 
+  public SettlementInstructionQuery sortBy(List<String> sortBy) {
+    
+    this.sortBy = sortBy;
+    return this;
+  }
+
+  public SettlementInstructionQuery addSortByItem(String sortByItem) {
+    if (this.sortBy == null) {
+      this.sortBy = new ArrayList<>();
+    }
+    this.sortBy.add(sortByItem);
+    return this;
+  }
+
+   /**
+   * Get sortBy
+   * @return sortBy
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getSortBy() {
+    return sortBy;
+  }
+
+
+  public void setSortBy(List<String> sortBy) {
+    this.sortBy = sortBy;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -367,7 +400,8 @@ public class SettlementInstructionQuery {
         Objects.equals(this.transactionPropertyKeys, settlementInstructionQuery.transactionPropertyKeys) &&
         Objects.equals(this.timelineScope, settlementInstructionQuery.timelineScope) &&
         Objects.equals(this.timelineCode, settlementInstructionQuery.timelineCode) &&
-        Objects.equals(this.closedPeriodId, settlementInstructionQuery.closedPeriodId);
+        Objects.equals(this.closedPeriodId, settlementInstructionQuery.closedPeriodId) &&
+        Objects.equals(this.sortBy, settlementInstructionQuery.sortBy);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -376,7 +410,7 @@ public class SettlementInstructionQuery {
 
   @Override
   public int hashCode() {
-    return Objects.hash(asAt, startDate, endDate, limit, page, filter, settlementInstructionPropertyKeys, transactionPropertyKeys, timelineScope, timelineCode, closedPeriodId);
+    return Objects.hash(asAt, startDate, endDate, limit, page, filter, settlementInstructionPropertyKeys, transactionPropertyKeys, timelineScope, timelineCode, closedPeriodId, sortBy);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -401,6 +435,7 @@ public class SettlementInstructionQuery {
     sb.append("    timelineScope: ").append(toIndentedString(timelineScope)).append("\n");
     sb.append("    timelineCode: ").append(toIndentedString(timelineCode)).append("\n");
     sb.append("    closedPeriodId: ").append(toIndentedString(closedPeriodId)).append("\n");
+    sb.append("    sortBy: ").append(toIndentedString(sortBy)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -434,6 +469,7 @@ public class SettlementInstructionQuery {
     openapiFields.add("timelineScope");
     openapiFields.add("timelineCode");
     openapiFields.add("closedPeriodId");
+    openapiFields.add("sortBy");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -480,6 +516,10 @@ public class SettlementInstructionQuery {
       }
       if ((jsonObj.get("closedPeriodId") != null && !jsonObj.get("closedPeriodId").isJsonNull()) && !jsonObj.get("closedPeriodId").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `closedPeriodId` to be a primitive type in the JSON string but got `%s`", jsonObj.get("closedPeriodId").toString()));
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("sortBy") != null && !jsonObj.get("sortBy").isJsonNull() && !jsonObj.get("sortBy").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `sortBy` to be an array in the JSON string but got `%s`", jsonObj.get("sortBy").toString()));
       }
   }
 

@@ -30,6 +30,7 @@ Name | Type | Description | Notes
 **notionalDealingCostTableId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **valuationTemplateId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **chargeableGainsRegime** | **String** | The chargeable gains regime the Nav Type&#39;s derived portfolio is elected into. This can be: Default or UkChargeableGains. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio&#39;s regime. Under UkChargeableGains, in-scope holdings in the derived portfolio are depleted under the UK chargeable gains rules regardless of the Nav Type&#39;s accounting method; it requires the Fund&#39;s base currency to be GBP. Available values: Default, UkChargeableGains. | [optional] [default to String]
+**lossDeferralRegime** | **String** | The loss deferral regime the Nav Type&#39;s derived portfolio is elected into. This can be: Default or UsWashSales. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio&#39;s regime. UsWashSales elects the derived portfolio into the US wash sale rule, on top of the Nav Type&#39;s accounting method; it requires the Fund&#39;s base currency to be USD and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime on the same Nav Type, and is only available to domains that have been enabled for it. Available values: Default, UsWashSales. | [optional] [default to String]
 **cashCostReliefMethod** | **String** | How this Nav Type relieves base cost when a cash position&#39;s local balance reduces towards zero. This can be: AverageCost or SettlementAmount. Omit it, or supply AverageCost, and a cash disposal releases the position&#39;s average base cost and posts the difference to the contra leg as realised FX on the settlement date. Under SettlementAmount, a cash disposal releases the base amount at which the contra leg of the same transaction is posted, so the settlement nets to nil in base currency and no realised FX is posted on the cash leg; the cash position then carries the unrecognised FX in its base cost until the deemed exposure event recognises it. It cannot be combined with calculateTradeDateToSettlementFxPnL, whether set on the Nav Type&#39;s settlement configuration or inherited from a portfolio&#39;s; a valuation point on the Nav Type fails while a transaction type in its scope turns calculateTradeDateToSettlementFxPnL on for a movement; and it can be changed on an existing Nav Type only while the Nav Type has no positions. Available values: AverageCost, SettlementAmount. | [optional] [default to String]
 **shareClassClosureResidualAccount** | **String** | The code of the account in this Nav Type&#39;s chart of accounts that a share class&#39;s residual NAV is written off into when the class is redeemed to zero units in issue with a residual within the Fund&#39;s share class closure tolerance: a fund-level P&amp;L account, so the residual is apportioned to the remaining classes like any other fund P&amp;L. System journal entry lines book the residual on it twice, under the class&#39;s key and at fund level, so the class gives it up and the fund takes it with dealing untouched; they appear in the journal entry lines and trial balance from the valuation point that wrote it off onwards. Omit it to leave such a class keeping its residual, which the valuation point reports. | [optional] [default to String]
 
@@ -65,6 +66,7 @@ SwingPricingRule SwingPricing = new SwingPricingRule();
 ResourceId NotionalDealingCostTableId = new ResourceId();
 ResourceId ValuationTemplateId = new ResourceId();
 @jakarta.annotation.Nullable String ChargeableGainsRegime = "example ChargeableGainsRegime";
+@jakarta.annotation.Nullable String LossDeferralRegime = "example LossDeferralRegime";
 @jakarta.annotation.Nullable String CashCostReliefMethod = "example CashCostReliefMethod";
 @jakarta.annotation.Nullable String ShareClassClosureResidualAccount = "example ShareClassClosureResidualAccount";
 
@@ -96,6 +98,7 @@ NavType navTypeInstance = new NavType()
     .NotionalDealingCostTableId(NotionalDealingCostTableId)
     .ValuationTemplateId(ValuationTemplateId)
     .ChargeableGainsRegime(ChargeableGainsRegime)
+    .LossDeferralRegime(LossDeferralRegime)
     .CashCostReliefMethod(CashCostReliefMethod)
     .ShareClassClosureResidualAccount(ShareClassClosureResidualAccount);
 ```

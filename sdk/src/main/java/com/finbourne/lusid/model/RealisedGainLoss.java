@@ -14,6 +14,7 @@ import java.util.Objects;
 import com.finbourne.lusid.model.CurrencyAndAmount;
 import com.finbourne.lusid.model.PerpetualProperty;
 import com.finbourne.lusid.model.RealisedGainLossChargeableGains;
+import com.finbourne.lusid.model.RealisedGainLossRecognition;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -127,6 +128,10 @@ public class RealisedGainLoss {
   public static final String SERIALIZED_NAME_CHARGEABLE_GAINS = "chargeableGains";
   @SerializedName(SERIALIZED_NAME_CHARGEABLE_GAINS)
   private RealisedGainLossChargeableGains chargeableGains;
+
+  public static final String SERIALIZED_NAME_RECOGNITION = "recognition";
+  @SerializedName(SERIALIZED_NAME_RECOGNITION)
+  private RealisedGainLossRecognition recognition;
 
   public RealisedGainLoss() {
   }
@@ -509,6 +514,27 @@ public class RealisedGainLoss {
   }
 
 
+  public RealisedGainLoss recognition(RealisedGainLossRecognition recognition) {
+    
+    this.recognition = recognition;
+    return this;
+  }
+
+   /**
+   * Get recognition
+   * @return recognition
+  **/
+  @jakarta.annotation.Nullable
+  public RealisedGainLossRecognition getRecognition() {
+    return recognition;
+  }
+
+
+  public void setRecognition(RealisedGainLossRecognition recognition) {
+    this.recognition = recognition;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -536,7 +562,8 @@ public class RealisedGainLoss {
         Objects.equals(this.tradeDateToSettlementDateRealisedCurrency, realisedGainLoss.tradeDateToSettlementDateRealisedCurrency) &&
         Objects.equals(this.transactionType, realisedGainLoss.transactionType) &&
         Objects.equals(this.properties, realisedGainLoss.properties) &&
-        Objects.equals(this.chargeableGains, realisedGainLoss.chargeableGains);
+        Objects.equals(this.chargeableGains, realisedGainLoss.chargeableGains) &&
+        Objects.equals(this.recognition, realisedGainLoss.recognition);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -545,7 +572,7 @@ public class RealisedGainLoss {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instrumentScope, instrumentUid, units, purchaseTradeDate, purchaseSettlementDate, purchasePrice, costTradeCcy, costPortfolioCcy, realisedTradeCcy, realisedTotal, realisedMarket, realisedCurrency, taxLotId, realisedAmortisation, tradeDateToSettlementDateRealisedCurrency, transactionType, properties, chargeableGains);
+    return Objects.hash(instrumentScope, instrumentUid, units, purchaseTradeDate, purchaseSettlementDate, purchasePrice, costTradeCcy, costPortfolioCcy, realisedTradeCcy, realisedTotal, realisedMarket, realisedCurrency, taxLotId, realisedAmortisation, tradeDateToSettlementDateRealisedCurrency, transactionType, properties, chargeableGains, recognition);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -577,6 +604,7 @@ public class RealisedGainLoss {
     sb.append("    transactionType: ").append(toIndentedString(transactionType)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    chargeableGains: ").append(toIndentedString(chargeableGains)).append("\n");
+    sb.append("    recognition: ").append(toIndentedString(recognition)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -617,6 +645,7 @@ public class RealisedGainLoss {
     openapiFields.add("transactionType");
     openapiFields.add("properties");
     openapiFields.add("chargeableGains");
+    openapiFields.add("recognition");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -687,6 +716,10 @@ public class RealisedGainLoss {
       // validate the optional field `chargeableGains`
       if (jsonObj.get("chargeableGains") != null && !jsonObj.get("chargeableGains").isJsonNull()) {
         RealisedGainLossChargeableGains.validateJsonElement(jsonObj.get("chargeableGains"));
+      }
+      // validate the optional field `recognition`
+      if (jsonObj.get("recognition") != null && !jsonObj.get("recognition").isJsonNull()) {
+        RealisedGainLossRecognition.validateJsonElement(jsonObj.get("recognition"));
       }
   }
 

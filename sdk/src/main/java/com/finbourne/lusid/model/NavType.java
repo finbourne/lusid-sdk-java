@@ -160,6 +160,10 @@ public class NavType {
   @SerializedName(SERIALIZED_NAME_CHARGEABLE_GAINS_REGIME)
   private String chargeableGainsRegime;
 
+  public static final String SERIALIZED_NAME_LOSS_DEFERRAL_REGIME = "lossDeferralRegime";
+  @SerializedName(SERIALIZED_NAME_LOSS_DEFERRAL_REGIME)
+  private String lossDeferralRegime;
+
   public static final String SERIALIZED_NAME_CASH_COST_RELIEF_METHOD = "cashCostReliefMethod";
   @SerializedName(SERIALIZED_NAME_CASH_COST_RELIEF_METHOD)
   private String cashCostReliefMethod;
@@ -741,6 +745,27 @@ public class NavType {
   }
 
 
+  public NavType lossDeferralRegime(String lossDeferralRegime) {
+    
+    this.lossDeferralRegime = lossDeferralRegime;
+    return this;
+  }
+
+   /**
+   * The loss deferral regime the Nav Type&#39;s derived portfolio is elected into. This can be: Default or UsWashSales. Omit it, or supply Default, to leave the derived portfolio inheriting its parent portfolio&#39;s regime. UsWashSales elects the derived portfolio into the US wash sale rule, on top of the Nav Type&#39;s accounting method; it requires the Fund&#39;s base currency to be USD and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime on the same Nav Type, and is only available to domains that have been enabled for it. Available values: Default, UsWashSales.
+   * @return lossDeferralRegime
+  **/
+  @jakarta.annotation.Nullable
+  public String getLossDeferralRegime() {
+    return lossDeferralRegime;
+  }
+
+
+  public void setLossDeferralRegime(String lossDeferralRegime) {
+    this.lossDeferralRegime = lossDeferralRegime;
+  }
+
+
   public NavType cashCostReliefMethod(String cashCostReliefMethod) {
     
     this.cashCostReliefMethod = cashCostReliefMethod;
@@ -819,6 +844,7 @@ public class NavType {
         Objects.equals(this.notionalDealingCostTableId, navType.notionalDealingCostTableId) &&
         Objects.equals(this.valuationTemplateId, navType.valuationTemplateId) &&
         Objects.equals(this.chargeableGainsRegime, navType.chargeableGainsRegime) &&
+        Objects.equals(this.lossDeferralRegime, navType.lossDeferralRegime) &&
         Objects.equals(this.cashCostReliefMethod, navType.cashCostReliefMethod) &&
         Objects.equals(this.shareClassClosureResidualAccount, navType.shareClassClosureResidualAccount);
   }
@@ -829,7 +855,7 @@ public class NavType {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, cashCostReliefMethod, shareClassClosureResidualAccount);
+    return Objects.hash(status, reportingFromValuationPointCode, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, lossDeferralRegime, cashCostReliefMethod, shareClassClosureResidualAccount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -869,6 +895,7 @@ public class NavType {
     sb.append("    notionalDealingCostTableId: ").append(toIndentedString(notionalDealingCostTableId)).append("\n");
     sb.append("    valuationTemplateId: ").append(toIndentedString(valuationTemplateId)).append("\n");
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
+    sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    cashCostReliefMethod: ").append(toIndentedString(cashCostReliefMethod)).append("\n");
     sb.append("    shareClassClosureResidualAccount: ").append(toIndentedString(shareClassClosureResidualAccount)).append("\n");
     sb.append("}");
@@ -919,6 +946,7 @@ public class NavType {
     openapiFields.add("notionalDealingCostTableId");
     openapiFields.add("valuationTemplateId");
     openapiFields.add("chargeableGainsRegime");
+    openapiFields.add("lossDeferralRegime");
     openapiFields.add("cashCostReliefMethod");
     openapiFields.add("shareClassClosureResidualAccount");
 
@@ -1037,6 +1065,9 @@ public class NavType {
       }
       if ((jsonObj.get("chargeableGainsRegime") != null && !jsonObj.get("chargeableGainsRegime").isJsonNull()) && !jsonObj.get("chargeableGainsRegime").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `chargeableGainsRegime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("chargeableGainsRegime").toString()));
+      }
+      if ((jsonObj.get("lossDeferralRegime") != null && !jsonObj.get("lossDeferralRegime").isJsonNull()) && !jsonObj.get("lossDeferralRegime").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `lossDeferralRegime` to be a primitive type in the JSON string but got `%s`", jsonObj.get("lossDeferralRegime").toString()));
       }
       if ((jsonObj.get("cashCostReliefMethod") != null && !jsonObj.get("cashCostReliefMethod").isJsonNull()) && !jsonObj.get("cashCostReliefMethod").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `cashCostReliefMethod` to be a primitive type in the JSON string but got `%s`", jsonObj.get("cashCostReliefMethod").toString()));
