@@ -14,6 +14,7 @@ import java.util.Objects;
 import com.finbourne.lusid.model.CurrencyAndAmount;
 import com.finbourne.lusid.model.CustodianAccount;
 import com.finbourne.lusid.model.PerpetualProperty;
+import com.finbourne.lusid.model.PortfolioHoldingWashSale;
 import com.finbourne.lusid.model.Property;
 import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.SettlementSchedule;
@@ -164,6 +165,10 @@ public class PortfolioHolding {
   public static final String SERIALIZED_NAME_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY = "variationMarginAccruedPortfolioCcy";
   @SerializedName(SERIALIZED_NAME_VARIATION_MARGIN_ACCRUED_PORTFOLIO_CCY)
   private CurrencyAndAmount variationMarginAccruedPortfolioCcy;
+
+  public static final String SERIALIZED_NAME_WASH_SALE = "washSale";
+  @SerializedName(SERIALIZED_NAME_WASH_SALE)
+  private PortfolioHoldingWashSale washSale;
 
   public PortfolioHolding() {
   }
@@ -738,6 +743,27 @@ public class PortfolioHolding {
   }
 
 
+  public PortfolioHolding washSale(PortfolioHoldingWashSale washSale) {
+    
+    this.washSale = washSale;
+    return this;
+  }
+
+   /**
+   * Get washSale
+   * @return washSale
+  **/
+  @jakarta.annotation.Nullable
+  public PortfolioHoldingWashSale getWashSale() {
+    return washSale;
+  }
+
+
+  public void setWashSale(PortfolioHoldingWashSale washSale) {
+    this.washSale = washSale;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -773,7 +799,8 @@ public class PortfolioHolding {
         (this.overdueUnits.compareTo(portfolioHolding.getOverdueUnits()) == 0) &&
         Objects.equals(this.custodianAccount, portfolioHolding.custodianAccount) &&
         Objects.equals(this.variationMarginAccrued, portfolioHolding.variationMarginAccrued) &&
-        Objects.equals(this.variationMarginAccruedPortfolioCcy, portfolioHolding.variationMarginAccruedPortfolioCcy);
+        Objects.equals(this.variationMarginAccruedPortfolioCcy, portfolioHolding.variationMarginAccruedPortfolioCcy) &&
+        Objects.equals(this.washSale, portfolioHolding.washSale);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -782,7 +809,7 @@ public class PortfolioHolding {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instrumentScope, instrumentUid, subHoldingKeys, properties, holdingType, units, settledUnits, cost, costPortfolioCcy, transaction, currency, holdingTypeName, holdingId, notionalCost, amortisedCost, amortisedCostPortfolioCcy, variationMargin, variationMarginPortfolioCcy, settlementSchedule, currentFace, custodianAccountId, unsettledUnits, overdueUnits, custodianAccount, variationMarginAccrued, variationMarginAccruedPortfolioCcy);
+    return Objects.hash(instrumentScope, instrumentUid, subHoldingKeys, properties, holdingType, units, settledUnits, cost, costPortfolioCcy, transaction, currency, holdingTypeName, holdingId, notionalCost, amortisedCost, amortisedCostPortfolioCcy, variationMargin, variationMarginPortfolioCcy, settlementSchedule, currentFace, custodianAccountId, unsettledUnits, overdueUnits, custodianAccount, variationMarginAccrued, variationMarginAccruedPortfolioCcy, washSale);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -822,6 +849,7 @@ public class PortfolioHolding {
     sb.append("    custodianAccount: ").append(toIndentedString(custodianAccount)).append("\n");
     sb.append("    variationMarginAccrued: ").append(toIndentedString(variationMarginAccrued)).append("\n");
     sb.append("    variationMarginAccruedPortfolioCcy: ").append(toIndentedString(variationMarginAccruedPortfolioCcy)).append("\n");
+    sb.append("    washSale: ").append(toIndentedString(washSale)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -870,6 +898,7 @@ public class PortfolioHolding {
     openapiFields.add("custodianAccount");
     openapiFields.add("variationMarginAccrued");
     openapiFields.add("variationMarginAccruedPortfolioCcy");
+    openapiFields.add("washSale");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -973,6 +1002,10 @@ public class PortfolioHolding {
       // validate the optional field `variationMarginAccruedPortfolioCcy`
       if (jsonObj.get("variationMarginAccruedPortfolioCcy") != null && !jsonObj.get("variationMarginAccruedPortfolioCcy").isJsonNull()) {
         CurrencyAndAmount.validateJsonElement(jsonObj.get("variationMarginAccruedPortfolioCcy"));
+      }
+      // validate the optional field `washSale`
+      if (jsonObj.get("washSale") != null && !jsonObj.get("washSale").isJsonNull()) {
+        PortfolioHoldingWashSale.validateJsonElement(jsonObj.get("washSale"));
       }
   }
 

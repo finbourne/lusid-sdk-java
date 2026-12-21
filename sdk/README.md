@@ -438,6 +438,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**getValuationPointJournalEntryLines**](docs/FundsApi.md#getvaluationpointjournalentrylines) | **POST** /api/funds/{scope}/{code}/valuationpoints/journalentrylines/$query | [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.
 *FundsApi* | [**getValuationPointPnlSummary**](docs/FundsApi.md#getvaluationpointpnlsummary) | **POST** /api/funds/{scope}/{code}/valuationpoints/pnlsummary/$query | [EARLY ACCESS] GetValuationPointPnlSummary: Get a PnL summary for the given Valuation Point in the Fund.
 *FundsApi* | [**getValuationPointQuotes**](docs/FundsApi.md#getvaluationpointquotes) | **POST** /api/funds/{scope}/{code}/valuationpoints/quotes/$query | [EARLY ACCESS] GetValuationPointQuotes: Get the Quotes for the given Fund and Valuation Point.
+*FundsApi* | [**getValuationPointSettlementActivity**](docs/FundsApi.md#getvaluationpointsettlementactivity) | **POST** /api/funds/{scope}/{code}/valuationpoints/settlementactivity/$query | [EARLY ACCESS] GetValuationPointSettlementActivity: Get the Settlement Activity for the given Fund.
 *FundsApi* | [**getValuationPointTransactions**](docs/FundsApi.md#getvaluationpointtransactions) | **POST** /api/funds/{scope}/{code}/valuationpoints/transactions/$query | [EARLY ACCESS] GetValuationPointTransactions: Get the Transactions for the given Fund.
 *FundsApi* | [**getValuationPointTrialBalance**](docs/FundsApi.md#getvaluationpointtrialbalance) | **POST** /api/funds/{scope}/{code}/valuationpoints/trialbalance/$query | [EARLY ACCESS] GetValuationPointTrialBalance: Get Trial Balance for the given Fund.
 *FundsApi* | [**getValuationPointUnsettledTransactions**](docs/FundsApi.md#getvaluationpointunsettledtransactions) | **POST** /api/funds/{scope}/{code}/valuationpoints/unsettledtransactions/$query | [EARLY ACCESS] GetValuationPointUnsettledTransactions: Get Unsettled Transactions for the given Fund.
@@ -2475,6 +2476,7 @@ Class | Method | HTTP request | Description
  - [PortfolioHoldingDataset](docs/PortfolioHoldingDataset.md)
  - [PortfolioHoldingEntitlementRequest](docs/PortfolioHoldingEntitlementRequest.md)
  - [PortfolioHoldingResult](docs/PortfolioHoldingResult.md)
+ - [PortfolioHoldingWashSale](docs/PortfolioHoldingWashSale.md)
  - [PortfolioId](docs/PortfolioId.md)
  - [PortfolioIdComplianceParameter](docs/PortfolioIdComplianceParameter.md)
  - [PortfolioIdList](docs/PortfolioIdList.md)
@@ -2608,6 +2610,9 @@ Class | Method | HTTP request | Description
  - [RealisedGainLossChargeableGains](docs/RealisedGainLossChargeableGains.md)
  - [RealisedGainLossMatchedLot](docs/RealisedGainLossMatchedLot.md)
  - [RealisedGainLossRecognition](docs/RealisedGainLossRecognition.md)
+ - [RealisedGainLossWashSale](docs/RealisedGainLossWashSale.md)
+ - [RealisedGainLossWashSalePart](docs/RealisedGainLossWashSalePart.md)
+ - [RealisedGainLossWashSaleReplacement](docs/RealisedGainLossWashSaleReplacement.md)
  - [RecActivitySinceEffectiveAt](docs/RecActivitySinceEffectiveAt.md)
  - [RecActivityWindow](docs/RecActivityWindow.md)
  - [RecAdoptedResultCounts](docs/RecAdoptedResultCounts.md)
@@ -3348,6 +3353,9 @@ Class | Method | HTTP request | Description
  - [ValuationPointResourceListOfPnlJournalEntryLine](docs/ValuationPointResourceListOfPnlJournalEntryLine.md)
  - [ValuationPointResourceListOfTrialBalance](docs/ValuationPointResourceListOfTrialBalance.md)
  - [ValuationPointResourceListOfUnsettledTransaction](docs/ValuationPointResourceListOfUnsettledTransaction.md)
+ - [ValuationPointResourceListOfValuationPointSettlementActivity](docs/ValuationPointResourceListOfValuationPointSettlementActivity.md)
+ - [ValuationPointSettlementActivity](docs/ValuationPointSettlementActivity.md)
+ - [ValuationPointSettlementActivityQueryParameters](docs/ValuationPointSettlementActivityQueryParameters.md)
  - [ValuationRequest](docs/ValuationRequest.md)
  - [ValuationSchedule](docs/ValuationSchedule.md)
  - [ValuationsReconciliationRequest](docs/ValuationsReconciliationRequest.md)

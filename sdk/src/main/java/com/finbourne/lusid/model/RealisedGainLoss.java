@@ -15,6 +15,7 @@ import com.finbourne.lusid.model.CurrencyAndAmount;
 import com.finbourne.lusid.model.PerpetualProperty;
 import com.finbourne.lusid.model.RealisedGainLossChargeableGains;
 import com.finbourne.lusid.model.RealisedGainLossRecognition;
+import com.finbourne.lusid.model.RealisedGainLossWashSale;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -132,6 +133,10 @@ public class RealisedGainLoss {
   public static final String SERIALIZED_NAME_RECOGNITION = "recognition";
   @SerializedName(SERIALIZED_NAME_RECOGNITION)
   private RealisedGainLossRecognition recognition;
+
+  public static final String SERIALIZED_NAME_WASH_SALE = "washSale";
+  @SerializedName(SERIALIZED_NAME_WASH_SALE)
+  private RealisedGainLossWashSale washSale;
 
   public RealisedGainLoss() {
   }
@@ -535,6 +540,27 @@ public class RealisedGainLoss {
   }
 
 
+  public RealisedGainLoss washSale(RealisedGainLossWashSale washSale) {
+    
+    this.washSale = washSale;
+    return this;
+  }
+
+   /**
+   * Get washSale
+   * @return washSale
+  **/
+  @jakarta.annotation.Nullable
+  public RealisedGainLossWashSale getWashSale() {
+    return washSale;
+  }
+
+
+  public void setWashSale(RealisedGainLossWashSale washSale) {
+    this.washSale = washSale;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -563,7 +589,8 @@ public class RealisedGainLoss {
         Objects.equals(this.transactionType, realisedGainLoss.transactionType) &&
         Objects.equals(this.properties, realisedGainLoss.properties) &&
         Objects.equals(this.chargeableGains, realisedGainLoss.chargeableGains) &&
-        Objects.equals(this.recognition, realisedGainLoss.recognition);
+        Objects.equals(this.recognition, realisedGainLoss.recognition) &&
+        Objects.equals(this.washSale, realisedGainLoss.washSale);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -572,7 +599,7 @@ public class RealisedGainLoss {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instrumentScope, instrumentUid, units, purchaseTradeDate, purchaseSettlementDate, purchasePrice, costTradeCcy, costPortfolioCcy, realisedTradeCcy, realisedTotal, realisedMarket, realisedCurrency, taxLotId, realisedAmortisation, tradeDateToSettlementDateRealisedCurrency, transactionType, properties, chargeableGains, recognition);
+    return Objects.hash(instrumentScope, instrumentUid, units, purchaseTradeDate, purchaseSettlementDate, purchasePrice, costTradeCcy, costPortfolioCcy, realisedTradeCcy, realisedTotal, realisedMarket, realisedCurrency, taxLotId, realisedAmortisation, tradeDateToSettlementDateRealisedCurrency, transactionType, properties, chargeableGains, recognition, washSale);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -605,6 +632,7 @@ public class RealisedGainLoss {
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    chargeableGains: ").append(toIndentedString(chargeableGains)).append("\n");
     sb.append("    recognition: ").append(toIndentedString(recognition)).append("\n");
+    sb.append("    washSale: ").append(toIndentedString(washSale)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -646,6 +674,7 @@ public class RealisedGainLoss {
     openapiFields.add("properties");
     openapiFields.add("chargeableGains");
     openapiFields.add("recognition");
+    openapiFields.add("washSale");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -720,6 +749,10 @@ public class RealisedGainLoss {
       // validate the optional field `recognition`
       if (jsonObj.get("recognition") != null && !jsonObj.get("recognition").isJsonNull()) {
         RealisedGainLossRecognition.validateJsonElement(jsonObj.get("recognition"));
+      }
+      // validate the optional field `washSale`
+      if (jsonObj.get("washSale") != null && !jsonObj.get("washSale").isJsonNull()) {
+        RealisedGainLossWashSale.validateJsonElement(jsonObj.get("washSale"));
       }
   }
 

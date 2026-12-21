@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **custodianAccount** | [**CustodianAccount**](CustodianAccount.md) |  | [optional] [default to CustodianAccount]
 **variationMarginAccrued** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] [default to CurrencyAndAmount]
 **variationMarginAccruedPortfolioCcy** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] [default to CurrencyAndAmount]
+**washSale** | [**PortfolioHoldingWashSale**](PortfolioHoldingWashSale.md) |  | [optional] [default to PortfolioHoldingWashSale]
 
 ```java
 import com.finbourne.lusid.model.PortfolioHolding;
@@ -64,6 +65,7 @@ java.math.BigDecimal OverdueUnits = new java.math.BigDecimal("100.00");
 CustodianAccount CustodianAccount = new CustodianAccount();
 CurrencyAndAmount VariationMarginAccrued = new CurrencyAndAmount();
 CurrencyAndAmount VariationMarginAccruedPortfolioCcy = new CurrencyAndAmount();
+PortfolioHoldingWashSale WashSale = new PortfolioHoldingWashSale();
 
 
 PortfolioHolding portfolioHoldingInstance = new PortfolioHolding()
@@ -92,7 +94,8 @@ PortfolioHolding portfolioHoldingInstance = new PortfolioHolding()
     .OverdueUnits(OverdueUnits)
     .CustodianAccount(CustodianAccount)
     .VariationMarginAccrued(VariationMarginAccrued)
-    .VariationMarginAccruedPortfolioCcy(VariationMarginAccruedPortfolioCcy);
+    .VariationMarginAccruedPortfolioCcy(VariationMarginAccruedPortfolioCcy)
+    .WashSale(WashSale);
 ```
 
 

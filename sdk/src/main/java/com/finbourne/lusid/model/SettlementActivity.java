@@ -11,6 +11,7 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.CustodianAccount;
 import com.finbourne.lusid.model.OutputTransaction;
 import com.finbourne.lusid.model.ResourceId;
 import com.finbourne.lusid.model.TransactionSettlementInstruction;
@@ -135,6 +136,14 @@ public class SettlementActivity {
   public static final String SERIALIZED_NAME_SETTLEMENT_INSTRUCTION = "settlementInstruction";
   @SerializedName(SERIALIZED_NAME_SETTLEMENT_INSTRUCTION)
   private TransactionSettlementInstruction settlementInstruction;
+
+  public static final String SERIALIZED_NAME_ACTIVITY_STATUS = "activityStatus";
+  @SerializedName(SERIALIZED_NAME_ACTIVITY_STATUS)
+  private String activityStatus;
+
+  public static final String SERIALIZED_NAME_CUSTODIAN_ACCOUNT = "custodianAccount";
+  @SerializedName(SERIALIZED_NAME_CUSTODIAN_ACCOUNT)
+  private CustodianAccount custodianAccount;
 
   public SettlementActivity() {
   }
@@ -567,6 +576,48 @@ public class SettlementActivity {
   }
 
 
+  public SettlementActivity activityStatus(String activityStatus) {
+    
+    this.activityStatus = activityStatus;
+    return this;
+  }
+
+   /**
+   * The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled.
+   * @return activityStatus
+  **/
+  @jakarta.annotation.Nullable
+  public String getActivityStatus() {
+    return activityStatus;
+  }
+
+
+  public void setActivityStatus(String activityStatus) {
+    this.activityStatus = activityStatus;
+  }
+
+
+  public SettlementActivity custodianAccount(CustodianAccount custodianAccount) {
+    
+    this.custodianAccount = custodianAccount;
+    return this;
+  }
+
+   /**
+   * Get custodianAccount
+   * @return custodianAccount
+  **/
+  @jakarta.annotation.Nullable
+  public CustodianAccount getCustodianAccount() {
+    return custodianAccount;
+  }
+
+
+  public void setCustodianAccount(CustodianAccount custodianAccount) {
+    this.custodianAccount = custodianAccount;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -596,7 +647,9 @@ public class SettlementActivity {
         Objects.equals(this.direction, settlementActivity.direction) &&
         (this.daysOverdue.compareTo(settlementActivity.getDaysOverdue()) == 0) &&
         Objects.equals(this.transaction, settlementActivity.transaction) &&
-        Objects.equals(this.settlementInstruction, settlementActivity.settlementInstruction);
+        Objects.equals(this.settlementInstruction, settlementActivity.settlementInstruction) &&
+        Objects.equals(this.activityStatus, settlementActivity.activityStatus) &&
+        Objects.equals(this.custodianAccount, settlementActivity.custodianAccount);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -605,7 +658,7 @@ public class SettlementActivity {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activityId, portfolioId, activityType, activityBasis, activityDate, settlementCategory, transactionId, settlementInstructionId, holdingIds, lusidInstrumentId, instrumentScope, contractualSettlementDate, custodianAccountId, custodianAccountNumber, custodianAccountName, units, direction, daysOverdue, transaction, settlementInstruction);
+    return Objects.hash(activityId, portfolioId, activityType, activityBasis, activityDate, settlementCategory, transactionId, settlementInstructionId, holdingIds, lusidInstrumentId, instrumentScope, contractualSettlementDate, custodianAccountId, custodianAccountNumber, custodianAccountName, units, direction, daysOverdue, transaction, settlementInstruction, activityStatus, custodianAccount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -639,6 +692,8 @@ public class SettlementActivity {
     sb.append("    daysOverdue: ").append(toIndentedString(daysOverdue)).append("\n");
     sb.append("    transaction: ").append(toIndentedString(transaction)).append("\n");
     sb.append("    settlementInstruction: ").append(toIndentedString(settlementInstruction)).append("\n");
+    sb.append("    activityStatus: ").append(toIndentedString(activityStatus)).append("\n");
+    sb.append("    custodianAccount: ").append(toIndentedString(custodianAccount)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -681,6 +736,8 @@ public class SettlementActivity {
     openapiFields.add("daysOverdue");
     openapiFields.add("transaction");
     openapiFields.add("settlementInstruction");
+    openapiFields.add("activityStatus");
+    openapiFields.add("custodianAccount");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -767,6 +824,13 @@ public class SettlementActivity {
       // validate the optional field `settlementInstruction`
       if (jsonObj.get("settlementInstruction") != null && !jsonObj.get("settlementInstruction").isJsonNull()) {
         TransactionSettlementInstruction.validateJsonElement(jsonObj.get("settlementInstruction"));
+      }
+      if ((jsonObj.get("activityStatus") != null && !jsonObj.get("activityStatus").isJsonNull()) && !jsonObj.get("activityStatus").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `activityStatus` to be a primitive type in the JSON string but got `%s`", jsonObj.get("activityStatus").toString()));
+      }
+      // validate the optional field `custodianAccount`
+      if (jsonObj.get("custodianAccount") != null && !jsonObj.get("custodianAccount").isJsonNull()) {
+        CustodianAccount.validateJsonElement(jsonObj.get("custodianAccount"));
       }
   }
 

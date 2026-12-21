@@ -24,6 +24,8 @@ Name | Type | Description | Notes
 **daysOverdue** | **java.math.BigDecimal** | The number of days the activity is overdue, calculated as the activity date minus the contractual settlement date. Zero for settled activity. | [optional] [default to java.math.BigDecimal]
 **transaction** | [**OutputTransaction**](OutputTransaction.md) |  | [optional] [default to OutputTransaction]
 **settlementInstruction** | [**TransactionSettlementInstruction**](TransactionSettlementInstruction.md) |  | [optional] [default to TransactionSettlementInstruction]
+**activityStatus** | **String** | The status of the settlement on a fund&#39;s valuation point report, which follows the settlement and not the transaction: Active, ActiveReversal, ActiveTrueUp, Amended or Cancelled. Populated only on that report. Available values: Active, ActiveReversal, ActiveTrueUp, Amended, Cancelled. | [optional] [default to String]
+**custodianAccount** | [**CustodianAccount**](CustodianAccount.md) |  | [optional] [default to CustodianAccount]
 
 ```java
 import com.finbourne.lusid.model.SettlementActivity;
@@ -51,6 +53,8 @@ String Direction = "example Direction";
 @jakarta.annotation.Nullable java.math.BigDecimal DaysOverdue = new java.math.BigDecimal("100.00");
 OutputTransaction Transaction = new OutputTransaction();
 TransactionSettlementInstruction SettlementInstruction = new TransactionSettlementInstruction();
+@jakarta.annotation.Nullable String ActivityStatus = "example ActivityStatus";
+CustodianAccount CustodianAccount = new CustodianAccount();
 
 
 SettlementActivity settlementActivityInstance = new SettlementActivity()
@@ -73,7 +77,9 @@ SettlementActivity settlementActivityInstance = new SettlementActivity()
     .Direction(Direction)
     .DaysOverdue(DaysOverdue)
     .Transaction(Transaction)
-    .SettlementInstruction(SettlementInstruction);
+    .SettlementInstruction(SettlementInstruction)
+    .ActivityStatus(ActivityStatus)
+    .CustodianAccount(CustodianAccount);
 ```
 
 
