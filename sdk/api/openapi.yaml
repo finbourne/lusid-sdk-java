@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11140
+  version: 0.11.11147
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -79596,6 +79596,178 @@ paths:
       - Funds
       x-fbn-apistatus: EarlyAccess
       x-content-type: application/json-patch+json
+      x-accepts: application/json
+  /api/funds/{scope}/{code}/valuationpoints/instrumentevents/$query:
+    get:
+      description: "Lists the stored instrument events that a Valuation Point of a\
+        \ Fund uses, one for each stored event, and says\r\nwhether each was in the\
+        \ Valuation Point when it was struck or was added by a NAV activity adjustment.\r\
+        \nAn added event carries the asAt and source of its adjustment, so that it\
+        \ can be sent to the NAV activity\r\nadjustment upsert or delete. Events that\
+        \ are generated from an instrument are not listed."
+      operationId: ListValuationPointInstrumentEvents
+      parameters:
+      - description: The scope of the Fund.
+        explode: false
+        in: path
+        name: scope
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: The code of the Fund. Together with the scope is the unique identifier
+          for the given Fund.
+        explode: false
+        in: path
+        name: code
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: simple
+      - description: The code of the Valuation Point to list the instrument events
+          of.
+        explode: true
+        in: query
+        name: valuationPointCode
+        required: true
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: form
+      - description: "When provided, runs against the specified NAV Type, otherwise\
+          \ the Primary NAV Type will be used."
+        explode: true
+        in: query
+        name: navTypeCode
+        required: false
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: form
+      - description: The asAt datetime at which to list the instrument events. Defaults
+          to the latest datetime if not specified.
+        explode: true
+        in: query
+        name: asAt
+        required: false
+        schema:
+          format: date-time
+          type: string
+        style: form
+        x-nullable: true
+      - description: "The pagination token to use to continue listing instrument events;\
+          \ this\r\n value is returned from the previous call. If a pagination token\
+          \ is provided, the valuationPointCode,\r\n navTypeCode, valuationPointCodeVariant,\
+          \ filter, sortBy and asAt fields must not have changed since the original\
+          \ request."
+        explode: true
+        in: query
+        name: page
+        required: false
+        schema:
+          maxLength: 500
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\+/]*={0,3}$"
+          type: string
+        style: form
+      - description: "When paginating, limit the results to this number. Defaults\
+          \ to 100 if not specified."
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          format: int32
+          maximum: 5000
+          minimum: 1
+          type: integer
+        style: form
+        x-nullable: true
+      - description: Expression to filter the result set. Read more about filtering
+          results from LUSID here https://support.lusid.com/filtering-results-from-lusid.
+        explode: true
+        in: query
+        name: filter
+        required: false
+        schema:
+          maxLength: 16384
+          minLength: 0
+          pattern: "^[\\s\\S]*$"
+          type: string
+        style: form
+      - description: "A list of field names to sort by, each suffixed by \" ASC\"\
+          \ or \" DESC\"."
+        explode: true
+        in: query
+        name: sortBy
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+        x-nullable: true
+      - description: The variant of the valuation point used in the request. Together
+          with the valuation point code marks the unique branch for the NavType.
+        explode: true
+        in: query
+        name: valuationPointCodeVariant
+        required: false
+        schema:
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        style: form
+      responses:
+        "200":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/PagedResourceListOfValuationPointInstrumentEvent'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedResourceListOfValuationPointInstrumentEvent'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/PagedResourceListOfValuationPointInstrumentEvent'
+          description: The stored instrument events used by the specified valuation
+            point for the Fund.
+        "400":
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/LusidValidationProblemDetails'
+          description: The details of the input related failure
+        default:
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LusidProblemDetails'
+          description: Error response
+      security:
+      - oauth2: []
+      summary: "[EARLY ACCESS] ListValuationPointInstrumentEvents: List the instrument\
+        \ events of a valuation point"
+      tags:
+      - Funds
+      x-fbn-apistatus: EarlyAccess
       x-accepts: application/json
   /api/funds/{scope}/{code}/valuationpoints/instruments/$query:
     get:
@@ -267390,7 +267562,7 @@ components:
           $ref: '#/components/schemas/ResourceId'
         displayName:
           description: The name of the matching ruleset.
-          maxLength: 256
+          maxLength: 512
           minLength: 1
           type: string
         recType:
@@ -292035,9 +292207,11 @@ components:
               \ that\r\nits dirty market value equals that of the outgoing instrument\
               \ it replaces, and no residual cash payment is\r\nmade; the Amount on\
               \ each CollateralIn entry must be omitted and is populated with the\
-              \ calculated units, which\r\nare not rounded. If false, the incoming\
-              \ instruments are held in the units given on each CollateralIn entry\
-              \ and\r\nthe residual cash payment settles the difference in value."
+              \ calculated units, which\r\nare not rounded. The dirty market values\
+              \ are read from market data on the settlement date, including the\r\n\
+              fixings of floating-rate collateral. If false, the incoming instruments\
+              \ are held in the units given on each\r\nCollateralIn entry and the\
+              \ residual cash payment settles the difference in value."
             type: boolean
           deferCashPayment:
             description: "Only valid if AdjustCollateralUnits is false. If true, the\
@@ -292062,9 +292236,10 @@ components:
               \ the repo holder's\r\npoint of view: positive is received, negative\
               \ is paid.\r\nOptional. If left empty, will be resolved internally from\
               \ the collateral's market value on the settlement\r\ndate, which may\
-              \ need market data. A supplied amount must be given when the event is\
-              \ first upserted: a stored\r\nevent cannot be amended. Must be omitted\
-              \ when AdjustCollateralUnits is true: no residual cash is paid."
+              \ need market data, including the fixings of floating-rate collateral.\
+              \ A supplied amount must be\r\ngiven when the event is first upserted:\
+              \ a stored event cannot be amended. Must be omitted when\r\nAdjustCollateralUnits\
+              \ is true: no residual cash is paid."
             format: double
             nullable: true
             type: number
@@ -369311,6 +369486,167 @@ components:
         values:
           items:
             $ref: '#/components/schemas/ValuationPointInstrument'
+          type: array
+        href:
+          format: uri
+          nullable: true
+          type: string
+        links:
+          items:
+            $ref: '#/components/schemas/Link'
+          nullable: true
+          type: array
+      required:
+      - values
+      type: object
+    PagedResourceListOfValuationPointInstrumentEvent:
+      additionalProperties: false
+      example:
+        previousPage: previousPage
+        nextPage: nextPage
+        values:
+        - addedOriginValuationPointVariantCode: addedOriginValuationPointVariantCode
+          supportsNavActivityAdjustment: true
+          valuationPointOriginSource: valuationPointOriginSource
+          instrumentEvent:
+            sequenceNumber: 0
+            instrumentScope: instrumentScope
+            instrumentEventId: instrumentEventId
+            asAt: 2000-01-23T04:56:07.000+00:00
+            description: description
+            instrumentIdentifiers:
+              key: instrumentIdentifiers
+            completeness: completeness
+            eventDateRange:
+              start: 2000-01-23T04:56:07.000+00:00
+              end: 2000-01-23T04:56:07.000+00:00
+            participationType: Mandatory
+            instrumentEvent:
+              instrumentEventType: TransitionEvent
+            corporateActionSourceId:
+              code: code
+              scope: scope
+            stagedModifications:
+              hrefPending: https://openapi-generator.tech
+              countPending: 0
+              idsPreviewed:
+              - idsPreviewed
+              - idsPreviewed
+            lusidInstrumentId: lusidInstrumentId
+            properties:
+            - referenceData:
+                key:
+                  stringValue: stringValue
+                  numericValue: 6.027456183070403
+              value:
+                metricValue:
+                  unit: unit
+                  value: 0.8008281904610115
+                labelValue: labelValue
+                labelValueSet:
+                  values:
+                  - values
+                  - values
+              key: key
+            - referenceData:
+                key:
+                  stringValue: stringValue
+                  numericValue: 6.027456183070403
+              value:
+                metricValue:
+                  unit: unit
+                  value: 0.8008281904610115
+                labelValue: labelValue
+                labelValueSet:
+                  values:
+                  - values
+                  - values
+              key: key
+            groupCode: groupCode
+          asAt: 2000-01-23T04:56:07.000+00:00
+          valuationPointOrigin: valuationPointOrigin
+          addedOriginValuationPointCode: addedOriginValuationPointCode
+        - addedOriginValuationPointVariantCode: addedOriginValuationPointVariantCode
+          supportsNavActivityAdjustment: true
+          valuationPointOriginSource: valuationPointOriginSource
+          instrumentEvent:
+            sequenceNumber: 0
+            instrumentScope: instrumentScope
+            instrumentEventId: instrumentEventId
+            asAt: 2000-01-23T04:56:07.000+00:00
+            description: description
+            instrumentIdentifiers:
+              key: instrumentIdentifiers
+            completeness: completeness
+            eventDateRange:
+              start: 2000-01-23T04:56:07.000+00:00
+              end: 2000-01-23T04:56:07.000+00:00
+            participationType: Mandatory
+            instrumentEvent:
+              instrumentEventType: TransitionEvent
+            corporateActionSourceId:
+              code: code
+              scope: scope
+            stagedModifications:
+              hrefPending: https://openapi-generator.tech
+              countPending: 0
+              idsPreviewed:
+              - idsPreviewed
+              - idsPreviewed
+            lusidInstrumentId: lusidInstrumentId
+            properties:
+            - referenceData:
+                key:
+                  stringValue: stringValue
+                  numericValue: 6.027456183070403
+              value:
+                metricValue:
+                  unit: unit
+                  value: 0.8008281904610115
+                labelValue: labelValue
+                labelValueSet:
+                  values:
+                  - values
+                  - values
+              key: key
+            - referenceData:
+                key:
+                  stringValue: stringValue
+                  numericValue: 6.027456183070403
+              value:
+                metricValue:
+                  unit: unit
+                  value: 0.8008281904610115
+                labelValue: labelValue
+                labelValueSet:
+                  values:
+                  - values
+                  - values
+              key: key
+            groupCode: groupCode
+          asAt: 2000-01-23T04:56:07.000+00:00
+          valuationPointOrigin: valuationPointOrigin
+          addedOriginValuationPointCode: addedOriginValuationPointCode
+        links:
+        - method: method
+          description: description
+          href: https://openapi-generator.tech
+          relation: relation
+        - method: method
+          description: description
+          href: https://openapi-generator.tech
+          relation: relation
+        href: https://openapi-generator.tech
+      properties:
+        nextPage:
+          nullable: true
+          type: string
+        previousPage:
+          nullable: true
+          type: string
+        values:
+          items:
+            $ref: '#/components/schemas/ValuationPointInstrumentEvent'
           type: array
         href:
           format: uri
@@ -474816,7 +475152,7 @@ components:
       properties:
         displayName:
           description: The name of the matching ruleset.
-          maxLength: 256
+          maxLength: 512
           minLength: 1
           type: string
         recType:
@@ -488051,6 +488387,111 @@ components:
             'Instrument' domain.
           nullable: true
           type: object
+      type: object
+    ValuationPointInstrumentEvent:
+      additionalProperties: false
+      description: "An instrument event used by a Valuation Point, including its origin"
+      example:
+        addedOriginValuationPointVariantCode: addedOriginValuationPointVariantCode
+        supportsNavActivityAdjustment: true
+        valuationPointOriginSource: valuationPointOriginSource
+        instrumentEvent:
+          sequenceNumber: 0
+          instrumentScope: instrumentScope
+          instrumentEventId: instrumentEventId
+          asAt: 2000-01-23T04:56:07.000+00:00
+          description: description
+          instrumentIdentifiers:
+            key: instrumentIdentifiers
+          completeness: completeness
+          eventDateRange:
+            start: 2000-01-23T04:56:07.000+00:00
+            end: 2000-01-23T04:56:07.000+00:00
+          participationType: Mandatory
+          instrumentEvent:
+            instrumentEventType: TransitionEvent
+          corporateActionSourceId:
+            code: code
+            scope: scope
+          stagedModifications:
+            hrefPending: https://openapi-generator.tech
+            countPending: 0
+            idsPreviewed:
+            - idsPreviewed
+            - idsPreviewed
+          lusidInstrumentId: lusidInstrumentId
+          properties:
+          - referenceData:
+              key:
+                stringValue: stringValue
+                numericValue: 6.027456183070403
+            value:
+              metricValue:
+                unit: unit
+                value: 0.8008281904610115
+              labelValue: labelValue
+              labelValueSet:
+                values:
+                - values
+                - values
+            key: key
+          - referenceData:
+              key:
+                stringValue: stringValue
+                numericValue: 6.027456183070403
+            value:
+              metricValue:
+                unit: unit
+                value: 0.8008281904610115
+              labelValue: labelValue
+              labelValueSet:
+                values:
+                - values
+                - values
+            key: key
+          groupCode: groupCode
+        asAt: 2000-01-23T04:56:07.000+00:00
+        valuationPointOrigin: valuationPointOrigin
+        addedOriginValuationPointCode: addedOriginValuationPointCode
+      properties:
+        instrumentEvent:
+          $ref: '#/components/schemas/InstrumentEventHolder'
+        valuationPointOrigin:
+          description: "Whether the event was in the Valuation Point when it was struck\
+            \ (Original), was added by a NAV activity adjustment (Added), or both\
+            \ (OriginalAndAdded). Available values: None, Original, Added, OriginalAndAdded."
+          nullable: true
+          type: string
+        addedOriginValuationPointCode:
+          description: The code of the Valuation Point whose NAV activity adjustment
+            added the event. Only given for an added event.
+          nullable: true
+          type: string
+        addedOriginValuationPointVariantCode:
+          description: "The variant of the Valuation Point whose NAV activity adjustment\
+            \ added the event. Only given for an added event, and not when that Valuation\
+            \ Point is Final."
+          nullable: true
+          type: string
+        valuationPointOriginSource:
+          description: "The source of the NAV activity adjustment that added the event,\
+            \ which is the source to send when deleting that adjustment. Only given\
+            \ for an added event. Available values: Undefined, Manual, Auto."
+          nullable: true
+          type: string
+        asAt:
+          description: "For an added event, the asAt of the NAV activity adjustment\
+            \ that added it, which is the asAt to send when upserting or deleting\
+            \ that adjustment. For an original event, the asAt of the version of the\
+            \ event that the Valuation Point uses."
+          format: date-time
+          type: string
+        supportsNavActivityAdjustment:
+          description: "Whether a Valuation Point applies a NAV activity adjustment\
+            \ that names the event. It is false for an event the Fund's portfolios\
+            \ only inherit from a parent corporate action source: such an adjustment\
+            \ is accepted and the Valuation Point does not use it."
+          type: boolean
       type: object
     ValuationPointOverview:
       additionalProperties: false

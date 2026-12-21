@@ -256,7 +256,7 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
   }
 
    /**
-   * Required property.  If true, the units of each incoming instrument are calculated automatically on the settlement date so that  its dirty market value equals that of the outgoing instrument it replaces, and no residual cash payment is  made; the Amount on each CollateralIn entry must be omitted and is populated with the calculated units, which  are not rounded. If false, the incoming instruments are held in the units given on each CollateralIn entry and  the residual cash payment settles the difference in value.
+   * Required property.  If true, the units of each incoming instrument are calculated automatically on the settlement date so that  its dirty market value equals that of the outgoing instrument it replaces, and no residual cash payment is  made; the Amount on each CollateralIn entry must be omitted and is populated with the calculated units, which  are not rounded. The dirty market values are read from market data on the settlement date, including the  fixings of floating-rate collateral. If false, the incoming instruments are held in the units given on each  CollateralIn entry and the residual cash payment settles the difference in value.
    * @return adjustCollateralUnits
   **/
   @jakarta.annotation.Nonnull
@@ -340,7 +340,7 @@ public class FlexibleRepoCollateralSubstitutionEvent extends InstrumentEvent {
   }
 
    /**
-   * The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data. A supplied amount must be given when the event is first upserted: a stored  event cannot be amended. Must be omitted when AdjustCollateralUnits is true: no residual cash is paid.
+   * The cash paid on the settlement date, per unit of the FlexibleRepo held, for the difference between the dirty  market value of the incoming collateral and that of the outgoing collateral. Signed from the repo holder&#39;s  point of view: positive is received, negative is paid.  Optional. If left empty, will be resolved internally from the collateral&#39;s market value on the settlement  date, which may need market data, including the fixings of floating-rate collateral. A supplied amount must be  given when the event is first upserted: a stored event cannot be amended. Must be omitted when  AdjustCollateralUnits is true: no residual cash is paid.
    * @return cashPaymentAmount
   **/
   @jakarta.annotation.Nullable

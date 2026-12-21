@@ -69,6 +69,7 @@ import com.finbourne.lusid.model.PagedResourceListOfFundCalendarEntry;
 import com.finbourne.lusid.model.PagedResourceListOfTaxChange;
 import com.finbourne.lusid.model.PagedResourceListOfTaxCostRecord;
 import com.finbourne.lusid.model.PagedResourceListOfValuationPointInstrument;
+import com.finbourne.lusid.model.PagedResourceListOfValuationPointInstrumentEvent;
 import com.finbourne.lusid.model.PagedResourceListOfValuationPointOverview;
 import com.finbourne.lusid.model.PartnerAllocationRunRequest;
 import com.finbourne.lusid.model.PartnerAllocationRunResult;
@@ -24850,6 +24851,364 @@ public class FundsApi {
      */
     public APIlistValuationPointComplexMarketDataRequest listValuationPointComplexMarketData(String scope, String code, ValuationPointDataQueryParameters valuationPointDataQueryParameters) {
         return new APIlistValuationPointComplexMarketDataRequest(scope, code, valuationPointDataQueryParameters);
+    }
+    private okhttp3.Call listValuationPointInstrumentEventsCall(String scope, String code, String valuationPointCode, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String valuationPointCodeVariant, final ApiCallback _callback) throws ApiException {
+        return listValuationPointInstrumentEventsCall(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call listValuationPointInstrumentEventsCall(String scope, String code, String valuationPointCode, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String valuationPointCodeVariant, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/valuationpoints/instrumentevents/$query"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (valuationPointCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("valuationPointCode", valuationPointCode));
+        }
+
+        if (navTypeCode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("navTypeCode", navTypeCode));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        if (page != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("page", page));
+        }
+
+        if (limit != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("limit", limit));
+        }
+
+        if (filter != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("filter", filter));
+        }
+
+        if (sortBy != null) {
+            localVarCollectionQueryParams.addAll(localVarApiClient.parameterToPairs("multi", "sortBy", sortBy));
+        }
+
+        if (valuationPointCodeVariant != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("valuationPointCodeVariant", valuationPointCodeVariant));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call listValuationPointInstrumentEventsValidateBeforeCall(String scope, String code, String valuationPointCode, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String valuationPointCodeVariant, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling listValuationPointInstrumentEvents(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling listValuationPointInstrumentEvents(Async)");
+        }
+
+        // verify the required parameter 'valuationPointCode' is set
+        if (valuationPointCode == null) {
+            throw new ApiException("Missing the required parameter 'valuationPointCode' when calling listValuationPointInstrumentEvents(Async)");
+        }
+
+        return listValuationPointInstrumentEventsCall(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, _callback, opts);
+
+    }
+
+
+    private ApiResponse<PagedResourceListOfValuationPointInstrumentEvent> listValuationPointInstrumentEventsWithHttpInfo(String scope, String code, String valuationPointCode, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String valuationPointCodeVariant) throws ApiException {
+        okhttp3.Call localVarCall = listValuationPointInstrumentEventsValidateBeforeCall(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfValuationPointInstrumentEvent>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<PagedResourceListOfValuationPointInstrumentEvent> listValuationPointInstrumentEventsWithHttpInfo(String scope, String code, String valuationPointCode, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String valuationPointCodeVariant, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = listValuationPointInstrumentEventsValidateBeforeCall(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, null, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfValuationPointInstrumentEvent>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call listValuationPointInstrumentEventsAsync(String scope, String code, String valuationPointCode, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String valuationPointCodeVariant, final ApiCallback<PagedResourceListOfValuationPointInstrumentEvent> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = listValuationPointInstrumentEventsValidateBeforeCall(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<PagedResourceListOfValuationPointInstrumentEvent>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call listValuationPointInstrumentEventsAsync(String scope, String code, String valuationPointCode, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, String valuationPointCodeVariant, final ApiCallback<PagedResourceListOfValuationPointInstrumentEvent> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = listValuationPointInstrumentEventsValidateBeforeCall(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, _callback, opts);
+        Type localVarReturnType = new TypeToken<PagedResourceListOfValuationPointInstrumentEvent>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIlistValuationPointInstrumentEventsRequest {
+        private final String scope;
+        private final String code;
+        private final String valuationPointCode;
+        private String navTypeCode;
+        private OffsetDateTime asAt;
+        private String page;
+        private Integer limit;
+        private String filter;
+        private List<String> sortBy;
+        private String valuationPointCodeVariant;
+
+        private APIlistValuationPointInstrumentEventsRequest(String scope, String code, String valuationPointCode) {
+            this.scope = scope;
+            this.code = code;
+            this.valuationPointCode = valuationPointCode;
+        }
+
+        /**
+         * Set navTypeCode
+         * @param navTypeCode When provided, runs against the specified NAV Type, otherwise the Primary NAV Type will be used. (optional)
+         * @return APIlistValuationPointInstrumentEventsRequest
+         */
+        public APIlistValuationPointInstrumentEventsRequest navTypeCode(String navTypeCode) {
+            this.navTypeCode = navTypeCode;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to list the instrument events. Defaults to the latest datetime if not specified. (optional)
+         * @return APIlistValuationPointInstrumentEventsRequest
+         */
+        public APIlistValuationPointInstrumentEventsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Set page
+         * @param page The pagination token to use to continue listing instrument events; this   value is returned from the previous call. If a pagination token is provided, the valuationPointCode,   navTypeCode, valuationPointCodeVariant, filter, sortBy and asAt fields must not have changed since the original request. (optional)
+         * @return APIlistValuationPointInstrumentEventsRequest
+         */
+        public APIlistValuationPointInstrumentEventsRequest page(String page) {
+            this.page = page;
+            return this;
+        }
+
+        /**
+         * Set limit
+         * @param limit When paginating, limit the results to this number. Defaults to 100 if not specified. (optional)
+         * @return APIlistValuationPointInstrumentEventsRequest
+         */
+        public APIlistValuationPointInstrumentEventsRequest limit(Integer limit) {
+            this.limit = limit;
+            return this;
+        }
+
+        /**
+         * Set filter
+         * @param filter Expression to filter the result set. Read more about filtering results from LUSID here https://support.lusid.com/filtering-results-from-lusid. (optional)
+         * @return APIlistValuationPointInstrumentEventsRequest
+         */
+        public APIlistValuationPointInstrumentEventsRequest filter(String filter) {
+            this.filter = filter;
+            return this;
+        }
+
+        /**
+         * Set sortBy
+         * @param sortBy A list of field names to sort by, each suffixed by \&quot; ASC\&quot; or \&quot; DESC\&quot;. (optional)
+         * @return APIlistValuationPointInstrumentEventsRequest
+         */
+        public APIlistValuationPointInstrumentEventsRequest sortBy(List<String> sortBy) {
+            this.sortBy = sortBy;
+            return this;
+        }
+
+        /**
+         * Set valuationPointCodeVariant
+         * @param valuationPointCodeVariant The variant of the valuation point used in the request. Together with the valuation point code marks the unique branch for the NavType. (optional)
+         * @return APIlistValuationPointInstrumentEventsRequest
+         */
+        public APIlistValuationPointInstrumentEventsRequest valuationPointCodeVariant(String valuationPointCodeVariant) {
+            this.valuationPointCodeVariant = valuationPointCodeVariant;
+            return this;
+        }
+
+        /**
+         * Build call for listValuationPointInstrumentEvents
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The stored instrument events used by the specified valuation point for the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return listValuationPointInstrumentEventsCall(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, _callback);
+        }
+
+        /**
+         * Execute listValuationPointInstrumentEvents request
+         * @return PagedResourceListOfValuationPointInstrumentEvent
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The stored instrument events used by the specified valuation point for the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfValuationPointInstrumentEvent execute() throws ApiException {
+            ApiResponse<PagedResourceListOfValuationPointInstrumentEvent> localVarResp = listValuationPointInstrumentEventsWithHttpInfo(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listValuationPointInstrumentEvents request. Use any specified configuration options to override any other configuration for this request only.
+         * @return PagedResourceListOfValuationPointInstrumentEvent
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The stored instrument events used by the specified valuation point for the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public PagedResourceListOfValuationPointInstrumentEvent execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<PagedResourceListOfValuationPointInstrumentEvent> localVarResp = listValuationPointInstrumentEventsWithHttpInfo(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute listValuationPointInstrumentEvents request with HTTP info returned
+         * @return ApiResponse&lt;PagedResourceListOfValuationPointInstrumentEvent&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The stored instrument events used by the specified valuation point for the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfValuationPointInstrumentEvent> executeWithHttpInfo() throws ApiException {
+            return listValuationPointInstrumentEventsWithHttpInfo(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant);
+        }
+
+        /**
+         * Execute listValuationPointInstrumentEvents request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;PagedResourceListOfValuationPointInstrumentEvent&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The stored instrument events used by the specified valuation point for the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<PagedResourceListOfValuationPointInstrumentEvent> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return listValuationPointInstrumentEventsWithHttpInfo(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, opts);
+        }
+
+        /**
+         * Execute listValuationPointInstrumentEvents request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The stored instrument events used by the specified valuation point for the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfValuationPointInstrumentEvent> _callback) throws ApiException {
+            return listValuationPointInstrumentEventsAsync(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, _callback);
+        }
+
+        /**
+         * Execute listValuationPointInstrumentEvents request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The stored instrument events used by the specified valuation point for the Fund. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<PagedResourceListOfValuationPointInstrumentEvent> _callback, ConfigurationOptions opts) throws ApiException {
+            return listValuationPointInstrumentEventsAsync(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, valuationPointCodeVariant, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ListValuationPointInstrumentEvents: List the instrument events of a valuation point
+     * Lists the stored instrument events that a Valuation Point of a Fund uses, one for each stored event, and says  whether each was in the Valuation Point when it was struck or was added by a NAV activity adjustment.  An added event carries the asAt and source of its adjustment, so that it can be sent to the NAV activity  adjustment upsert or delete. Events that are generated from an instrument are not listed.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope is the unique identifier for the given Fund. (required)
+     * @param valuationPointCode The code of the Valuation Point to list the instrument events of. (required)
+     * @return APIlistValuationPointInstrumentEventsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The stored instrument events used by the specified valuation point for the Fund. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIlistValuationPointInstrumentEventsRequest listValuationPointInstrumentEvents(String scope, String code, String valuationPointCode) {
+        return new APIlistValuationPointInstrumentEventsRequest(scope, code, valuationPointCode);
     }
     private okhttp3.Call listValuationPointInstrumentsCall(String scope, String code, String valuationPointCode, String navTypeCode, OffsetDateTime asAt, String page, Integer limit, String filter, List<String> sortBy, List<String> instrumentPropertyKeys, String valuationPointCodeVariant, final ApiCallback _callback) throws ApiException {
         return listValuationPointInstrumentsCall(scope, code, valuationPointCode, navTypeCode, asAt, page, limit, filter, sortBy, instrumentPropertyKeys, valuationPointCodeVariant,  _callback, new ConfigurationOptions());
