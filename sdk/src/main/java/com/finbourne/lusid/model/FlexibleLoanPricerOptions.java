@@ -71,6 +71,10 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
   @SerializedName(SERIALIZED_NAME_APPLY_UNDERLYING_PRICE_SCALE_FACTOR)
   private Boolean applyUnderlyingPriceScaleFactor;
 
+  public static final String SERIALIZED_NAME_PRICE_ASSET_WITH_ITS_OWN_MODEL = "priceAssetWithItsOwnModel";
+  @SerializedName(SERIALIZED_NAME_PRICE_ASSET_WITH_ITS_OWN_MODEL)
+  private Boolean priceAssetWithItsOwnModel;
+
   public FlexibleLoanPricerOptions() {
     // this.modelOptionsType = this.getClass().getSimpleName();
   }
@@ -180,6 +184,27 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
   }
 
 
+  public FlexibleLoanPricerOptions priceAssetWithItsOwnModel(Boolean priceAssetWithItsOwnModel) {
+    
+    this.priceAssetWithItsOwnModel = priceAssetWithItsOwnModel;
+    return this;
+  }
+
+   /**
+   * Read by a TotalReturnSwap whose asset leg has a ResetSchedule and whose asset is a Bond, ComplexBond or InflationLinkedBond. If set to true the swap&#39;s spot is the asset&#39;s own clean price per 100 of face, exactly as a holding of the asset is valued under the same recipe: the asset is priced by BondLookupPricer under the recipe&#39;s model rule for it, from the quote that rule reads under the identifiers a holding of the asset is keyed by, with the quote&#39;s scale factor, the instrument&#39;s price scale factor where the recipe says so, and an InflationLinkedBond&#39;s index ratio at the valuation date. The swap&#39;s own quote of the asset is then not read. Where the recipe&#39;s rule for the asset has SpreadAnchoredRisk the spot is the anchored price, so Risk/Rates, Risk/Credit and Risk/Inflation carry the asset leg&#39;s risk, discounted to the reset payment, as well as the funding leg&#39;s. The PV method is unchanged: the spot is held flat to the reset. A recipe whose rule for the asset is not BondLookupPricer fails the valuation. Off by default.
+   * @return priceAssetWithItsOwnModel
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getPriceAssetWithItsOwnModel() {
+    return priceAssetWithItsOwnModel;
+  }
+
+
+  public void setPriceAssetWithItsOwnModel(Boolean priceAssetWithItsOwnModel) {
+    this.priceAssetWithItsOwnModel = priceAssetWithItsOwnModel;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -195,6 +220,7 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
         Objects.equals(this.excludeIncomeFromPV, flexibleLoanPricerOptions.excludeIncomeFromPV) &&
         Objects.equals(this.fundingLegAccruedOnly, flexibleLoanPricerOptions.fundingLegAccruedOnly) &&
         Objects.equals(this.applyUnderlyingPriceScaleFactor, flexibleLoanPricerOptions.applyUnderlyingPriceScaleFactor) &&
+        Objects.equals(this.priceAssetWithItsOwnModel, flexibleLoanPricerOptions.priceAssetWithItsOwnModel) &&
         super.equals(o);
   }
 
@@ -204,7 +230,7 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(setCleanPVToZero, usePriceQuoteForCleanPV, excludeIncomeFromPV, fundingLegAccruedOnly, applyUnderlyingPriceScaleFactor, super.hashCode());
+    return Objects.hash(setCleanPVToZero, usePriceQuoteForCleanPV, excludeIncomeFromPV, fundingLegAccruedOnly, applyUnderlyingPriceScaleFactor, priceAssetWithItsOwnModel, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -224,6 +250,7 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
     sb.append("    excludeIncomeFromPV: ").append(toIndentedString(excludeIncomeFromPV)).append("\n");
     sb.append("    fundingLegAccruedOnly: ").append(toIndentedString(fundingLegAccruedOnly)).append("\n");
     sb.append("    applyUnderlyingPriceScaleFactor: ").append(toIndentedString(applyUnderlyingPriceScaleFactor)).append("\n");
+    sb.append("    priceAssetWithItsOwnModel: ").append(toIndentedString(priceAssetWithItsOwnModel)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -252,6 +279,7 @@ public class FlexibleLoanPricerOptions extends ModelOptions {
     openapiFields.add("excludeIncomeFromPV");
     openapiFields.add("fundingLegAccruedOnly");
     openapiFields.add("applyUnderlyingPriceScaleFactor");
+    openapiFields.add("priceAssetWithItsOwnModel");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

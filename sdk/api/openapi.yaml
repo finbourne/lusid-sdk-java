@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11147
+  version: 0.11.11162
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -226169,11 +226169,14 @@ components:
             \ principal outstanding per unit on the lot's purchase date. The cost\
             \ includes fees capitalised into it, and includes bought accrued interest\
             \ unless the transaction separates it from the cost. The principal is\
-            \ compared, not a call or put price. The premium or discount status of\
-            \ a lot of an inflation-linked bond is not determined, so every such lot\
-            \ uses the amortisation method. A lot's status is fixed when it is bought.\
-            \ A lot pooled under the average cost accounting method takes its status\
-            \ from its average cost, which is read again each time a purchase is added\
+            \ compared, not a call or put price. For an inflation-linked bond the\
+            \ principal is the indexed principal on the lot's purchase date: the principal\
+            \ outstanding multiplied by the index ratio for that date, with no principal\
+            \ protection floor. Where the index fixings for the purchase date are\
+            \ not available, the status of the lot is not determined and it uses the\
+            \ amortisation method. A lot's status is fixed when it is bought. A lot\
+            \ pooled under the average cost accounting method takes its status from\
+            \ its average cost, which is read again each time a purchase is added\
             \ to it: a purchase that moves the average cost across par changes the\
             \ method of the whole lot from that purchase on, and the amortisation\
             \ already recognised is kept. The method each lot uses is returned by\
@@ -255591,9 +255594,20 @@ components:
               \ README.md resources test_sdk Coupon Rate docker-compose.yml Dockerfile\
               \ Dockerfile.cicd docs generate justfile LICENSE.md publish README.md\
               \ resources test_sdk YearFraction(accrual start date, accrual end date),\
-              \ so that it equals the interest accrued over the period.\r\n\r\nSupported\
-              \ string (enumeration) values are: [Standard, DayCountCoupon, NoCalculationFloater,\
-              \ BrazilFixedCoupon, StandardWithCappedAccruedInterest]."
+              \ so that it equals the interest accrued over the period.\r\nOn an asset-backed\
+              \ bond `Standard` pays Principal docker-compose.yml Dockerfile Dockerfile.cicd\
+              \ docs generate justfile LICENSE.md publish README.md resources test_sdk\
+              \ Coupon Rate docker-compose.yml Dockerfile Dockerfile.cicd docs generate\
+              \ justfile LICENSE.md publish README.md resources test_sdk YearFraction(accrual\
+              \ start date, accrual end date) on the outstanding face. Use `StandardRateOverFrequency`\
+              \ for an asset-backed bond that pays Principal docker-compose.yml Dockerfile\
+              \ Dockerfile.cicd docs generate justfile LICENSE.md publish README.md\
+              \ resources test_sdk Coupon Rate / Coupon Frequency on the outstanding\
+              \ face on every regular period; its stubs and accrued interest are as\
+              \ under `Standard`, and the accrued interest is not capped at the coupon.\r\
+              \n\r\nSupported string (enumeration) values are: [Standard, DayCountCoupon,\
+              \ NoCalculationFloater, BrazilFixedCoupon, StandardWithCappedAccruedInterest,\
+              \ StandardRateOverFrequency]."
             maxLength: 50
             minLength: 0
             nullable: true
@@ -263354,6 +263368,7 @@ components:
             modelOptions:
               modelOptionsType: Invalid
         loanOptions:
+          updateCostAtZeroForPik: true
           enhancedRounding: true
           preciseInterestCalculation: true
       properties:
@@ -269206,6 +269221,7 @@ components:
               modelOptions:
                 modelOptionsType: Invalid
           loanOptions:
+            updateCostAtZeroForPik: true
             enhancedRounding: true
             preciseInterestCalculation: true
         asAt: 2000-01-23T04:56:07.000+00:00
@@ -291480,6 +291496,25 @@ components:
               \ is then in the scaled units."
             nullable: true
             type: boolean
+          priceAssetWithItsOwnModel:
+            description: "Read by a TotalReturnSwap whose asset leg has a ResetSchedule\
+              \ and whose asset is a Bond, ComplexBond or InflationLinkedBond. If\
+              \ set to true the swap's spot is the asset's own clean price per 100\
+              \ of face, exactly as a holding of the asset is valued under the same\
+              \ recipe: the asset is priced by BondLookupPricer under the recipe's\
+              \ model rule for it, from the quote that rule reads under the identifiers\
+              \ a holding of the asset is keyed by, with the quote's scale factor,\
+              \ the instrument's price scale factor where the recipe says so, and\
+              \ an InflationLinkedBond's index ratio at the valuation date. The swap's\
+              \ own quote of the asset is then not read. Where the recipe's rule for\
+              \ the asset has SpreadAnchoredRisk the spot is the anchored price, so\
+              \ Risk/Rates, Risk/Credit and Risk/Inflation carry the asset leg's risk,\
+              \ discounted to the reset payment, as well as the funding leg's. The\
+              \ PV method is unchanged: the spot is held flat to the reset. A recipe\
+              \ whose rule for the asset is not BondLookupPricer fails the valuation.\
+              \ Off by default."
+            nullable: true
+            type: boolean
           modelOptionsType:
             description: "Available values: Invalid, OpaqueModelOptions, EmptyModelOptions,\
               \ IndexModelOptions, FxForwardModelOptions, FundingLegModelOptions,\
@@ -307233,6 +307268,7 @@ components:
               modelOptions:
                 modelOptionsType: Invalid
           loanOptions:
+            updateCostAtZeroForPik: true
             enhancedRounding: true
             preciseInterestCalculation: true
       properties:
@@ -328023,6 +328059,7 @@ components:
       additionalProperties: false
       description: Options for loan facilities and their contracts.
       example:
+        updateCostAtZeroForPik: true
         enhancedRounding: true
         preciseInterestCalculation: true
       properties:
@@ -328046,6 +328083,12 @@ components:
             \ interest, in the same period then pays interest only on the principal\
             \ it repays. If false, interest is\r\ncalculated as before. Defaults to\
             \ false."
+          type: boolean
+        updateCostAtZeroForPik:
+          description: "If true, a loan interest capitalisation does not change the\
+            \ position's cost: the capitalised principal is carried\r\nat zero cost\
+            \ rather than at par, while balance and units move as before. Defaults\
+            \ to false."
           type: boolean
       type: object
     LoanPeriod:
@@ -412899,6 +412942,7 @@ components:
                 modelOptions:
                   modelOptionsType: Invalid
             loanOptions:
+              updateCostAtZeroForPik: true
               enhancedRounding: true
               preciseInterestCalculation: true
         - links:
@@ -413967,6 +414011,7 @@ components:
                 modelOptions:
                   modelOptionsType: Invalid
             loanOptions:
+              updateCostAtZeroForPik: true
               enhancedRounding: true
               preciseInterestCalculation: true
         links:
@@ -484523,6 +484568,7 @@ components:
               modelOptions:
                 modelOptionsType: Invalid
           loanOptions:
+            updateCostAtZeroForPik: true
             enhancedRounding: true
             preciseInterestCalculation: true
       properties:

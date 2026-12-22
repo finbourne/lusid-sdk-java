@@ -57,6 +57,10 @@ public class LoanOptions {
   @SerializedName(SERIALIZED_NAME_PRECISE_INTEREST_CALCULATION)
   private Boolean preciseInterestCalculation;
 
+  public static final String SERIALIZED_NAME_UPDATE_COST_AT_ZERO_FOR_PIK = "updateCostAtZeroForPik";
+  @SerializedName(SERIALIZED_NAME_UPDATE_COST_AT_ZERO_FOR_PIK)
+  private Boolean updateCostAtZeroForPik;
+
   public LoanOptions() {
   }
 
@@ -102,6 +106,27 @@ public class LoanOptions {
   }
 
 
+  public LoanOptions updateCostAtZeroForPik(Boolean updateCostAtZeroForPik) {
+    
+    this.updateCostAtZeroForPik = updateCostAtZeroForPik;
+    return this;
+  }
+
+   /**
+   * If true, a loan interest capitalisation does not change the position&#39;s cost: the capitalised principal is carried  at zero cost rather than at par, while balance and units move as before. Defaults to false.
+   * @return updateCostAtZeroForPik
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getUpdateCostAtZeroForPik() {
+    return updateCostAtZeroForPik;
+  }
+
+
+  public void setUpdateCostAtZeroForPik(Boolean updateCostAtZeroForPik) {
+    this.updateCostAtZeroForPik = updateCostAtZeroForPik;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -113,12 +138,13 @@ public class LoanOptions {
     }
     LoanOptions loanOptions = (LoanOptions) o;
     return Objects.equals(this.enhancedRounding, loanOptions.enhancedRounding) &&
-        Objects.equals(this.preciseInterestCalculation, loanOptions.preciseInterestCalculation);
+        Objects.equals(this.preciseInterestCalculation, loanOptions.preciseInterestCalculation) &&
+        Objects.equals(this.updateCostAtZeroForPik, loanOptions.updateCostAtZeroForPik);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(enhancedRounding, preciseInterestCalculation);
+    return Objects.hash(enhancedRounding, preciseInterestCalculation, updateCostAtZeroForPik);
   }
 
   @Override
@@ -127,6 +153,7 @@ public class LoanOptions {
     sb.append("class LoanOptions {\n");
     sb.append("    enhancedRounding: ").append(toIndentedString(enhancedRounding)).append("\n");
     sb.append("    preciseInterestCalculation: ").append(toIndentedString(preciseInterestCalculation)).append("\n");
+    sb.append("    updateCostAtZeroForPik: ").append(toIndentedString(updateCostAtZeroForPik)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -151,6 +178,7 @@ public class LoanOptions {
     openapiFields = new HashSet<String>();
     openapiFields.add("enhancedRounding");
     openapiFields.add("preciseInterestCalculation");
+    openapiFields.add("updateCostAtZeroForPik");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
