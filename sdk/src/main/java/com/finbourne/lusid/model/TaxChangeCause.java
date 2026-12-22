@@ -86,7 +86,7 @@ public class TaxChangeCause {
   }
 
    /**
-   * The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion. Price and ConfigurationVersion are never produced, and further values may be added.
+   * The kind of change. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement. Price and ConfigurationVersion are never produced, and further values may be added.
    * @return type
   **/
   @jakarta.annotation.Nonnull
@@ -107,7 +107,7 @@ public class TaxChangeCause {
   }
 
    /**
-   * The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, and instrument:property for a Classification or an Override.
+   * The identifier of the change: the transaction id for a transaction cause, the instrument event id for an InstrumentEvent, instrument:property for a Classification or an Override, and the row&#39;s itemId for an Acknowledgement.
    * @return id
   **/
   @jakarta.annotation.Nonnull
@@ -128,7 +128,7 @@ public class TaxChangeCause {
   }
 
    /**
-   * A description of the change.
+   * A description of the change. The reason given, for an Acknowledgement.
    * @return description
   **/
   @jakarta.annotation.Nonnull

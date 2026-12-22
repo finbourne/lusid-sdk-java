@@ -2991,11 +2991,11 @@ public class InstrumentsApi {
     public APIgetInstrumentIdentifierTypesRequest getInstrumentIdentifierTypes() {
         return new APIgetInstrumentIdentifierTypesRequest();
     }
-    private okhttp3.Call getInstrumentPaymentDiaryCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback _callback) throws ApiException {
-        return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope,  _callback, new ConfigurationOptions());
+    private okhttp3.Call getInstrumentPaymentDiaryCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback _callback) throws ApiException {
+        return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode,  _callback, new ConfigurationOptions());
     }
 
-    private okhttp3.Call getInstrumentPaymentDiaryCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call getInstrumentPaymentDiaryCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3042,6 +3042,10 @@ public class InstrumentsApi {
             localVarQueryParams.addAll(localVarApiClient.parameterToPair("scope", scope));
         }
 
+        if (failureMode != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("failureMode", failureMode));
+        }
+
         final String[] localVarAccepts = {
             "text/plain",
             "application/json",
@@ -3064,7 +3068,7 @@ public class InstrumentsApi {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getInstrumentPaymentDiaryValidateBeforeCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call getInstrumentPaymentDiaryValidateBeforeCall(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
         // verify the required parameter 'identifierType' is set
         if (identifierType == null) {
             throw new ApiException("Missing the required parameter 'identifierType' when calling getInstrumentPaymentDiary(Async)");
@@ -3085,34 +3089,34 @@ public class InstrumentsApi {
             throw new ApiException("Missing the required parameter 'recipeCode' when calling getInstrumentPaymentDiary(Async)");
         }
 
-        return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback, opts);
+        return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback, opts);
 
     }
 
 
-    private ApiResponse<InstrumentPaymentDiary> getInstrumentPaymentDiaryWithHttpInfo(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope) throws ApiException {
-        okhttp3.Call localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, null, new ConfigurationOptions());
+    private ApiResponse<InstrumentPaymentDiary> getInstrumentPaymentDiaryWithHttpInfo(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode) throws ApiException {
+        okhttp3.Call localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, null, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<InstrumentPaymentDiary>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private ApiResponse<InstrumentPaymentDiary> getInstrumentPaymentDiaryWithHttpInfo(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, ConfigurationOptions opts) throws ApiException {
-        okhttp3.Call localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, null, opts);
+    private ApiResponse<InstrumentPaymentDiary> getInstrumentPaymentDiaryWithHttpInfo(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, null, opts);
         Type localVarReturnType = new TypeToken<InstrumentPaymentDiary>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
-    private okhttp3.Call getInstrumentPaymentDiaryAsync(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback<InstrumentPaymentDiary> _callback) throws ApiException {
+    private okhttp3.Call getInstrumentPaymentDiaryAsync(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback<InstrumentPaymentDiary> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback, new ConfigurationOptions());
+        okhttp3.Call localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback, new ConfigurationOptions());
         Type localVarReturnType = new TypeToken<InstrumentPaymentDiary>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
 
-    private okhttp3.Call getInstrumentPaymentDiaryAsync(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, final ApiCallback<InstrumentPaymentDiary> _callback, ConfigurationOptions opts) throws ApiException {
+    private okhttp3.Call getInstrumentPaymentDiaryAsync(String identifierType, String identifier, String recipeScope, String recipeCode, String effectiveAt, OffsetDateTime asAt, String scope, String failureMode, final ApiCallback<InstrumentPaymentDiary> _callback, ConfigurationOptions opts) throws ApiException {
 
-        okhttp3.Call localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback, opts);
+        okhttp3.Call localVarCall = getInstrumentPaymentDiaryValidateBeforeCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback, opts);
         Type localVarReturnType = new TypeToken<InstrumentPaymentDiary>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -3126,6 +3130,7 @@ public class InstrumentsApi {
         private String effectiveAt;
         private OffsetDateTime asAt;
         private String scope;
+        private String failureMode;
 
         private APIgetInstrumentPaymentDiaryRequest(String identifierType, String identifier, String recipeScope, String recipeCode) {
             this.identifierType = identifierType;
@@ -3165,6 +3170,16 @@ public class InstrumentsApi {
         }
 
         /**
+         * Set failureMode
+         * @param failureMode What to return when the recipe&#39;s pricing model cannot produce a payment diary. &#39;Fail&#39;, the default, returns the model&#39;s failure or its empty diary. &#39;ContractualSchedule&#39; returns the instrument&#39;s contractual payment schedule with a warning, where the schedule has at least one row; the discount factor and discounted amount of those rows are not set. Default value: Fail. Available values: Fail, ContractualSchedule. (optional)
+         * @return APIgetInstrumentPaymentDiaryRequest
+         */
+        public APIgetInstrumentPaymentDiaryRequest failureMode(String failureMode) {
+            this.failureMode = failureMode;
+            return this;
+        }
+
+        /**
          * Build call for getInstrumentPaymentDiary
          * @param _callback ApiCallback API callback
          * @return Call to execute
@@ -3178,7 +3193,7 @@ public class InstrumentsApi {
          </table>
          */
         public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
-            return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback);
+            return getInstrumentPaymentDiaryCall(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback);
         }
 
         /**
@@ -3194,7 +3209,7 @@ public class InstrumentsApi {
          </table>
          */
         public InstrumentPaymentDiary execute() throws ApiException {
-            ApiResponse<InstrumentPaymentDiary> localVarResp = getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope);
+            ApiResponse<InstrumentPaymentDiary> localVarResp = getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode);
             return localVarResp.getData();
         }
 
@@ -3211,7 +3226,7 @@ public class InstrumentsApi {
          </table>
          */
         public InstrumentPaymentDiary execute(ConfigurationOptions opts) throws ApiException {
-            ApiResponse<InstrumentPaymentDiary> localVarResp = getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, opts);
+            ApiResponse<InstrumentPaymentDiary> localVarResp = getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, opts);
             return localVarResp.getData();
         }
 
@@ -3228,7 +3243,7 @@ public class InstrumentsApi {
          </table>
          */
         public ApiResponse<InstrumentPaymentDiary> executeWithHttpInfo() throws ApiException {
-            return getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope);
+            return getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode);
         }
 
         /**
@@ -3244,7 +3259,7 @@ public class InstrumentsApi {
          </table>
          */
         public ApiResponse<InstrumentPaymentDiary> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
-            return getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, opts);
+            return getInstrumentPaymentDiaryWithHttpInfo(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, opts);
         }
 
         /**
@@ -3261,7 +3276,7 @@ public class InstrumentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<InstrumentPaymentDiary> _callback) throws ApiException {
-            return getInstrumentPaymentDiaryAsync(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback);
+            return getInstrumentPaymentDiaryAsync(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback);
         }
 
         /**
@@ -3278,7 +3293,7 @@ public class InstrumentsApi {
          </table>
          */
         public okhttp3.Call executeAsync(final ApiCallback<InstrumentPaymentDiary> _callback, ConfigurationOptions opts) throws ApiException {
-            return getInstrumentPaymentDiaryAsync(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, _callback, opts);
+            return getInstrumentPaymentDiaryAsync(identifierType, identifier, recipeScope, recipeCode, effectiveAt, asAt, scope, failureMode, _callback, opts);
         }
     }
 

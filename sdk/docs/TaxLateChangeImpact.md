@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **asAt** | [**OffsetDateTime**](OffsetDateTime.md) | The asAt the tax records as they stand were read at. | [default to OffsetDateTime]
 **hasLateChanges** | **Boolean** | Whether any item of the tax records changed, or any transaction or instrument event that can reach them was written, since the return went Final. | [default to Boolean]
 **impactDigest** | **String** | Identifies the late changes found: two reads that find the same changed items and the same late transactions give the same digest, whatever asAt each was made at. Absent when the return is not Final. | [optional] [default to String]
-**acknowledged** | **Boolean** | Whether the late changes this digest identifies have been acknowledged. Acknowledgements are not recorded yet, so this is always false. | [default to Boolean]
+**acknowledged** | **Boolean** | Whether the late changes this digest identifies have been acknowledged: true when the latest acknowledgement recorded by asAt is of this digest. It goes back to false when the period&#39;s records change again. | [default to Boolean]
 **figures** | [**List&lt;TaxLateChangeFigure&gt;**](TaxLateChangeFigure.md) | The headline figures of the return as it was finalised and as it stands. Empty when the return is not Final. | [default to List<TaxLateChangeFigure>]
 **changedItemCounts** | [**List&lt;TaxLateChangeItemCount&gt;**](TaxLateChangeItemCount.md) | The number of changed items at each level of the tax records. Empty when the return is not Final. | [default to List<TaxLateChangeItemCount>]
 **provisionsCompared** | **Boolean** | Whether the provisions are among the items compared. False where the provisions of more than 12 valuation points would have to be computed again, in which case the other levels are still compared. | [default to Boolean]
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **lateTransactionCount** | **Integer** | The number of late transactions, however many are listed. | [default to Integer]
 **instrumentEvents** | [**List&lt;TaxChangeCause&gt;**](TaxChangeCause.md) | The instrument events on instruments the Fund holds or has traded that were created, amended or cancelled since the return went Final. | [default to List<TaxChangeCause>]
 **corrections** | [**TaxLateChangeCorrections**](TaxLateChangeCorrections.md) |  | [default to TaxLateChangeCorrections]
-**acknowledgements** | [**List&lt;TaxLateChangeAcknowledgement&gt;**](TaxLateChangeAcknowledgement.md) | The acknowledgements recorded against the return&#39;s late changes. Acknowledgements are not recorded yet, so this is always empty. | [default to List<TaxLateChangeAcknowledgement>]
+**acknowledgements** | [**List&lt;TaxLateChangeAcknowledgement&gt;**](TaxLateChangeAcknowledgement.md) | The acknowledgements recorded against the return&#39;s late changes by asAt, oldest first. Each is of the late changes as they stood when it was made, which its impactDigest identifies. | [default to List<TaxLateChangeAcknowledgement>]
 
 ```java
 import com.finbourne.lusid.model.TaxLateChangeImpact;

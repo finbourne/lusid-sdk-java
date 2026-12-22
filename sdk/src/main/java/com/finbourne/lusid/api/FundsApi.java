@@ -110,6 +110,7 @@ import com.finbourne.lusid.model.TaxDeemedDisposalResponse;
 import com.finbourne.lusid.model.TaxDeemedDisposalsResponse;
 import com.finbourne.lusid.model.TaxFundReconciliationHoldingResponse;
 import com.finbourne.lusid.model.TaxFundReconciliationResponse;
+import com.finbourne.lusid.model.TaxLateChangeAcknowledgementRequest;
 import com.finbourne.lusid.model.TaxLateChangeImpact;
 import com.finbourne.lusid.model.TaxLedgerReconciliationHoldingResponse;
 import com.finbourne.lusid.model.TaxLedgerReconciliationResponse;
@@ -725,6 +726,275 @@ public class FundsApi {
      */
     public APIaccrueCarryRequest accrueCarry(String scope, String code, CarryAccrualRequest carryAccrualRequest) {
         return new APIaccrueCarryRequest(scope, code, carryAccrualRequest);
+    }
+    private okhttp3.Call acknowledgeTaxLateChangesCall(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest, final ApiCallback _callback) throws ApiException {
+        return acknowledgeTaxLateChangesCall(scope, code, taxLateChangeAcknowledgementRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call acknowledgeTaxLateChangesCall(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = taxLateChangeAcknowledgementRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/late-changes/$acknowledge"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call acknowledgeTaxLateChangesValidateBeforeCall(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling acknowledgeTaxLateChanges(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling acknowledgeTaxLateChanges(Async)");
+        }
+
+        // verify the required parameter 'taxLateChangeAcknowledgementRequest' is set
+        if (taxLateChangeAcknowledgementRequest == null) {
+            throw new ApiException("Missing the required parameter 'taxLateChangeAcknowledgementRequest' when calling acknowledgeTaxLateChanges(Async)");
+        }
+
+        return acknowledgeTaxLateChangesCall(scope, code, taxLateChangeAcknowledgementRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<TaxLateChangeImpact> acknowledgeTaxLateChangesWithHttpInfo(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest) throws ApiException {
+        okhttp3.Call localVarCall = acknowledgeTaxLateChangesValidateBeforeCall(scope, code, taxLateChangeAcknowledgementRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxLateChangeImpact>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<TaxLateChangeImpact> acknowledgeTaxLateChangesWithHttpInfo(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = acknowledgeTaxLateChangesValidateBeforeCall(scope, code, taxLateChangeAcknowledgementRequest, null, opts);
+        Type localVarReturnType = new TypeToken<TaxLateChangeImpact>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call acknowledgeTaxLateChangesAsync(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest, final ApiCallback<TaxLateChangeImpact> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = acknowledgeTaxLateChangesValidateBeforeCall(scope, code, taxLateChangeAcknowledgementRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxLateChangeImpact>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call acknowledgeTaxLateChangesAsync(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest, final ApiCallback<TaxLateChangeImpact> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = acknowledgeTaxLateChangesValidateBeforeCall(scope, code, taxLateChangeAcknowledgementRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<TaxLateChangeImpact>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIacknowledgeTaxLateChangesRequest {
+        private final String scope;
+        private final String code;
+        private final TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest;
+
+        private APIacknowledgeTaxLateChangesRequest(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.taxLateChangeAcknowledgementRequest = taxLateChangeAcknowledgementRequest;
+        }
+
+        /**
+         * Build call for acknowledgeTaxLateChanges
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period, with the acknowledgement on it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The impactDigest is not that of the late changes as they stand now. </td><td>  -  </td></tr>
+            <tr><td> 422 </td><td> The acknowledgements stored for the tax period cannot be read. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return acknowledgeTaxLateChangesCall(scope, code, taxLateChangeAcknowledgementRequest, _callback);
+        }
+
+        /**
+         * Execute acknowledgeTaxLateChanges request
+         * @return TaxLateChangeImpact
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period, with the acknowledgement on it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The impactDigest is not that of the late changes as they stand now. </td><td>  -  </td></tr>
+            <tr><td> 422 </td><td> The acknowledgements stored for the tax period cannot be read. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxLateChangeImpact execute() throws ApiException {
+            ApiResponse<TaxLateChangeImpact> localVarResp = acknowledgeTaxLateChangesWithHttpInfo(scope, code, taxLateChangeAcknowledgementRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute acknowledgeTaxLateChanges request. Use any specified configuration options to override any other configuration for this request only.
+         * @return TaxLateChangeImpact
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period, with the acknowledgement on it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The impactDigest is not that of the late changes as they stand now. </td><td>  -  </td></tr>
+            <tr><td> 422 </td><td> The acknowledgements stored for the tax period cannot be read. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxLateChangeImpact execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<TaxLateChangeImpact> localVarResp = acknowledgeTaxLateChangesWithHttpInfo(scope, code, taxLateChangeAcknowledgementRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute acknowledgeTaxLateChanges request with HTTP info returned
+         * @return ApiResponse&lt;TaxLateChangeImpact&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period, with the acknowledgement on it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The impactDigest is not that of the late changes as they stand now. </td><td>  -  </td></tr>
+            <tr><td> 422 </td><td> The acknowledgements stored for the tax period cannot be read. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxLateChangeImpact> executeWithHttpInfo() throws ApiException {
+            return acknowledgeTaxLateChangesWithHttpInfo(scope, code, taxLateChangeAcknowledgementRequest);
+        }
+
+        /**
+         * Execute acknowledgeTaxLateChanges request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;TaxLateChangeImpact&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period, with the acknowledgement on it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The impactDigest is not that of the late changes as they stand now. </td><td>  -  </td></tr>
+            <tr><td> 422 </td><td> The acknowledgements stored for the tax period cannot be read. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxLateChangeImpact> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return acknowledgeTaxLateChangesWithHttpInfo(scope, code, taxLateChangeAcknowledgementRequest, opts);
+        }
+
+        /**
+         * Execute acknowledgeTaxLateChanges request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period, with the acknowledgement on it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The impactDigest is not that of the late changes as they stand now. </td><td>  -  </td></tr>
+            <tr><td> 422 </td><td> The acknowledgements stored for the tax period cannot be read. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxLateChangeImpact> _callback) throws ApiException {
+            return acknowledgeTaxLateChangesAsync(scope, code, taxLateChangeAcknowledgementRequest, _callback);
+        }
+
+        /**
+         * Execute acknowledgeTaxLateChanges request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The impact of the late changes to the tax period, with the acknowledgement on it. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 409 </td><td> The impactDigest is not that of the late changes as they stand now. </td><td>  -  </td></tr>
+            <tr><td> 422 </td><td> The acknowledgements stored for the tax period cannot be read. </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxLateChangeImpact> _callback, ConfigurationOptions opts) throws ApiException {
+            return acknowledgeTaxLateChangesAsync(scope, code, taxLateChangeAcknowledgementRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] AcknowledgeTaxLateChanges: [EARLY ACCESS] AcknowledgeTaxLateChanges: Acknowledge the changes made to a tax period after its tax return went Final.
+     * Records that the user of the request has seen and accepts the late changes to a tax period as they stand now, with the reason given. Nothing is posted or held: the ledger of the Tax NAV type books its corrections whether or not the late changes are acknowledged. The request carries the impactDigest of the impact that was read with GetTaxLateChangeImpact. It is refused when the return is not Final, when the period has no late changes, and when the impactDigest is not that of the late changes as they stand now, because the period&#39;s records have changed since the impact was read: read the impact again and acknowledge what it shows. The impact is returned with acknowledged true and the acknowledgement added to its acknowledgements. Acknowledging the same late changes again, as the same user and for the same reason, records nothing more. When the period&#39;s records change again the digest changes, acknowledged goes back to false and the earlier acknowledgements stay on the record. Each acknowledgement is also a row of ListTaxLateChanges and of ListTaxChanges, at the level Acknowledgement.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param taxLateChangeAcknowledgementRequest The tax period, the digest of the impact that was read and the reason the late changes are accepted. (required)
+     * @return APIacknowledgeTaxLateChangesRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The impact of the late changes to the tax period, with the acknowledgement on it. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 409 </td><td> The impactDigest is not that of the late changes as they stand now. </td><td>  -  </td></tr>
+        <tr><td> 422 </td><td> The acknowledgements stored for the tax period cannot be read. </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIacknowledgeTaxLateChangesRequest acknowledgeTaxLateChanges(String scope, String code, TaxLateChangeAcknowledgementRequest taxLateChangeAcknowledgementRequest) {
+        return new APIacknowledgeTaxLateChangesRequest(scope, code, taxLateChangeAcknowledgementRequest);
     }
     private okhttp3.Call addAllocationGroupsCall(String scope, String code, List<AllocationGroupDefinition> allocationGroupDefinition, final ApiCallback _callback) throws ApiException {
         return addAllocationGroupsCall(scope, code, allocationGroupDefinition,  _callback, new ConfigurationOptions());
@@ -22254,7 +22524,7 @@ public class FundsApi {
 
         /**
          * Set level
-         * @param level Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification. (optional)
+         * @param level Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification, Acknowledgement. (optional)
          * @return APIlistTaxChangesRequest
          */
         public APIlistTaxChangesRequest level(String level) {
@@ -22264,7 +22534,7 @@ public class FundsApi {
 
         /**
          * Set cause
-         * @param cause Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, or Unattributed for the rows with no cause. (optional)
+         * @param cause Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement, or Unattributed for the rows with no cause. (optional)
          * @return APIlistTaxChangesRequest
          */
         public APIlistTaxChangesRequest cause(String cause) {
@@ -22422,7 +22692,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] ListTaxChanges: [EARLY ACCESS] ListTaxChanges: List what changed in the tax records of a Fund between two asAt times.
-     * Compares the tax records of one tax period as they stood at fromAsAt with how they stand at toAsAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. Each row carries the item&#39;s figures at both asAt times, the tax period and whether its return was Final at toAsAt, and the changes written between the two asAt times that explain it. Where no cause can be attributed the causes are empty, and where several changes explain a row all of them are returned. Pass level and itemId to compare one item. A Fund outside the UK chargeable gains regime has no rows. The two asAt times may be at most 31 days apart, and a read that finds more than 2,000 changed items is refused: narrow it with level, cause or itemId. A read is also refused where the provisions of more than 12 valuation points may have changed between the two asAt times and are not approved, since each of those is computed again from the Fund&#39;s records: bring the two asAt times closer together, or pass a level other than Provision. An instrument event is read only where the Fund holds or has traded its instrument. An event on an instrument held only through holdings adjustments and no longer held at the period end is not read, nor is an event a corporate action source inherits from another source: neither is named as a cause, and a provision changed only by one is not listed. The rows of a list are kept for up to 10 minutes for the user who read them, so that its later pages do not read the Fund again: a change to what that user is entitled to read is applied to a list already started only after that time.
+     * Compares the tax records of one tax period as they stood at fromAsAt with how they stand at toAsAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. Each row carries the item&#39;s figures at both asAt times, the tax period and whether its return was Final at toAsAt, and the changes written between the two asAt times that explain it. Where no cause can be attributed the causes are empty, and where several changes explain a row all of them are returned. Pass level and itemId to compare one item. An acknowledgement of a Final return&#39;s late changes that was recorded after fromAsAt and no later than toAsAt is a row as well, at the level Acknowledgement, with who acknowledged, when and why as its cause. A Fund outside the UK chargeable gains regime has no rows. The two asAt times may be at most 31 days apart, and a read that finds more than 2,000 changed items is refused: narrow it with level, cause or itemId. A read is also refused where the provisions of more than 12 valuation points may have changed between the two asAt times and are not approved, since each of those is computed again from the Fund&#39;s records: bring the two asAt times closer together, or pass a level other than Provision. An instrument event is read only where the Fund holds or has traded its instrument. An event on an instrument held only through holdings adjustments and no longer held at the period end is not read, nor is an event a corporate action source inherits from another source: neither is named as a cause, and a provision changed only by one is not listed. The rows of a list are kept for up to 10 minutes for the user who read them, so that its later pages do not read the Fund again: a change to what that user is entitled to read is applied to a list already started only after that time.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @param fromAsAt The earlier asAt datetime: the version of the tax records to compare from. (required)
@@ -23769,7 +24039,7 @@ public class FundsApi {
 
         /**
          * Set level
-         * @param level Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification. (optional)
+         * @param level Return only the rows at this level. Available values: ReturnLine, Provision, PoolRecord, Holding, DisposalMatch, Classification, Acknowledgement. (optional)
          * @return APIlistTaxLateChangesRequest
          */
         public APIlistTaxLateChangesRequest level(String level) {
@@ -23779,7 +24049,7 @@ public class FundsApi {
 
         /**
          * Set cause
-         * @param cause Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, or Unattributed for the rows with no cause. (optional)
+         * @param cause Return only the rows with a cause of this type. Available values: TransactionAdded, TransactionAmended, TransactionCancelled, InstrumentEvent, Price, Classification, Override, ConfigurationVersion, Acknowledgement, or Unattributed for the rows with no cause. (optional)
          * @return APIlistTaxLateChangesRequest
          */
         public APIlistTaxLateChangesRequest cause(String cause) {
@@ -23937,7 +24207,7 @@ public class FundsApi {
 
     /**
      * [EARLY ACCESS] ListTaxLateChanges: [EARLY ACCESS] ListTaxLateChanges: List the items of a tax period that changed after its tax return went Final.
-     * Compares the tax records of one tax period as they stood when its return went Final with how they stand at asAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. These are the items the impact of GetTaxLateChangeImpact counts, with each item&#39;s figures before and after and the changes that explain it. A return that is not Final has no rows. Where the provisions of more than 12 valuation points would have to be computed again they are left out of the comparison. A read that finds more than 2,000 items after the filters are applied is refused: narrow it with level, cause or itemId.
+     * Compares the tax records of one tax period as they stood when its return went Final with how they stand at asAt, and returns one row for each item that differs: a return line, a provision, a pool record, a holding, a disposal match or a classification. These are the items the impact of GetTaxLateChangeImpact counts, with each item&#39;s figures before and after and the changes that explain it. Each acknowledgement recorded with AcknowledgeTaxLateChanges by asAt is a row as well, at the level Acknowledgement, with who acknowledged, when and why as its cause; these rows are not among the items the impact counts. A return that is not Final has no rows. Where the provisions of more than 12 valuation points would have to be computed again they are left out of the comparison. A read that finds more than 2,000 items after the filters are applied is refused: narrow it with level, cause or itemId.
      * @param scope The scope of the Fund. (required)
      * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
      * @return APIlistTaxLateChangesRequest

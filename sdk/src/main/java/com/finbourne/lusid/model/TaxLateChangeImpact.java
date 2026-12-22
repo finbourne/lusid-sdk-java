@@ -256,7 +256,7 @@ public class TaxLateChangeImpact {
   }
 
    /**
-   * Whether the late changes this digest identifies have been acknowledged. Acknowledgements are not recorded yet, so this is always false.
+   * Whether the late changes this digest identifies have been acknowledged: true when the latest acknowledgement recorded by asAt is of this digest. It goes back to false when the period&#39;s records change again.
    * @return acknowledged
   **/
   @jakarta.annotation.Nonnull
@@ -464,7 +464,7 @@ public class TaxLateChangeImpact {
   }
 
    /**
-   * The acknowledgements recorded against the return&#39;s late changes. Acknowledgements are not recorded yet, so this is always empty.
+   * The acknowledgements recorded against the return&#39;s late changes by asAt, oldest first. Each is of the late changes as they stood when it was made, which its impactDigest identifies.
    * @return acknowledgements
   **/
   @jakarta.annotation.Nonnull
