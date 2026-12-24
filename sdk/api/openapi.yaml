@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11195
+  version: 0.11.11196
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -340630,7 +340630,10 @@ components:
             \ residual is booked to PL_Rounding. A 'PL_UnrealPriceGL' movement with\
             \ the component 'WashSaleDeferral' is not a remeasurement and is left\
             \ out of that sum: the 'NA_Cost' and 'NA_UnrealPriceGL' movements of the\
-            \ same component offset each other."
+            \ same component offset each other. Where amortisation is recognised on\
+            \ a schedule, what is booked on a recognition date, or taken off by a\
+            \ sale, is already in the NA movements, so its PL_UnrealisedAmortised\
+            \ side is not subtracted."
           items:
             $ref: '#/components/schemas/EconomicBucketAmount'
           nullable: true
