@@ -23,6 +23,7 @@ import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -65,6 +66,10 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
   public static final String SERIALIZED_NAME_WITH_INTEREST = "withInterest";
   @SerializedName(SERIALIZED_NAME_WITH_INTEREST)
   private Boolean withInterest;
+
+  public static final String SERIALIZED_NAME_AGENCY_FX_RATE = "agencyFxRate";
+  @SerializedName(SERIALIZED_NAME_AGENCY_FX_RATE)
+  private java.math.BigDecimal agencyFxRate;
 
   public LoanFacilityContractRolloverEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
@@ -141,6 +146,27 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
   }
 
 
+  public LoanFacilityContractRolloverEvent agencyFxRate(java.math.BigDecimal agencyFxRate) {
+    
+    this.agencyFxRate = agencyFxRate;
+    return this;
+  }
+
+   /**
+   * Agency FX rate the contracts rolled into take, as facility currency per unit of contract currency. When set,  the rolled balance is carried at this rate and the facility&#39;s unfunded amount moves by the difference from  the rate the sources gave it up at. When absent the balance keeps the sources&#39; rate.  The rate is read only when the recipe books rollovers by template (UseLoanFacilityRolloverTemplate), and is  ignored otherwise. Must be positive and at most 10,000,000.  This is an optional field.
+   * @return agencyFxRate
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAgencyFxRate() {
+    return agencyFxRate;
+  }
+
+
+  public void setAgencyFxRate(java.math.BigDecimal agencyFxRate) {
+    this.agencyFxRate = agencyFxRate;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -154,12 +180,24 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
     return Objects.equals(this.date, loanFacilityContractRolloverEvent.date) &&
         Objects.equals(this.rolloverConstituents, loanFacilityContractRolloverEvent.rolloverConstituents) &&
         Objects.equals(this.withInterest, loanFacilityContractRolloverEvent.withInterest) &&
+        (this.agencyFxRate.compareTo(loanFacilityContractRolloverEvent.getAgencyFxRate()) == 0) &&
         super.equals(o);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(date, rolloverConstituents, withInterest, super.hashCode());
+    return Objects.hash(date, rolloverConstituents, withInterest, agencyFxRate, super.hashCode());
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -170,6 +208,7 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
     sb.append("    date: ").append(toIndentedString(date)).append("\n");
     sb.append("    rolloverConstituents: ").append(toIndentedString(rolloverConstituents)).append("\n");
     sb.append("    withInterest: ").append(toIndentedString(withInterest)).append("\n");
+    sb.append("    agencyFxRate: ").append(toIndentedString(agencyFxRate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -196,6 +235,7 @@ public class LoanFacilityContractRolloverEvent extends InstrumentEvent {
     openapiFields.add("date");
     openapiFields.add("rolloverConstituents");
     openapiFields.add("withInterest");
+    openapiFields.add("agencyFxRate");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

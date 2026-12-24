@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11196
+  version: 0.11.11199
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -329493,6 +329493,18 @@ components:
               \ by the rollover will have their accrued interest\r\nrepaid pro rata\
               \ to the balance reduction."
             type: boolean
+          agencyFxRate:
+            description: "Agency FX rate the contracts rolled into take, as facility\
+              \ currency per unit of contract currency. When set,\r\nthe rolled balance\
+              \ is carried at this rate and the facility's unfunded amount moves by\
+              \ the difference from\r\nthe rate the sources gave it up at. When absent\
+              \ the balance keeps the sources' rate.\r\nThe rate is read only when\
+              \ the recipe books rollovers by template (UseLoanFacilityRolloverTemplate),\
+              \ and is\r\nignored otherwise. Must be positive and at most 10,000,000.\r\
+              \nThis is an optional field."
+            format: double
+            nullable: true
+            type: number
           instrumentEventType:
             description: "The Type of Event. Available values: TransitionEvent, InformationalEvent,\
               \ OpenEvent, CloseEvent, StockSplitEvent, BondDefaultEvent, CashDividendEvent,\
