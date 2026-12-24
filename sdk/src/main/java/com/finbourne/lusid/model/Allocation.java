@@ -153,6 +153,10 @@ public class Allocation {
   @SerializedName(SERIALIZED_NAME_DIRECTION)
   private Integer direction;
 
+  public static final String SERIALIZED_NAME_AMOUNT = "amount";
+  @SerializedName(SERIALIZED_NAME_AMOUNT)
+  private java.math.BigDecimal amount;
+
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
   private List<Link> links;
@@ -675,6 +679,27 @@ public class Allocation {
   }
 
 
+  public Allocation amount(java.math.BigDecimal amount) {
+    
+    this.amount = amount;
+    return this;
+  }
+
+   /**
+   * The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration.
+   * @return amount
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAmount() {
+    return amount;
+  }
+
+
+  public void setAmount(java.math.BigDecimal amount) {
+    this.amount = amount;
+  }
+
+
   public Allocation links(List<Link> links) {
     
     this.links = links;
@@ -737,6 +762,7 @@ public class Allocation {
         Objects.equals(this.custodianAccountId, allocation.custodianAccountId) &&
         Objects.equals(this.dataModelMembership, allocation.dataModelMembership) &&
         Objects.equals(this.direction, allocation.direction) &&
+        (this.amount.compareTo(allocation.getAmount()) == 0) &&
         Objects.equals(this.links, allocation.links);
   }
 
@@ -746,7 +772,7 @@ public class Allocation {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, allocatedOrderId, portfolioId, quantity, instrumentIdentifiers, version, properties, instrumentScope, lusidInstrumentId, placementIds, state, side, type, settlementDate, date, price, settlementCurrency, settlementCurrencyFxRate, counterparty, executionIds, custodianAccountId, dataModelMembership, direction, links);
+    return Objects.hash(id, allocatedOrderId, portfolioId, quantity, instrumentIdentifiers, version, properties, instrumentScope, lusidInstrumentId, placementIds, state, side, type, settlementDate, date, price, settlementCurrency, settlementCurrencyFxRate, counterparty, executionIds, custodianAccountId, dataModelMembership, direction, amount, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -783,6 +809,7 @@ public class Allocation {
     sb.append("    custodianAccountId: ").append(toIndentedString(custodianAccountId)).append("\n");
     sb.append("    dataModelMembership: ").append(toIndentedString(dataModelMembership)).append("\n");
     sb.append("    direction: ").append(toIndentedString(direction)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -829,6 +856,7 @@ public class Allocation {
     openapiFields.add("custodianAccountId");
     openapiFields.add("dataModelMembership");
     openapiFields.add("direction");
+    openapiFields.add("amount");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)

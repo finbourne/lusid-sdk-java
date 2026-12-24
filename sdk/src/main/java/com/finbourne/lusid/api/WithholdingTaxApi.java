@@ -42,9 +42,11 @@ import java.time.OffsetDateTime;
 import com.finbourne.lusid.model.Operation;
 import com.finbourne.lusid.model.PagedResourceListOfWithholdingTaxConfiguration;
 import com.finbourne.lusid.model.PagedResourceListOfWithholdingTaxDataset;
+import com.finbourne.lusid.model.QueryWithholdingTaxClaimCorrectionsRequest;
 import com.finbourne.lusid.model.QueryWithholdingTaxClaimsRequest;
 import com.finbourne.lusid.model.ResolveWithholdingTaxRequest;
 import com.finbourne.lusid.model.ResourceListOfWithholdingTaxClaim;
+import com.finbourne.lusid.model.ResourceListOfWithholdingTaxClaimCorrections;
 import com.finbourne.lusid.model.UpsertWithholdingTaxClaimDeadlineRequest;
 import com.finbourne.lusid.model.UpsertWithholdingTaxConfigurationRequest;
 import com.finbourne.lusid.model.UpsertWithholdingTaxDeMinimisCutOffRequest;
@@ -4282,6 +4284,256 @@ public class WithholdingTaxApi {
      */
     public APIpatchWithholdingTaxDatasetDefinitionRequest patchWithholdingTaxDatasetDefinition(String scope, String code, List<Operation> operation) {
         return new APIpatchWithholdingTaxDatasetDefinitionRequest(scope, code, operation);
+    }
+    private okhttp3.Call queryWithholdingTaxClaimCorrectionsCall(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return queryWithholdingTaxClaimCorrectionsCall(queryWithholdingTaxClaimCorrectionsRequest, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call queryWithholdingTaxClaimCorrectionsCall(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = queryWithholdingTaxClaimCorrectionsRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/withholdingtax/claims/corrections/$query";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call queryWithholdingTaxClaimCorrectionsValidateBeforeCall(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'queryWithholdingTaxClaimCorrectionsRequest' is set
+        if (queryWithholdingTaxClaimCorrectionsRequest == null) {
+            throw new ApiException("Missing the required parameter 'queryWithholdingTaxClaimCorrectionsRequest' when calling queryWithholdingTaxClaimCorrections(Async)");
+        }
+
+        return queryWithholdingTaxClaimCorrectionsCall(queryWithholdingTaxClaimCorrectionsRequest, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<ResourceListOfWithholdingTaxClaimCorrections> queryWithholdingTaxClaimCorrectionsWithHttpInfo(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = queryWithholdingTaxClaimCorrectionsValidateBeforeCall(queryWithholdingTaxClaimCorrectionsRequest, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfWithholdingTaxClaimCorrections>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<ResourceListOfWithholdingTaxClaimCorrections> queryWithholdingTaxClaimCorrectionsWithHttpInfo(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = queryWithholdingTaxClaimCorrectionsValidateBeforeCall(queryWithholdingTaxClaimCorrectionsRequest, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfWithholdingTaxClaimCorrections>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call queryWithholdingTaxClaimCorrectionsAsync(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, OffsetDateTime asAt, final ApiCallback<ResourceListOfWithholdingTaxClaimCorrections> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = queryWithholdingTaxClaimCorrectionsValidateBeforeCall(queryWithholdingTaxClaimCorrectionsRequest, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<ResourceListOfWithholdingTaxClaimCorrections>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call queryWithholdingTaxClaimCorrectionsAsync(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest, OffsetDateTime asAt, final ApiCallback<ResourceListOfWithholdingTaxClaimCorrections> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = queryWithholdingTaxClaimCorrectionsValidateBeforeCall(queryWithholdingTaxClaimCorrectionsRequest, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<ResourceListOfWithholdingTaxClaimCorrections>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIqueryWithholdingTaxClaimCorrectionsRequest {
+        private final QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest;
+        private OffsetDateTime asAt;
+
+        private APIqueryWithholdingTaxClaimCorrectionsRequest(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest) {
+            this.queryWithholdingTaxClaimCorrectionsRequest = queryWithholdingTaxClaimCorrectionsRequest;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the claim and its corrections. Defaults to the latest version if not specified. (optional)
+         * @return APIqueryWithholdingTaxClaimCorrectionsRequest
+         */
+        public APIqueryWithholdingTaxClaimCorrectionsRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for queryWithholdingTaxClaimCorrections
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The corrections of the instructions of the claims with the id. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return queryWithholdingTaxClaimCorrectionsCall(queryWithholdingTaxClaimCorrectionsRequest, asAt, _callback);
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaimCorrections request
+         * @return ResourceListOfWithholdingTaxClaimCorrections
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The corrections of the instructions of the claims with the id. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfWithholdingTaxClaimCorrections execute() throws ApiException {
+            ApiResponse<ResourceListOfWithholdingTaxClaimCorrections> localVarResp = queryWithholdingTaxClaimCorrectionsWithHttpInfo(queryWithholdingTaxClaimCorrectionsRequest, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaimCorrections request. Use any specified configuration options to override any other configuration for this request only.
+         * @return ResourceListOfWithholdingTaxClaimCorrections
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The corrections of the instructions of the claims with the id. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ResourceListOfWithholdingTaxClaimCorrections execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<ResourceListOfWithholdingTaxClaimCorrections> localVarResp = queryWithholdingTaxClaimCorrectionsWithHttpInfo(queryWithholdingTaxClaimCorrectionsRequest, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaimCorrections request with HTTP info returned
+         * @return ApiResponse&lt;ResourceListOfWithholdingTaxClaimCorrections&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The corrections of the instructions of the claims with the id. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfWithholdingTaxClaimCorrections> executeWithHttpInfo() throws ApiException {
+            return queryWithholdingTaxClaimCorrectionsWithHttpInfo(queryWithholdingTaxClaimCorrectionsRequest, asAt);
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaimCorrections request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;ResourceListOfWithholdingTaxClaimCorrections&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The corrections of the instructions of the claims with the id. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<ResourceListOfWithholdingTaxClaimCorrections> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return queryWithholdingTaxClaimCorrectionsWithHttpInfo(queryWithholdingTaxClaimCorrectionsRequest, asAt, opts);
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaimCorrections request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The corrections of the instructions of the claims with the id. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfWithholdingTaxClaimCorrections> _callback) throws ApiException {
+            return queryWithholdingTaxClaimCorrectionsAsync(queryWithholdingTaxClaimCorrectionsRequest, asAt, _callback);
+        }
+
+        /**
+         * Execute queryWithholdingTaxClaimCorrections request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The corrections of the instructions of the claims with the id. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<ResourceListOfWithholdingTaxClaimCorrections> _callback, ConfigurationOptions opts) throws ApiException {
+            return queryWithholdingTaxClaimCorrectionsAsync(queryWithholdingTaxClaimCorrectionsRequest, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] QueryWithholdingTaxClaimCorrections: Query the corrections of the instructions of a Withholding Tax reclaim claim.
+     * Lists what later writes changed on the receipts, write-offs and confirmations of held cash of one claim: a  change of the amount, of the actual settlement datetime or of the kind, a cancellation, a reactivation, a deletion  and a rebooking, each with the asAt datetime at which it was entered. A change to anything else, such as a reason  code, is not a correction. The instructions are those that the claims query lists for the claim at the  effective datetime, and the deleted instructions that it would list. A correction that was entered after the  asAt datetime of the request is not listed. With includeYearEnd, a booking that is late for the last year-end  of the portfolio&#39;s fund is listed too, and each correction says if it is since that year-end.     The claims of one instrument event that differ in custodian account, currency, pay date or direction have the  same id, so the response has one item for each claim with the id. It is empty when the portfolio has no claim  with the id. The request is refused when the claims query refuses the caller for the portfolio.
+     * @param queryWithholdingTaxClaimCorrectionsRequest The portfolio, the id of the claim, and the effective datetime at which to read the claim. (required)
+     * @return APIqueryWithholdingTaxClaimCorrectionsRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The corrections of the instructions of the claims with the id. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIqueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrections(QueryWithholdingTaxClaimCorrectionsRequest queryWithholdingTaxClaimCorrectionsRequest) {
+        return new APIqueryWithholdingTaxClaimCorrectionsRequest(queryWithholdingTaxClaimCorrectionsRequest);
     }
     private okhttp3.Call queryWithholdingTaxClaimsCall(QueryWithholdingTaxClaimsRequest queryWithholdingTaxClaimsRequest, OffsetDateTime asAt, Integer limit, String page, final ApiCallback _callback) throws ApiException {
         return queryWithholdingTaxClaimsCall(queryWithholdingTaxClaimsRequest, asAt, limit, page,  _callback, new ConfigurationOptions());

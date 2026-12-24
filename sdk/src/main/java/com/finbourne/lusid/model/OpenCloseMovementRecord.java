@@ -292,7 +292,7 @@ public class OpenCloseMovementRecord {
   }
 
    /**
-   * The net asset economic buckets at the closing of the window, from the closing valuation. Empty when nothing is held. Signs as for the opening.
+   * The net asset economic buckets at the closing of the window, from the closing valuation. Empty when nothing is held. Signs as for the opening. The balances are the book figures: for a NAV type that elects the US wash sale rule, a loss the rule defers is in the movements (component &#39;WashSaleDeferral&#39;) and not in the opening or closing &#39;NA_Cost&#39; and &#39;NA_UnrealPriceGL&#39;.
    * @return closing
   **/
   @jakarta.annotation.Nullable
@@ -321,7 +321,7 @@ public class OpenCloseMovementRecord {
   }
 
    /**
-   * The period&#39;s movements by economic bucket, component and variant, classified exactly as the journal entry lines classify them: the transaction lines of the window (cost flows in the NA buckets, carry, fees and realised gains in the PL buckets) plus the remeasurement of each net asset bucket between the two valuations, booked to its PL bucket. Signs follow the journal entry line convention, so income and gains are negative. The row reconciles as: closing &#x3D; opening + movements in NA buckets - movements in the remeasurement buckets (PL_UnrealPriceGL, PL_UnrealFXGL, PL_Accrued, PL_UnrealisedAmortised, PL_PIKAccrued, PL_DelayedCompensation); any residual is booked to PL_Rounding.
+   * The period&#39;s movements by economic bucket, component and variant, classified exactly as the journal entry lines classify them: the transaction lines of the window (cost flows in the NA buckets, carry, fees and realised gains in the PL buckets) plus the remeasurement of each net asset bucket between the two valuations, booked to its PL bucket. Signs follow the journal entry line convention, so income and gains are negative. The row reconciles as: closing &#x3D; opening + movements in NA buckets - movements in the remeasurement buckets (PL_UnrealPriceGL, PL_UnrealFXGL, PL_Accrued, PL_UnrealisedAmortised, PL_PIKAccrued, PL_DelayedCompensation); any residual is booked to PL_Rounding. A &#39;PL_UnrealPriceGL&#39; movement with the component &#39;WashSaleDeferral&#39; is not a remeasurement and is left out of that sum: the &#39;NA_Cost&#39; and &#39;NA_UnrealPriceGL&#39; movements of the same component offset each other.
    * @return movements
   **/
   @jakarta.annotation.Nullable

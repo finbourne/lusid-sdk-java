@@ -116,6 +116,10 @@ public class ExecutionRequest {
   @SerializedName(SERIALIZED_NAME_AVERAGE_PRICE)
   private java.math.BigDecimal averagePrice;
 
+  public static final String SERIALIZED_NAME_AMOUNT = "amount";
+  @SerializedName(SERIALIZED_NAME_AMOUNT)
+  private java.math.BigDecimal amount;
+
   public ExecutionRequest() {
   }
 
@@ -450,6 +454,27 @@ public class ExecutionRequest {
   }
 
 
+  public ExecutionRequest amount(java.math.BigDecimal amount) {
+    
+    this.amount = amount;
+    return this;
+  }
+
+   /**
+   * The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.
+   * @return amount
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAmount() {
+    return amount;
+  }
+
+
+  public void setAmount(java.math.BigDecimal amount) {
+    this.amount = amount;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -474,7 +499,8 @@ public class ExecutionRequest {
         Objects.equals(this.settlementCurrency, executionRequest.settlementCurrency) &&
         (this.settlementCurrencyFxRate.compareTo(executionRequest.getSettlementCurrencyFxRate()) == 0) &&
         Objects.equals(this.counterparty, executionRequest.counterparty) &&
-        (this.averagePrice.compareTo(executionRequest.getAveragePrice()) == 0);
+        (this.averagePrice.compareTo(executionRequest.getAveragePrice()) == 0) &&
+        (this.amount.compareTo(executionRequest.getAmount()) == 0);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -483,7 +509,7 @@ public class ExecutionRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, placementId, properties, instrumentIdentifiers, quantity, state, side, type, createdDate, settlementDate, price, settlementCurrency, settlementCurrencyFxRate, counterparty, averagePrice);
+    return Objects.hash(id, placementId, properties, instrumentIdentifiers, quantity, state, side, type, createdDate, settlementDate, price, settlementCurrency, settlementCurrencyFxRate, counterparty, averagePrice, amount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -512,6 +538,7 @@ public class ExecutionRequest {
     sb.append("    settlementCurrencyFxRate: ").append(toIndentedString(settlementCurrencyFxRate)).append("\n");
     sb.append("    counterparty: ").append(toIndentedString(counterparty)).append("\n");
     sb.append("    averagePrice: ").append(toIndentedString(averagePrice)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -549,6 +576,7 @@ public class ExecutionRequest {
     openapiFields.add("settlementCurrencyFxRate");
     openapiFields.add("counterparty");
     openapiFields.add("averagePrice");
+    openapiFields.add("amount");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

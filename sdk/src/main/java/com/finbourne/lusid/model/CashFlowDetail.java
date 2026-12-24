@@ -131,6 +131,10 @@ public class CashFlowDetail {
   @SerializedName(SERIALIZED_NAME_SUB_HOLDING_KEYS)
   private Map<String, PerpetualProperty> subHoldingKeys;
 
+  public static final String SERIALIZED_NAME_CONTRACTUAL_DATE = "contractualDate";
+  @SerializedName(SERIALIZED_NAME_CONTRACTUAL_DATE)
+  private OffsetDateTime contractualDate;
+
   public static final String SERIALIZED_NAME_LINKS = "links";
   @SerializedName(SERIALIZED_NAME_LINKS)
   private List<Link> links;
@@ -524,6 +528,27 @@ public class CashFlowDetail {
   }
 
 
+  public CashFlowDetail contractualDate(OffsetDateTime contractualDate) {
+    
+    this.contractualDate = contractualDate;
+    return this;
+  }
+
+   /**
+   * The date the cashflow is contractually due, present only when a scenario&#39;s cash flow rule delayed its payment; PaymentDate is then the delayed date.
+   * @return contractualDate
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getContractualDate() {
+    return contractualDate;
+  }
+
+
+  public void setContractualDate(OffsetDateTime contractualDate) {
+    this.contractualDate = contractualDate;
+  }
+
+
   public CashFlowDetail links(List<Link> links) {
     
     this.links = links;
@@ -581,6 +606,7 @@ public class CashFlowDetail {
         (this.tradeToReportCurrencyRate.compareTo(cashFlowDetail.getTradeToReportCurrencyRate()) == 0) &&
         Objects.equals(this.fxRateTypeApplied, cashFlowDetail.fxRateTypeApplied) &&
         Objects.equals(this.subHoldingKeys, cashFlowDetail.subHoldingKeys) &&
+        Objects.equals(this.contractualDate, cashFlowDetail.contractualDate) &&
         Objects.equals(this.links, cashFlowDetail.links);
   }
 
@@ -590,7 +616,7 @@ public class CashFlowDetail {
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentDate, amount, sourceType, instrumentId, instrumentDisplayName, transactionId, portfolioId, flowType, movementName, grossAmount, haircutFraction, netAmount, haircutRuleApplied, error, reportCurrencyAmount, tradeToReportCurrencyRate, fxRateTypeApplied, subHoldingKeys, links);
+    return Objects.hash(paymentDate, amount, sourceType, instrumentId, instrumentDisplayName, transactionId, portfolioId, flowType, movementName, grossAmount, haircutFraction, netAmount, haircutRuleApplied, error, reportCurrencyAmount, tradeToReportCurrencyRate, fxRateTypeApplied, subHoldingKeys, contractualDate, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -622,6 +648,7 @@ public class CashFlowDetail {
     sb.append("    tradeToReportCurrencyRate: ").append(toIndentedString(tradeToReportCurrencyRate)).append("\n");
     sb.append("    fxRateTypeApplied: ").append(toIndentedString(fxRateTypeApplied)).append("\n");
     sb.append("    subHoldingKeys: ").append(toIndentedString(subHoldingKeys)).append("\n");
+    sb.append("    contractualDate: ").append(toIndentedString(contractualDate)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -663,6 +690,7 @@ public class CashFlowDetail {
     openapiFields.add("tradeToReportCurrencyRate");
     openapiFields.add("fxRateTypeApplied");
     openapiFields.add("subHoldingKeys");
+    openapiFields.add("contractualDate");
     openapiFields.add("links");
 
     // a set of required properties/fields (JSON key names)

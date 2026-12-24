@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **settlementCurrencyFxRate** | **java.math.BigDecimal** | The exectuion&#39;s settlement currency rate. | [default to java.math.BigDecimal]
 **counterparty** | **String** | The market entity this placement is placed with. | [default to String]
 **averagePrice** | **java.math.BigDecimal** | The average price of all executions for a given placement at the time of upsert | [optional] [default to java.math.BigDecimal]
+**amount** | **java.math.BigDecimal** | The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value. | [optional] [default to java.math.BigDecimal]
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
 **dataModelMembership** | [**DataModelMembership**](DataModelMembership.md) |  | [optional] [default to DataModelMembership]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
@@ -47,6 +48,7 @@ String SettlementCurrency = "example SettlementCurrency";
 java.math.BigDecimal SettlementCurrencyFxRate = new java.math.BigDecimal("100.00");
 String Counterparty = "example Counterparty";
 @jakarta.annotation.Nullable java.math.BigDecimal AveragePrice = new java.math.BigDecimal("100.00");
+@jakarta.annotation.Nullable java.math.BigDecimal Amount = new java.math.BigDecimal("100.00");
 Version Version = new Version();
 DataModelMembership DataModelMembership = new DataModelMembership();
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
@@ -69,6 +71,7 @@ Execution executionInstance = new Execution()
     .SettlementCurrencyFxRate(SettlementCurrencyFxRate)
     .Counterparty(Counterparty)
     .AveragePrice(AveragePrice)
+    .Amount(Amount)
     .Version(Version)
     .DataModelMembership(DataModelMembership)
     .Links(Links);

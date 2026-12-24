@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **custodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 **dataModelMembership** | [**DataModelMembership**](DataModelMembership.md) |  | [optional] [default to DataModelMembership]
 **direction** | **Integer** | The direction of the allocation&#39;s side, derived from its transaction type at write time: 1 the side increases the position (longer), -1 it decreases it (shorter), null when no direction could be resolved. | [optional] [default to Integer]
+**amount** | **java.math.BigDecimal** | The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration. | [optional] [default to java.math.BigDecimal]
 **links** | [**List&lt;Link&gt;**](Link.md) |  | [optional] [default to List<Link>]
 
 ```java
@@ -59,6 +60,7 @@ CurrencyAndAmount Price = new CurrencyAndAmount();
 ResourceId CustodianAccountId = new ResourceId();
 DataModelMembership DataModelMembership = new DataModelMembership();
 @jakarta.annotation.Nullable Integer Direction = new Integer("100.00");
+@jakarta.annotation.Nullable java.math.BigDecimal Amount = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable List<Link> Links = new List<Link>();
 
 
@@ -86,6 +88,7 @@ Allocation allocationInstance = new Allocation()
     .CustodianAccountId(CustodianAccountId)
     .DataModelMembership(DataModelMembership)
     .Direction(Direction)
+    .Amount(Amount)
     .Links(Links);
 ```
 

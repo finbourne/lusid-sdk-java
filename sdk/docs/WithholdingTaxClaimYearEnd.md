@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **outstanding** | **java.math.BigDecimal** | The amount that the claim still owed at the year-end, in the claim currency. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] [default to java.math.BigDecimal]
 **held** | **java.math.BigDecimal** | The cash that the claim held beyond its amount at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] [default to java.math.BigDecimal]
 **windfall** | **java.math.BigDecimal** | The held cash of the claim that confirmations had taken as windfall at the year-end, in the claim currency, with the sign of the claim amount. Null when the year-end reported no dividend of the claim, or reported the dividends in another currency. | [optional] [default to java.math.BigDecimal]
+**correctedSince** | **Boolean** | Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction. | [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.WithholdingTaxClaimYearEnd;
@@ -29,6 +30,7 @@ OffsetDateTime AsAt = OffsetDateTime.now();
 @jakarta.annotation.Nullable java.math.BigDecimal Outstanding = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable java.math.BigDecimal Held = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable java.math.BigDecimal Windfall = new java.math.BigDecimal("100.00");
+Boolean CorrectedSince = true;
 
 
 WithholdingTaxClaimYearEnd withholdingTaxClaimYearEndInstance = new WithholdingTaxClaimYearEnd()
@@ -40,7 +42,8 @@ WithholdingTaxClaimYearEnd withholdingTaxClaimYearEndInstance = new WithholdingT
     .WrittenOff(WrittenOff)
     .Outstanding(Outstanding)
     .Held(Held)
-    .Windfall(Windfall);
+    .Windfall(Windfall)
+    .CorrectedSince(CorrectedSince);
 ```
 
 

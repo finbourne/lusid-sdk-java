@@ -202,7 +202,7 @@ public class AmortisationRule {
   }
 
    /**
-   * The number of calendar days after a tax lot&#39;s settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. Only the start moves: a sale still amortises up to its own settlement date. The offset applies to tax lots opened while the rule applies.
+   * The number of calendar days after a tax lot&#39;s settlement date that its amortisation starts, for the holdings this rule applies to. For example, 1 starts amortisation on the day after settlement. It can only be set with an amortisation method that starts from the settlement date (StraightLineSettlementDate or EffectiveYieldSettlementDate), and defaults to 0 if not specified. A rule with no offset, or with an offset of 0, is returned without this field. Only the start moves: a sale still amortises up to its own settlement date. Units sold amortise nothing before their tax lot&#39;s amortisation starts, so a sale that settles on or before that start realises no amortisation. The offset applies to tax lots opened while the rule applies.
    * minimum: 0
    * maximum: 30
    * @return amortisationStartOffsetDays

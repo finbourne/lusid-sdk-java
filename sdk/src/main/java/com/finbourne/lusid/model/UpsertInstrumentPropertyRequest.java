@@ -65,6 +65,10 @@ public class UpsertInstrumentPropertyRequest {
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
   private List<Property> properties;
 
+  public static final String SERIALIZED_NAME_PROPERTIES_PATTERN = "propertiesPattern";
+  @SerializedName(SERIALIZED_NAME_PROPERTIES_PATTERN)
+  private String propertiesPattern;
+
   public UpsertInstrumentPropertyRequest() {
   }
 
@@ -139,6 +143,27 @@ public class UpsertInstrumentPropertyRequest {
   }
 
 
+  public UpsertInstrumentPropertyRequest propertiesPattern(String propertiesPattern) {
+    
+    this.propertiesPattern = propertiesPattern;
+    return this;
+  }
+
+   /**
+   * How the properties are applied. &#39;IndividualProperties&#39; (the default) upserts each property on its own. &#39;TimeSeriesReplace&#39; treats the properties as the points of one time-variant property&#39;s time series: each point needs an effectiveFrom and no effectiveUntil, holds until the next point, and a point with no value leaves a gap. The points replace the property&#39;s timeline from the first point onwards, and the key must not appear in any other item for the same instrument. Available values: IndividualProperties, TimeSeriesReplace.
+   * @return propertiesPattern
+  **/
+  @jakarta.annotation.Nullable
+  public String getPropertiesPattern() {
+    return propertiesPattern;
+  }
+
+
+  public void setPropertiesPattern(String propertiesPattern) {
+    this.propertiesPattern = propertiesPattern;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -151,7 +176,8 @@ public class UpsertInstrumentPropertyRequest {
     UpsertInstrumentPropertyRequest upsertInstrumentPropertyRequest = (UpsertInstrumentPropertyRequest) o;
     return Objects.equals(this.identifierType, upsertInstrumentPropertyRequest.identifierType) &&
         Objects.equals(this.identifier, upsertInstrumentPropertyRequest.identifier) &&
-        Objects.equals(this.properties, upsertInstrumentPropertyRequest.properties);
+        Objects.equals(this.properties, upsertInstrumentPropertyRequest.properties) &&
+        Objects.equals(this.propertiesPattern, upsertInstrumentPropertyRequest.propertiesPattern);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -160,7 +186,7 @@ public class UpsertInstrumentPropertyRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(identifierType, identifier, properties);
+    return Objects.hash(identifierType, identifier, properties, propertiesPattern);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -177,6 +203,7 @@ public class UpsertInstrumentPropertyRequest {
     sb.append("    identifierType: ").append(toIndentedString(identifierType)).append("\n");
     sb.append("    identifier: ").append(toIndentedString(identifier)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
+    sb.append("    propertiesPattern: ").append(toIndentedString(propertiesPattern)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -202,6 +229,7 @@ public class UpsertInstrumentPropertyRequest {
     openapiFields.add("identifierType");
     openapiFields.add("identifier");
     openapiFields.add("properties");
+    openapiFields.add("propertiesPattern");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -248,6 +276,9 @@ public class UpsertInstrumentPropertyRequest {
             Property.validateJsonElement(jsonArrayproperties.get(i));
           };
         }
+      }
+      if ((jsonObj.get("propertiesPattern") != null && !jsonObj.get("propertiesPattern").isJsonNull()) && !jsonObj.get("propertiesPattern").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `propertiesPattern` to be a primitive type in the JSON string but got `%s`", jsonObj.get("propertiesPattern").toString()));
       }
   }
 

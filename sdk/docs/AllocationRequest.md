@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **counterparty** | **String** | The counterparty for this allocation. | [optional] [default to String]
 **executionIds** | [**List&lt;ResourceId&gt;**](ResourceId.md) | The executions associated with this allocation | [optional] [default to List<ResourceId>]
 **custodianAccountId** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
+**amount** | **java.math.BigDecimal** | The value allocated, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the allocation&#39;s value and its booked total consideration. | [optional] [default to java.math.BigDecimal]
 
 ```java
 import com.finbourne.lusid.model.AllocationRequest;
@@ -48,6 +49,7 @@ CurrencyAndAmount Price = new CurrencyAndAmount();
 @jakarta.annotation.Nullable String Counterparty = "example Counterparty";
 @jakarta.annotation.Nullable List<ResourceId> ExecutionIds = new List<ResourceId>();
 ResourceId CustodianAccountId = new ResourceId();
+@jakarta.annotation.Nullable java.math.BigDecimal Amount = new java.math.BigDecimal("100.00");
 
 
 AllocationRequest allocationRequestInstance = new AllocationRequest()
@@ -68,7 +70,8 @@ AllocationRequest allocationRequestInstance = new AllocationRequest()
     .SettlementCurrencyFxRate(SettlementCurrencyFxRate)
     .Counterparty(Counterparty)
     .ExecutionIds(ExecutionIds)
-    .CustodianAccountId(CustodianAccountId);
+    .CustodianAccountId(CustodianAccountId)
+    .Amount(Amount);
 ```
 
 

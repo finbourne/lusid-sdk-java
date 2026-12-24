@@ -175,7 +175,7 @@ public class QueryWithholdingTaxClaimsRequest {
   }
 
    /**
-   * Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end a second time, so ask for it only when it is shown. Defaults to false.
+   * Whether each claim gets its yearEnd block: the claim as the last year-end of the portfolio&#39;s fund reported it. The block makes the list read each portfolio that has a fund year-end two more times, so ask for it only when it is shown. Defaults to false.
    * @return includeYearEnd
   **/
   @jakarta.annotation.Nullable

@@ -125,6 +125,10 @@ public class QueryBucketCashFlowDrillDownRequest {
   @SerializedName(SERIALIZED_NAME_ROUNDING_METHOD)
   private String roundingMethod;
 
+  public static final String SERIALIZED_NAME_SCENARIO = "scenario";
+  @SerializedName(SERIALIZED_NAME_SCENARIO)
+  private ResourceId scenario;
+
   public QueryBucketCashFlowDrillDownRequest() {
   }
 
@@ -501,6 +505,27 @@ public class QueryBucketCashFlowDrillDownRequest {
   }
 
 
+  public QueryBucketCashFlowDrillDownRequest scenario(ResourceId scenario) {
+    
+    this.scenario = scenario;
+    return this;
+  }
+
+   /**
+   * Get scenario
+   * @return scenario
+  **/
+  @jakarta.annotation.Nullable
+  public ResourceId getScenario() {
+    return scenario;
+  }
+
+
+  public void setScenario(ResourceId scenario) {
+    this.scenario = scenario;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -527,7 +552,8 @@ public class QueryBucketCashFlowDrillDownRequest {
         Objects.equals(this.windowStart, queryBucketCashFlowDrillDownRequest.windowStart) &&
         Objects.equals(this.startingBalance, queryBucketCashFlowDrillDownRequest.startingBalance) &&
         Objects.equals(this.bucketingSchedule, queryBucketCashFlowDrillDownRequest.bucketingSchedule) &&
-        Objects.equals(this.roundingMethod, queryBucketCashFlowDrillDownRequest.roundingMethod);
+        Objects.equals(this.roundingMethod, queryBucketCashFlowDrillDownRequest.roundingMethod) &&
+        Objects.equals(this.scenario, queryBucketCashFlowDrillDownRequest.scenario);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -536,7 +562,7 @@ public class QueryBucketCashFlowDrillDownRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(asAt, bucketStart, bucketEnd, startInclusive, endInclusive, portfolioEntityIds, effectiveAt, recipeId, reportCurrency, excludeUnsettledTrades, haircutRules, cashType, fxRateType, windowStart, startingBalance, bucketingSchedule, roundingMethod);
+    return Objects.hash(asAt, bucketStart, bucketEnd, startInclusive, endInclusive, portfolioEntityIds, effectiveAt, recipeId, reportCurrency, excludeUnsettledTrades, haircutRules, cashType, fxRateType, windowStart, startingBalance, bucketingSchedule, roundingMethod, scenario);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -567,6 +593,7 @@ public class QueryBucketCashFlowDrillDownRequest {
     sb.append("    startingBalance: ").append(toIndentedString(startingBalance)).append("\n");
     sb.append("    bucketingSchedule: ").append(toIndentedString(bucketingSchedule)).append("\n");
     sb.append("    roundingMethod: ").append(toIndentedString(roundingMethod)).append("\n");
+    sb.append("    scenario: ").append(toIndentedString(scenario)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -606,6 +633,7 @@ public class QueryBucketCashFlowDrillDownRequest {
     openapiFields.add("startingBalance");
     openapiFields.add("bucketingSchedule");
     openapiFields.add("roundingMethod");
+    openapiFields.add("scenario");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -680,6 +708,10 @@ public class QueryBucketCashFlowDrillDownRequest {
       BucketingSchedule.validateJsonElement(jsonObj.get("bucketingSchedule"));
       if ((jsonObj.get("roundingMethod") != null && !jsonObj.get("roundingMethod").isJsonNull()) && !jsonObj.get("roundingMethod").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `roundingMethod` to be a primitive type in the JSON string but got `%s`", jsonObj.get("roundingMethod").toString()));
+      }
+      // validate the optional field `scenario`
+      if (jsonObj.get("scenario") != null && !jsonObj.get("scenario").isJsonNull()) {
+        ResourceId.validateJsonElement(jsonObj.get("scenario"));
       }
   }
 

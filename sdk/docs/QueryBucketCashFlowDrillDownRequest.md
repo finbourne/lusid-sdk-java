@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **startingBalance** | **String** | The balance the ladder opens with: &#39;Zero&#39; (default) or &#39;PortfolioCashBalance&#39;. &#39;PortfolioCashBalance&#39; is not supported with a CashType of &#39;TradeDate&#39;. Available values: PortfolioCashBalance, Zero. | [optional] [default to String]
 **bucketingSchedule** | [**BucketingSchedule**](BucketingSchedule.md) |  | [default to BucketingSchedule]
 **roundingMethod** | **String** | How a cash flow is allocated to a period. Only RoundUp, the default, is supported; RoundDown is refused. Which period a cash flow on a boundary falls in is decided by StartInclusive and EndInclusive. Available values: RoundUp, RoundDown. | [optional] [default to String]
+**scenario** | [**ResourceId**](ResourceId.md) |  | [optional] [default to ResourceId]
 
 ```java
 import com.finbourne.lusid.model.QueryBucketCashFlowDrillDownRequest;
@@ -46,6 +47,7 @@ OffsetDateTime WindowStart = OffsetDateTime.now();
 @jakarta.annotation.Nullable String StartingBalance = "example StartingBalance";
 BucketingSchedule BucketingSchedule = new BucketingSchedule();
 @jakarta.annotation.Nullable String RoundingMethod = "example RoundingMethod";
+ResourceId Scenario = new ResourceId();
 
 
 QueryBucketCashFlowDrillDownRequest queryBucketCashFlowDrillDownRequestInstance = new QueryBucketCashFlowDrillDownRequest()
@@ -65,7 +67,8 @@ QueryBucketCashFlowDrillDownRequest queryBucketCashFlowDrillDownRequestInstance 
     .WindowStart(WindowStart)
     .StartingBalance(StartingBalance)
     .BucketingSchedule(BucketingSchedule)
-    .RoundingMethod(RoundingMethod);
+    .RoundingMethod(RoundingMethod)
+    .Scenario(Scenario);
 ```
 
 

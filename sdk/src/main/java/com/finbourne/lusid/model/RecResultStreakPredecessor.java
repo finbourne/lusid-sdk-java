@@ -99,7 +99,7 @@ public class RecResultStreakPredecessor {
   }
 
    /**
-   * Which streaks the predecessor extends: always Core, Difference if the aggregate rule differences are unchanged, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.
+   * Which streaks the predecessor extends: always Core, Difference if the difference of each aggregate rule is unchanged and each non-numeric rule with a difference above zero has the same two values, and Open if the exceptions of the predecessor and of this result are open. Available values: Core, Difference, Open.
    * @return streakTypes
   **/
   @jakarta.annotation.Nonnull

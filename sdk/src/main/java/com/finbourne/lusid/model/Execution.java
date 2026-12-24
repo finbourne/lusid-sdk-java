@@ -125,6 +125,10 @@ public class Execution {
   @SerializedName(SERIALIZED_NAME_AVERAGE_PRICE)
   private java.math.BigDecimal averagePrice;
 
+  public static final String SERIALIZED_NAME_AMOUNT = "amount";
+  @SerializedName(SERIALIZED_NAME_AMOUNT)
+  private java.math.BigDecimal amount;
+
   public static final String SERIALIZED_NAME_VERSION = "version";
   @SerializedName(SERIALIZED_NAME_VERSION)
   private Version version;
@@ -492,6 +496,27 @@ public class Execution {
   }
 
 
+  public Execution amount(java.math.BigDecimal amount) {
+    
+    this.amount = amount;
+    return this;
+  }
+
+   /**
+   * The value executed, in the currency of the price, excluding accrued interest and fees. When supplied it is used in place of quantity x price for the execution&#39;s value.
+   * @return amount
+  **/
+  @jakarta.annotation.Nullable
+  public java.math.BigDecimal getAmount() {
+    return amount;
+  }
+
+
+  public void setAmount(java.math.BigDecimal amount) {
+    this.amount = amount;
+  }
+
+
   public Execution version(Version version) {
     
     this.version = version;
@@ -589,6 +614,7 @@ public class Execution {
         (this.settlementCurrencyFxRate.compareTo(execution.getSettlementCurrencyFxRate()) == 0) &&
         Objects.equals(this.counterparty, execution.counterparty) &&
         (this.averagePrice.compareTo(execution.getAveragePrice()) == 0) &&
+        (this.amount.compareTo(execution.getAmount()) == 0) &&
         Objects.equals(this.version, execution.version) &&
         Objects.equals(this.dataModelMembership, execution.dataModelMembership) &&
         Objects.equals(this.links, execution.links);
@@ -600,7 +626,7 @@ public class Execution {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, placementId, properties, instrumentIdentifiers, lusidInstrumentId, quantity, state, side, type, createdDate, settlementDate, price, settlementCurrency, settlementCurrencyFxRate, counterparty, averagePrice, version, dataModelMembership, links);
+    return Objects.hash(id, placementId, properties, instrumentIdentifiers, lusidInstrumentId, quantity, state, side, type, createdDate, settlementDate, price, settlementCurrency, settlementCurrencyFxRate, counterparty, averagePrice, amount, version, dataModelMembership, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -630,6 +656,7 @@ public class Execution {
     sb.append("    settlementCurrencyFxRate: ").append(toIndentedString(settlementCurrencyFxRate)).append("\n");
     sb.append("    counterparty: ").append(toIndentedString(counterparty)).append("\n");
     sb.append("    averagePrice: ").append(toIndentedString(averagePrice)).append("\n");
+    sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    dataModelMembership: ").append(toIndentedString(dataModelMembership)).append("\n");
     sb.append("    links: ").append(toIndentedString(links)).append("\n");
@@ -671,6 +698,7 @@ public class Execution {
     openapiFields.add("settlementCurrencyFxRate");
     openapiFields.add("counterparty");
     openapiFields.add("averagePrice");
+    openapiFields.add("amount");
     openapiFields.add("version");
     openapiFields.add("dataModelMembership");
     openapiFields.add("links");

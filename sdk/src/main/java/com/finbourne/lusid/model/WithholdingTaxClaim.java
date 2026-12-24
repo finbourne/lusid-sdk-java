@@ -178,6 +178,10 @@ public class WithholdingTaxClaim {
   @SerializedName(SERIALIZED_NAME_YEAR_END)
   private WithholdingTaxClaimYearEnd yearEnd;
 
+  public static final String SERIALIZED_NAME_DE_MINIMIS_NOT_CHECKED_REASON = "deMinimisNotCheckedReason";
+  @SerializedName(SERIALIZED_NAME_DE_MINIMIS_NOT_CHECKED_REASON)
+  private String deMinimisNotCheckedReason;
+
   public WithholdingTaxClaim() {
   }
 
@@ -687,7 +691,7 @@ public class WithholdingTaxClaim {
   }
 
    /**
-   * The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, NoDeadline, CashHeld, Overreceived, CorrectedUp.
+   * The reasons to look at the claim at the effective datetime of the list, in a fixed order: Expired when the claim still owes money after its deadline, DeMinimis when the claim still owes money and its baseOutstandingAtCreation is at or below the de minimis cut-off that applies to it, NoDeadline when the claim still owes money and no claim deadline applies to it, CashHeld when a part of the claim holds cash beyond its amount, also when another part still owes money, Overreceived when a correction caused held cash, and CorrectedUp when a correction raised the claim after a write-off or a receipt. A flag is for the whole claim, also when only one part raises it. Empty when the claim has none. Available values: Expired, DeMinimis, NoDeadline, CashHeld, Overreceived, CorrectedUp.
    * @return flags
   **/
   @jakarta.annotation.Nullable
@@ -851,6 +855,27 @@ public class WithholdingTaxClaim {
   }
 
 
+  public WithholdingTaxClaim deMinimisNotCheckedReason(String deMinimisNotCheckedReason) {
+    
+    this.deMinimisNotCheckedReason = deMinimisNotCheckedReason;
+    return this;
+  }
+
+   /**
+   * Why the list did not check whether a claim that still owes money is de minimis, although the withholding tax configuration of its portfolio names a de minimis cut-off dataset: NoAccess when the caller may not read that dataset or every row of it, TableNotUsable when the dataset cannot be used as a cut-off table, NoBaseAmount when the claim has no baseOutstandingAtCreation, or KeysDiffer when its dividends read different tax markets or instrument types. A claim that was not checked has no DeMinimis flag, and that does not mean it is not de minimis. Null for any other claim. Available values: NoAccess, TableNotUsable, NoBaseAmount, KeysDiffer.
+   * @return deMinimisNotCheckedReason
+  **/
+  @jakarta.annotation.Nullable
+  public String getDeMinimisNotCheckedReason() {
+    return deMinimisNotCheckedReason;
+  }
+
+
+  public void setDeMinimisNotCheckedReason(String deMinimisNotCheckedReason) {
+    this.deMinimisNotCheckedReason = deMinimisNotCheckedReason;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -890,7 +915,8 @@ public class WithholdingTaxClaim {
         Objects.equals(this.instructions, withholdingTaxClaim.instructions) &&
         (this.correctedUpBy.compareTo(withholdingTaxClaim.getCorrectedUpBy()) == 0) &&
         (this.overreceivedBy.compareTo(withholdingTaxClaim.getOverreceivedBy()) == 0) &&
-        Objects.equals(this.yearEnd, withholdingTaxClaim.yearEnd);
+        Objects.equals(this.yearEnd, withholdingTaxClaim.yearEnd) &&
+        Objects.equals(this.deMinimisNotCheckedReason, withholdingTaxClaim.deMinimisNotCheckedReason);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -899,7 +925,7 @@ public class WithholdingTaxClaim {
 
   @Override
   public int hashCode() {
-    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, custodianAccountId, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, held, windfall, taxMarket, deadline, noDeadlineReason, flags, parts, futureBookings, instructions, correctedUpBy, overreceivedBy, yearEnd);
+    return Objects.hash(claimId, portfolioId, fundId, lusidInstrumentId, custodianAccountId, currency, claimAmount, baseCurrency, baseAmountAtCreation, baseOutstandingAtCreation, tradeDate, payDate, status, received, writtenOff, outstanding, ageInDays, instructionIds, held, windfall, taxMarket, deadline, noDeadlineReason, flags, parts, futureBookings, instructions, correctedUpBy, overreceivedBy, yearEnd, deMinimisNotCheckedReason);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -943,6 +969,7 @@ public class WithholdingTaxClaim {
     sb.append("    correctedUpBy: ").append(toIndentedString(correctedUpBy)).append("\n");
     sb.append("    overreceivedBy: ").append(toIndentedString(overreceivedBy)).append("\n");
     sb.append("    yearEnd: ").append(toIndentedString(yearEnd)).append("\n");
+    sb.append("    deMinimisNotCheckedReason: ").append(toIndentedString(deMinimisNotCheckedReason)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -995,6 +1022,7 @@ public class WithholdingTaxClaim {
     openapiFields.add("correctedUpBy");
     openapiFields.add("overreceivedBy");
     openapiFields.add("yearEnd");
+    openapiFields.add("deMinimisNotCheckedReason");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -1111,6 +1139,9 @@ public class WithholdingTaxClaim {
       // validate the optional field `yearEnd`
       if (jsonObj.get("yearEnd") != null && !jsonObj.get("yearEnd").isJsonNull()) {
         WithholdingTaxClaimYearEnd.validateJsonElement(jsonObj.get("yearEnd"));
+      }
+      if ((jsonObj.get("deMinimisNotCheckedReason") != null && !jsonObj.get("deMinimisNotCheckedReason").isJsonNull()) && !jsonObj.get("deMinimisNotCheckedReason").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format("Expected the field `deMinimisNotCheckedReason` to be a primitive type in the JSON string but got `%s`", jsonObj.get("deMinimisNotCheckedReason").toString()));
       }
   }
 

@@ -87,6 +87,10 @@ public class WithholdingTaxClaimYearEnd {
   @SerializedName(SERIALIZED_NAME_WINDFALL)
   private java.math.BigDecimal windfall;
 
+  public static final String SERIALIZED_NAME_CORRECTED_SINCE = "correctedSince";
+  @SerializedName(SERIALIZED_NAME_CORRECTED_SINCE)
+  private Boolean correctedSince;
+
   public WithholdingTaxClaimYearEnd() {
   }
 
@@ -279,6 +283,27 @@ public class WithholdingTaxClaimYearEnd {
   }
 
 
+  public WithholdingTaxClaimYearEnd correctedSince(Boolean correctedSince) {
+    
+    this.correctedSince = correctedSince;
+    return this;
+  }
+
+   /**
+   * Whether the claim was corrected since the year-end: true when the claim at the year-end datetime, read at the asAt of the list, differs from what the year-end reported in claim amount, received, written off, held or windfall. A dividend that the year-end reported in the claim and that is in no claim now also counts. A booking that is dated after the year-end is in neither, so it is not a correction.
+   * @return correctedSince
+  **/
+  @jakarta.annotation.Nonnull
+  public Boolean getCorrectedSince() {
+    return correctedSince;
+  }
+
+
+  public void setCorrectedSince(Boolean correctedSince) {
+    this.correctedSince = correctedSince;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -297,7 +322,8 @@ public class WithholdingTaxClaimYearEnd {
         (this.writtenOff.compareTo(withholdingTaxClaimYearEnd.getWrittenOff()) == 0) &&
         (this.outstanding.compareTo(withholdingTaxClaimYearEnd.getOutstanding()) == 0) &&
         (this.held.compareTo(withholdingTaxClaimYearEnd.getHeld()) == 0) &&
-        (this.windfall.compareTo(withholdingTaxClaimYearEnd.getWindfall()) == 0);
+        (this.windfall.compareTo(withholdingTaxClaimYearEnd.getWindfall()) == 0) &&
+        Objects.equals(this.correctedSince, withholdingTaxClaimYearEnd.correctedSince);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -306,7 +332,7 @@ public class WithholdingTaxClaimYearEnd {
 
   @Override
   public int hashCode() {
-    return Objects.hash(effectiveAt, asAt, claimAmount, status, received, writtenOff, outstanding, held, windfall);
+    return Objects.hash(effectiveAt, asAt, claimAmount, status, received, writtenOff, outstanding, held, windfall, correctedSince);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -329,6 +355,7 @@ public class WithholdingTaxClaimYearEnd {
     sb.append("    outstanding: ").append(toIndentedString(outstanding)).append("\n");
     sb.append("    held: ").append(toIndentedString(held)).append("\n");
     sb.append("    windfall: ").append(toIndentedString(windfall)).append("\n");
+    sb.append("    correctedSince: ").append(toIndentedString(correctedSince)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -360,11 +387,13 @@ public class WithholdingTaxClaimYearEnd {
     openapiFields.add("outstanding");
     openapiFields.add("held");
     openapiFields.add("windfall");
+    openapiFields.add("correctedSince");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
     openapiRequiredFields.add("effectiveAt");
     openapiRequiredFields.add("asAt");
+    openapiRequiredFields.add("correctedSince");
   }
 
  /**

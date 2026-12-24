@@ -11,6 +11,8 @@
 package com.finbourne.lusid.model;
 
 import java.util.Objects;
+import com.finbourne.lusid.model.LiquidityScheduleRow;
+import com.finbourne.lusid.model.ScenarioCashFlowRule;
 import com.finbourne.lusid.model.ScenarioShiftDefinition;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
@@ -80,6 +82,14 @@ public class ScenarioDefinition {
   public static final String SERIALIZED_NAME_SHIFTS = "shifts";
   @SerializedName(SERIALIZED_NAME_SHIFTS)
   private List<ScenarioShiftDefinition> shifts;
+
+  public static final String SERIALIZED_NAME_CASH_FLOW_RULES = "cashFlowRules";
+  @SerializedName(SERIALIZED_NAME_CASH_FLOW_RULES)
+  private List<ScenarioCashFlowRule> cashFlowRules;
+
+  public static final String SERIALIZED_NAME_LIQUIDITY_SCHEDULE = "liquiditySchedule";
+  @SerializedName(SERIALIZED_NAME_LIQUIDITY_SCHEDULE)
+  private List<LiquidityScheduleRow> liquiditySchedule;
 
   public ScenarioDefinition() {
   }
@@ -239,6 +249,64 @@ public class ScenarioDefinition {
   }
 
 
+  public ScenarioDefinition cashFlowRules(List<ScenarioCashFlowRule> cashFlowRules) {
+    
+    this.cashFlowRules = cashFlowRules;
+    return this;
+  }
+
+  public ScenarioDefinition addCashFlowRulesItem(ScenarioCashFlowRule cashFlowRulesItem) {
+    if (this.cashFlowRules == null) {
+      this.cashFlowRules = new ArrayList<>();
+    }
+    this.cashFlowRules.add(cashFlowRulesItem);
+    return this;
+  }
+
+   /**
+   * What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given.
+   * @return cashFlowRules
+  **/
+  @jakarta.annotation.Nullable
+  public List<ScenarioCashFlowRule> getCashFlowRules() {
+    return cashFlowRules;
+  }
+
+
+  public void setCashFlowRules(List<ScenarioCashFlowRule> cashFlowRules) {
+    this.cashFlowRules = cashFlowRules;
+  }
+
+
+  public ScenarioDefinition liquiditySchedule(List<LiquidityScheduleRow> liquiditySchedule) {
+    
+    this.liquiditySchedule = liquiditySchedule;
+    return this;
+  }
+
+  public ScenarioDefinition addLiquidityScheduleItem(LiquidityScheduleRow liquidityScheduleItem) {
+    if (this.liquiditySchedule == null) {
+      this.liquiditySchedule = new ArrayList<>();
+    }
+    this.liquiditySchedule.add(liquidityScheduleItem);
+    return this;
+  }
+
+   /**
+   * How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given.
+   * @return liquiditySchedule
+  **/
+  @jakarta.annotation.Nullable
+  public List<LiquidityScheduleRow> getLiquiditySchedule() {
+    return liquiditySchedule;
+  }
+
+
+  public void setLiquiditySchedule(List<LiquidityScheduleRow> liquiditySchedule) {
+    this.liquiditySchedule = liquiditySchedule;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -255,7 +323,9 @@ public class ScenarioDefinition {
         Objects.equals(this.description, scenarioDefinition.description) &&
         Objects.equals(this.shortCode, scenarioDefinition.shortCode) &&
         Objects.equals(this.scenarioType, scenarioDefinition.scenarioType) &&
-        Objects.equals(this.shifts, scenarioDefinition.shifts);
+        Objects.equals(this.shifts, scenarioDefinition.shifts) &&
+        Objects.equals(this.cashFlowRules, scenarioDefinition.cashFlowRules) &&
+        Objects.equals(this.liquiditySchedule, scenarioDefinition.liquiditySchedule);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -264,7 +334,7 @@ public class ScenarioDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts);
+    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts, cashFlowRules, liquiditySchedule);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -285,6 +355,8 @@ public class ScenarioDefinition {
     sb.append("    shortCode: ").append(toIndentedString(shortCode)).append("\n");
     sb.append("    scenarioType: ").append(toIndentedString(scenarioType)).append("\n");
     sb.append("    shifts: ").append(toIndentedString(shifts)).append("\n");
+    sb.append("    cashFlowRules: ").append(toIndentedString(cashFlowRules)).append("\n");
+    sb.append("    liquiditySchedule: ").append(toIndentedString(liquiditySchedule)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -314,6 +386,8 @@ public class ScenarioDefinition {
     openapiFields.add("shortCode");
     openapiFields.add("scenarioType");
     openapiFields.add("shifts");
+    openapiFields.add("cashFlowRules");
+    openapiFields.add("liquiditySchedule");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -371,6 +445,34 @@ public class ScenarioDefinition {
           // validate the optional field `shifts` (array)
           for (int i = 0; i < jsonArrayshifts.size(); i++) {
             ScenarioShiftDefinition.validateJsonElement(jsonArrayshifts.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("cashFlowRules") != null && !jsonObj.get("cashFlowRules").isJsonNull()) {
+        JsonArray jsonArraycashFlowRules = jsonObj.getAsJsonArray("cashFlowRules");
+        if (jsonArraycashFlowRules != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("cashFlowRules").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `cashFlowRules` to be an array in the JSON string but got `%s`", jsonObj.get("cashFlowRules").toString()));
+          }
+
+          // validate the optional field `cashFlowRules` (array)
+          for (int i = 0; i < jsonArraycashFlowRules.size(); i++) {
+            ScenarioCashFlowRule.validateJsonElement(jsonArraycashFlowRules.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("liquiditySchedule") != null && !jsonObj.get("liquiditySchedule").isJsonNull()) {
+        JsonArray jsonArrayliquiditySchedule = jsonObj.getAsJsonArray("liquiditySchedule");
+        if (jsonArrayliquiditySchedule != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("liquiditySchedule").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `liquiditySchedule` to be an array in the JSON string but got `%s`", jsonObj.get("liquiditySchedule").toString()));
+          }
+
+          // validate the optional field `liquiditySchedule` (array)
+          for (int i = 0; i < jsonArrayliquiditySchedule.size(); i++) {
+            LiquidityScheduleRow.validateJsonElement(jsonArrayliquiditySchedule.get(i));
           };
         }
       }

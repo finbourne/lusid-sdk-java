@@ -13,6 +13,7 @@ package com.finbourne.lusid.model;
 import java.util.Objects;
 import com.finbourne.lusid.model.ChargeableGainsTakeOn;
 import com.finbourne.lusid.model.CurrencyAndAmount;
+import com.finbourne.lusid.model.WashSaleTakeOn;
 import com.google.gson.TypeAdapter;
 import com.google.gson.annotations.JsonAdapter;
 import com.google.gson.annotations.SerializedName;
@@ -120,6 +121,10 @@ public class TargetTaxLotRequest {
   public static final String SERIALIZED_NAME_SUPPLIED_EFFECTIVE_YIELD = "suppliedEffectiveYield";
   @SerializedName(SERIALIZED_NAME_SUPPLIED_EFFECTIVE_YIELD)
   private java.math.BigDecimal suppliedEffectiveYield;
+
+  public static final String SERIALIZED_NAME_WASH_SALE_TAKE_ON = "washSaleTakeOn";
+  @SerializedName(SERIALIZED_NAME_WASH_SALE_TAKE_ON)
+  private WashSaleTakeOn washSaleTakeOn;
 
   public TargetTaxLotRequest() {
   }
@@ -481,6 +486,27 @@ public class TargetTaxLotRequest {
   }
 
 
+  public TargetTaxLotRequest washSaleTakeOn(WashSaleTakeOn washSaleTakeOn) {
+    
+    this.washSaleTakeOn = washSaleTakeOn;
+    return this;
+  }
+
+   /**
+   * Get washSaleTakeOn
+   * @return washSaleTakeOn
+  **/
+  @jakarta.annotation.Nullable
+  public WashSaleTakeOn getWashSaleTakeOn() {
+    return washSaleTakeOn;
+  }
+
+
+  public void setWashSaleTakeOn(WashSaleTakeOn washSaleTakeOn) {
+    this.washSaleTakeOn = washSaleTakeOn;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -507,7 +533,8 @@ public class TargetTaxLotRequest {
         (this.variationMarginAccruedPortfolioCcy.compareTo(targetTaxLotRequest.getVariationMarginAccruedPortfolioCcy()) == 0) &&
         (this.balance.compareTo(targetTaxLotRequest.getBalance()) == 0) &&
         (this.accruedInterest.compareTo(targetTaxLotRequest.getAccruedInterest()) == 0) &&
-        (this.suppliedEffectiveYield.compareTo(targetTaxLotRequest.getSuppliedEffectiveYield()) == 0);
+        (this.suppliedEffectiveYield.compareTo(targetTaxLotRequest.getSuppliedEffectiveYield()) == 0) &&
+        Objects.equals(this.washSaleTakeOn, targetTaxLotRequest.washSaleTakeOn);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -516,7 +543,7 @@ public class TargetTaxLotRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy, balance, accruedInterest, suppliedEffectiveYield);
+    return Objects.hash(units, cost, portfolioCost, price, purchaseDate, settlementDate, notionalCost, variationMargin, variationMarginPortfolioCcy, amortisedCost, currentFace, chargeableGainsTakeOn, variationMarginAccrued, variationMarginAccruedPortfolioCcy, balance, accruedInterest, suppliedEffectiveYield, washSaleTakeOn);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -547,6 +574,7 @@ public class TargetTaxLotRequest {
     sb.append("    balance: ").append(toIndentedString(balance)).append("\n");
     sb.append("    accruedInterest: ").append(toIndentedString(accruedInterest)).append("\n");
     sb.append("    suppliedEffectiveYield: ").append(toIndentedString(suppliedEffectiveYield)).append("\n");
+    sb.append("    washSaleTakeOn: ").append(toIndentedString(washSaleTakeOn)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -586,6 +614,7 @@ public class TargetTaxLotRequest {
     openapiFields.add("balance");
     openapiFields.add("accruedInterest");
     openapiFields.add("suppliedEffectiveYield");
+    openapiFields.add("washSaleTakeOn");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -619,6 +648,10 @@ public class TargetTaxLotRequest {
       // validate the optional field `chargeableGainsTakeOn`
       if (jsonObj.get("chargeableGainsTakeOn") != null && !jsonObj.get("chargeableGainsTakeOn").isJsonNull()) {
         ChargeableGainsTakeOn.validateJsonElement(jsonObj.get("chargeableGainsTakeOn"));
+      }
+      // validate the optional field `washSaleTakeOn`
+      if (jsonObj.get("washSaleTakeOn") != null && !jsonObj.get("washSaleTakeOn").isJsonNull()) {
+        WashSaleTakeOn.validateJsonElement(jsonObj.get("washSaleTakeOn"));
       }
   }
 
