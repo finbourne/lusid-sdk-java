@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11246
+  version: 0.11.11249
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -250315,7 +250315,13 @@ components:
             \ amount is null rather than zero. Error may also be set when only the\
             \ report-currency FX lookup failed (see ReportCurrencyAmount), in which\
             \ case the base Amount remains populated and only ReportCurrencyAmount\
-            \ and TradeToReportCurrencyRate are null."
+            \ and TradeToReportCurrencyRate are null. An instrument that could not\
+            \ be valued is one such cashflow, dated on EffectiveAt. When that date\
+            \ is on or before the window start and the range starts on the window\
+            \ start, it is in the first bucket, keeping its date, which can be before\
+            \ the bucket's start; otherwise it is in the bucket holding its date.\
+            \ A failed cashflow that no bucket of the range holds is named in the\
+            \ response's Issues instead."
           nullable: true
           type: string
         reportCurrencyAmount:

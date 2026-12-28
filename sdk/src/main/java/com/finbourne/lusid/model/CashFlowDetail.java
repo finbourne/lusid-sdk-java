@@ -430,7 +430,7 @@ public class CashFlowDetail {
   }
 
    /**
-   * Present when the cashflow could not be valued, for example because of missing market data: the valuation error, matching the CashflowError diagnostic reported by the QueryCashFlows endpoint. In that case the amount is null rather than zero. Error may also be set when only the report-currency FX lookup failed (see ReportCurrencyAmount), in which case the base Amount remains populated and only ReportCurrencyAmount and TradeToReportCurrencyRate are null.
+   * Present when the cashflow could not be valued, for example because of missing market data: the valuation error, matching the CashflowError diagnostic reported by the QueryCashFlows endpoint. In that case the amount is null rather than zero. Error may also be set when only the report-currency FX lookup failed (see ReportCurrencyAmount), in which case the base Amount remains populated and only ReportCurrencyAmount and TradeToReportCurrencyRate are null. An instrument that could not be valued is one such cashflow, dated on EffectiveAt. When that date is on or before the window start and the range starts on the window start, it is in the first bucket, keeping its date, which can be before the bucket&#39;s start; otherwise it is in the bucket holding its date. A failed cashflow that no bucket of the range holds is named in the response&#39;s Issues instead.
    * @return error
   **/
   @jakarta.annotation.Nullable
