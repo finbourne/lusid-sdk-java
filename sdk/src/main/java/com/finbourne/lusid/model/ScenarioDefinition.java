@@ -12,6 +12,7 @@ package com.finbourne.lusid.model;
 
 import java.util.Objects;
 import com.finbourne.lusid.model.LiquidityScheduleRow;
+import com.finbourne.lusid.model.ScenarioCashFlowForecastOverride;
 import com.finbourne.lusid.model.ScenarioCashFlowRule;
 import com.finbourne.lusid.model.ScenarioShiftDefinition;
 import com.google.gson.TypeAdapter;
@@ -90,6 +91,10 @@ public class ScenarioDefinition {
   public static final String SERIALIZED_NAME_LIQUIDITY_SCHEDULE = "liquiditySchedule";
   @SerializedName(SERIALIZED_NAME_LIQUIDITY_SCHEDULE)
   private List<LiquidityScheduleRow> liquiditySchedule;
+
+  public static final String SERIALIZED_NAME_CASH_FLOW_FORECAST_OVERRIDES = "cashFlowForecastOverrides";
+  @SerializedName(SERIALIZED_NAME_CASH_FLOW_FORECAST_OVERRIDES)
+  private List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides;
 
   public ScenarioDefinition() {
   }
@@ -307,6 +312,35 @@ public class ScenarioDefinition {
   }
 
 
+  public ScenarioDefinition cashFlowForecastOverrides(List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides) {
+    
+    this.cashFlowForecastOverrides = cashFlowForecastOverrides;
+    return this;
+  }
+
+  public ScenarioDefinition addCashFlowForecastOverridesItem(ScenarioCashFlowForecastOverride cashFlowForecastOverridesItem) {
+    if (this.cashFlowForecastOverrides == null) {
+      this.cashFlowForecastOverrides = new ArrayList<>();
+    }
+    this.cashFlowForecastOverrides.add(cashFlowForecastOverridesItem);
+    return this;
+  }
+
+   /**
+   * Documents this scenario&#39;s loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given.
+   * @return cashFlowForecastOverrides
+  **/
+  @jakarta.annotation.Nullable
+  public List<ScenarioCashFlowForecastOverride> getCashFlowForecastOverrides() {
+    return cashFlowForecastOverrides;
+  }
+
+
+  public void setCashFlowForecastOverrides(List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides) {
+    this.cashFlowForecastOverrides = cashFlowForecastOverrides;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -325,7 +359,8 @@ public class ScenarioDefinition {
         Objects.equals(this.scenarioType, scenarioDefinition.scenarioType) &&
         Objects.equals(this.shifts, scenarioDefinition.shifts) &&
         Objects.equals(this.cashFlowRules, scenarioDefinition.cashFlowRules) &&
-        Objects.equals(this.liquiditySchedule, scenarioDefinition.liquiditySchedule);
+        Objects.equals(this.liquiditySchedule, scenarioDefinition.liquiditySchedule) &&
+        Objects.equals(this.cashFlowForecastOverrides, scenarioDefinition.cashFlowForecastOverrides);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -334,7 +369,7 @@ public class ScenarioDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts, cashFlowRules, liquiditySchedule);
+    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts, cashFlowRules, liquiditySchedule, cashFlowForecastOverrides);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -357,6 +392,7 @@ public class ScenarioDefinition {
     sb.append("    shifts: ").append(toIndentedString(shifts)).append("\n");
     sb.append("    cashFlowRules: ").append(toIndentedString(cashFlowRules)).append("\n");
     sb.append("    liquiditySchedule: ").append(toIndentedString(liquiditySchedule)).append("\n");
+    sb.append("    cashFlowForecastOverrides: ").append(toIndentedString(cashFlowForecastOverrides)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -388,6 +424,7 @@ public class ScenarioDefinition {
     openapiFields.add("shifts");
     openapiFields.add("cashFlowRules");
     openapiFields.add("liquiditySchedule");
+    openapiFields.add("cashFlowForecastOverrides");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -473,6 +510,20 @@ public class ScenarioDefinition {
           // validate the optional field `liquiditySchedule` (array)
           for (int i = 0; i < jsonArrayliquiditySchedule.size(); i++) {
             LiquidityScheduleRow.validateJsonElement(jsonArrayliquiditySchedule.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("cashFlowForecastOverrides") != null && !jsonObj.get("cashFlowForecastOverrides").isJsonNull()) {
+        JsonArray jsonArraycashFlowForecastOverrides = jsonObj.getAsJsonArray("cashFlowForecastOverrides");
+        if (jsonArraycashFlowForecastOverrides != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("cashFlowForecastOverrides").isJsonArray()) {
+            throw new IllegalArgumentException(String.format("Expected the field `cashFlowForecastOverrides` to be an array in the JSON string but got `%s`", jsonObj.get("cashFlowForecastOverrides").toString()));
+          }
+
+          // validate the optional field `cashFlowForecastOverrides` (array)
+          for (int i = 0; i < jsonArraycashFlowForecastOverrides.size(); i++) {
+            ScenarioCashFlowForecastOverride.validateJsonElement(jsonArraycashFlowForecastOverrides.get(i));
           };
         }
       }

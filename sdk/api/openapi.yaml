@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11249
+  version: 0.11.11259
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -65179,14 +65179,20 @@ paths:
         \ be changed, an inactive NAV type cannot be patched, and NAV types cannot\
         \ be added or removed here. A NAV type that has a Final valuation point can\
         \ still be patched, as it can with PatchFund, and the patch does not change\
-        \ its existing valuation points.\r\nThe behaviour is defined by the JSON Patch\
+        \ its existing valuation points. The taxLotSelectionCostBasis, accountingMethod\
+        \ and amortisationMethod are the exception: once the NAV type has a Final\
+        \ valuation point, each is changed only with an effectiveAt, in a patch of\
+        \ those fields alone. The effectiveAt can be inside a Final period: a Final\
+        \ valuation point keeps its figures and the difference is trued up in the\
+        \ next open valuation point.\r\nThe behaviour is defined by the JSON Patch\
         \ specification.\r\n\r\nCurrently supported fields are: DisplayName, Description,\
         \ ChartOfAccountsId, PostingModuleCodes, CleardownModuleCodes, SettlementConfiguration,\
         \ ValuationRecipeId, HoldingRecipeId, AccountingMethod, SubHoldingKeys, AmortisationMethod,\
         \ TransactionTypeScope, CashGainLossCalculationDate, AmortisationRuleSetId,\
         \ TransactionTemplateScope, TransactionExclusionFilter, PricingBasis, SwingPricing,\
         \ NotionalDealingCostTableId, ValuationTemplateId, ChargeableGainsRegime,\
-        \ LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount."
+        \ LossDeferralRegime, CashCostReliefMethod, AmortisationHorizon, ShareClassClosureResidualAccount,\
+        \ TaxLotSelectionCostBasis."
       operationId: PatchNavType
       parameters:
       - description: The scope of the Fund.
@@ -65223,6 +65229,24 @@ paths:
           pattern: "^[a-zA-Z0-9\\-_]+$"
           type: string
         style: simple
+      - description: "The effective datetime or cut label from which a change to the\
+          \ taxLotSelectionCostBasis, accountingMethod or amortisationMethod applies.\
+          \ Without it such a change applies to the whole history of the NAV type,\
+          \ which is allowed only until the NAV type's first Final valuation point.\
+          \ After that it is required, and those must be the only fields in the patch.\
+          \ Disposals before it keep the lots they relieved and amortisation booked\
+          \ to it is kept. It can be on or before a Final valuation point: that valuation\
+          \ point keeps its figures, and the difference the change makes to its period\
+          \ is trued up in the next open valuation point. No other field of a NAV\
+          \ type can be patched with an effectiveAt."
+        explode: true
+        in: query
+        name: effectiveAt
+        required: false
+        schema:
+          format: dateorcutlabel
+          type: string
+        style: form
       requestBody:
         content:
           application/json-patch+json:
@@ -164670,6 +164694,11 @@ paths:
                   frequency: 1M
                   notice: 5BD
                   fractionPerWindow: 0.25
+                cashFlowForecastOverrides:
+                - documentCode: LiquidityForecast-Downside
+                - documentCode: Redemptions-Stress
+                  scope: TreasuryModels
+                  supplier: Client
             schema:
               $ref: '#/components/schemas/UpsertScenarioRequest'
           application/json:
@@ -164705,6 +164734,11 @@ paths:
                   frequency: 1M
                   notice: 5BD
                   fractionPerWindow: 0.25
+                cashFlowForecastOverrides:
+                - documentCode: LiquidityForecast-Downside
+                - documentCode: Redemptions-Stress
+                  scope: TreasuryModels
+                  supplier: Client
             schema:
               $ref: '#/components/schemas/UpsertScenarioRequest'
           text/json:
@@ -164740,6 +164774,11 @@ paths:
                   frequency: 1M
                   notice: 5BD
                   fractionPerWindow: 0.25
+                cashFlowForecastOverrides:
+                - documentCode: LiquidityForecast-Downside
+                - documentCode: Redemptions-Stress
+                  scope: TreasuryModels
+                  supplier: Client
             schema:
               $ref: '#/components/schemas/UpsertScenarioRequest'
           application/*+json:
@@ -164775,6 +164814,11 @@ paths:
                   frequency: 1M
                   notice: 5BD
                   fractionPerWindow: 0.25
+                cashFlowForecastOverrides:
+                - documentCode: LiquidityForecast-Downside
+                - documentCode: Redemptions-Stress
+                  scope: TreasuryModels
+                  supplier: Client
             schema:
               $ref: '#/components/schemas/UpsertScenarioRequest'
         description: The Scenario to update or insert
@@ -296647,6 +296691,7 @@ components:
           valuationTemplateId:
             code: code
             scope: scope
+          amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           lossDeferralRegime: lossDeferralRegime
           holdingRecipeId:
             code: code
@@ -296664,12 +296709,14 @@ components:
           leaderNavTypeCode: leaderNavTypeCode
           accountingMethod: accountingMethod
           pricingBasis: pricingBasis
+          taxLotSelectionCostBasis: taxLotSelectionCostBasis
           amortisationRuleSetId:
             code: code
             scope: scope
           postingModuleCodes:
           - postingModuleCodes
           - postingModuleCodes
+          accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           transactionTypeScope: transactionTypeScope
           transactionTemplateScope: transactionTemplateScope
           cleardownModuleCodes:
@@ -296679,6 +296726,7 @@ components:
           valuationRecipeId:
             code: code
             scope: scope
+          taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           amortisationHorizon:
             premium: premium
             discount: discount
@@ -296738,6 +296786,7 @@ components:
           valuationTemplateId:
             code: code
             scope: scope
+          amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           lossDeferralRegime: lossDeferralRegime
           holdingRecipeId:
             code: code
@@ -296755,12 +296804,14 @@ components:
           leaderNavTypeCode: leaderNavTypeCode
           accountingMethod: accountingMethod
           pricingBasis: pricingBasis
+          taxLotSelectionCostBasis: taxLotSelectionCostBasis
           amortisationRuleSetId:
             code: code
             scope: scope
           postingModuleCodes:
           - postingModuleCodes
           - postingModuleCodes
+          accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           transactionTypeScope: transactionTypeScope
           transactionTemplateScope: transactionTemplateScope
           cleardownModuleCodes:
@@ -296770,6 +296821,7 @@ components:
           valuationRecipeId:
             code: code
             scope: scope
+          taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           amortisationHorizon:
             premium: premium
             discount: discount
@@ -296796,6 +296848,7 @@ components:
           valuationTemplateId:
             code: code
             scope: scope
+          amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           lossDeferralRegime: lossDeferralRegime
           holdingRecipeId:
             code: code
@@ -296813,12 +296866,14 @@ components:
           leaderNavTypeCode: leaderNavTypeCode
           accountingMethod: accountingMethod
           pricingBasis: pricingBasis
+          taxLotSelectionCostBasis: taxLotSelectionCostBasis
           amortisationRuleSetId:
             code: code
             scope: scope
           postingModuleCodes:
           - postingModuleCodes
           - postingModuleCodes
+          accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           transactionTypeScope: transactionTypeScope
           transactionTemplateScope: transactionTemplateScope
           cleardownModuleCodes:
@@ -296828,6 +296883,7 @@ components:
           valuationRecipeId:
             code: code
             scope: scope
+          taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
           amortisationHorizon:
             premium: premium
             discount: discount
@@ -299346,6 +299402,7 @@ components:
           leaderNavTypeCode: leaderNavTypeCode
           accountingMethod: accountingMethod
           pricingBasis: pricingBasis
+          taxLotSelectionCostBasis: taxLotSelectionCostBasis
           amortisationRuleSetId:
             code: code
             scope: scope
@@ -299431,6 +299488,7 @@ components:
           leaderNavTypeCode: leaderNavTypeCode
           accountingMethod: accountingMethod
           pricingBasis: pricingBasis
+          taxLotSelectionCostBasis: taxLotSelectionCostBasis
           amortisationRuleSetId:
             code: code
             scope: scope
@@ -299487,6 +299545,7 @@ components:
           leaderNavTypeCode: leaderNavTypeCode
           accountingMethod: accountingMethod
           pricingBasis: pricingBasis
+          taxLotSelectionCostBasis: taxLotSelectionCostBasis
           amortisationRuleSetId:
             code: code
             scope: scope
@@ -302074,6 +302133,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -302091,12 +302151,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -302106,6 +302168,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -302165,6 +302228,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -302182,12 +302246,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -302197,6 +302263,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -302223,6 +302290,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -302240,12 +302308,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -302255,6 +302325,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -302664,6 +302735,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -302681,12 +302753,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -302696,6 +302770,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -302755,6 +302830,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -302772,12 +302848,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -302787,6 +302865,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -302813,6 +302892,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -302830,12 +302910,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -302845,6 +302927,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -309650,6 +309733,22 @@ components:
         value:
           code: code
           scenarioType: scenarioType
+          cashFlowForecastOverrides:
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
           displayName: displayName
           scope: scope
           cashFlowRules:
@@ -338865,6 +338964,7 @@ components:
         valuationTemplateId:
           code: code
           scope: scope
+        amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
         lossDeferralRegime: lossDeferralRegime
         holdingRecipeId:
           code: code
@@ -338882,12 +338982,14 @@ components:
         leaderNavTypeCode: leaderNavTypeCode
         accountingMethod: accountingMethod
         pricingBasis: pricingBasis
+        taxLotSelectionCostBasis: taxLotSelectionCostBasis
         amortisationRuleSetId:
           code: code
           scope: scope
         postingModuleCodes:
         - postingModuleCodes
         - postingModuleCodes
+        accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
         transactionTypeScope: transactionTypeScope
         transactionTemplateScope: transactionTemplateScope
         cleardownModuleCodes:
@@ -338897,6 +338999,7 @@ components:
         valuationRecipeId:
           code: code
           scope: scope
+        taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
         amortisationHorizon:
           premium: premium
           discount: discount
@@ -338921,6 +339024,27 @@ components:
           minLength: 1
           nullable: true
           pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        taxLotSelectionCostBasisEffectiveFrom:
+          description: The effective date the Nav Type's tax lot selection cost basis
+            is in force from. Absent when the current basis has been in force since
+            the Nav Type was created. Read-only.
+          format: date-time
+          nullable: true
+          type: string
+        accountingMethodEffectiveFrom:
+          description: The effective date the Nav Type's accounting method is in force
+            from. Absent when the current method has been in force since the Nav Type
+            was created. Read-only.
+          format: date-time
+          nullable: true
+          type: string
+        amortisationMethodEffectiveFrom:
+          description: The effective date the Nav Type's amortisation method is in
+            force from. Absent when the current method has been in force since the
+            Nav Type was created. Read-only.
+          format: date-time
+          nullable: true
           type: string
         code:
           description: The Code for the Nav Type. Must be unique within the Fund.
@@ -338967,12 +339091,17 @@ components:
           $ref: '#/components/schemas/ResourceId'
         accountingMethod:
           description: "Determines the accounting treatment given to the simple position\
-            \ portfolio's tax lots. A non-default value is required. Available values:\
-            \ AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst,\
-            \ ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut,\
-            \ LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency,\
-            \ HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency,\
-            \ MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency."
+            \ portfolio's tax lots. A non-default value is required. Once the Nav\
+            \ Type has a finalised valuation point it is changed only from an effective\
+            \ date, by patching the Nav Type with an effectiveAt: disposals before\
+            \ that date keep the lots they relieved. A finalised valuation point on\
+            \ or after that date keeps its figures, and the difference is trued up\
+            \ in the next open valuation point. A change to or from AverageCost cannot\
+            \ be made from an effective date. Available values: AverageCost, FirstInFirstOut,\
+            \ LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost,\
+            \ ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst,\
+            \ LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency,\
+            \ LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency."
           minLength: 1
           type: string
         subHoldingKeys:
@@ -338990,6 +339119,11 @@ components:
           type: array
         amortisationMethod:
           description: "The amortisation method used by the portfolio for the calculation.\
+            \ Once the Nav Type has a finalised valuation point it is changed only\
+            \ from an effective date, by patching the Nav Type with an effectiveAt:\
+            \ amortisation booked to that date is kept and the new method applies\
+            \ from it. A finalised valuation point on or after that date keeps its\
+            \ figures, and the difference is trued up in the next open valuation point.\
             \ Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate,\
             \ EffectiveYieldSettlementDate."
           minLength: 1
@@ -339109,6 +339243,24 @@ components:
           minLength: 1
           nullable: true
           pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        taxLotSelectionCostBasis:
+          description: "The cost a cost-ranking accounting method (such as HighestCostFirst)\
+            \ ranks tax lots on in the Nav Type's derived portfolios. This can be:\
+            \ Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type\
+            \ follows the tax lot selection cost basis of its portfolio. Until the\
+            \ Nav Type has a finalised valuation point a change applies to its whole\
+            \ history. After that it is changed only from an effective date, by patching\
+            \ the Nav Type with an effectiveAt: disposals before that date keep the\
+            \ lots they relieved, and only disposals on or after it use the new basis.\
+            \ A finalised valuation point on or after the effective date keeps its\
+            \ figures, and the difference is trued up in the next open valuation point.\
+            \ Replacing a whole Nav Type in a Fund patch without this field, or with\
+            \ Default, leaves its basis as it is: to have the Nav Type follow its\
+            \ portfolio again, patch this field of the Nav Type. A Nav Type created\
+            \ before this field existed shows the basis its portfolio had when the\
+            \ Nav Type was created. Available values: Default, Cost, AmortisedCost."
+          nullable: true
           type: string
       required:
       - accountingMethod
@@ -339183,6 +339335,7 @@ components:
         leaderNavTypeCode: leaderNavTypeCode
         accountingMethod: accountingMethod
         pricingBasis: pricingBasis
+        taxLotSelectionCostBasis: taxLotSelectionCostBasis
         amortisationRuleSetId:
           code: code
           scope: scope
@@ -339248,12 +339401,17 @@ components:
           $ref: '#/components/schemas/ResourceId'
         accountingMethod:
           description: "Determines the accounting treatment given to the simple position\
-            \ portfolio's tax lots. A non-default value is required. Available values:\
-            \ AverageCost, FirstInFirstOut, LastInFirstOut, HighestCostFirst, LowestCostFirst,\
-            \ ProRateByUnits, ProRateByCost, ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut,\
-            \ LongTermHighestCostFirst, LongTermHighestCostFirstPortfolioCurrency,\
-            \ HighestCostFirstPortfolioCurrency, LowestCostFirstPortfolioCurrency,\
-            \ MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency."
+            \ portfolio's tax lots. A non-default value is required. Once the Nav\
+            \ Type has a finalised valuation point it is changed only from an effective\
+            \ date, by patching the Nav Type with an effectiveAt: disposals before\
+            \ that date keep the lots they relieved. A finalised valuation point on\
+            \ or after that date keeps its figures, and the difference is trued up\
+            \ in the next open valuation point. A change to or from AverageCost cannot\
+            \ be made from an effective date. Available values: AverageCost, FirstInFirstOut,\
+            \ LastInFirstOut, HighestCostFirst, LowestCostFirst, ProRateByUnits, ProRateByCost,\
+            \ ProRateByCostPortfolioCurrency, IntraDayThenFirstInFirstOut, LongTermHighestCostFirst,\
+            \ LongTermHighestCostFirstPortfolioCurrency, HighestCostFirstPortfolioCurrency,\
+            \ LowestCostFirstPortfolioCurrency, MaximumLossMinimumGain, MaximumLossMinimumGainPortfolioCurrency."
           minLength: 1
           type: string
         subHoldingKeys:
@@ -339271,6 +339429,11 @@ components:
           type: array
         amortisationMethod:
           description: "The amortisation method used by the portfolio for the calculation.\
+            \ Once the Nav Type has a finalised valuation point it is changed only\
+            \ from an effective date, by patching the Nav Type with an effectiveAt:\
+            \ amortisation booked to that date is kept and the new method applies\
+            \ from it. A finalised valuation point on or after that date keeps its\
+            \ figures, and the difference is trued up in the next open valuation point.\
             \ Available values: NoAmortisation, StraightLine, EffectiveYield, StraightLineSettlementDate,\
             \ EffectiveYieldSettlementDate."
           minLength: 1
@@ -339390,6 +339553,24 @@ components:
           minLength: 1
           nullable: true
           pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        taxLotSelectionCostBasis:
+          description: "The cost a cost-ranking accounting method (such as HighestCostFirst)\
+            \ ranks tax lots on in the Nav Type's derived portfolios. This can be:\
+            \ Cost or AmortisedCost. Omit it, or supply Default, and the Nav Type\
+            \ follows the tax lot selection cost basis of its portfolio. Until the\
+            \ Nav Type has a finalised valuation point a change applies to its whole\
+            \ history. After that it is changed only from an effective date, by patching\
+            \ the Nav Type with an effectiveAt: disposals before that date keep the\
+            \ lots they relieved, and only disposals on or after it use the new basis.\
+            \ A finalised valuation point on or after the effective date keeps its\
+            \ figures, and the difference is trued up in the next open valuation point.\
+            \ Replacing a whole Nav Type in a Fund patch without this field, or with\
+            \ Default, leaves its basis as it is: to have the Nav Type follow its\
+            \ portfolio again, patch this field of the Nav Type. A Nav Type created\
+            \ before this field existed shows the basis its portfolio had when the\
+            \ Nav Type was created. Available values: Default, Cost, AmortisedCost."
+          nullable: true
           type: string
       required:
       - accountingMethod
@@ -354445,6 +354626,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -354462,12 +354644,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -354477,6 +354661,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -354536,6 +354721,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -354553,12 +354739,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -354568,6 +354756,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -354594,6 +354783,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -354611,12 +354801,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -354626,6 +354818,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -355035,6 +355228,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -355052,12 +355246,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -355067,6 +355263,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -355126,6 +355323,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -355143,12 +355341,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -355158,6 +355358,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -355184,6 +355385,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -355201,12 +355403,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -355216,6 +355420,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -356690,6 +356895,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -356707,12 +356913,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -356722,6 +356930,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -356781,6 +356990,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -356798,12 +357008,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -356813,6 +357025,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -356839,6 +357052,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -356856,12 +357070,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -356871,6 +357087,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -357280,6 +357497,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -357297,12 +357515,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -357312,6 +357532,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -357371,6 +357592,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -357388,12 +357610,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -357403,6 +357627,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -357429,6 +357654,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -357446,12 +357672,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -357461,6 +357689,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -358007,6 +358236,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -358024,12 +358254,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -358039,6 +358271,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -358098,6 +358331,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -358115,12 +358349,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -358130,6 +358366,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -358156,6 +358393,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -358173,12 +358411,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -358188,6 +358428,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -358597,6 +358838,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -358614,12 +358856,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -358629,6 +358873,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -358688,6 +358933,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -358705,12 +358951,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -358720,6 +358968,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -358746,6 +358995,7 @@ components:
               valuationTemplateId:
                 code: code
                 scope: scope
+              amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               lossDeferralRegime: lossDeferralRegime
               holdingRecipeId:
                 code: code
@@ -358763,12 +359013,14 @@ components:
               leaderNavTypeCode: leaderNavTypeCode
               accountingMethod: accountingMethod
               pricingBasis: pricingBasis
+              taxLotSelectionCostBasis: taxLotSelectionCostBasis
               amortisationRuleSetId:
                 code: code
                 scope: scope
               postingModuleCodes:
               - postingModuleCodes
               - postingModuleCodes
+              accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               transactionTypeScope: transactionTypeScope
               transactionTemplateScope: transactionTemplateScope
               cleardownModuleCodes:
@@ -358778,6 +359030,7 @@ components:
               valuationRecipeId:
                 code: code
                 scope: scope
+              taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
               amortisationHorizon:
                 premium: premium
                 discount: discount
@@ -359118,6 +359371,22 @@ components:
           value:
             code: code
             scenarioType: scenarioType
+            cashFlowForecastOverrides:
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
             displayName: displayName
             scope: scope
             cashFlowRules:
@@ -359282,6 +359551,22 @@ components:
           value:
             code: code
             scenarioType: scenarioType
+            cashFlowForecastOverrides:
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
+            - documentCode: documentCode
+              scope: scope
+              supplier: supplier
             displayName: displayName
             scope: scope
             cashFlowRules:
@@ -395482,6 +395767,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -395499,12 +395785,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -395514,6 +395802,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -395573,6 +395862,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -395590,12 +395880,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -395605,6 +395897,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -395631,6 +395924,7 @@ components:
             valuationTemplateId:
               code: code
               scope: scope
+            amortisationMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             lossDeferralRegime: lossDeferralRegime
             holdingRecipeId:
               code: code
@@ -395648,12 +395942,14 @@ components:
             leaderNavTypeCode: leaderNavTypeCode
             accountingMethod: accountingMethod
             pricingBasis: pricingBasis
+            taxLotSelectionCostBasis: taxLotSelectionCostBasis
             amortisationRuleSetId:
               code: code
               scope: scope
             postingModuleCodes:
             - postingModuleCodes
             - postingModuleCodes
+            accountingMethodEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             transactionTypeScope: transactionTypeScope
             transactionTemplateScope: transactionTemplateScope
             cleardownModuleCodes:
@@ -395663,6 +395959,7 @@ components:
             valuationRecipeId:
               code: code
               scope: scope
+            taxLotSelectionCostBasisEffectiveFrom: 2000-01-23T04:56:07.000+00:00
             amortisationHorizon:
               premium: premium
               discount: discount
@@ -445122,6 +445419,42 @@ components:
       - AbsoluteSum
       - Unity
       type: string
+    ScenarioCashFlowForecastOverride:
+      additionalProperties: false
+      description: "A document a scenario's loaded cash flows are read from on the\
+        \ cash ladder, ahead of the recipe's. A short form of\r\na recipe's result\
+        \ data rule for UnitResult/Valuation/Cashflows: what it leaves out is taken\
+        \ from the recipe's rule."
+      example:
+        documentCode: documentCode
+        scope: scope
+        supplier: supplier
+      properties:
+        documentCode:
+          description: "The code of the document to read loaded cash flows (UnitResult/Valuation/Cashflows)\
+            \ from. 1 to 64 letters, digits, hyphens or underscores."
+          maxLength: 64
+          minLength: 1
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        scope:
+          description: "The scope of the document in the structured result store.\
+            \ When absent, the scope of the recipe's rule for UnitResult/Valuation/Cashflows."
+          maxLength: 256
+          minLength: 1
+          nullable: true
+          pattern: "^[a-zA-Z0-9\\-_]+$"
+          type: string
+        supplier:
+          description: "The supplier of the document, such as Client. When absent,\
+            \ the supplier of the recipe's rule for UnitResult/Valuation/Cashflows."
+          maxLength: 32
+          minLength: 0
+          nullable: true
+          type: string
+      required:
+      - documentCode
+      type: object
     ScenarioCashFlowRule:
       additionalProperties: false
       description: "What a scenario does to the cash flows it matches: a haircut,\
@@ -445217,6 +445550,22 @@ components:
       example:
         code: code
         scenarioType: scenarioType
+        cashFlowForecastOverrides:
+        - documentCode: documentCode
+          scope: scope
+          supplier: supplier
+        - documentCode: documentCode
+          scope: scope
+          supplier: supplier
+        - documentCode: documentCode
+          scope: scope
+          supplier: supplier
+        - documentCode: documentCode
+          scope: scope
+          supplier: supplier
+        - documentCode: documentCode
+          scope: scope
+          supplier: supplier
         displayName: displayName
         scope: scope
         cashFlowRules:
@@ -445418,6 +445767,15 @@ components:
           items:
             $ref: '#/components/schemas/LiquidityScheduleRow'
           maxItems: 200
+          nullable: true
+          type: array
+        cashFlowForecastOverrides:
+          description: "Documents this scenario's loaded cash flows are read from\
+            \ on the cash ladder, in order and ahead of the document the recipe names.\
+            \ At most 10. Empty when not given."
+          items:
+            $ref: '#/components/schemas/ScenarioCashFlowForecastOverride'
+          maxItems: 10
           nullable: true
           type: array
       required:
@@ -489212,6 +489570,22 @@ components:
         scenario:
           code: code
           scenarioType: scenarioType
+          cashFlowForecastOverrides:
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
+          - documentCode: documentCode
+            scope: scope
+            supplier: supplier
           displayName: displayName
           scope: scope
           cashFlowRules:
@@ -492222,7 +492596,14 @@ components:
             \ fund's estimate could not re-split the prepaid management fee periods\
             \ in its year when it was struck, so it was struck on their split as it\
             \ stood and cannot be accepted until they are re-split: correct the cause\
-            \ and strike the estimate again. 'WithholdingTaxReclaimClaimsFlagged':\
+            \ and strike the estimate again. 'LotSettingsChangedSinceStruck': the\
+            \ estimate was struck before a change to the tax lot selection cost basis,\
+            \ accounting method or amortisation method its Nav Type uses up to its\
+            \ date, so its figures are out of date and it cannot be accepted until\
+            \ it is struck again. This is read from the Nav Type alone: where the\
+            \ Nav Type follows its portfolios' cost basis, a change of basis on a\
+            \ portfolio is found only when the estimate is accepted, so an estimate\
+            \ without this diagnostic can still be refused for it. 'WithholdingTaxReclaimClaimsFlagged':\
             \ the fund has withholding tax reclaim claims with a flag at the valuation\
             \ point's effective date, as the claims list shows them when the valuation\
             \ point is accepted. 'WithholdingTaxReclaimClaimsNotChecked': the acceptance\
@@ -492256,10 +492637,10 @@ components:
             \ prepaidRunId, periodStart, periodEnd and transactionIds (the transactions\
             \ changed in the period since its split was written). For 'PrepaidFeeResplitFailed':\
             \ failureType and failureMessage, the cause of the failed re-split. For\
-            \ 'WithholdingTaxReclaimClaimsFlagged': flaggedClaimCount (the claims\
-            \ with one flag or more, each counted once), and for each flag the number\
-            \ of claims that show it, under the flag's name with a lower case first\
-            \ letter, such as expired or cashHeld."
+            \ 'LotSettingsChangedSinceStruck': navTypeCode. For 'WithholdingTaxReclaimClaimsFlagged':\
+            \ flaggedClaimCount (the claims with one flag or more, each counted once),\
+            \ and for each flag the number of claims that show it, under the flag's\
+            \ name with a lower case first letter, such as expired or cashHeld."
           nullable: true
           type: object
       required:

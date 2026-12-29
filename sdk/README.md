@@ -2929,6 +2929,7 @@ Class | Method | HTTP request | Description
  - [RunStandardComplianceV3Request](docs/RunStandardComplianceV3Request.md)
  - [SaveAllocationsRequest](docs/SaveAllocationsRequest.md)
  - [ScalingMethodology](docs/ScalingMethodology.md)
+ - [ScenarioCashFlowForecastOverride](docs/ScenarioCashFlowForecastOverride.md)
  - [ScenarioCashFlowRule](docs/ScenarioCashFlowRule.md)
  - [ScenarioDefinition](docs/ScenarioDefinition.md)
  - [ScenarioDiagnostics](docs/ScenarioDiagnostics.md)
