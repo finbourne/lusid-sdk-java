@@ -100,6 +100,10 @@ public class ComplexBond extends LusidInstrument {
   @SerializedName(SERIALIZED_NAME_ASSET_POOL_IDENTIFIER)
   private String assetPoolIdentifier;
 
+  public static final String SERIALIZED_NAME_POOL_FACTOR_FREQUENCY = "poolFactorFrequency";
+  @SerializedName(SERIALIZED_NAME_POOL_FACTOR_FREQUENCY)
+  private String poolFactorFrequency;
+
   public static final String SERIALIZED_NAME_TRADING_CONVENTIONS = "tradingConventions";
   @SerializedName(SERIALIZED_NAME_TRADING_CONVENTIONS)
   private TradingConventions tradingConventions;
@@ -346,6 +350,27 @@ public class ComplexBond extends LusidInstrument {
   }
 
 
+  public ComplexBond poolFactorFrequency(String poolFactorFrequency) {
+    
+    this.poolFactorFrequency = poolFactorFrequency;
+    return this;
+  }
+
+   /**
+   * Optional. How often the pool factor is applied on an asset-backed bond, as a whole number of months written  like \&quot;1M\&quot;, when that is more often than the bond pays. Each coupon period is cut into sub-periods of this  length. The principal, write-off and deferral flows follow the pool factor of each sub-period, and the coupon  is paid on the average pool factor of the sub-periods weighted by their year fractions. Leave it empty to  apply the pool factor once for each coupon period, as before. Only a fixed rate asset-backed bond with  explicit flow conventions accepts it. Valuation off the holding current face (MbsValuationUsingHoldingCurrentFace) is not supported with it yet.
+   * @return poolFactorFrequency
+  **/
+  @jakarta.annotation.Nullable
+  public String getPoolFactorFrequency() {
+    return poolFactorFrequency;
+  }
+
+
+  public void setPoolFactorFrequency(String poolFactorFrequency) {
+    this.poolFactorFrequency = poolFactorFrequency;
+  }
+
+
   public ComplexBond tradingConventions(TradingConventions tradingConventions) {
     
     this.tradingConventions = tradingConventions;
@@ -408,6 +433,7 @@ public class ComplexBond extends LusidInstrument {
         Objects.equals(this.roundingConventions, complexBond.roundingConventions) &&
         Objects.equals(this.assetBacked, complexBond.assetBacked) &&
         Objects.equals(this.assetPoolIdentifier, complexBond.assetPoolIdentifier) &&
+        Objects.equals(this.poolFactorFrequency, complexBond.poolFactorFrequency) &&
         Objects.equals(this.tradingConventions, complexBond.tradingConventions) &&
         Objects.equals(this.timeZoneConventions, complexBond.timeZoneConventions) &&
         super.equals(o);
@@ -419,7 +445,7 @@ public class ComplexBond extends LusidInstrument {
 
   @Override
   public int hashCode() {
-    return Objects.hash(identifiers, calculationType, schedules, originalIssuePrice, parPerUnit, issueDate, underlying, roundingConventions, assetBacked, assetPoolIdentifier, tradingConventions, timeZoneConventions, super.hashCode());
+    return Objects.hash(identifiers, calculationType, schedules, originalIssuePrice, parPerUnit, issueDate, underlying, roundingConventions, assetBacked, assetPoolIdentifier, poolFactorFrequency, tradingConventions, timeZoneConventions, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -444,6 +470,7 @@ public class ComplexBond extends LusidInstrument {
     sb.append("    roundingConventions: ").append(toIndentedString(roundingConventions)).append("\n");
     sb.append("    assetBacked: ").append(toIndentedString(assetBacked)).append("\n");
     sb.append("    assetPoolIdentifier: ").append(toIndentedString(assetPoolIdentifier)).append("\n");
+    sb.append("    poolFactorFrequency: ").append(toIndentedString(poolFactorFrequency)).append("\n");
     sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
@@ -479,6 +506,7 @@ public class ComplexBond extends LusidInstrument {
     openapiFields.add("roundingConventions");
     openapiFields.add("assetBacked");
     openapiFields.add("assetPoolIdentifier");
+    openapiFields.add("poolFactorFrequency");
     openapiFields.add("tradingConventions");
     openapiFields.add("timeZoneConventions");
 

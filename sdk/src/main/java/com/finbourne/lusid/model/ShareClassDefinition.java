@@ -14,7 +14,6 @@ import java.util.Objects;
 import com.finbourne.lusid.model.Property;
 import com.finbourne.lusid.model.ShareClassRoundingConvention;
 import com.finbourne.lusid.model.SimpleRoundingConvention;
-import com.finbourne.lusid.model.TimeZoneConventions;
 import com.finbourne.lusid.model.TradingConventions;
 import com.finbourne.lusid.model.WhtParameters;
 import com.google.gson.TypeAdapter;
@@ -112,10 +111,6 @@ public class ShareClassDefinition {
   public static final String SERIALIZED_NAME_ROUNDING_CONVENTIONS_UNITS = "roundingConventionsUnits";
   @SerializedName(SERIALIZED_NAME_ROUNDING_CONVENTIONS_UNITS)
   private List<SimpleRoundingConvention> roundingConventionsUnits;
-
-  public static final String SERIALIZED_NAME_TIME_ZONE_CONVENTIONS = "timeZoneConventions";
-  @SerializedName(SERIALIZED_NAME_TIME_ZONE_CONVENTIONS)
-  private TimeZoneConventions timeZoneConventions;
 
   public static final String SERIALIZED_NAME_DISTRIBUTION_PAYMENT_TYPE = "distributionPaymentType";
   @SerializedName(SERIALIZED_NAME_DISTRIBUTION_PAYMENT_TYPE)
@@ -437,27 +432,6 @@ public class ShareClassDefinition {
   }
 
 
-  public ShareClassDefinition timeZoneConventions(TimeZoneConventions timeZoneConventions) {
-    
-    this.timeZoneConventions = timeZoneConventions;
-    return this;
-  }
-
-   /**
-   * Get timeZoneConventions
-   * @return timeZoneConventions
-  **/
-  @jakarta.annotation.Nullable
-  public TimeZoneConventions getTimeZoneConventions() {
-    return timeZoneConventions;
-  }
-
-
-  public void setTimeZoneConventions(TimeZoneConventions timeZoneConventions) {
-    this.timeZoneConventions = timeZoneConventions;
-  }
-
-
   public ShareClassDefinition distributionPaymentType(String distributionPaymentType) {
     
     this.distributionPaymentType = distributionPaymentType;
@@ -544,7 +518,6 @@ public class ShareClassDefinition {
         Objects.equals(this.tradingConventions, shareClassDefinition.tradingConventions) &&
         Objects.equals(this.roundingConventionsPrice, shareClassDefinition.roundingConventionsPrice) &&
         Objects.equals(this.roundingConventionsUnits, shareClassDefinition.roundingConventionsUnits) &&
-        Objects.equals(this.timeZoneConventions, shareClassDefinition.timeZoneConventions) &&
         Objects.equals(this.distributionPaymentType, shareClassDefinition.distributionPaymentType) &&
         Objects.equals(this.hedging, shareClassDefinition.hedging) &&
         Objects.equals(this.whtParameters, shareClassDefinition.whtParameters);
@@ -556,7 +529,7 @@ public class ShareClassDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(instrumentIdentifiers, name, description, shareClassShortCode, launchPrice, launchDate, properties, investorType, distributionType, domCcy, tradingConventions, roundingConventionsPrice, roundingConventionsUnits, timeZoneConventions, distributionPaymentType, hedging, whtParameters);
+    return Objects.hash(instrumentIdentifiers, name, description, shareClassShortCode, launchPrice, launchDate, properties, investorType, distributionType, domCcy, tradingConventions, roundingConventionsPrice, roundingConventionsUnits, distributionPaymentType, hedging, whtParameters);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -583,7 +556,6 @@ public class ShareClassDefinition {
     sb.append("    tradingConventions: ").append(toIndentedString(tradingConventions)).append("\n");
     sb.append("    roundingConventionsPrice: ").append(toIndentedString(roundingConventionsPrice)).append("\n");
     sb.append("    roundingConventionsUnits: ").append(toIndentedString(roundingConventionsUnits)).append("\n");
-    sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("    distributionPaymentType: ").append(toIndentedString(distributionPaymentType)).append("\n");
     sb.append("    hedging: ").append(toIndentedString(hedging)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
@@ -622,7 +594,6 @@ public class ShareClassDefinition {
     openapiFields.add("tradingConventions");
     openapiFields.add("roundingConventionsPrice");
     openapiFields.add("roundingConventionsUnits");
-    openapiFields.add("timeZoneConventions");
     openapiFields.add("distributionPaymentType");
     openapiFields.add("hedging");
     openapiFields.add("whtParameters");
@@ -705,10 +676,6 @@ public class ShareClassDefinition {
             SimpleRoundingConvention.validateJsonElement(jsonArrayroundingConventionsUnits.get(i));
           };
         }
-      }
-      // validate the optional field `timeZoneConventions`
-      if (jsonObj.get("timeZoneConventions") != null && !jsonObj.get("timeZoneConventions").isJsonNull()) {
-        TimeZoneConventions.validateJsonElement(jsonObj.get("timeZoneConventions"));
       }
       if ((jsonObj.get("distributionPaymentType") != null && !jsonObj.get("distributionPaymentType").isJsonNull()) && !jsonObj.get("distributionPaymentType").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `distributionPaymentType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("distributionPaymentType").toString()));

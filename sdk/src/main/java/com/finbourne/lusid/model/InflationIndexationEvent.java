@@ -76,6 +76,10 @@ public class InflationIndexationEvent extends InstrumentEvent {
   @SerializedName(SERIALIZED_NAME_SETTLEMENT_DATE)
   private OffsetDateTime settlementDate;
 
+  public static final String SERIALIZED_NAME_FX_RATE_DATE = "fxRateDate";
+  @SerializedName(SERIALIZED_NAME_FX_RATE_DATE)
+  private OffsetDateTime fxRateDate;
+
   public InflationIndexationEvent() {
     // this.instrumentEventType = this.getClass().getSimpleName();
   }
@@ -206,6 +210,27 @@ public class InflationIndexationEvent extends InstrumentEvent {
   }
 
 
+  public InflationIndexationEvent fxRateDate(OffsetDateTime fxRateDate) {
+    
+    this.fxRateDate = fxRateDate;
+    return this;
+  }
+
+   /**
+   * The date whose FX quotes the rates of the transaction the event books are looked up at. LUSID sets it on the  events it generates when the recipe&#39;s bond lookup pricer reads the index ratio a number of business days after  the valuation date (InflationIndexRatioBusinessDayOffset): it is then the event date moved back that number of  business days on the bond&#39;s payment calendar. When not set, the rates are looked up at the event date. An  upserted event may give it with any offset, on or before the event date; it is normalised to UTC when stored.
+   * @return fxRateDate
+  **/
+  @jakarta.annotation.Nullable
+  public OffsetDateTime getFxRateDate() {
+    return fxRateDate;
+  }
+
+
+  public void setFxRateDate(OffsetDateTime fxRateDate) {
+    this.fxRateDate = fxRateDate;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -222,6 +247,7 @@ public class InflationIndexationEvent extends InstrumentEvent {
         (this.indexRatioBefore.compareTo(inflationIndexationEvent.getIndexRatioBefore()) == 0) &&
         (this.indexedFaceChangePerUnit.compareTo(inflationIndexationEvent.getIndexedFaceChangePerUnit()) == 0) &&
         Objects.equals(this.settlementDate, inflationIndexationEvent.settlementDate) &&
+        Objects.equals(this.fxRateDate, inflationIndexationEvent.fxRateDate) &&
         super.equals(o);
   }
 
@@ -231,7 +257,7 @@ public class InflationIndexationEvent extends InstrumentEvent {
 
   @Override
   public int hashCode() {
-    return Objects.hash(currency, eventDate, indexRatioAfter, indexRatioBefore, indexedFaceChangePerUnit, settlementDate, super.hashCode());
+    return Objects.hash(currency, eventDate, indexRatioAfter, indexRatioBefore, indexedFaceChangePerUnit, settlementDate, fxRateDate, super.hashCode());
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -252,6 +278,7 @@ public class InflationIndexationEvent extends InstrumentEvent {
     sb.append("    indexRatioBefore: ").append(toIndentedString(indexRatioBefore)).append("\n");
     sb.append("    indexedFaceChangePerUnit: ").append(toIndentedString(indexedFaceChangePerUnit)).append("\n");
     sb.append("    settlementDate: ").append(toIndentedString(settlementDate)).append("\n");
+    sb.append("    fxRateDate: ").append(toIndentedString(fxRateDate)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -281,6 +308,7 @@ public class InflationIndexationEvent extends InstrumentEvent {
     openapiFields.add("indexRatioBefore");
     openapiFields.add("indexedFaceChangePerUnit");
     openapiFields.add("settlementDate");
+    openapiFields.add("fxRateDate");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();

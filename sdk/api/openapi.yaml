@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11259
+  version: 0.11.11284
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -257908,6 +257908,21 @@ components:
             minLength: 0
             nullable: true
             type: string
+          poolFactorFrequency:
+            description: "Optional. How often the pool factor is applied on an asset-backed\
+              \ bond, as a whole number of months written\r\nlike \"1M\", when that\
+              \ is more often than the bond pays. Each coupon period is cut into sub-periods\
+              \ of this\r\nlength. The principal, write-off and deferral flows follow\
+              \ the pool factor of each sub-period, and the coupon\r\nis paid on the\
+              \ average pool factor of the sub-periods weighted by their year fractions.\
+              \ Leave it empty to\r\napply the pool factor once for each coupon period,\
+              \ as before. Only a fixed rate asset-backed bond with\r\nexplicit flow\
+              \ conventions accepts it. Valuation off the holding current face (MbsValuationUsingHoldingCurrentFace)\
+              \ is not supported with it yet."
+            maxLength: 10
+            minLength: 0
+            nullable: true
+            type: string
           tradingConventions:
             $ref: '#/components/schemas/TradingConventions'
           timeZoneConventions:
@@ -296528,10 +296543,6 @@ components:
                 effectiveFrom: 2000-01-23T04:56:07.000+00:00
                 key: key
             status: status
-          timeZoneConventions:
-            startOfDay: startOfDay
-            primaryTimeZone: primaryTimeZone
-            primaryMarketOpen: primaryMarketOpen
           name: name
           tradingConventions:
             minimumOrderIncrement: 7.386281948385884
@@ -296639,10 +296650,6 @@ components:
                 effectiveFrom: 2000-01-23T04:56:07.000+00:00
                 key: key
             status: status
-          timeZoneConventions:
-            startOfDay: startOfDay
-            primaryTimeZone: primaryTimeZone
-            primaryMarketOpen: primaryMarketOpen
           name: name
           tradingConventions:
             minimumOrderIncrement: 7.386281948385884
@@ -299276,10 +299283,6 @@ components:
             roundingType: roundingType
           distributionPaymentType: distributionPaymentType
           hedging: hedging
-          timeZoneConventions:
-            startOfDay: startOfDay
-            primaryTimeZone: primaryTimeZone
-            primaryMarketOpen: primaryMarketOpen
           name: name
           tradingConventions:
             minimumOrderIncrement: 7.386281948385884
@@ -299334,10 +299337,6 @@ components:
             roundingType: roundingType
           distributionPaymentType: distributionPaymentType
           hedging: hedging
-          timeZoneConventions:
-            startOfDay: startOfDay
-            primaryTimeZone: primaryTimeZone
-            primaryMarketOpen: primaryMarketOpen
           name: name
           tradingConventions:
             minimumOrderIncrement: 7.386281948385884
@@ -301970,10 +301969,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -302081,10 +302076,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -302572,10 +302563,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -302683,10 +302670,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -315999,6 +315982,18 @@ components:
               \ it is then the date whose ratio the event books. When not set, the\r\
               \nindexation settles on the event date. An upserted event may give it\
               \ with any offset; it is normalised to UTC\r\nwhen stored."
+            format: date-time
+            nullable: true
+            type: string
+          fxRateDate:
+            description: "The date whose FX quotes the rates of the transaction the\
+              \ event books are looked up at. LUSID sets it on the\r\nevents it generates\
+              \ when the recipe's bond lookup pricer reads the index ratio a number\
+              \ of business days after\r\nthe valuation date (InflationIndexRatioBusinessDayOffset):\
+              \ it is then the event date moved back that number of\r\nbusiness days\
+              \ on the bond's payment calendar. When not set, the rates are looked\
+              \ up at the event date. An\r\nupserted event may give it with any offset,\
+              \ on or before the event date; it is normalised to UTC when stored."
             format: date-time
             nullable: true
             type: string
@@ -354463,10 +354458,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -354574,10 +354565,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -355065,10 +355052,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -355176,10 +355159,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -356732,10 +356711,6 @@ components:
                     effectiveFrom: 2000-01-23T04:56:07.000+00:00
                     key: key
                 status: status
-              timeZoneConventions:
-                startOfDay: startOfDay
-                primaryTimeZone: primaryTimeZone
-                primaryMarketOpen: primaryMarketOpen
               name: name
               tradingConventions:
                 minimumOrderIncrement: 7.386281948385884
@@ -356843,10 +356818,6 @@ components:
                     effectiveFrom: 2000-01-23T04:56:07.000+00:00
                     key: key
                 status: status
-              timeZoneConventions:
-                startOfDay: startOfDay
-                primaryTimeZone: primaryTimeZone
-                primaryMarketOpen: primaryMarketOpen
               name: name
               tradingConventions:
                 minimumOrderIncrement: 7.386281948385884
@@ -357334,10 +357305,6 @@ components:
                     effectiveFrom: 2000-01-23T04:56:07.000+00:00
                     key: key
                 status: status
-              timeZoneConventions:
-                startOfDay: startOfDay
-                primaryTimeZone: primaryTimeZone
-                primaryMarketOpen: primaryMarketOpen
               name: name
               tradingConventions:
                 minimumOrderIncrement: 7.386281948385884
@@ -357445,10 +357412,6 @@ components:
                     effectiveFrom: 2000-01-23T04:56:07.000+00:00
                     key: key
                 status: status
-              timeZoneConventions:
-                startOfDay: startOfDay
-                primaryTimeZone: primaryTimeZone
-                primaryMarketOpen: primaryMarketOpen
               name: name
               tradingConventions:
                 minimumOrderIncrement: 7.386281948385884
@@ -358073,10 +358036,6 @@ components:
                     effectiveFrom: 2000-01-23T04:56:07.000+00:00
                     key: key
                 status: status
-              timeZoneConventions:
-                startOfDay: startOfDay
-                primaryTimeZone: primaryTimeZone
-                primaryMarketOpen: primaryMarketOpen
               name: name
               tradingConventions:
                 minimumOrderIncrement: 7.386281948385884
@@ -358184,10 +358143,6 @@ components:
                     effectiveFrom: 2000-01-23T04:56:07.000+00:00
                     key: key
                 status: status
-              timeZoneConventions:
-                startOfDay: startOfDay
-                primaryTimeZone: primaryTimeZone
-                primaryMarketOpen: primaryMarketOpen
               name: name
               tradingConventions:
                 minimumOrderIncrement: 7.386281948385884
@@ -358675,10 +358630,6 @@ components:
                     effectiveFrom: 2000-01-23T04:56:07.000+00:00
                     key: key
                 status: status
-              timeZoneConventions:
-                startOfDay: startOfDay
-                primaryTimeZone: primaryTimeZone
-                primaryMarketOpen: primaryMarketOpen
               name: name
               tradingConventions:
                 minimumOrderIncrement: 7.386281948385884
@@ -358786,10 +358737,6 @@ components:
                     effectiveFrom: 2000-01-23T04:56:07.000+00:00
                     key: key
                 status: status
-              timeZoneConventions:
-                startOfDay: startOfDay
-                primaryTimeZone: primaryTimeZone
-                primaryMarketOpen: primaryMarketOpen
               name: name
               tradingConventions:
                 minimumOrderIncrement: 7.386281948385884
@@ -395604,10 +395551,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -395715,10 +395658,6 @@ components:
                   effectiveFrom: 2000-01-23T04:56:07.000+00:00
                   key: key
               status: status
-            timeZoneConventions:
-              startOfDay: startOfDay
-              primaryTimeZone: primaryTimeZone
-              primaryMarketOpen: primaryMarketOpen
             name: name
             tradingConventions:
               minimumOrderIncrement: 7.386281948385884
@@ -452955,10 +452894,6 @@ components:
               effectiveFrom: 2000-01-23T04:56:07.000+00:00
               key: key
           status: status
-        timeZoneConventions:
-          startOfDay: startOfDay
-          primaryTimeZone: primaryTimeZone
-          primaryMarketOpen: primaryMarketOpen
         name: name
         tradingConventions:
           minimumOrderIncrement: 7.386281948385884
@@ -453064,8 +452999,6 @@ components:
             $ref: '#/components/schemas/SimpleRoundingConvention'
           nullable: true
           type: array
-        timeZoneConventions:
-          $ref: '#/components/schemas/TimeZoneConventions'
         distributionPaymentType:
           description: "The tax treatment applied to distributions. Available values:\
             \ Invalid, Gross, Net."
@@ -453717,10 +453650,6 @@ components:
           roundingType: roundingType
         distributionPaymentType: distributionPaymentType
         hedging: hedging
-        timeZoneConventions:
-          startOfDay: startOfDay
-          primaryTimeZone: primaryTimeZone
-          primaryMarketOpen: primaryMarketOpen
         name: name
         tradingConventions:
           minimumOrderIncrement: 7.386281948385884
@@ -453818,8 +453747,6 @@ components:
             $ref: '#/components/schemas/SimpleRoundingConvention'
           nullable: true
           type: array
-        timeZoneConventions:
-          $ref: '#/components/schemas/TimeZoneConventions'
         distributionPaymentType:
           description: "The tax treatment applied to distributions. Available values:\
             \ Invalid, Gross, Net."
