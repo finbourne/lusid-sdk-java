@@ -12,6 +12,7 @@ package com.finbourne.lusid.model;
 
 import java.util.Objects;
 import com.finbourne.lusid.model.AmortisationHorizon;
+import com.finbourne.lusid.model.AmortisationRecognitionSchedule;
 import com.finbourne.lusid.model.FractionalUnitsTrueUpConfiguration;
 import com.finbourne.lusid.model.InstrumentEventConfiguration;
 import com.finbourne.lusid.model.PortfolioSettlementConfiguration;
@@ -237,6 +238,10 @@ public class CreateTransactionPortfolioRequest {
   public static final String SERIALIZED_NAME_AMORTISATION_HORIZON = "amortisationHorizon";
   @SerializedName(SERIALIZED_NAME_AMORTISATION_HORIZON)
   private AmortisationHorizon amortisationHorizon;
+
+  public static final String SERIALIZED_NAME_AMORTISATION_RECOGNITION_SCHEDULE = "amortisationRecognitionSchedule";
+  @SerializedName(SERIALIZED_NAME_AMORTISATION_RECOGNITION_SCHEDULE)
+  private AmortisationRecognitionSchedule amortisationRecognitionSchedule;
 
   public static final String SERIALIZED_NAME_WHT_PARAMETERS = "whtParameters";
   @SerializedName(SERIALIZED_NAME_WHT_PARAMETERS)
@@ -798,6 +803,27 @@ public class CreateTransactionPortfolioRequest {
   }
 
 
+  public CreateTransactionPortfolioRequest amortisationRecognitionSchedule(AmortisationRecognitionSchedule amortisationRecognitionSchedule) {
+    
+    this.amortisationRecognitionSchedule = amortisationRecognitionSchedule;
+    return this;
+  }
+
+   /**
+   * Get amortisationRecognitionSchedule
+   * @return amortisationRecognitionSchedule
+  **/
+  @jakarta.annotation.Nullable
+  public AmortisationRecognitionSchedule getAmortisationRecognitionSchedule() {
+    return amortisationRecognitionSchedule;
+  }
+
+
+  public void setAmortisationRecognitionSchedule(AmortisationRecognitionSchedule amortisationRecognitionSchedule) {
+    this.amortisationRecognitionSchedule = amortisationRecognitionSchedule;
+  }
+
+
   public CreateTransactionPortfolioRequest whtParameters(WhtParameters whtParameters) {
     
     this.whtParameters = whtParameters;
@@ -875,6 +901,7 @@ public class CreateTransactionPortfolioRequest {
         Objects.equals(this.chargeableGainsRegime, createTransactionPortfolioRequest.chargeableGainsRegime) &&
         Objects.equals(this.lossDeferralRegime, createTransactionPortfolioRequest.lossDeferralRegime) &&
         Objects.equals(this.amortisationHorizon, createTransactionPortfolioRequest.amortisationHorizon) &&
+        Objects.equals(this.amortisationRecognitionSchedule, createTransactionPortfolioRequest.amortisationRecognitionSchedule) &&
         Objects.equals(this.whtParameters, createTransactionPortfolioRequest.whtParameters) &&
         Objects.equals(this.timeZoneConventions, createTransactionPortfolioRequest.timeZoneConventions);
   }
@@ -885,7 +912,7 @@ public class CreateTransactionPortfolioRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(displayName, description, code, created, enablementDate, baseCurrency, corporateActionSourceId, accountingMethod, subHoldingKeys, properties, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, lossDeferralRegime, amortisationHorizon, whtParameters, timeZoneConventions);
+    return Objects.hash(displayName, description, code, created, enablementDate, baseCurrency, corporateActionSourceId, accountingMethod, subHoldingKeys, properties, instrumentScopes, amortisationMethod, transactionTypeScope, cashGainLossCalculationDate, instrumentEventConfiguration, amortisationRuleSetId, taxRuleSetScope, settlementConfiguration, transactionExclusionFilter, taxLotSelectionCostBasis, fractionalUnitsTrueUpConfiguration, holdingsFungibility, chargeableGainsRegime, lossDeferralRegime, amortisationHorizon, amortisationRecognitionSchedule, whtParameters, timeZoneConventions);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -924,6 +951,7 @@ public class CreateTransactionPortfolioRequest {
     sb.append("    chargeableGainsRegime: ").append(toIndentedString(chargeableGainsRegime)).append("\n");
     sb.append("    lossDeferralRegime: ").append(toIndentedString(lossDeferralRegime)).append("\n");
     sb.append("    amortisationHorizon: ").append(toIndentedString(amortisationHorizon)).append("\n");
+    sb.append("    amortisationRecognitionSchedule: ").append(toIndentedString(amortisationRecognitionSchedule)).append("\n");
     sb.append("    whtParameters: ").append(toIndentedString(whtParameters)).append("\n");
     sb.append("    timeZoneConventions: ").append(toIndentedString(timeZoneConventions)).append("\n");
     sb.append("}");
@@ -973,6 +1001,7 @@ public class CreateTransactionPortfolioRequest {
     openapiFields.add("chargeableGainsRegime");
     openapiFields.add("lossDeferralRegime");
     openapiFields.add("amortisationHorizon");
+    openapiFields.add("amortisationRecognitionSchedule");
     openapiFields.add("whtParameters");
     openapiFields.add("timeZoneConventions");
 
@@ -1076,6 +1105,10 @@ public class CreateTransactionPortfolioRequest {
       // validate the optional field `amortisationHorizon`
       if (jsonObj.get("amortisationHorizon") != null && !jsonObj.get("amortisationHorizon").isJsonNull()) {
         AmortisationHorizon.validateJsonElement(jsonObj.get("amortisationHorizon"));
+      }
+      // validate the optional field `amortisationRecognitionSchedule`
+      if (jsonObj.get("amortisationRecognitionSchedule") != null && !jsonObj.get("amortisationRecognitionSchedule").isJsonNull()) {
+        AmortisationRecognitionSchedule.validateJsonElement(jsonObj.get("amortisationRecognitionSchedule"));
       }
       // validate the optional field `whtParameters`
       if (jsonObj.get("whtParameters") != null && !jsonObj.get("whtParameters").isJsonNull()) {

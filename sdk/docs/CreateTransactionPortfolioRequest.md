@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **chargeableGainsRegime** | **String** | The chargeable gains regime the portfolio is elected into. This can be: Default or UkChargeableGains. Defaults to Default if not specified, which means no chargeable gains pooling is applied. Under UkChargeableGains, in-scope holdings (equities, preferred shares, fund share classes and simple instruments) are depleted under the UK chargeable gains rules regardless of the accounting method on the portfolio, transaction or custodian account; other holdings use the portfolio&#39;s accounting method. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UkChargeableGains. | [optional] [default to String]
 **lossDeferralRegime** | **String** | The loss deferral regime the portfolio is elected into. This can be: Default or UsWashSales. Defaults to Default if not specified, which means no loss deferral rule is applied. UsWashSales elects the portfolio into the US wash sale rule, which applies on top of the portfolio&#39;s accounting method. It requires a USD base currency and an accounting method other than AverageCost, cannot be combined with the UkChargeableGains chargeable gains regime, and is only available to domains that have been enabled for it. Supply Default to explicitly reset it; a reset or never-configured regime reads back as absent. Available values: Default, UsWashSales. | [optional] [default to String]
 **amortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
+**amortisationRecognitionSchedule** | [**AmortisationRecognitionSchedule**](AmortisationRecognitionSchedule.md) |  | [optional] [default to AmortisationRecognitionSchedule]
 **whtParameters** | [**WhtParameters**](WhtParameters.md) |  | [optional] [default to WhtParameters]
 **timeZoneConventions** | [**PortfolioTimeZoneConventions**](PortfolioTimeZoneConventions.md) |  | [optional] [default to PortfolioTimeZoneConventions]
 
@@ -63,6 +64,7 @@ FractionalUnitsTrueUpConfiguration FractionalUnitsTrueUpConfiguration = new Frac
 @jakarta.annotation.Nullable String ChargeableGainsRegime = "example ChargeableGainsRegime";
 @jakarta.annotation.Nullable String LossDeferralRegime = "example LossDeferralRegime";
 AmortisationHorizon AmortisationHorizon = new AmortisationHorizon();
+AmortisationRecognitionSchedule AmortisationRecognitionSchedule = new AmortisationRecognitionSchedule();
 WhtParameters WhtParameters = new WhtParameters();
 PortfolioTimeZoneConventions TimeZoneConventions = new PortfolioTimeZoneConventions();
 
@@ -93,6 +95,7 @@ CreateTransactionPortfolioRequest createTransactionPortfolioRequestInstance = ne
     .ChargeableGainsRegime(ChargeableGainsRegime)
     .LossDeferralRegime(LossDeferralRegime)
     .AmortisationHorizon(AmortisationHorizon)
+    .AmortisationRecognitionSchedule(AmortisationRecognitionSchedule)
     .WhtParameters(WhtParameters)
     .TimeZoneConventions(TimeZoneConventions);
 ```

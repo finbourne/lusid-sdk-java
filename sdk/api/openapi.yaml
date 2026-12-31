@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11296
+  version: 0.11.11301
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -191590,8 +191590,8 @@ paths:
         \ AmortisationMethod, TransactionTypeScope, CashGainLossCalculationDate, InstrumentEventConfiguration,\
         \ AmortisationRuleSetId, TaxRuleSetScope, SettlementConfiguration, TransactionExclusionFilter,\
         \ TaxLotSelectionCostBasis, FractionalUnitsTrueUpConfiguration, HoldingsFungibility,\
-        \ ChargeableGainsRegime, LossDeferralRegime, AmortisationHorizon, WhtParameters,\
-        \ TimeZoneConventions."
+        \ ChargeableGainsRegime, LossDeferralRegime, AmortisationHorizon, AmortisationRecognitionSchedule,\
+        \ WhtParameters, TimeZoneConventions."
       operationId: PatchPortfolioDetails
       parameters:
       - description: The scope of the transaction portfolio.
@@ -228254,6 +228254,34 @@ components:
             $ref: '#/components/schemas/RecognisedLotAmortisation'
           nullable: true
           type: array
+      type: object
+    AmortisationRecognitionSchedule:
+      additionalProperties: false
+      description: "The points at which a portfolio recognises the amortisation its\
+        \ holdings accrue. Between two of them a holding\r\nkeeps the amortised cost\
+        \ of the last one, and what it has accrued since is reported as unrecognised.\
+        \ A disposal\r\nrecognises what the units disposed of had accrued. A schedule\
+        \ applies from the effective date it is set at, and\r\na later change leaves\
+        \ the recognition dates before it as they were."
+      example:
+        yearEndMonth: 1
+        referenceDay: referenceDay
+        frequency: frequency
+      properties:
+        frequency:
+          description: "Available values: Continuous, Daily, Weekly, Fortnightly,\
+            \ Monthly, Quarterly, SemiAnnual, Annual, DisposalOnly."
+          nullable: true
+          type: string
+        referenceDay:
+          description: "Available values: Sunday, Monday, Tuesday, Wednesday, Thursday,\
+            \ Friday, Saturday."
+          nullable: true
+          type: string
+        yearEndMonth:
+          format: int32
+          nullable: true
+          type: integer
       type: object
     AmortisationRule:
       additionalProperties: false
@@ -269044,25 +269072,19 @@ components:
         - subHoldingKeys
         transactionExclusionFilter: transactionExclusionFilter
         code: code
-        amortisationRuleSetId:
-          code: code
-          scope: scope
         displayName: displayName
-        created: 2000-01-23T04:56:07.000+00:00
         instrumentScopes:
         - instrumentScopes
-        fractionalUnitsTrueUpConfiguration:
-          nominatedSubHoldingKeyValue: nominatedSubHoldingKeyValue
-          fractionalUnitsHandling: fractionalUnitsHandling
-          nominatedSubHoldingKey: nominatedSubHoldingKey
         description: description
         parentPortfolioId:
           code: code
           scope: scope
-        transactionTypeScope: transactionTypeScope
         lossDeferralRegime: lossDeferralRegime
         holdingsFungibility: holdingsFungibility
-        amortisationMethod: amortisationMethod
+        amortisationRecognitionSchedule:
+          yearEndMonth: 1
+          referenceDay: referenceDay
+          frequency: frequency
         settlementConfiguration:
           cashSettlement:
             calculateInstructionToPortfolioRate: true
@@ -269112,8 +269134,18 @@ components:
         corporateActionSourceId:
           code: code
           scope: scope
-        enablementDate: 2000-01-23T04:56:07.000+00:00
         taxLotSelectionCostBasis: taxLotSelectionCostBasis
+        amortisationRuleSetId:
+          code: code
+          scope: scope
+        created: 2000-01-23T04:56:07.000+00:00
+        fractionalUnitsTrueUpConfiguration:
+          nominatedSubHoldingKeyValue: nominatedSubHoldingKeyValue
+          fractionalUnitsHandling: fractionalUnitsHandling
+          nominatedSubHoldingKey: nominatedSubHoldingKey
+        transactionTypeScope: transactionTypeScope
+        amortisationMethod: amortisationMethod
+        enablementDate: 2000-01-23T04:56:07.000+00:00
         amortisationHorizon:
           premium: premium
           discount: discount
@@ -269288,6 +269320,8 @@ components:
           type: string
         amortisationHorizon:
           $ref: '#/components/schemas/AmortisationHorizon'
+        amortisationRecognitionSchedule:
+          $ref: '#/components/schemas/AmortisationRecognitionSchedule'
         timeZoneConventions:
           $ref: '#/components/schemas/PortfolioTimeZoneConventions'
       required:
@@ -269922,6 +269956,10 @@ components:
           profileType: profileType
           taxCountry: taxCountry
         holdingsFungibility: holdingsFungibility
+        amortisationRecognitionSchedule:
+          yearEndMonth: 1
+          referenceDay: referenceDay
+          frequency: frequency
         fractionalUnitsTrueUpConfiguration:
           nominatedSubHoldingKeyValue: nominatedSubHoldingKeyValue
           fractionalUnitsHandling: fractionalUnitsHandling
@@ -269977,6 +270015,8 @@ components:
           type: string
         amortisationHorizon:
           $ref: '#/components/schemas/AmortisationHorizon'
+        amortisationRecognitionSchedule:
+          $ref: '#/components/schemas/AmortisationRecognitionSchedule'
         whtParameters:
           $ref: '#/components/schemas/WhtParameters'
         timeZoneConventions:
@@ -272808,6 +272848,10 @@ components:
           profileType: profileType
           taxCountry: taxCountry
         holdingsFungibility: holdingsFungibility
+        amortisationRecognitionSchedule:
+          yearEndMonth: 1
+          referenceDay: referenceDay
+          frequency: frequency
         settlementConfiguration:
           cashSettlement:
             calculateInstructionToPortfolioRate: true
@@ -273074,6 +273118,8 @@ components:
           type: string
         amortisationHorizon:
           $ref: '#/components/schemas/AmortisationHorizon'
+        amortisationRecognitionSchedule:
+          $ref: '#/components/schemas/AmortisationRecognitionSchedule'
         whtParameters:
           $ref: '#/components/schemas/WhtParameters'
         timeZoneConventions:
@@ -323456,6 +323502,10 @@ components:
                 scope: scope
               traversalDescription: traversalDescription
             holdingsFungibility: holdingsFungibility
+            amortisationRecognitionSchedule:
+              yearEndMonth: 1
+              referenceDay: referenceDay
+              frequency: frequency
             settlementConfiguration:
               cashSettlement:
                 calculateInstructionToPortfolioRate: true
@@ -323719,6 +323769,10 @@ components:
                 scope: scope
               traversalDescription: traversalDescription
             holdingsFungibility: holdingsFungibility
+            amortisationRecognitionSchedule:
+              yearEndMonth: 1
+              referenceDay: referenceDay
+              frequency: frequency
             settlementConfiguration:
               cashSettlement:
                 calculateInstructionToPortfolioRate: true
@@ -325320,6 +325374,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -381217,6 +381275,10 @@ components:
             scope: scope
           traversalDescription: traversalDescription
         holdingsFungibility: holdingsFungibility
+        amortisationRecognitionSchedule:
+          yearEndMonth: 1
+          referenceDay: referenceDay
+          frequency: frequency
         settlementConfiguration:
           cashSettlement:
             calculateInstructionToPortfolioRate: true
@@ -381521,6 +381583,8 @@ components:
           type: string
         amortisationHorizon:
           $ref: '#/components/schemas/AmortisationHorizon'
+        amortisationRecognitionSchedule:
+          $ref: '#/components/schemas/AmortisationRecognitionSchedule'
         whtParameters:
           $ref: '#/components/schemas/WhtParameters'
         timeZoneConventions:
@@ -382231,6 +382295,10 @@ components:
           profileType: profileType
           taxCountry: taxCountry
         holdingsFungibility: holdingsFungibility
+        amortisationRecognitionSchedule:
+          yearEndMonth: 1
+          referenceDay: referenceDay
+          frequency: frequency
         settlementConfiguration:
           cashSettlement:
             calculateInstructionToPortfolioRate: true
@@ -382469,6 +382537,8 @@ components:
           type: string
         amortisationHorizon:
           $ref: '#/components/schemas/AmortisationHorizon'
+        amortisationRecognitionSchedule:
+          $ref: '#/components/schemas/AmortisationRecognitionSchedule'
         whtParameters:
           $ref: '#/components/schemas/WhtParameters'
         timeZoneConventions:
@@ -382626,6 +382696,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -382888,6 +382962,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -383157,6 +383235,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -386292,6 +386374,10 @@ components:
             scope: scope
           traversalDescription: traversalDescription
         holdingsFungibility: holdingsFungibility
+        amortisationRecognitionSchedule:
+          yearEndMonth: 1
+          referenceDay: referenceDay
+          frequency: frequency
         settlementConfiguration:
           cashSettlement:
             calculateInstructionToPortfolioRate: true
@@ -386589,6 +386675,8 @@ components:
           type: string
         amortisationHorizon:
           $ref: '#/components/schemas/AmortisationHorizon'
+        amortisationRecognitionSchedule:
+          $ref: '#/components/schemas/AmortisationRecognitionSchedule'
         whtParameters:
           $ref: '#/components/schemas/WhtParameters'
         timeZoneConventions:
@@ -386746,6 +386834,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -418373,6 +418465,10 @@ components:
                   scope: scope
                 traversalDescription: traversalDescription
               holdingsFungibility: holdingsFungibility
+              amortisationRecognitionSchedule:
+                yearEndMonth: 1
+                referenceDay: referenceDay
+                frequency: frequency
               settlementConfiguration:
                 cashSettlement:
                   calculateInstructionToPortfolioRate: true
@@ -418636,6 +418732,10 @@ components:
                   scope: scope
                 traversalDescription: traversalDescription
               holdingsFungibility: holdingsFungibility
+              amortisationRecognitionSchedule:
+                yearEndMonth: 1
+                referenceDay: referenceDay
+                frequency: frequency
               settlementConfiguration:
                 cashSettlement:
                   calculateInstructionToPortfolioRate: true
@@ -420187,6 +420287,10 @@ components:
                   scope: scope
                 traversalDescription: traversalDescription
               holdingsFungibility: holdingsFungibility
+              amortisationRecognitionSchedule:
+                yearEndMonth: 1
+                referenceDay: referenceDay
+                frequency: frequency
               settlementConfiguration:
                 cashSettlement:
                   calculateInstructionToPortfolioRate: true
@@ -420450,6 +420554,10 @@ components:
                   scope: scope
                 traversalDescription: traversalDescription
               holdingsFungibility: holdingsFungibility
+              amortisationRecognitionSchedule:
+                yearEndMonth: 1
+                referenceDay: referenceDay
+                frequency: frequency
               settlementConfiguration:
                 cashSettlement:
                   calculateInstructionToPortfolioRate: true
@@ -428871,6 +428979,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -429128,6 +429240,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -466595,6 +466711,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -467256,6 +467376,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -468325,6 +468449,10 @@ components:
               scope: scope
             traversalDescription: traversalDescription
           holdingsFungibility: holdingsFungibility
+          amortisationRecognitionSchedule:
+            yearEndMonth: 1
+            referenceDay: referenceDay
+            frequency: frequency
           settlementConfiguration:
             cashSettlement:
               calculateInstructionToPortfolioRate: true
@@ -484568,6 +484696,10 @@ components:
                     scope: scope
                   traversalDescription: traversalDescription
                 holdingsFungibility: holdingsFungibility
+                amortisationRecognitionSchedule:
+                  yearEndMonth: 1
+                  referenceDay: referenceDay
+                  frequency: frequency
                 settlementConfiguration:
                   cashSettlement:
                     calculateInstructionToPortfolioRate: true
@@ -484831,6 +484963,10 @@ components:
                     scope: scope
                   traversalDescription: traversalDescription
                 holdingsFungibility: holdingsFungibility
+                amortisationRecognitionSchedule:
+                  yearEndMonth: 1
+                  referenceDay: referenceDay
+                  frequency: frequency
                 settlementConfiguration:
                   cashSettlement:
                     calculateInstructionToPortfolioRate: true
