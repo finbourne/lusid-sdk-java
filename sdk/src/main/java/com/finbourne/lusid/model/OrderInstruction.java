@@ -89,10 +89,6 @@ public class OrderInstruction {
   @SerializedName(SERIALIZED_NAME_WEIGHT)
   private java.math.BigDecimal weight;
 
-  public static final String SERIALIZED_NAME_PRICE = "price";
-  @SerializedName(SERIALIZED_NAME_PRICE)
-  private CurrencyAndAmount price;
-
   public static final String SERIALIZED_NAME_INSTRUMENT_SCOPE = "instrumentScope";
   @SerializedName(SERIALIZED_NAME_INSTRUMENT_SCOPE)
   private String instrumentScope;
@@ -287,27 +283,6 @@ public class OrderInstruction {
   }
 
 
-  public OrderInstruction price(CurrencyAndAmount price) {
-    
-    this.price = price;
-    return this;
-  }
-
-   /**
-   * Get price
-   * @return price
-  **/
-  @jakarta.annotation.Nullable
-  public CurrencyAndAmount getPrice() {
-    return price;
-  }
-
-
-  public void setPrice(CurrencyAndAmount price) {
-    this.price = price;
-  }
-
-
   public OrderInstruction instrumentScope(String instrumentScope) {
     
     this.instrumentScope = instrumentScope;
@@ -480,7 +455,6 @@ public class OrderInstruction {
         Objects.equals(this.instrumentIdentifiers, orderInstruction.instrumentIdentifiers) &&
         (this.quantity.compareTo(orderInstruction.getQuantity()) == 0) &&
         (this.weight.compareTo(orderInstruction.getWeight()) == 0) &&
-        Objects.equals(this.price, orderInstruction.price) &&
         Objects.equals(this.instrumentScope, orderInstruction.instrumentScope) &&
         Objects.equals(this.lusidInstrumentId, orderInstruction.lusidInstrumentId) &&
         Objects.equals(this.version, orderInstruction.version) &&
@@ -496,7 +470,7 @@ public class OrderInstruction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdDate, properties, portfolioId, instrumentIdentifiers, quantity, weight, price, instrumentScope, lusidInstrumentId, version, dataModelMembership, amount, instructionType, links);
+    return Objects.hash(id, createdDate, properties, portfolioId, instrumentIdentifiers, quantity, weight, instrumentScope, lusidInstrumentId, version, dataModelMembership, amount, instructionType, links);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -517,7 +491,6 @@ public class OrderInstruction {
     sb.append("    instrumentIdentifiers: ").append(toIndentedString(instrumentIdentifiers)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
-    sb.append("    price: ").append(toIndentedString(price)).append("\n");
     sb.append("    instrumentScope: ").append(toIndentedString(instrumentScope)).append("\n");
     sb.append("    lusidInstrumentId: ").append(toIndentedString(lusidInstrumentId)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
@@ -554,7 +527,6 @@ public class OrderInstruction {
     openapiFields.add("instrumentIdentifiers");
     openapiFields.add("quantity");
     openapiFields.add("weight");
-    openapiFields.add("price");
     openapiFields.add("instrumentScope");
     openapiFields.add("lusidInstrumentId");
     openapiFields.add("version");
@@ -595,10 +567,6 @@ public class OrderInstruction {
       // validate the optional field `portfolioId`
       if (jsonObj.get("portfolioId") != null && !jsonObj.get("portfolioId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("portfolioId"));
-      }
-      // validate the optional field `price`
-      if (jsonObj.get("price") != null && !jsonObj.get("price").isJsonNull()) {
-        CurrencyAndAmount.validateJsonElement(jsonObj.get("price"));
       }
       if ((jsonObj.get("instrumentScope") != null && !jsonObj.get("instrumentScope").isJsonNull()) && !jsonObj.get("instrumentScope").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `instrumentScope` to be a primitive type in the JSON string but got `%s`", jsonObj.get("instrumentScope").toString()));

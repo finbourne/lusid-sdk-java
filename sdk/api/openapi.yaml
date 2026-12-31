@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11284
+  version: 0.11.11296
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -343112,9 +343112,6 @@ components:
           code: code
           scope: scope
         instructionType: instructionType
-        price:
-          amount: 0.8008281904610115
-          currency: currency
         links:
         - method: method
           description: description
@@ -343191,8 +343188,6 @@ components:
           format: double
           nullable: true
           type: number
-        price:
-          $ref: '#/components/schemas/CurrencyAndAmount'
         instrumentScope:
           description: The scope in which the instrument lies
           nullable: true
@@ -343236,9 +343231,6 @@ components:
           scope: scope
         quantity: 0.8008281904610115
         instructionType: instructionType
-        price:
-          amount: 0.8008281904610115
-          currency: currency
         weight: 6.027456183070403
         instrumentIdentifiers:
           key: instrumentIdentifiers
@@ -343287,8 +343279,6 @@ components:
           format: double
           nullable: true
           type: number
-        price:
-          $ref: '#/components/schemas/CurrencyAndAmount'
         properties:
           additionalProperties:
             $ref: '#/components/schemas/PerpetualProperty'
@@ -343323,9 +343313,6 @@ components:
             scope: scope
           quantity: 0.8008281904610115
           instructionType: instructionType
-          price:
-            amount: 0.8008281904610115
-            currency: currency
           weight: 6.027456183070403
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -343357,9 +343344,6 @@ components:
             scope: scope
           quantity: 0.8008281904610115
           instructionType: instructionType
-          price:
-            amount: 0.8008281904610115
-            currency: currency
           weight: 6.027456183070403
           instrumentIdentifiers:
             key: instrumentIdentifiers
@@ -364029,9 +364013,6 @@ components:
             code: code
             scope: scope
           instructionType: instructionType
-          price:
-            amount: 0.8008281904610115
-            currency: currency
           links:
           - method: method
             description: description
@@ -364104,9 +364085,6 @@ components:
             code: code
             scope: scope
           instructionType: instructionType
-          price:
-            amount: 0.8008281904610115
-            currency: currency
           links:
           - method: method
             description: description
@@ -424387,9 +424365,6 @@ components:
             code: code
             scope: scope
           instructionType: instructionType
-          price:
-            amount: 0.8008281904610115
-            currency: currency
           links:
           - method: method
             description: description
@@ -424462,9 +424437,6 @@ components:
             code: code
             scope: scope
           instructionType: instructionType
-          price:
-            amount: 0.8008281904610115
-            currency: currency
           links:
           - method: method
             description: description

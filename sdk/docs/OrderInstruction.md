@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **instrumentIdentifiers** | **Map&lt;String, String&gt;** | The instrument ordered. | [default to Map<String, String>]
 **quantity** | **java.math.BigDecimal** | The quantity of given instrument. | [optional] [default to java.math.BigDecimal]
 **weight** | **java.math.BigDecimal** | The proportion of the total portfolio value. | [optional] [default to java.math.BigDecimal]
-**price** | [**CurrencyAndAmount**](CurrencyAndAmount.md) |  | [optional] [default to CurrencyAndAmount]
 **instrumentScope** | **String** | The scope in which the instrument lies | [optional] [default to String]
 **lusidInstrumentId** | **String** | The LUSID instrument id for the instrument ordered. | [optional] [default to String]
 **version** | [**Version**](Version.md) |  | [optional] [default to Version]
@@ -34,7 +33,6 @@ ResourceId PortfolioId = new ResourceId();
 Map<String, String> InstrumentIdentifiers = new Map<String, String>();
 @jakarta.annotation.Nullable java.math.BigDecimal Quantity = new java.math.BigDecimal("100.00");
 @jakarta.annotation.Nullable java.math.BigDecimal Weight = new java.math.BigDecimal("100.00");
-CurrencyAndAmount Price = new CurrencyAndAmount();
 @jakarta.annotation.Nullable String InstrumentScope = "example InstrumentScope";
 @jakarta.annotation.Nullable String LusidInstrumentId = "example LusidInstrumentId";
 Version Version = new Version();
@@ -52,7 +50,6 @@ OrderInstruction orderInstructionInstance = new OrderInstruction()
     .InstrumentIdentifiers(InstrumentIdentifiers)
     .Quantity(Quantity)
     .Weight(Weight)
-    .Price(Price)
     .InstrumentScope(InstrumentScope)
     .LusidInstrumentId(LusidInstrumentId)
     .Version(Version)

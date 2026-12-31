@@ -80,10 +80,6 @@ public class OrderInstructionRequest {
   @SerializedName(SERIALIZED_NAME_WEIGHT)
   private java.math.BigDecimal weight;
 
-  public static final String SERIALIZED_NAME_PRICE = "price";
-  @SerializedName(SERIALIZED_NAME_PRICE)
-  private CurrencyAndAmount price;
-
   public static final String SERIALIZED_NAME_PROPERTIES = "properties";
   @SerializedName(SERIALIZED_NAME_PROPERTIES)
   private Map<String, PerpetualProperty> properties;
@@ -233,27 +229,6 @@ public class OrderInstructionRequest {
   }
 
 
-  public OrderInstructionRequest price(CurrencyAndAmount price) {
-    
-    this.price = price;
-    return this;
-  }
-
-   /**
-   * Get price
-   * @return price
-  **/
-  @jakarta.annotation.Nullable
-  public CurrencyAndAmount getPrice() {
-    return price;
-  }
-
-
-  public void setPrice(CurrencyAndAmount price) {
-    this.price = price;
-  }
-
-
   public OrderInstructionRequest properties(Map<String, PerpetualProperty> properties) {
     
     this.properties = properties;
@@ -341,7 +316,6 @@ public class OrderInstructionRequest {
         Objects.equals(this.instrumentIdentifiers, orderInstructionRequest.instrumentIdentifiers) &&
         (this.quantity.compareTo(orderInstructionRequest.getQuantity()) == 0) &&
         (this.weight.compareTo(orderInstructionRequest.getWeight()) == 0) &&
-        Objects.equals(this.price, orderInstructionRequest.price) &&
         Objects.equals(this.properties, orderInstructionRequest.properties) &&
         Objects.equals(this.amount, orderInstructionRequest.amount) &&
         Objects.equals(this.instructionType, orderInstructionRequest.instructionType);
@@ -353,7 +327,7 @@ public class OrderInstructionRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, createdDate, portfolioId, instrumentIdentifiers, quantity, weight, price, properties, amount, instructionType);
+    return Objects.hash(id, createdDate, portfolioId, instrumentIdentifiers, quantity, weight, properties, amount, instructionType);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -373,7 +347,6 @@ public class OrderInstructionRequest {
     sb.append("    instrumentIdentifiers: ").append(toIndentedString(instrumentIdentifiers)).append("\n");
     sb.append("    quantity: ").append(toIndentedString(quantity)).append("\n");
     sb.append("    weight: ").append(toIndentedString(weight)).append("\n");
-    sb.append("    price: ").append(toIndentedString(price)).append("\n");
     sb.append("    properties: ").append(toIndentedString(properties)).append("\n");
     sb.append("    amount: ").append(toIndentedString(amount)).append("\n");
     sb.append("    instructionType: ").append(toIndentedString(instructionType)).append("\n");
@@ -405,7 +378,6 @@ public class OrderInstructionRequest {
     openapiFields.add("instrumentIdentifiers");
     openapiFields.add("quantity");
     openapiFields.add("weight");
-    openapiFields.add("price");
     openapiFields.add("properties");
     openapiFields.add("amount");
     openapiFields.add("instructionType");
@@ -441,10 +413,6 @@ public class OrderInstructionRequest {
       // validate the optional field `portfolioId`
       if (jsonObj.get("portfolioId") != null && !jsonObj.get("portfolioId").isJsonNull()) {
         ResourceId.validateJsonElement(jsonObj.get("portfolioId"));
-      }
-      // validate the optional field `price`
-      if (jsonObj.get("price") != null && !jsonObj.get("price").isJsonNull()) {
-        CurrencyAndAmount.validateJsonElement(jsonObj.get("price"));
       }
       // validate the optional field `amount`
       if (jsonObj.get("amount") != null && !jsonObj.get("amount").isJsonNull()) {
