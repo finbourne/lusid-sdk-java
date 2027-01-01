@@ -438,6 +438,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**getTaxSyncStatus**](docs/FundsApi.md#gettaxsyncstatus) | **GET** /api/funds/{scope}/{code}/tax/sync | [EARLY ACCESS] GetTaxSyncStatus: [EARLY ACCESS] GetTaxSyncStatus: Get the tax sync position of each portfolio in a Fund.
 *FundsApi* | [**getTaxTakeOnReconciliation**](docs/FundsApi.md#gettaxtakeonreconciliation) | **GET** /api/funds/{scope}/{code}/tax/take-on/reconciliation | [EARLY ACCESS] GetTaxTakeOnReconciliation: [EARLY ACCESS] GetTaxTakeOnReconciliation: Reconcile the chargeable gains take-on of a Fund or company.
 *FundsApi* | [**getTaxTakeOnReconciliationCheck**](docs/FundsApi.md#gettaxtakeonreconciliationcheck) | **GET** /api/funds/{scope}/{code}/tax/take-on/reconciliation/checks/{checkId} | [EARLY ACCESS] GetTaxTakeOnReconciliationCheck: [EARLY ACCESS] GetTaxTakeOnReconciliationCheck: Drill into one check of the take-on reconciliation.
+*FundsApi* | [**getTaxTakeOnStatus**](docs/FundsApi.md#gettaxtakeonstatus) | **GET** /api/funds/{scope}/{code}/tax/take-on/status | [EARLY ACCESS] GetTaxTakeOnStatus: [EARLY ACCESS] GetTaxTakeOnStatus: Get how far the chargeable gains take-on of a Fund or company has got.
 *FundsApi* | [**getValuationForFund**](docs/FundsApi.md#getvaluationforfund) | **POST** /api/funds/{scope}/{code}/$valuation | [EARLY ACCESS] GetValuationForFund: Perform valuation for a Fund.
 *FundsApi* | [**getValuationPointData**](docs/FundsApi.md#getvaluationpointdata) | **POST** /api/funds/{scope}/{code}/valuationpoints/$query | [EARLY ACCESS] GetValuationPointData: Get Valuation Point Data for a Fund.
 *FundsApi* | [**getValuationPointJournalEntryLines**](docs/FundsApi.md#getvaluationpointjournalentrylines) | **POST** /api/funds/{scope}/{code}/valuationpoints/journalentrylines/$query | [EARLY ACCESS] GetValuationPointJournalEntryLines: Get the Journal Entry Lines for the given Fund.
@@ -477,6 +478,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**queryCashStatementLocalCurrency**](docs/FundsApi.md#querycashstatementlocalcurrency) | **POST** /api/funds/{scope}/{code}/valuationpoints/cashstatementlocalcurrency/$query | [EARLY ACCESS] QueryCashStatementLocalCurrency: [EXPERIMENTAL] QueryCashStatementLocalCurrency: Query the local-currency cash statement for a Fund valuation point.
 *FundsApi* | [**reactivateNavTypes**](docs/FundsApi.md#reactivatenavtypes) | **POST** /api/funds/{scope}/{code}/reactivateNavTypes | [EXPERIMENTAL] ReactivateNavTypes: [EXPERIMENTAL] ReactivateNavTypes: Reactivate previously deactivated NAV types on a Fund.
 *FundsApi* | [**recalculateApportionmentFactors**](docs/FundsApi.md#recalculateapportionmentfactors) | **POST** /api/funds/{scope}/{code}/valuationpoints/{valuationPointCode}/$recalculateapportionmentfactors | [EXPERIMENTAL] RecalculateApportionmentFactors: Recalculates the apportionment factors for the period after the Fund's last Final Valuation Point.
+*FundsApi* | [**reopenTaxTakeOn**](docs/FundsApi.md#reopentaxtakeon) | **POST** /api/funds/{scope}/{code}/tax/take-on/reopen | [EARLY ACCESS] ReopenTaxTakeOn: [EARLY ACCESS] ReopenTaxTakeOn: Reopen a signed-off chargeable gains take-on.
 *FundsApi* | [**replacePartnerAllocationTable**](docs/FundsApi.md#replacepartnerallocationtable) | **PUT** /api/funds/{scope}/{code}/partnerallocationtables/{tableCode} | [EARLY ACCESS] ReplacePartnerAllocationTable: [EXPERIMENTAL] ReplacePartnerAllocationTable: Replace the content of a partner allocation table.
 *FundsApi* | [**reseedFacilityBalance**](docs/FundsApi.md#reseedfacilitybalance) | **POST** /api/funds/{scope}/{code}/facilities/{facilityCode}/$reseed | [EARLY ACCESS] ReseedFacilityBalance: [EARLY ACCESS] ReseedFacilityBalance: Re-seed a Facility's balance from its booked draws and repayments.
 *FundsApi* | [**resplitPrepaidManagementFees**](docs/FundsApi.md#resplitprepaidmanagementfees) | **POST** /api/funds/{scope}/{code}/fees/$resplit | [EARLY ACCESS] ResplitPrepaidManagementFees: [EXPERIMENTAL] ResplitPrepaidManagementFees: Re-split the Fund's prepaid management fee periods.
@@ -487,6 +489,7 @@ Class | Method | HTTP request | Description
 *FundsApi* | [**setHoldingsForFund**](docs/FundsApi.md#setholdingsforfund) | **PUT** /api/funds/{scope}/{code}/holdings | [EXPERIMENTAL] SetHoldingsForFund: Set holdings for a Fund.
 *FundsApi* | [**setHoldingsForNavTypesForFund**](docs/FundsApi.md#setholdingsfornavtypesforfund) | **PUT** /api/funds/{scope}/{code}/navtypes/holdings | [EXPERIMENTAL] SetHoldingsForNavTypesForFund: [EXPERIMENTAL] SetHoldingsForNavTypesForFund: Set holdings for multiple NAV types of a Fund.
 *FundsApi* | [**setShareClassInstruments**](docs/FundsApi.md#setshareclassinstruments) | **PUT** /api/funds/{scope}/{code}/shareclasses | [EARLY ACCESS] SetShareClassInstruments: Set the ShareClass Instruments on a Fund.
+*FundsApi* | [**signOffTaxTakeOn**](docs/FundsApi.md#signofftaxtakeon) | **POST** /api/funds/{scope}/{code}/tax/take-on/sign-off | [EARLY ACCESS] SignOffTaxTakeOn: [EARLY ACCESS] SignOffTaxTakeOn: Sign off the chargeable gains take-on of a Fund or company.
 *FundsApi* | [**updateFacility**](docs/FundsApi.md#updatefacility) | **PUT** /api/funds/{scope}/{code}/facilities/{facilityCode} | [EARLY ACCESS] UpdateFacility: [EARLY ACCESS] UpdateFacility: Update a Facility.
 *FundsApi* | [**updateValuationPoint**](docs/FundsApi.md#updatevaluationpoint) | **PUT** /api/funds/{scope}/{code}/valuationpoints | [EARLY ACCESS] UpdateValuationPoint: Update a Valuation Point.
 *FundsApi* | [**upsertBookmark**](docs/FundsApi.md#upsertbookmark) | **POST** /api/funds/{scope}/{code}/bookmarks | [EARLY ACCESS] UpsertBookmark: Upsert a bookmark.
@@ -3138,8 +3141,13 @@ Class | Method | HTTP request | Description
  - [TaxTakeOnCheckResponse](docs/TaxTakeOnCheckResponse.md)
  - [TaxTakeOnCheckRow](docs/TaxTakeOnCheckRow.md)
  - [TaxTakeOnCheckSummary](docs/TaxTakeOnCheckSummary.md)
+ - [TaxTakeOnHistoryEntry](docs/TaxTakeOnHistoryEntry.md)
  - [TaxTakeOnLoadedRecord](docs/TaxTakeOnLoadedRecord.md)
  - [TaxTakeOnReconciliationResponse](docs/TaxTakeOnReconciliationResponse.md)
+ - [TaxTakeOnReopenRequest](docs/TaxTakeOnReopenRequest.md)
+ - [TaxTakeOnSignOffDetails](docs/TaxTakeOnSignOffDetails.md)
+ - [TaxTakeOnSignOffRequest](docs/TaxTakeOnSignOffRequest.md)
+ - [TaxTakeOnStatusResponse](docs/TaxTakeOnStatusResponse.md)
  - [TaxpayerScope](docs/TaxpayerScope.md)
  - [TaxpayerScopeTaxYearEnd](docs/TaxpayerScopeTaxYearEnd.md)
  - [TemplateField](docs/TemplateField.md)

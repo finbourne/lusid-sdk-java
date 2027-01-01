@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **taxLotSelectionCostBasisEffectiveFrom** | [**OffsetDateTime**](OffsetDateTime.md) | The effective date the Nav Type&#39;s tax lot selection cost basis is in force from. Absent when the current basis has been in force since the Nav Type was created. Read-only. | [optional] [default to OffsetDateTime]
 **accountingMethodEffectiveFrom** | [**OffsetDateTime**](OffsetDateTime.md) | The effective date the Nav Type&#39;s accounting method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. | [optional] [default to OffsetDateTime]
 **amortisationMethodEffectiveFrom** | [**OffsetDateTime**](OffsetDateTime.md) | The effective date the Nav Type&#39;s amortisation method is in force from. Absent when the current method has been in force since the Nav Type was created. Read-only. | [optional] [default to OffsetDateTime]
+**appliedAmortisationHorizon** | [**AmortisationHorizon**](AmortisationHorizon.md) |  | [optional] [default to AmortisationHorizon]
 **code** | **String** | The Code for the Nav Type. Must be unique within the Fund. | [optional] [default to String]
 **displayName** | **String** | The Display Name for the Nav Type. Must be unique within the Fund. | [optional] [default to String]
 **description** | **String** | The Description for the Nav Type. | [optional] [default to String]
@@ -49,6 +50,7 @@ String Status = "example Status";
 @jakarta.annotation.Nullable OffsetDateTime TaxLotSelectionCostBasisEffectiveFrom = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime AccountingMethodEffectiveFrom = OffsetDateTime.now();
 @jakarta.annotation.Nullable OffsetDateTime AmortisationMethodEffectiveFrom = OffsetDateTime.now();
+AmortisationHorizon AppliedAmortisationHorizon = new AmortisationHorizon();
 @jakarta.annotation.Nullable String Code = "example Code";
 @jakarta.annotation.Nullable String DisplayName = "example DisplayName";
 @jakarta.annotation.Nullable String Description = "example Description";
@@ -85,6 +87,7 @@ NavType navTypeInstance = new NavType()
     .TaxLotSelectionCostBasisEffectiveFrom(TaxLotSelectionCostBasisEffectiveFrom)
     .AccountingMethodEffectiveFrom(AccountingMethodEffectiveFrom)
     .AmortisationMethodEffectiveFrom(AmortisationMethodEffectiveFrom)
+    .AppliedAmortisationHorizon(AppliedAmortisationHorizon)
     .Code(Code)
     .DisplayName(DisplayName)
     .Description(Description)

@@ -125,6 +125,9 @@ import com.finbourne.lusid.model.TaxReturnTransitionRequest;
 import com.finbourne.lusid.model.TaxSyncStatus;
 import com.finbourne.lusid.model.TaxTakeOnCheckResponse;
 import com.finbourne.lusid.model.TaxTakeOnReconciliationResponse;
+import com.finbourne.lusid.model.TaxTakeOnReopenRequest;
+import com.finbourne.lusid.model.TaxTakeOnSignOffRequest;
+import com.finbourne.lusid.model.TaxTakeOnStatusResponse;
 import com.finbourne.lusid.model.UpdateValuationPointRequest;
 import com.finbourne.lusid.model.UpsertExternalDealingEstimatesRequest;
 import com.finbourne.lusid.model.UpsertExternalDealingEstimatesResponse;
@@ -17436,6 +17439,277 @@ public class FundsApi {
     public APIgetTaxTakeOnReconciliationCheckRequest getTaxTakeOnReconciliationCheck(String scope, String code, String checkId) {
         return new APIgetTaxTakeOnReconciliationCheckRequest(scope, code, checkId);
     }
+    private okhttp3.Call getTaxTakeOnStatusCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback) throws ApiException {
+        return getTaxTakeOnStatusCall(scope, code, effectiveAt, asAt,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call getTaxTakeOnStatusCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/take-on/status"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        if (effectiveAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("effectiveAt", effectiveAt));
+        }
+
+        if (asAt != null) {
+            localVarQueryParams.addAll(localVarApiClient.parameterToPair("asAt", asAt));
+        }
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "GET", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTaxTakeOnStatusValidateBeforeCall(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling getTaxTakeOnStatus(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling getTaxTakeOnStatus(Async)");
+        }
+
+        return getTaxTakeOnStatusCall(scope, code, effectiveAt, asAt, _callback, opts);
+
+    }
+
+
+    private ApiResponse<TaxTakeOnStatusResponse> getTaxTakeOnStatusWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt) throws ApiException {
+        okhttp3.Call localVarCall = getTaxTakeOnStatusValidateBeforeCall(scope, code, effectiveAt, asAt, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<TaxTakeOnStatusResponse> getTaxTakeOnStatusWithHttpInfo(String scope, String code, String effectiveAt, OffsetDateTime asAt, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = getTaxTakeOnStatusValidateBeforeCall(scope, code, effectiveAt, asAt, null, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call getTaxTakeOnStatusAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback<TaxTakeOnStatusResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTaxTakeOnStatusValidateBeforeCall(scope, code, effectiveAt, asAt, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call getTaxTakeOnStatusAsync(String scope, String code, String effectiveAt, OffsetDateTime asAt, final ApiCallback<TaxTakeOnStatusResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = getTaxTakeOnStatusValidateBeforeCall(scope, code, effectiveAt, asAt, _callback, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIgetTaxTakeOnStatusRequest {
+        private final String scope;
+        private final String code;
+        private String effectiveAt;
+        private OffsetDateTime asAt;
+
+        private APIgetTaxTakeOnStatusRequest(String scope, String code) {
+            this.scope = scope;
+            this.code = code;
+        }
+
+        /**
+         * Set effectiveAt
+         * @param effectiveAt The effective datetime or cut label of the take-on date. Defaults to the current LUSID system datetime if not specified. (optional)
+         * @return APIgetTaxTakeOnStatusRequest
+         */
+        public APIgetTaxTakeOnStatusRequest effectiveAt(String effectiveAt) {
+            this.effectiveAt = effectiveAt;
+            return this;
+        }
+
+        /**
+         * Set asAt
+         * @param asAt The asAt datetime at which to read the status. Defaults to returning the latest version if not specified. (optional)
+         * @return APIgetTaxTakeOnStatusRequest
+         */
+        public APIgetTaxTakeOnStatusRequest asAt(OffsetDateTime asAt) {
+            this.asAt = asAt;
+            return this;
+        }
+
+        /**
+         * Build call for getTaxTakeOnStatus
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return getTaxTakeOnStatusCall(scope, code, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getTaxTakeOnStatus request
+         * @return TaxTakeOnStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnStatusResponse execute() throws ApiException {
+            ApiResponse<TaxTakeOnStatusResponse> localVarResp = getTaxTakeOnStatusWithHttpInfo(scope, code, effectiveAt, asAt);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxTakeOnStatus request. Use any specified configuration options to override any other configuration for this request only.
+         * @return TaxTakeOnStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnStatusResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<TaxTakeOnStatusResponse> localVarResp = getTaxTakeOnStatusWithHttpInfo(scope, code, effectiveAt, asAt, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute getTaxTakeOnStatus request with HTTP info returned
+         * @return ApiResponse&lt;TaxTakeOnStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnStatusResponse> executeWithHttpInfo() throws ApiException {
+            return getTaxTakeOnStatusWithHttpInfo(scope, code, effectiveAt, asAt);
+        }
+
+        /**
+         * Execute getTaxTakeOnStatus request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;TaxTakeOnStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnStatusResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return getTaxTakeOnStatusWithHttpInfo(scope, code, effectiveAt, asAt, opts);
+        }
+
+        /**
+         * Execute getTaxTakeOnStatus request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnStatusResponse> _callback) throws ApiException {
+            return getTaxTakeOnStatusAsync(scope, code, effectiveAt, asAt, _callback);
+        }
+
+        /**
+         * Execute getTaxTakeOnStatus request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnStatusResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return getTaxTakeOnStatusAsync(scope, code, effectiveAt, asAt, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] GetTaxTakeOnStatus: [EARLY ACCESS] GetTaxTakeOnStatus: Get how far the chargeable gains take-on of a Fund or company has got.
+     * Returns the state of the take-on: NotStarted when no take-on record is loaded on or before the take-on date, Loaded when records are loaded and a reconciliation check fails, Reconciled when no check fails and at least one passes, and SignedOff once it has been signed off. With it come the number of reconciliation checks by status, the sign-off in force with who signed it and when, and every sign-off and reopening. Where portfolios are locked while no sign-off is in force, as a sign-off or a reopening that failed part way leaves them, the history ends with a LockWithoutSignOff entry that names them. Once the take-on is signed off the take-on date returned is the date that was signed off, whatever effectiveAt is given.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @return APIgetTaxTakeOnStatusRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The status of the take-on. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIgetTaxTakeOnStatusRequest getTaxTakeOnStatus(String scope, String code) {
+        return new APIgetTaxTakeOnStatusRequest(scope, code);
+    }
     private okhttp3.Call getValuationForFundCall(String scope, String code, String navTypeCode, Boolean auditMode, FundValuationRequest fundValuationRequest, final ApiCallback _callback) throws ApiException {
         return getValuationForFundCall(scope, code, navTypeCode, auditMode, fundValuationRequest,  _callback, new ConfigurationOptions());
     }
@@ -29811,6 +30085,259 @@ public class FundsApi {
     public APIrecalculateApportionmentFactorsRequest recalculateApportionmentFactors(String scope, String code, String valuationPointCode) {
         return new APIrecalculateApportionmentFactorsRequest(scope, code, valuationPointCode);
     }
+    private okhttp3.Call reopenTaxTakeOnCall(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest, final ApiCallback _callback) throws ApiException {
+        return reopenTaxTakeOnCall(scope, code, taxTakeOnReopenRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call reopenTaxTakeOnCall(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = taxTakeOnReopenRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/take-on/reopen"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call reopenTaxTakeOnValidateBeforeCall(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling reopenTaxTakeOn(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling reopenTaxTakeOn(Async)");
+        }
+
+        // verify the required parameter 'taxTakeOnReopenRequest' is set
+        if (taxTakeOnReopenRequest == null) {
+            throw new ApiException("Missing the required parameter 'taxTakeOnReopenRequest' when calling reopenTaxTakeOn(Async)");
+        }
+
+        return reopenTaxTakeOnCall(scope, code, taxTakeOnReopenRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<TaxTakeOnStatusResponse> reopenTaxTakeOnWithHttpInfo(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest) throws ApiException {
+        okhttp3.Call localVarCall = reopenTaxTakeOnValidateBeforeCall(scope, code, taxTakeOnReopenRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<TaxTakeOnStatusResponse> reopenTaxTakeOnWithHttpInfo(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = reopenTaxTakeOnValidateBeforeCall(scope, code, taxTakeOnReopenRequest, null, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call reopenTaxTakeOnAsync(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest, final ApiCallback<TaxTakeOnStatusResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = reopenTaxTakeOnValidateBeforeCall(scope, code, taxTakeOnReopenRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call reopenTaxTakeOnAsync(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest, final ApiCallback<TaxTakeOnStatusResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = reopenTaxTakeOnValidateBeforeCall(scope, code, taxTakeOnReopenRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIreopenTaxTakeOnRequest {
+        private final String scope;
+        private final String code;
+        private final TaxTakeOnReopenRequest taxTakeOnReopenRequest;
+
+        private APIreopenTaxTakeOnRequest(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.taxTakeOnReopenRequest = taxTakeOnReopenRequest;
+        }
+
+        /**
+         * Build call for reopenTaxTakeOn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the reopening. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return reopenTaxTakeOnCall(scope, code, taxTakeOnReopenRequest, _callback);
+        }
+
+        /**
+         * Execute reopenTaxTakeOn request
+         * @return TaxTakeOnStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the reopening. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnStatusResponse execute() throws ApiException {
+            ApiResponse<TaxTakeOnStatusResponse> localVarResp = reopenTaxTakeOnWithHttpInfo(scope, code, taxTakeOnReopenRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute reopenTaxTakeOn request. Use any specified configuration options to override any other configuration for this request only.
+         * @return TaxTakeOnStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the reopening. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnStatusResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<TaxTakeOnStatusResponse> localVarResp = reopenTaxTakeOnWithHttpInfo(scope, code, taxTakeOnReopenRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute reopenTaxTakeOn request with HTTP info returned
+         * @return ApiResponse&lt;TaxTakeOnStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the reopening. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnStatusResponse> executeWithHttpInfo() throws ApiException {
+            return reopenTaxTakeOnWithHttpInfo(scope, code, taxTakeOnReopenRequest);
+        }
+
+        /**
+         * Execute reopenTaxTakeOn request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;TaxTakeOnStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the reopening. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnStatusResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return reopenTaxTakeOnWithHttpInfo(scope, code, taxTakeOnReopenRequest, opts);
+        }
+
+        /**
+         * Execute reopenTaxTakeOn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the reopening. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnStatusResponse> _callback) throws ApiException {
+            return reopenTaxTakeOnAsync(scope, code, taxTakeOnReopenRequest, _callback);
+        }
+
+        /**
+         * Execute reopenTaxTakeOn request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the reopening. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnStatusResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return reopenTaxTakeOnAsync(scope, code, taxTakeOnReopenRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] ReopenTaxTakeOn: [EARLY ACCESS] ReopenTaxTakeOn: Reopen a signed-off chargeable gains take-on.
+     * Withdraws the sign-off of the take-on and lifts the lock on the holdings of its portfolios, so that they can be corrected and the take-on reconciled and signed off again. The reopening is recorded on the take-on&#39;s history with the user and the reason given. Portfolios that are locked while no sign-off is in force are released the same way. It is refused when the take-on is not signed off and no portfolio is locked, and, with nothing recorded, unless the caller may update every locked portfolio. The checks in the answer are those read just before the reopening was made, and the asAt of the answer is that of the reopening, so a change made in between is not in them: get the status of the take-on to see the checks as they stand.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param taxTakeOnReopenRequest The reason for reopening the take-on. (required)
+     * @return APIreopenTaxTakeOnRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The status of the take-on after the reopening. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIreopenTaxTakeOnRequest reopenTaxTakeOn(String scope, String code, TaxTakeOnReopenRequest taxTakeOnReopenRequest) {
+        return new APIreopenTaxTakeOnRequest(scope, code, taxTakeOnReopenRequest);
+    }
     private okhttp3.Call replacePartnerAllocationTableCall(String scope, String code, String tableCode, PartnerAllocationTableContentRequest partnerAllocationTableContentRequest, final ApiCallback _callback) throws ApiException {
         return replacePartnerAllocationTableCall(scope, code, tableCode, partnerAllocationTableContentRequest,  _callback, new ConfigurationOptions());
     }
@@ -32520,6 +33047,259 @@ public class FundsApi {
      */
     public APIsetShareClassInstrumentsRequest setShareClassInstruments(String scope, String code, SetShareClassInstrumentsRequest setShareClassInstrumentsRequest) {
         return new APIsetShareClassInstrumentsRequest(scope, code, setShareClassInstrumentsRequest);
+    }
+    private okhttp3.Call signOffTaxTakeOnCall(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest, final ApiCallback _callback) throws ApiException {
+        return signOffTaxTakeOnCall(scope, code, taxTakeOnSignOffRequest,  _callback, new ConfigurationOptions());
+    }
+
+    private okhttp3.Call signOffTaxTakeOnCall(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = taxTakeOnSignOffRequest;
+
+        // create path and map variables
+        String localVarPath = "/api/funds/{scope}/{code}/tax/take-on/sign-off"
+            .replace("{" + "scope" + "}", localVarApiClient.escapeString(scope.toString()))
+            .replace("{" + "code" + "}", localVarApiClient.escapeString(code.toString()));
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "text/plain",
+            "application/json",
+            "text/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json-patch+json",
+            "application/json",
+            "text/json",
+            "application/*+json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] { "oauth2" };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback, opts);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call signOffTaxTakeOnValidateBeforeCall(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest, final ApiCallback _callback, ConfigurationOptions opts) throws ApiException {
+        // verify the required parameter 'scope' is set
+        if (scope == null) {
+            throw new ApiException("Missing the required parameter 'scope' when calling signOffTaxTakeOn(Async)");
+        }
+
+        // verify the required parameter 'code' is set
+        if (code == null) {
+            throw new ApiException("Missing the required parameter 'code' when calling signOffTaxTakeOn(Async)");
+        }
+
+        // verify the required parameter 'taxTakeOnSignOffRequest' is set
+        if (taxTakeOnSignOffRequest == null) {
+            throw new ApiException("Missing the required parameter 'taxTakeOnSignOffRequest' when calling signOffTaxTakeOn(Async)");
+        }
+
+        return signOffTaxTakeOnCall(scope, code, taxTakeOnSignOffRequest, _callback, opts);
+
+    }
+
+
+    private ApiResponse<TaxTakeOnStatusResponse> signOffTaxTakeOnWithHttpInfo(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest) throws ApiException {
+        okhttp3.Call localVarCall = signOffTaxTakeOnValidateBeforeCall(scope, code, taxTakeOnSignOffRequest, null, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private ApiResponse<TaxTakeOnStatusResponse> signOffTaxTakeOnWithHttpInfo(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest, ConfigurationOptions opts) throws ApiException {
+        okhttp3.Call localVarCall = signOffTaxTakeOnValidateBeforeCall(scope, code, taxTakeOnSignOffRequest, null, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    private okhttp3.Call signOffTaxTakeOnAsync(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest, final ApiCallback<TaxTakeOnStatusResponse> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = signOffTaxTakeOnValidateBeforeCall(scope, code, taxTakeOnSignOffRequest, _callback, new ConfigurationOptions());
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    private okhttp3.Call signOffTaxTakeOnAsync(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest, final ApiCallback<TaxTakeOnStatusResponse> _callback, ConfigurationOptions opts) throws ApiException {
+
+        okhttp3.Call localVarCall = signOffTaxTakeOnValidateBeforeCall(scope, code, taxTakeOnSignOffRequest, _callback, opts);
+        Type localVarReturnType = new TypeToken<TaxTakeOnStatusResponse>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+
+    public class APIsignOffTaxTakeOnRequest {
+        private final String scope;
+        private final String code;
+        private final TaxTakeOnSignOffRequest taxTakeOnSignOffRequest;
+
+        private APIsignOffTaxTakeOnRequest(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest) {
+            this.scope = scope;
+            this.code = code;
+            this.taxTakeOnSignOffRequest = taxTakeOnSignOffRequest;
+        }
+
+        /**
+         * Build call for signOffTaxTakeOn
+         * @param _callback ApiCallback API callback
+         * @return Call to execute
+         * @throws ApiException If fail to serialize the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the sign-off. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call buildCall(final ApiCallback _callback) throws ApiException {
+            return signOffTaxTakeOnCall(scope, code, taxTakeOnSignOffRequest, _callback);
+        }
+
+        /**
+         * Execute signOffTaxTakeOn request
+         * @return TaxTakeOnStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the sign-off. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnStatusResponse execute() throws ApiException {
+            ApiResponse<TaxTakeOnStatusResponse> localVarResp = signOffTaxTakeOnWithHttpInfo(scope, code, taxTakeOnSignOffRequest);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute signOffTaxTakeOn request. Use any specified configuration options to override any other configuration for this request only.
+         * @return TaxTakeOnStatusResponse
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the sign-off. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public TaxTakeOnStatusResponse execute(ConfigurationOptions opts) throws ApiException {
+            ApiResponse<TaxTakeOnStatusResponse> localVarResp = signOffTaxTakeOnWithHttpInfo(scope, code, taxTakeOnSignOffRequest, opts);
+            return localVarResp.getData();
+        }
+
+        /**
+         * Execute signOffTaxTakeOn request with HTTP info returned
+         * @return ApiResponse&lt;TaxTakeOnStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the sign-off. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnStatusResponse> executeWithHttpInfo() throws ApiException {
+            return signOffTaxTakeOnWithHttpInfo(scope, code, taxTakeOnSignOffRequest);
+        }
+
+        /**
+         * Execute signOffTaxTakeOn request with HTTP info returned. Use any specified configuration options to override any other configuration for this request only.
+         * @return ApiResponse&lt;TaxTakeOnStatusResponse&gt;
+         * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the sign-off. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public ApiResponse<TaxTakeOnStatusResponse> executeWithHttpInfo(ConfigurationOptions opts) throws ApiException {
+            return signOffTaxTakeOnWithHttpInfo(scope, code, taxTakeOnSignOffRequest, opts);
+        }
+
+        /**
+         * Execute signOffTaxTakeOn request (asynchronously)
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the sign-off. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnStatusResponse> _callback) throws ApiException {
+            return signOffTaxTakeOnAsync(scope, code, taxTakeOnSignOffRequest, _callback);
+        }
+
+        /**
+         * Execute signOffTaxTakeOn request (asynchronously). Use any specified configuration options to override any other configuration for this request only.
+         * @param _callback The callback to be executed when the API call finishes
+         * @return The request call
+         * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+         * @http.response.details
+         <table summary="Response Details" border="1">
+            <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+            <tr><td> 200 </td><td> The status of the take-on after the sign-off. </td><td>  -  </td></tr>
+            <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+            <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+         </table>
+         */
+        public okhttp3.Call executeAsync(final ApiCallback<TaxTakeOnStatusResponse> _callback, ConfigurationOptions opts) throws ApiException {
+            return signOffTaxTakeOnAsync(scope, code, taxTakeOnSignOffRequest, _callback, opts);
+        }
+    }
+
+    /**
+     * [EARLY ACCESS] SignOffTaxTakeOn: [EARLY ACCESS] SignOffTaxTakeOn: Sign off the chargeable gains take-on of a Fund or company.
+     * Records that the take-on reconciles at the take-on date and locks it. The request names the take-on date and the asAt of the reconciliation that was read. It is refused unless that reconciliation has no failing check and at least one passing check, and unless the take-on records and the checks are the same now as they were at that asAt. It is also refused, with nothing recorded, unless the caller may update every portfolio it locks. Once signed off, every set holdings, adjust holdings and cancellation of either dated on or before the take-on date is refused, whether or not it states take-on balances, on each portfolio of the Fund and, for a company, of each member fund within its return, until the take-on is reopened. That includes the Fund&#39;s own portfolios as well as those its tax figures are read from. Transactions, and holdings dated after the take-on date, are not affected.
+     * @param scope The scope of the Fund. (required)
+     * @param code The code of the Fund. Together with the scope this uniquely identifies the Fund. (required)
+     * @param taxTakeOnSignOffRequest The take-on date and the asAt of the reconciliation being signed off. (required)
+     * @return APIsignOffTaxTakeOnRequest
+     * @http.response.details
+     <table summary="Response Details" border="1">
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The status of the take-on after the sign-off. </td><td>  -  </td></tr>
+        <tr><td> 400 </td><td> The details of the input related failure </td><td>  -  </td></tr>
+        <tr><td> 0 </td><td> Error response </td><td>  -  </td></tr>
+     </table>
+     */
+    public APIsignOffTaxTakeOnRequest signOffTaxTakeOn(String scope, String code, TaxTakeOnSignOffRequest taxTakeOnSignOffRequest) {
+        return new APIsignOffTaxTakeOnRequest(scope, code, taxTakeOnSignOffRequest);
     }
     private okhttp3.Call updateFacilityCall(String scope, String code, String facilityCode, FacilityRequest facilityRequest, final ApiCallback _callback) throws ApiException {
         return updateFacilityCall(scope, code, facilityCode, facilityRequest,  _callback, new ConfigurationOptions());

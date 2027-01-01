@@ -77,6 +77,10 @@ public class NavType {
   @SerializedName(SERIALIZED_NAME_AMORTISATION_METHOD_EFFECTIVE_FROM)
   private OffsetDateTime amortisationMethodEffectiveFrom;
 
+  public static final String SERIALIZED_NAME_APPLIED_AMORTISATION_HORIZON = "appliedAmortisationHorizon";
+  @SerializedName(SERIALIZED_NAME_APPLIED_AMORTISATION_HORIZON)
+  private AmortisationHorizon appliedAmortisationHorizon;
+
   public static final String SERIALIZED_NAME_CODE = "code";
   @SerializedName(SERIALIZED_NAME_CODE)
   private String code;
@@ -294,6 +298,27 @@ public class NavType {
 
   public void setAmortisationMethodEffectiveFrom(OffsetDateTime amortisationMethodEffectiveFrom) {
     this.amortisationMethodEffectiveFrom = amortisationMethodEffectiveFrom;
+  }
+
+
+  public NavType appliedAmortisationHorizon(AmortisationHorizon appliedAmortisationHorizon) {
+    
+    this.appliedAmortisationHorizon = appliedAmortisationHorizon;
+    return this;
+  }
+
+   /**
+   * Get appliedAmortisationHorizon
+   * @return appliedAmortisationHorizon
+  **/
+  @jakarta.annotation.Nullable
+  public AmortisationHorizon getAppliedAmortisationHorizon() {
+    return appliedAmortisationHorizon;
+  }
+
+
+  public void setAppliedAmortisationHorizon(AmortisationHorizon appliedAmortisationHorizon) {
+    this.appliedAmortisationHorizon = appliedAmortisationHorizon;
   }
 
 
@@ -924,6 +949,7 @@ public class NavType {
         Objects.equals(this.taxLotSelectionCostBasisEffectiveFrom, navType.taxLotSelectionCostBasisEffectiveFrom) &&
         Objects.equals(this.accountingMethodEffectiveFrom, navType.accountingMethodEffectiveFrom) &&
         Objects.equals(this.amortisationMethodEffectiveFrom, navType.amortisationMethodEffectiveFrom) &&
+        Objects.equals(this.appliedAmortisationHorizon, navType.appliedAmortisationHorizon) &&
         Objects.equals(this.code, navType.code) &&
         Objects.equals(this.displayName, navType.displayName) &&
         Objects.equals(this.description, navType.description) &&
@@ -960,7 +986,7 @@ public class NavType {
 
   @Override
   public int hashCode() {
-    return Objects.hash(status, reportingFromValuationPointCode, taxLotSelectionCostBasisEffectiveFrom, accountingMethodEffectiveFrom, amortisationMethodEffectiveFrom, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, lossDeferralRegime, cashCostReliefMethod, shareClassClosureResidualAccount, taxLotSelectionCostBasis);
+    return Objects.hash(status, reportingFromValuationPointCode, taxLotSelectionCostBasisEffectiveFrom, accountingMethodEffectiveFrom, amortisationMethodEffectiveFrom, appliedAmortisationHorizon, code, displayName, description, chartOfAccountsId, postingModuleCodes, cleardownModuleCodes, settlementConfiguration, valuationRecipeId, holdingRecipeId, accountingMethod, subHoldingKeys, amortisationMethod, amortisationHorizon, transactionTypeScope, cashGainLossCalculationDate, amortisationRuleSetId, leaderNavTypeCode, transactionTemplateScope, transactionExclusionFilter, pricingBasis, swingPricing, notionalDealingCostTableId, valuationTemplateId, chargeableGainsRegime, lossDeferralRegime, cashCostReliefMethod, shareClassClosureResidualAccount, taxLotSelectionCostBasis);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -979,6 +1005,7 @@ public class NavType {
     sb.append("    taxLotSelectionCostBasisEffectiveFrom: ").append(toIndentedString(taxLotSelectionCostBasisEffectiveFrom)).append("\n");
     sb.append("    accountingMethodEffectiveFrom: ").append(toIndentedString(accountingMethodEffectiveFrom)).append("\n");
     sb.append("    amortisationMethodEffectiveFrom: ").append(toIndentedString(amortisationMethodEffectiveFrom)).append("\n");
+    sb.append("    appliedAmortisationHorizon: ").append(toIndentedString(appliedAmortisationHorizon)).append("\n");
     sb.append("    code: ").append(toIndentedString(code)).append("\n");
     sb.append("    displayName: ").append(toIndentedString(displayName)).append("\n");
     sb.append("    description: ").append(toIndentedString(description)).append("\n");
@@ -1034,6 +1061,7 @@ public class NavType {
     openapiFields.add("taxLotSelectionCostBasisEffectiveFrom");
     openapiFields.add("accountingMethodEffectiveFrom");
     openapiFields.add("amortisationMethodEffectiveFrom");
+    openapiFields.add("appliedAmortisationHorizon");
     openapiFields.add("code");
     openapiFields.add("displayName");
     openapiFields.add("description");
@@ -1102,6 +1130,10 @@ public class NavType {
       }
       if ((jsonObj.get("reportingFromValuationPointCode") != null && !jsonObj.get("reportingFromValuationPointCode").isJsonNull()) && !jsonObj.get("reportingFromValuationPointCode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `reportingFromValuationPointCode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("reportingFromValuationPointCode").toString()));
+      }
+      // validate the optional field `appliedAmortisationHorizon`
+      if (jsonObj.get("appliedAmortisationHorizon") != null && !jsonObj.get("appliedAmortisationHorizon").isJsonNull()) {
+        AmortisationHorizon.validateJsonElement(jsonObj.get("appliedAmortisationHorizon"));
       }
       if ((jsonObj.get("code") != null && !jsonObj.get("code").isJsonNull()) && !jsonObj.get("code").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format("Expected the field `code` to be a primitive type in the JSON string but got `%s`", jsonObj.get("code").toString()));
