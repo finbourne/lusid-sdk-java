@@ -39,6 +39,7 @@ Name | Type | Description | Notes
 **inflationLinkedBondIndexationEvents** | **Boolean** | Generate a daily InflationIndexationEvent for each inflation-linked bond on every day its index ratio changes.  The event books a memo transaction whose units carry the day&#39;s indexed-face change (the principal uplift) and  whose total consideration is zero; its movement is record-only, so nothing moves. Defaults to false.  The memo uses the InflationIndexation transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with its record-only movement, or every holding gets a  \&quot;not configured\&quot; transaction diagnostic for each day. | [optional] [default to Boolean]
 **swapNotionalStepTransactions** | **Boolean** | Book a SwapNotionalStep memo transaction for each notional step of a swap leg that carries an amortisation  schedule and exchanges no notional. The memo&#39;s units carry the leg&#39;s notional change for the units held and its  total consideration is zero; the type has no movements, so nothing moves. A leg that exchanges notional is  left out: its notional changes are the business of its principal cash flows, not of this memo. A leg that  amortises through a cash-flow override alone has no step schedule and books nothing. Defaults to false.  The memo uses the SwapNotionalStep transaction type, which ships only in LUSID&#39;s default transaction type  source: a customised default source must add it, with no movements, or every holding gets a \&quot;not configured\&quot;  transaction diagnostic for each step. | [optional] [default to Boolean]
 **priceZeroUnitHoldingsForPerUnitMeasures** | **Boolean** | Price a holding with zero units (a closed position) when the valuation request asks for a per-unit measure  of its instrument: a key that is not scaled by units (such as Valuation/CleanPriceKey, Valuation/InstrumentPV  or Valuation/InstrumentAccrued), a model analytic (such as Analytic/YieldToMaturity or  Analytic/ModifiedDuration) or a Quotes key. The row&#39;s per-unit measures are then those of its instrument, as  on any other holding of it, and its holding-level measures (Valuation/PV, Valuation/Accrued, exposure) stay  zero. A row of a matured instrument is not priced, and a request that names no per-unit measure is  unchanged. When the row&#39;s pricing fails, for example on missing market data, the row reports the failure  in its measures and Aggregation/Errors, as an unpriced row with units does, and the request does not fail. Defaults to false: a zero-unit row is not  priced, its unscaled valuation keys read zero and its analytics and quotes are empty. | [optional] [default to Boolean]
+**capitalInterestPacingForecast** | **Boolean** | [EXPERIMENTAL] Project the future capital calls and distributions of each capital interest holding with the  Takahashi-Alexander pacing model, using the factors of the dataset default/PacingFactors and of the scenario&#39;s  factorSeries, and show them on the cash ladder with source type PacingModel. A holding with its own loaded cash  flows keeps those. Defaults to false: the ladder is unchanged. | [optional] [default to Boolean]
 
 ```java
 import com.finbourne.lusid.model.PricingOptions;
@@ -80,6 +81,7 @@ Boolean UseLoanFacilityRolloverTemplate = true;
 Boolean InflationLinkedBondIndexationEvents = true;
 Boolean SwapNotionalStepTransactions = true;
 Boolean PriceZeroUnitHoldingsForPerUnitMeasures = true;
+Boolean CapitalInterestPacingForecast = true;
 
 
 PricingOptions pricingOptionsInstance = new PricingOptions()
@@ -116,7 +118,8 @@ PricingOptions pricingOptionsInstance = new PricingOptions()
     .MaturedInstrumentValuation(MaturedInstrumentValuation)
     .InflationLinkedBondIndexationEvents(InflationLinkedBondIndexationEvents)
     .SwapNotionalStepTransactions(SwapNotionalStepTransactions)
-    .PriceZeroUnitHoldingsForPerUnitMeasures(PriceZeroUnitHoldingsForPerUnitMeasures);
+    .PriceZeroUnitHoldingsForPerUnitMeasures(PriceZeroUnitHoldingsForPerUnitMeasures)
+    .CapitalInterestPacingForecast(CapitalInterestPacingForecast);
 ```
 
 

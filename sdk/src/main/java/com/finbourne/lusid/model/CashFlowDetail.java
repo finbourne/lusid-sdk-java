@@ -199,7 +199,7 @@ public class CashFlowDetail {
   }
 
    /**
-   * The source that produced the cashflow in the cash flow waterfall. One of &#39;Instrument&#39; (produced by the valuation engine), &#39;Transaction&#39; (produced from a booked transaction or movement), &#39;SRS&#39; (sourced from the structured results store), &#39;Order&#39; (the open part of an order) or &#39;Allocation&#39; (the part of an allocation not yet booked), the last two only when IncludeOrderFlow was requested.
+   * The source that produced the cashflow in the cash flow waterfall. One of &#39;Instrument&#39; (produced by the valuation engine), &#39;Transaction&#39; (produced from a booked transaction or movement), &#39;SRS&#39; (sourced from the structured results store), &#39;Order&#39; (the open part of an order) or &#39;Allocation&#39; (the part of an allocation not yet booked), the last two only when IncludeOrderFlow was requested, or &#39;PacingModel&#39; (a capital interest&#39;s call or distribution projected by the pacing model), &#39;KnownCall&#39; (what is still to be received of a capital interest&#39;s notified capital call) and &#39;KnownDistribution&#39; (a capital interest&#39;s notified distribution still to be paid), all three only when the recipe&#39;s pricing option capitalInterestPacingForecast is true.
    * @return sourceType
   **/
   @jakarta.annotation.Nonnull

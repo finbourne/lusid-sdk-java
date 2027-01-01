@@ -96,6 +96,10 @@ public class ScenarioDefinition {
   @SerializedName(SERIALIZED_NAME_CASH_FLOW_FORECAST_OVERRIDES)
   private List<ScenarioCashFlowForecastOverride> cashFlowForecastOverrides;
 
+  public static final String SERIALIZED_NAME_FACTOR_SERIES = "factorSeries";
+  @SerializedName(SERIALIZED_NAME_FACTOR_SERIES)
+  private List<String> factorSeries;
+
   public ScenarioDefinition() {
   }
 
@@ -341,6 +345,35 @@ public class ScenarioDefinition {
   }
 
 
+  public ScenarioDefinition factorSeries(List<String> factorSeries) {
+    
+    this.factorSeries = factorSeries;
+    return this;
+  }
+
+  public ScenarioDefinition addFactorSeriesItem(String factorSeriesItem) {
+    if (this.factorSeries == null) {
+      this.factorSeries = new ArrayList<>();
+    }
+    this.factorSeries.add(factorSeriesItem);
+    return this;
+  }
+
+   /**
+   * Series of the pacing factor dataset default/PacingFactors read before series default, in order. At most 10. Empty when not given.
+   * @return factorSeries
+  **/
+  @jakarta.annotation.Nullable
+  public List<String> getFactorSeries() {
+    return factorSeries;
+  }
+
+
+  public void setFactorSeries(List<String> factorSeries) {
+    this.factorSeries = factorSeries;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -360,7 +393,8 @@ public class ScenarioDefinition {
         Objects.equals(this.shifts, scenarioDefinition.shifts) &&
         Objects.equals(this.cashFlowRules, scenarioDefinition.cashFlowRules) &&
         Objects.equals(this.liquiditySchedule, scenarioDefinition.liquiditySchedule) &&
-        Objects.equals(this.cashFlowForecastOverrides, scenarioDefinition.cashFlowForecastOverrides);
+        Objects.equals(this.cashFlowForecastOverrides, scenarioDefinition.cashFlowForecastOverrides) &&
+        Objects.equals(this.factorSeries, scenarioDefinition.factorSeries);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -369,7 +403,7 @@ public class ScenarioDefinition {
 
   @Override
   public int hashCode() {
-    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts, cashFlowRules, liquiditySchedule, cashFlowForecastOverrides);
+    return Objects.hash(scope, code, displayName, description, shortCode, scenarioType, shifts, cashFlowRules, liquiditySchedule, cashFlowForecastOverrides, factorSeries);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -393,6 +427,7 @@ public class ScenarioDefinition {
     sb.append("    cashFlowRules: ").append(toIndentedString(cashFlowRules)).append("\n");
     sb.append("    liquiditySchedule: ").append(toIndentedString(liquiditySchedule)).append("\n");
     sb.append("    cashFlowForecastOverrides: ").append(toIndentedString(cashFlowForecastOverrides)).append("\n");
+    sb.append("    factorSeries: ").append(toIndentedString(factorSeries)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -425,6 +460,7 @@ public class ScenarioDefinition {
     openapiFields.add("cashFlowRules");
     openapiFields.add("liquiditySchedule");
     openapiFields.add("cashFlowForecastOverrides");
+    openapiFields.add("factorSeries");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
@@ -526,6 +562,10 @@ public class ScenarioDefinition {
             ScenarioCashFlowForecastOverride.validateJsonElement(jsonArraycashFlowForecastOverrides.get(i));
           };
         }
+      }
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("factorSeries") != null && !jsonObj.get("factorSeries").isJsonNull() && !jsonObj.get("factorSeries").isJsonArray()) {
+        throw new IllegalArgumentException(String.format("Expected the field `factorSeries` to be an array in the JSON string but got `%s`", jsonObj.get("factorSeries").toString()));
       }
   }
 

@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **cashFlowRules** | [**List&lt;ScenarioCashFlowRule&gt;**](ScenarioCashFlowRule.md) | What the scenario does to cash flows: a haircut, a delay of the payment date, or both. Rules are read in order and only the first rule that matches a cash flow applies to it. At most 200. Empty when not given. | [optional] [default to List<ScenarioCashFlowRule>]
 **liquiditySchedule** | [**List&lt;LiquidityScheduleRow&gt;**](LiquidityScheduleRow.md) | How fast holdings can be sold or redeemed under the scenario. Rows are read in order and only the first row that matches a holding applies to it. At most 200. Empty when not given. | [optional] [default to List<LiquidityScheduleRow>]
 **cashFlowForecastOverrides** | [**List&lt;ScenarioCashFlowForecastOverride&gt;**](ScenarioCashFlowForecastOverride.md) | Documents this scenario&#39;s loaded cash flows are read from on the cash ladder, in order and ahead of the document the recipe names. At most 10. Empty when not given. | [optional] [default to List<ScenarioCashFlowForecastOverride>]
+**factorSeries** | **List&lt;String&gt;** | Series of the pacing factor dataset default/PacingFactors read before series default, in order. At most 10. Empty when not given. | [optional] [default to List<String>]
 
 ```java
 import com.finbourne.lusid.model.ScenarioDefinition;
@@ -31,6 +32,7 @@ String ScenarioType = "example ScenarioType";
 @jakarta.annotation.Nullable List<ScenarioCashFlowRule> CashFlowRules = new List<ScenarioCashFlowRule>();
 @jakarta.annotation.Nullable List<LiquidityScheduleRow> LiquiditySchedule = new List<LiquidityScheduleRow>();
 @jakarta.annotation.Nullable List<ScenarioCashFlowForecastOverride> CashFlowForecastOverrides = new List<ScenarioCashFlowForecastOverride>();
+@jakarta.annotation.Nullable List<String> FactorSeries = new List<String>();
 
 
 ScenarioDefinition scenarioDefinitionInstance = new ScenarioDefinition()
@@ -43,7 +45,8 @@ ScenarioDefinition scenarioDefinitionInstance = new ScenarioDefinition()
     .Shifts(Shifts)
     .CashFlowRules(CashFlowRules)
     .LiquiditySchedule(LiquiditySchedule)
-    .CashFlowForecastOverrides(CashFlowForecastOverrides);
+    .CashFlowForecastOverrides(CashFlowForecastOverrides)
+    .FactorSeries(FactorSeries);
 ```
 
 

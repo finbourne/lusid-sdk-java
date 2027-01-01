@@ -425,7 +425,7 @@ info:
     | <a name="984">984</a>|The expression does not evaluate to the value type its usage requires| |
   termsOfService: https://www.finbourne.com/legal/terms-conditions
   title: LUSID API
-  version: 0.11.11322
+  version: 0.11.11327
   x-logo:
     url: https://www.lusid.com/app/assets/logo_white.png
     backgroundColor: '#415464'
@@ -145782,6 +145782,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -145857,6 +145858,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -145952,6 +145954,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -146027,6 +146030,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -146122,6 +146126,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -146197,6 +146202,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -146318,6 +146324,7 @@ paths:
                     inflationLinkedBondIndexationEvents: false
                     swapNotionalStepTransactions: false
                     priceZeroUnitHoldingsForPerUnitMeasures: false
+                    capitalInterestPacingForecast: false
                   resultDataRules: []
                   holdingPricingInfo:
                     fallbackField: None
@@ -146397,6 +146404,7 @@ paths:
                     inflationLinkedBondIndexationEvents: false
                     swapNotionalStepTransactions: false
                     priceZeroUnitHoldingsForPerUnitMeasures: false
+                    capitalInterestPacingForecast: false
                   resultDataRules: []
                   holdingPricingInfo:
                     fallbackField: None
@@ -146476,6 +146484,7 @@ paths:
                     inflationLinkedBondIndexationEvents: false
                     swapNotionalStepTransactions: false
                     priceZeroUnitHoldingsForPerUnitMeasures: false
+                    capitalInterestPacingForecast: false
                   resultDataRules: []
                   holdingPricingInfo:
                     fallbackField: None
@@ -146555,6 +146564,7 @@ paths:
                     inflationLinkedBondIndexationEvents: false
                     swapNotionalStepTransactions: false
                     priceZeroUnitHoldingsForPerUnitMeasures: false
+                    capitalInterestPacingForecast: false
                   resultDataRules: []
                   holdingPricingInfo:
                     fallbackField: None
@@ -147110,6 +147120,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -147197,6 +147208,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -147284,6 +147296,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -147648,6 +147661,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -147723,6 +147737,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -147818,6 +147833,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -147893,6 +147909,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -147988,6 +148005,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -148063,6 +148081,7 @@ paths:
                         inflationLinkedBondIndexationEvents: false
                         swapNotionalStepTransactions: false
                         priceZeroUnitHoldingsForPerUnitMeasures: false
+                        capitalInterestPacingForecast: false
                       resultDataRules: []
                       holdingPricingInfo:
                         fallbackField: None
@@ -148227,6 +148246,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -148314,6 +148334,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -148401,6 +148422,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -148627,6 +148649,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -148714,6 +148737,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -148801,6 +148825,7 @@ paths:
                       inflationLinkedBondIndexationEvents: false
                       swapNotionalStepTransactions: false
                       priceZeroUnitHoldingsForPerUnitMeasures: false
+                      capitalInterestPacingForecast: false
                     resultDataRules: []
                     holdingPricingInfo:
                       fallbackField: None
@@ -165510,6 +165535,8 @@ paths:
                 - documentCode: Redemptions-Stress
                   scope: TreasuryModels
                   supplier: Client
+                factorSeries:
+                - Downside
             schema:
               $ref: '#/components/schemas/UpsertScenarioRequest'
           application/json:
@@ -165550,6 +165577,8 @@ paths:
                 - documentCode: Redemptions-Stress
                   scope: TreasuryModels
                   supplier: Client
+                factorSeries:
+                - Downside
             schema:
               $ref: '#/components/schemas/UpsertScenarioRequest'
           text/json:
@@ -165590,6 +165619,8 @@ paths:
                 - documentCode: Redemptions-Stress
                   scope: TreasuryModels
                   supplier: Client
+                factorSeries:
+                - Downside
             schema:
               $ref: '#/components/schemas/UpsertScenarioRequest'
           application/*+json:
@@ -165630,6 +165661,8 @@ paths:
                 - documentCode: Redemptions-Stress
                   scope: TreasuryModels
                   supplier: Client
+                factorSeries:
+                - Downside
             schema:
               $ref: '#/components/schemas/UpsertScenarioRequest'
         description: The Scenario to update or insert
@@ -251138,7 +251171,12 @@ components:
             \ (produced from a booked transaction or movement), 'SRS' (sourced from\
             \ the structured results store), 'Order' (the open part of an order) or\
             \ 'Allocation' (the part of an allocation not yet booked), the last two\
-            \ only when IncludeOrderFlow was requested."
+            \ only when IncludeOrderFlow was requested, or 'PacingModel' (a capital\
+            \ interest's call or distribution projected by the pacing model), 'KnownCall'\
+            \ (what is still to be received of a capital interest's notified capital\
+            \ call) and 'KnownDistribution' (a capital interest's notified distribution\
+            \ still to be paid), all three only when the recipe's pricing option capitalInterestPacingForecast\
+            \ is true."
           minLength: 1
           type: string
         instrumentId:
@@ -266323,6 +266361,7 @@ components:
             enableUseOfCachedUnitResults: true
             useInstrumentTypeToDeterminePricer: true
             fixedIncomeValuationsUsingCurrentFace: true
+            capitalInterestPacingForecast: true
             riskEngine: riskEngine
             swapNotionalStepTransactions: true
             allowFallbackOnModelDecline: true
@@ -272189,6 +272228,7 @@ components:
               enableUseOfCachedUnitResults: true
               useInstrumentTypeToDeterminePricer: true
               fixedIncomeValuationsUsingCurrentFace: true
+              capitalInterestPacingForecast: true
               riskEngine: riskEngine
               swapNotionalStepTransactions: true
               allowFallbackOnModelDecline: true
@@ -310314,6 +310354,7 @@ components:
               enableUseOfCachedUnitResults: true
               useInstrumentTypeToDeterminePricer: true
               fixedIncomeValuationsUsingCurrentFace: true
+              capitalInterestPacingForecast: true
               riskEngine: riskEngine
               swapNotionalStepTransactions: true
               allowFallbackOnModelDecline: true
@@ -310753,6 +310794,12 @@ components:
             notice: notice
             settlement: settlement
           shortCode: shortCode
+          factorSeries:
+          - factorSeries
+          - factorSeries
+          - factorSeries
+          - factorSeries
+          - factorSeries
         version:
           stagedModificationIdModified: stagedModificationIdModified
           reasonModified: reasonModified
@@ -360410,6 +360457,12 @@ components:
               notice: notice
               settlement: settlement
             shortCode: shortCode
+            factorSeries:
+            - factorSeries
+            - factorSeries
+            - factorSeries
+            - factorSeries
+            - factorSeries
           version:
             stagedModificationIdModified: stagedModificationIdModified
             reasonModified: reasonModified
@@ -360590,6 +360643,12 @@ components:
               notice: notice
               settlement: settlement
             shortCode: shortCode
+            factorSeries:
+            - factorSeries
+            - factorSeries
+            - factorSeries
+            - factorSeries
+            - factorSeries
           version:
             stagedModificationIdModified: stagedModificationIdModified
             reasonModified: reasonModified
@@ -389001,6 +389060,7 @@ components:
           enableUseOfCachedUnitResults: true
           useInstrumentTypeToDeterminePricer: true
           fixedIncomeValuationsUsingCurrentFace: true
+          capitalInterestPacingForecast: true
           riskEngine: riskEngine
           swapNotionalStepTransactions: true
           allowFallbackOnModelDecline: true
@@ -389918,6 +389978,7 @@ components:
         enableUseOfCachedUnitResults: true
         useInstrumentTypeToDeterminePricer: true
         fixedIncomeValuationsUsingCurrentFace: true
+        capitalInterestPacingForecast: true
         riskEngine: riskEngine
         swapNotionalStepTransactions: true
         allowFallbackOnModelDecline: true
@@ -390238,6 +390299,14 @@ components:
             \ an unpriced row with units does, and the request does not fail. Defaults\
             \ to false: a zero-unit row is not\r\npriced, its unscaled valuation keys\
             \ read zero and its analytics and quotes are empty."
+          type: boolean
+        capitalInterestPacingForecast:
+          description: "[EXPERIMENTAL] Project the future capital calls and distributions\
+            \ of each capital interest holding with the\r\nTakahashi-Alexander pacing\
+            \ model, using the factors of the dataset default/PacingFactors and of\
+            \ the scenario's\r\nfactorSeries, and show them on the cash ladder with\
+            \ source type PacingModel. A holding with its own loaded cash\r\nflows\
+            \ keeps those. Defaults to false: the ladder is unchanged."
           type: boolean
       type: object
     PrimarySchedule:
@@ -417608,6 +417677,7 @@ components:
                 enableUseOfCachedUnitResults: true
                 useInstrumentTypeToDeterminePricer: true
                 fixedIncomeValuationsUsingCurrentFace: true
+                capitalInterestPacingForecast: true
                 riskEngine: riskEngine
                 swapNotionalStepTransactions: true
                 allowFallbackOnModelDecline: true
@@ -418678,6 +418748,7 @@ components:
                 enableUseOfCachedUnitResults: true
                 useInstrumentTypeToDeterminePricer: true
                 fixedIncomeValuationsUsingCurrentFace: true
+                capitalInterestPacingForecast: true
                 riskEngine: riskEngine
                 swapNotionalStepTransactions: true
                 allowFallbackOnModelDecline: true
@@ -446636,6 +446707,12 @@ components:
           notice: notice
           settlement: settlement
         shortCode: shortCode
+        factorSeries:
+        - factorSeries
+        - factorSeries
+        - factorSeries
+        - factorSeries
+        - factorSeries
       properties:
         scope:
           maxLength: 64
@@ -446708,6 +446785,14 @@ components:
             \ At most 10. Empty when not given."
           items:
             $ref: '#/components/schemas/ScenarioCashFlowForecastOverride'
+          maxItems: 10
+          nullable: true
+          type: array
+        factorSeries:
+          description: "Series of the pacing factor dataset default/PacingFactors\
+            \ read before series default, in order. At most 10. Empty when not given."
+          items:
+            type: string
           maxItems: 10
           nullable: true
           type: array
@@ -490170,6 +490255,7 @@ components:
               enableUseOfCachedUnitResults: true
               useInstrumentTypeToDeterminePricer: true
               fixedIncomeValuationsUsingCurrentFace: true
+              capitalInterestPacingForecast: true
               riskEngine: riskEngine
               swapNotionalStepTransactions: true
               allowFallbackOnModelDecline: true
@@ -490904,6 +490990,12 @@ components:
             notice: notice
             settlement: settlement
           shortCode: shortCode
+          factorSeries:
+          - factorSeries
+          - factorSeries
+          - factorSeries
+          - factorSeries
+          - factorSeries
       properties:
         scenario:
           $ref: '#/components/schemas/ScenarioDefinition'

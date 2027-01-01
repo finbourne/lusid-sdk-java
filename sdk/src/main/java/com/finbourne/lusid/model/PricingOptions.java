@@ -195,6 +195,10 @@ public class PricingOptions {
   @SerializedName(SERIALIZED_NAME_PRICE_ZERO_UNIT_HOLDINGS_FOR_PER_UNIT_MEASURES)
   private Boolean priceZeroUnitHoldingsForPerUnitMeasures;
 
+  public static final String SERIALIZED_NAME_CAPITAL_INTEREST_PACING_FORECAST = "capitalInterestPacingForecast";
+  @SerializedName(SERIALIZED_NAME_CAPITAL_INTEREST_PACING_FORECAST)
+  private Boolean capitalInterestPacingForecast;
+
   public PricingOptions() {
   }
 
@@ -928,6 +932,27 @@ public class PricingOptions {
   }
 
 
+  public PricingOptions capitalInterestPacingForecast(Boolean capitalInterestPacingForecast) {
+    
+    this.capitalInterestPacingForecast = capitalInterestPacingForecast;
+    return this;
+  }
+
+   /**
+   * [EXPERIMENTAL] Project the future capital calls and distributions of each capital interest holding with the  Takahashi-Alexander pacing model, using the factors of the dataset default/PacingFactors and of the scenario&#39;s  factorSeries, and show them on the cash ladder with source type PacingModel. A holding with its own loaded cash  flows keeps those. Defaults to false: the ladder is unchanged.
+   * @return capitalInterestPacingForecast
+  **/
+  @jakarta.annotation.Nullable
+  public Boolean getCapitalInterestPacingForecast() {
+    return capitalInterestPacingForecast;
+  }
+
+
+  public void setCapitalInterestPacingForecast(Boolean capitalInterestPacingForecast) {
+    this.capitalInterestPacingForecast = capitalInterestPacingForecast;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -971,7 +996,8 @@ public class PricingOptions {
         Objects.equals(this.maturedInstrumentValuation, pricingOptions.maturedInstrumentValuation) &&
         Objects.equals(this.inflationLinkedBondIndexationEvents, pricingOptions.inflationLinkedBondIndexationEvents) &&
         Objects.equals(this.swapNotionalStepTransactions, pricingOptions.swapNotionalStepTransactions) &&
-        Objects.equals(this.priceZeroUnitHoldingsForPerUnitMeasures, pricingOptions.priceZeroUnitHoldingsForPerUnitMeasures);
+        Objects.equals(this.priceZeroUnitHoldingsForPerUnitMeasures, pricingOptions.priceZeroUnitHoldingsForPerUnitMeasures) &&
+        Objects.equals(this.capitalInterestPacingForecast, pricingOptions.capitalInterestPacingForecast);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -980,7 +1006,7 @@ public class PricingOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(modelSelection, useInstrumentTypeToDeterminePricer, allowAnyInstrumentsWithSecUidToPriceOffLookup, allowPartiallySuccessfulEvaluation, riskEngine, findOrCalculate, produceSeparateResultForLinearOtcLegs, fxForwardContractsAsUnitsInBothLegs, enableUseOfCachedUnitResults, windowValuationOnInstrumentStartEnd, removeContingentCashflowsInPaymentDiary, useChildSubHoldingKeysForPortfolioExpansion, validateDomesticAndQuoteCurrenciesAreConsistent, mbsValuationUsingHoldingCurrentFace, fixedIncomeValuationsUsingCurrentFace, convertSrsCashFlowsToPortfolioCurrency, conservedQuantityForLookthroughExpansion, returnZeroPv, enableLegLevelInferenceForCustomSrsColumns, useInstrumentScaleFactorAsDefault, scaleInstrumentAccruedOverrideByContractSize, riskBumpOptions, fundingCurveByCurrency, defaultPoolFactorsToUnity, findOrCalculateWriteThrough, inflationConvexity, allowFallbackOnModelDecline, namedPrices, suppressAutomaticLoanPrincipalRepayment, useLoanFacilityRolloverTemplate, maturedInstrumentValuation, inflationLinkedBondIndexationEvents, swapNotionalStepTransactions, priceZeroUnitHoldingsForPerUnitMeasures);
+    return Objects.hash(modelSelection, useInstrumentTypeToDeterminePricer, allowAnyInstrumentsWithSecUidToPriceOffLookup, allowPartiallySuccessfulEvaluation, riskEngine, findOrCalculate, produceSeparateResultForLinearOtcLegs, fxForwardContractsAsUnitsInBothLegs, enableUseOfCachedUnitResults, windowValuationOnInstrumentStartEnd, removeContingentCashflowsInPaymentDiary, useChildSubHoldingKeysForPortfolioExpansion, validateDomesticAndQuoteCurrenciesAreConsistent, mbsValuationUsingHoldingCurrentFace, fixedIncomeValuationsUsingCurrentFace, convertSrsCashFlowsToPortfolioCurrency, conservedQuantityForLookthroughExpansion, returnZeroPv, enableLegLevelInferenceForCustomSrsColumns, useInstrumentScaleFactorAsDefault, scaleInstrumentAccruedOverrideByContractSize, riskBumpOptions, fundingCurveByCurrency, defaultPoolFactorsToUnity, findOrCalculateWriteThrough, inflationConvexity, allowFallbackOnModelDecline, namedPrices, suppressAutomaticLoanPrincipalRepayment, useLoanFacilityRolloverTemplate, maturedInstrumentValuation, inflationLinkedBondIndexationEvents, swapNotionalStepTransactions, priceZeroUnitHoldingsForPerUnitMeasures, capitalInterestPacingForecast);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1028,6 +1054,7 @@ public class PricingOptions {
     sb.append("    inflationLinkedBondIndexationEvents: ").append(toIndentedString(inflationLinkedBondIndexationEvents)).append("\n");
     sb.append("    swapNotionalStepTransactions: ").append(toIndentedString(swapNotionalStepTransactions)).append("\n");
     sb.append("    priceZeroUnitHoldingsForPerUnitMeasures: ").append(toIndentedString(priceZeroUnitHoldingsForPerUnitMeasures)).append("\n");
+    sb.append("    capitalInterestPacingForecast: ").append(toIndentedString(capitalInterestPacingForecast)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -1084,6 +1111,7 @@ public class PricingOptions {
     openapiFields.add("inflationLinkedBondIndexationEvents");
     openapiFields.add("swapNotionalStepTransactions");
     openapiFields.add("priceZeroUnitHoldingsForPerUnitMeasures");
+    openapiFields.add("capitalInterestPacingForecast");
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>();
